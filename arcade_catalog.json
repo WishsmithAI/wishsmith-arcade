@@ -1,13 +1,161 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "0.1.0",
-  "total_games": 6,
+  "version": "0.4.0",
+  "total_games": 45,
   "kits": [
+    "cozy_animal_farm",
+    "fishing_pond",
+    "glider_rings",
+    "homeschool_portal",
+    "kart_racer",
+    "maze_adventure",
     "mini_golf",
+    "party_minigame",
+    "physics_bowling",
     "platformer_3d",
-    "party_minigame"
+    "puzzle_sokoban",
+    "rhythm_beat",
+    "soccer_brawl",
+    "space_shooter",
+    "tower_defense",
+    "voxel_builder_mini"
   ],
   "games": [
+    {
+      "id": "amber_temple_maze",
+      "title": "Amber Sun Temple Maze",
+      "genre": "maze_adventure",
+      "tagline": "Weave through warm sandstone passages to uncover 3 sun-keys and open the desert sanctuary.",
+      "pantry_assets": [
+        "prop_key_gold",
+        "arch_dungeon_pillar",
+        "char_mage"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "amber_temple_maze",
+        "genre": "maze_adventure",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_vector",
+          "seek_key",
+          "seek_exit",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "aurora_fleet_shooter",
+      "title": "Aurora Fleet Defender",
+      "genre": "space_shooter",
+      "tagline": "Defend the polar orbital station under glowing emerald auroras with rapid twin-lasers.",
+      "pantry_assets": [
+        "char_mage",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "aurora_fleet_shooter",
+        "genre": "space_shooter",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "fire_laser",
+          "dodge_threat",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "aurora_sky_glider",
+      "title": "Aurora Sky Ring Soarer",
+      "genre": "glider_rings",
+      "tagline": "Soar beneath shimmering northern lights through glowing emerald and gold sky hoops.",
+      "pantry_assets": [
+        "env_cloud_sky",
+        "char_mage"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "aurora_sky_glider",
+        "genre": "glider_rings",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "pitch_up",
+          "pitch_down",
+          "boost_glide",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "barn_crate_sokoban",
+      "title": "Barn Crate Sokoban",
+      "genre": "puzzle_sokoban",
+      "tagline": "Push harvest crates onto glowing green barn pads across 2 brain-teasing farm warehouse puzzles.",
+      "pantry_assets": [
+        "food_crate_carrots",
+        "prop_crate_wood",
+        "animal_cow"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "barn_crate_sokoban",
+        "genre": "puzzle_sokoban",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "step_up",
+          "step_down",
+          "step_left",
+          "step_right",
+          "undo"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": false
+      }
+    },
+    {
+      "id": "barnyard_alley_bowl",
+      "title": "Barnyard Alley Bowling",
+      "genre": "physics_bowling",
+      "tagline": "Hook your curveball down polished oak lanes for thunderous 10-pin strikes across 3 arcade frames!",
+      "pantry_assets": [
+        "animal_pig",
+        "animal_cow",
+        "prop_racing_tents"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "barnyard_alley_bowl",
+        "genre": "physics_bowling",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_lane_x",
+          "set_spin",
+          "roll_ball",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
     {
       "id": "barnyard_bash_party",
       "title": "Barnyard Bash 4-Round Party",
@@ -32,6 +180,253 @@
           "move_vector",
           "dash_bump",
           "target_coin",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "biology_food_web_portal",
+      "title": "Critter Food Web Biology Portal",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe interactive biology meadow! Explore producers, herbivores (Cows & Koalas), and decomposers.",
+      "pantry_assets": [
+        "animal_cow",
+        "animal_sheep",
+        "env_tree_grove"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "biology_food_web_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "campfire_drum_beat",
+      "title": "Campfire Drum Circle",
+      "genre": "rhythm_beat",
+      "tagline": "Warm acoustic-tempo 105 BPM rhythm jam under starry skies with escalating combo chimes.",
+      "pantry_assets": [
+        "animal_cow",
+        "prop_torch_lit"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "campfire_drum_beat",
+        "genre": "rhythm_beat",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "hit_lane_0",
+          "hit_lane_1",
+          "hit_lane_2",
+          "hit_lane_3"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "canyon_bridge_defense",
+      "title": "Red Canyon Bridge Defense",
+      "genre": "tower_defense",
+      "tagline": "Guard the timber canyon crossing against swift desert swarms across 5 escalating tactical waves.",
+      "pantry_assets": [
+        "char_barbarian",
+        "arch_cottage_d",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "canyon_bridge_defense",
+        "genre": "tower_defense",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_tower",
+          "upgrade_tower",
+          "select_pad",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "canyon_drift_kart",
+      "title": "Red Rock Canyon Drift",
+      "genre": "kart_racer",
+      "tagline": "Master S-curve desert drift boosts across terracotta mesas with double turbo chicanes.",
+      "pantry_assets": [
+        "vehicle_kart_yellow",
+        "vehicle_kart_purple",
+        "track_bump",
+        "track_corner"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "canyon_drift_kart",
+        "genre": "kart_racer",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "set_race_strategy",
+          "steer_target",
+          "trigger_boost",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "castle_fortress_voxel",
+      "title": "Castle Fortress Voxel Lab",
+      "genre": "voxel_builder_mini",
+      "tagline": "Construct multi-story stone battlements and golden towers with 1-key rollback safety.",
+      "pantry_assets": [
+        "voxel_brick",
+        "arch_dungeon_pillar",
+        "char_knight"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "castle_fortress_voxel",
+        "genre": "voxel_builder_mini",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_block",
+          "break_block",
+          "select_material",
+          "rollback_snapshot"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "castle_vault_sokoban",
+      "title": "Castle Vault Sokoban",
+      "genre": "puzzle_sokoban",
+      "tagline": "Slide heavy treasure chests onto royal rune tiles inside the stone keep vault.",
+      "pantry_assets": [
+        "prop_crate_small",
+        "prop_barrel_large",
+        "char_knight"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "castle_vault_sokoban",
+        "genre": "puzzle_sokoban",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "step_up",
+          "step_down",
+          "step_left",
+          "step_right",
+          "undo"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": false
+      }
+    },
+    {
+      "id": "cloud_canyon_glider",
+      "title": "Cloud Canyon Glider Rings",
+      "genre": "glider_rings",
+      "tagline": "Catch warm sky thermals and thread golden hoops across sunlit canyon clouds!",
+      "pantry_assets": [
+        "env_cloud_sky",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "cloud_canyon_glider",
+        "genre": "glider_rings",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "pitch_up",
+          "pitch_down",
+          "boost_glide",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "clover_hollow_farm",
+      "title": "Clover Hollow Animal Farm",
+      "genre": "cozy_animal_farm",
+      "tagline": "Pet friendly Cows, Pigs, Sheep & Pugs while watering and harvesting golden meadow crops.",
+      "pantry_assets": [
+        "animal_cow",
+        "animal_pig",
+        "animal_sheep",
+        "animal_pug",
+        "arch_cottage_a"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "clover_hollow_farm",
+        "genre": "cozy_animal_farm",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_to",
+          "pet_animal",
+          "tend_crop",
+          "chat_callout"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "coral_lagoon_fishing",
+      "title": "Coral Lagoon Angler",
+      "genre": "fishing_pond",
+      "tagline": "Reel in colorful tropical reef swimmers from a breezy turquoise island pier.",
+      "pantry_assets": [
+        "env_cloud_sky",
+        "prop_crate_wood"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "coral_lagoon_fishing",
+        "genre": "fishing_pond",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "cast_line",
+          "reel_in",
+          "move_dock",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -66,6 +461,88 @@
       }
     },
     {
+      "id": "emerald_hedge_maze",
+      "title": "Emerald Hedge Labyrinth",
+      "genre": "maze_adventure",
+      "tagline": "Follow your glowing breadcrumb trail through lush garden hedges to gather 3 golden keys and unlock the gate.",
+      "pantry_assets": [
+        "prop_key_gold",
+        "env_tree_grove",
+        "char_explorer"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "emerald_hedge_maze",
+        "genre": "maze_adventure",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_vector",
+          "seek_key",
+          "seek_exit",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "frost_pass_defense",
+      "title": "Frost Pass Citadel",
+      "genre": "tower_defense",
+      "tagline": "Freeze marching frost-goblins along a zigzag glacial ridge using Frost Slow + Cannon splash combos.",
+      "pantry_assets": [
+        "char_mage",
+        "arch_wall_low",
+        "env_cloud_sky"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "frost_pass_defense",
+        "genre": "tower_defense",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_tower",
+          "upgrade_tower",
+          "select_pad",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "garden_terrace_voxel",
+      "title": "Garden Terrace Voxel Sandbox",
+      "genre": "voxel_builder_mini",
+      "tagline": "Sculpt cozy emerald garden beds and timber gazebos with instant undo snapshots.",
+      "pantry_assets": [
+        "platform_grass_round",
+        "env_tree_grove",
+        "animal_sheep"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "garden_terrace_voxel",
+        "genre": "voxel_builder_mini",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_block",
+          "break_block",
+          "select_material",
+          "rollback_snapshot"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
       "id": "glacier_bank_golf",
       "title": "Glacier Bank-Shot Golf",
       "genre": "mini_golf",
@@ -87,6 +564,464 @@
           "aim_angle",
           "putt_power",
           "reset_hole",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "glacier_pin_bowl",
+      "title": "Glacier Ice-Pin Bowling",
+      "genre": "physics_bowling",
+      "tagline": "Slide crisp frost-blue bowling spheres across glacial lanes to scatter all 10 alpine pins.",
+      "pantry_assets": [
+        "animal_sheep",
+        "env_cloud_sky"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "glacier_pin_bowl",
+        "genre": "physics_bowling",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_lane_x",
+          "set_spin",
+          "roll_ball",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "harbor_cargo_sokoban",
+      "title": "Harbor Cargo Pusher",
+      "genre": "puzzle_sokoban",
+      "tagline": "Organize seaside dock crates onto emerald shipping bays with unlimited undo support.",
+      "pantry_assets": [
+        "prop_city_box_a",
+        "prop_barrel_small"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "harbor_cargo_sokoban",
+        "genre": "puzzle_sokoban",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "step_up",
+          "step_down",
+          "step_left",
+          "step_right",
+          "undo"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": false
+      }
+    },
+    {
+      "id": "hyper_arcade_beat",
+      "title": "Hyper Arcade 140 BPM",
+      "genre": "rhythm_beat",
+      "tagline": "Fast-paced 140 BPM arcade synth highway for rhythm masters chasing 100% Perfect streaks!",
+      "pantry_assets": [
+        "vehicle_kart_purple",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "hyper_arcade_beat",
+        "genre": "rhythm_beat",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "hit_lane_0",
+          "hit_lane_1",
+          "hit_lane_2",
+          "hit_lane_3"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "keep_bastion_defense",
+      "title": "Lantern Keep Bastion",
+      "genre": "tower_defense",
+      "tagline": "Command Archer, Cannon, and Frost towers along the emerald keep road to hold back 5 waves of raiders.",
+      "pantry_assets": [
+        "char_knight",
+        "arch_cottage_c",
+        "prop_flag_beacon"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "keep_bastion_defense",
+        "genre": "tower_defense",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_tower",
+          "upgrade_tower",
+          "select_pad",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "koala_eucalyptus_sanctuary",
+      "title": "Koala Eucalyptus Sanctuary",
+      "genre": "cozy_animal_farm",
+      "tagline": "Care for cuddly Koalas, Capybaras, Llamas & Owls in a breezy eucalyptus wildlife sanctuary.",
+      "pantry_assets": [
+        "animal_llama",
+        "animal_horse",
+        "env_tree_tall_grove",
+        "arch_cottage_b"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "koala_eucalyptus_sanctuary",
+        "genre": "cozy_animal_farm",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_to",
+          "pet_animal",
+          "tend_crop",
+          "chat_callout"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "math_quarry_fractions_portal",
+      "title": "Math Quarry Fractions Portal",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe interactive math adventure! Solve equivalent fractions, halves, and quarters across 3 quarry stations.",
+      "pantry_assets": [
+        "voxel_brick",
+        "voxel_coin_block",
+        "char_explorer"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "math_quarry_fractions_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "meadow_cup_soccer",
+      "title": "Meadow Cup 2v2 Soccer",
+      "genre": "soccer_brawl",
+      "tagline": "Fast-paced 2v2 arcade soccer with power-kick dashes, elastic wall bounces, and goal explosions!",
+      "pantry_assets": [
+        "char_explorer",
+        "char_knight",
+        "prop_flag_beacon"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "meadow_cup_soccer",
+        "genre": "soccer_brawl",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_kick",
+          "defend_goal",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "meadow_gp_kart",
+      "title": "Meadow Grand Prix Kart",
+      "genre": "kart_racer",
+      "tagline": "Drift around sunny clover hairpins, hit orange turbo strips, and race 3 rivals or a live 60Hz Agent Passport!",
+      "pantry_assets": [
+        "vehicle_kart_red",
+        "vehicle_kart_green",
+        "vehicle_kart_yellow",
+        "track_finish",
+        "env_racing_forest"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "meadow_gp_kart",
+        "genre": "kart_racer",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "set_race_strategy",
+          "steer_target",
+          "trigger_boost",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "moonlight_koi_pond",
+      "title": "Moonlight Koi Sanctuary",
+      "genre": "fishing_pond",
+      "tagline": "Midnight lantern fishing for rare Golden Koi, Moon Carp, and glowing Starlight Tadpoles.",
+      "pantry_assets": [
+        "prop_candle_lit",
+        "env_plaza_fountain",
+        "char_mage"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "moonlight_koi_pond",
+        "genre": "fishing_pond",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "cast_line",
+          "reel_in",
+          "move_dock",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "nebula_wing_shooter",
+      "title": "Nebula Wing Starfighter",
+      "genre": "space_shooter",
+      "tagline": "Pilot twin-plasma thrusters through deep-space starfields against incoming alien squadrons!",
+      "pantry_assets": [
+        "char_rogue",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "nebula_wing_shooter",
+        "genre": "space_shooter",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "fire_laser",
+          "dodge_threat",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "neon_cosmic_bowl",
+      "title": "Neon Cosmic Strike",
+      "genre": "physics_bowling",
+      "tagline": "Glow-in-the-dark midnight bowling with electric magenta curveballs and explosive pin cascades.",
+      "pantry_assets": [
+        "char_rogue",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "neon_cosmic_bowl",
+        "genre": "physics_bowling",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_lane_x",
+          "set_spin",
+          "roll_ball",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "neon_synth_beat",
+      "title": "Neon Synth Beat Highway",
+      "genre": "rhythm_beat",
+      "tagline": "Tap 4 glowing lanes in sync with ZzFX synth beats to build 4x combo multipliers!",
+      "pantry_assets": [
+        "char_rogue",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "neon_synth_beat",
+        "genre": "rhythm_beat",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "hit_lane_0",
+          "hit_lane_1",
+          "hit_lane_2",
+          "hit_lane_3"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "rainfrog_oasis_ranch",
+      "title": "Rain Frog Oasis Ranch",
+      "genre": "cozy_animal_farm",
+      "tagline": "Tend lush oasis berries alongside chubby Desert Rain Frogs, Axolotls, Zebras & Horses!",
+      "pantry_assets": [
+        "animal_zebra",
+        "animal_horse",
+        "env_plaza_fountain",
+        "arch_cottage_c"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "rainfrog_oasis_ranch",
+        "genre": "cozy_animal_farm",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_to",
+          "pet_animal",
+          "tend_crop",
+          "chat_callout"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "sand_dune_soccer",
+      "title": "Sunburst Beach Soccer",
+      "genre": "soccer_brawl",
+      "tagline": "Golden beach 2v2 arcade soccer with speedy kicks and celebratory ZzFX goal horns!",
+      "pantry_assets": [
+        "animal_pug",
+        "char_explorer"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "sand_dune_soccer",
+        "genre": "soccer_brawl",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_kick",
+          "defend_goal",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "solar_flare_shooter",
+      "title": "Solar Flare Interceptor",
+      "genre": "space_shooter",
+      "tagline": "Skim the corona of a golden sun while blasting crimson drone formations!",
+      "pantry_assets": [
+        "vehicle_motorcycle",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "solar_flare_shooter",
+        "genre": "space_shooter",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "fire_laser",
+          "dodge_threat",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "solar_system_explorer_portal",
+      "title": "Solar System Explorer Portal",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe interactive astronomy quest! Tour inner rocky worlds, gas giants, and icy rings.",
+      "pantry_assets": [
+        "env_cloud_sky",
+        "char_mage"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "solar_system_explorer_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "starlight_circuit_kart",
+      "title": "Starlight Neon Circuit",
+      "genre": "kart_racer",
+      "tagline": "High-speed midnight cosmic speedway with neon cyan curbs and triple boost pads.",
+      "pantry_assets": [
+        "vehicle_kart_purple",
+        "vehicle_motorcycle",
+        "track_finish"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "starlight_circuit_kart",
+        "genre": "kart_racer",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "set_race_strategy",
+          "steer_target",
+          "trigger_boost",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -121,6 +1056,33 @@
       }
     },
     {
+      "id": "starlight_stadium_soccer",
+      "title": "Starlight Stadium Brawl",
+      "genre": "soccer_brawl",
+      "tagline": "Floodlit midnight arena 2v2 soccer with blazing dash-kicks and rapid-fire kickoffs.",
+      "pantry_assets": [
+        "char_barbarian",
+        "char_rogue",
+        "prop_racing_tents"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "starlight_stadium_soccer",
+        "genre": "soccer_brawl",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_kick",
+          "defend_goal",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "sunbeam_sky_hop",
       "title": "Sunbeam Sky Hop",
       "genre": "platformer_3d",
@@ -143,6 +1105,114 @@
           "move_vector",
           "jump",
           "stomp_target",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "sunset_ridge_glider",
+      "title": "Sunset Ridge Thermal Flight",
+      "genre": "glider_rings",
+      "tagline": "Glide through amber twilight sky rings while chaining pitch-escalating combo boosts.",
+      "pantry_assets": [
+        "env_cloud_sky",
+        "prop_flag_beacon"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "sunset_ridge_glider",
+        "genre": "glider_rings",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "pitch_up",
+          "pitch_down",
+          "boost_glide",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "timber_cottage_voxel",
+      "title": "Timber Cottage Voxel Builder",
+      "genre": "voxel_builder_mini",
+      "tagline": "Stack Timber, Stone, Emerald & Gold blocks with full snapshot undo and Agent Passport rollback!",
+      "pantry_assets": [
+        "voxel_brick",
+        "voxel_coin_block",
+        "arch_cottage_a"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "timber_cottage_voxel",
+        "genre": "voxel_builder_mini",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_block",
+          "break_block",
+          "select_material",
+          "rollback_snapshot"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "torchlight_crypt_maze",
+      "title": "Torchlight Crypt Vault",
+      "genre": "maze_adventure",
+      "tagline": "Navigate ancient stone corridors, claim 3 treasure vault keys, and escape the dungeon labyrinth.",
+      "pantry_assets": [
+        "prop_torch_lit",
+        "prop_key_gold",
+        "char_skeleton_warrior"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "torchlight_crypt_maze",
+        "genre": "maze_adventure",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_vector",
+          "seek_key",
+          "seek_exit",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "willow_creek_fishing",
+      "title": "Willow Creek Fishing Pond",
+      "genre": "fishing_pond",
+      "tagline": "Cast from a sunlit timber dock, watch the bobber splash, and reel in Goldfish, Trout, Koi & Axolotl Friends!",
+      "pantry_assets": [
+        "env_tree_grove",
+        "arch_cottage_a",
+        "prop_barrel_small"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "willow_creek_fishing",
+        "genre": "fishing_pond",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "cast_line",
+          "reel_in",
+          "move_dock",
           "chat_callout"
         ],
         "rollback_supported": false

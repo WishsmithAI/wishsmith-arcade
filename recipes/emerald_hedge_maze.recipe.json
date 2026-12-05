@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "emerald_hedge_maze",
+  "title": "Emerald Hedge Labyrinth",
+  "genre": "maze_adventure",
+  "tagline": "Follow your glowing breadcrumb trail through lush garden hedges to gather 3 golden keys and unlock the gate.",
+  "pantry_assets": ["prop_key_gold", "env_tree_grove", "char_explorer"],
+  "theme": { "bg": "#064e3b", "wall": "#15803d", "floor": "#1e293b" },
+  "grid": [
+    "###############",
+    "#P..#...K.#..E#",
+    "#.#.#.###.#.#.#",
+    "#.#...#...#.#.#",
+    "#.#####.###.#.#",
+    "#.....#...K...#",
+    "###.#.###.###.#",
+    "#K..#.....#...#",
+    "###############"
+  ]
+}

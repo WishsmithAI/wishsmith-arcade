@@ -1,0 +1,12 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "meadow_gp_kart",
+  "title": "Meadow Grand Prix Kart",
+  "genre": "kart_racer",
+  "tagline": "Drift around sunny clover hairpins, hit orange turbo strips, and race 3 rivals or a live 60Hz Agent Passport!",
+  "pantry_assets": ["vehicle_kart_red", "vehicle_kart_green", "vehicle_kart_yellow", "track_finish", "env_racing_forest"],
+  "theme": { "grass": "#15803d", "road": "#334155", "curb": "#ef4444" },
+  "waypoints": [[290, 175], [990, 175], [1095, 360], [990, 550], [290, 550], [185, 360]],
+  "boosts": [[640, 175], [640, 550]],
+  "laps": 3
+}

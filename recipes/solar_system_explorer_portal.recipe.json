@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "solar_system_explorer_portal",
+  "title": "Solar System Explorer Portal",
+  "genre": "homeschool_portal",
+  "subject": "Astronomy",
+  "tagline": "COPPA-safe interactive astronomy quest! Tour inner rocky worlds, gas giants, and icy rings.",
+  "pantry_assets": ["env_cloud_sky", "char_mage"],
+  "theme": { "bg": "#020617", "ground": "#1e1b4b" },
+  "stations": [
+    { "label": "Red Planet", "x": 380, "y": 300, "question": "Which planet is known as the Red Planet because of iron oxide dust?", "choices": ["Venus", "Mars", "Neptune"], "answer": 1, "explain": "Mars has rusty iron-rich soil that gives it a reddish glow!" },
+    { "label": "Gas Giant", "x": 660, "y": 440, "question": "Which is the largest planet in our Solar System?", "choices": ["Jupiter", "Earth", "Mercury"], "answer": 0, "explain": "Jupiter is so huge that over 1,300 Earths could fit inside it!" },
+    { "label": "Ring World", "x": 960, "y": 300, "question": "Which planet is famous for its bright icy ring system?", "choices": ["Mercury", "Mars", "Saturn"], "answer": 2, "explain": "Saturn's dazzling rings are made of billions of ice and rock particles!" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "sand_dune_soccer",
+  "title": "Sunburst Beach Soccer",
+  "genre": "soccer_brawl",
+  "tagline": "Golden beach 2v2 arcade soccer with speedy kicks and celebratory ZzFX goal horns!",
+  "pantry_assets": ["animal_pug", "char_explorer"],
+  "theme": { "bg": "#ca8a04" }
+}

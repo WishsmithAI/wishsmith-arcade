@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "neon_synth_beat",
+  "title": "Neon Synth Beat Highway",
+  "genre": "rhythm_beat",
+  "tagline": "Tap 4 glowing lanes in sync with ZzFX synth beats to build 4x combo multipliers!",
+  "pantry_assets": ["char_rogue", "prop_coin_gold"],
+  "bpm": 124,
+  "theme": { "bg": "#090d16" }
+}

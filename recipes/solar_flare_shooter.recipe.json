@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "solar_flare_shooter",
+  "title": "Solar Flare Interceptor",
+  "genre": "space_shooter",
+  "tagline": "Skim the corona of a golden sun while blasting crimson drone formations!",
+  "pantry_assets": ["vehicle_motorcycle", "prop_coin_gold"],
+  "theme": { "bg": "#270a0a", "ship": "#facc15", "enemy": "#fb923c" }
+}

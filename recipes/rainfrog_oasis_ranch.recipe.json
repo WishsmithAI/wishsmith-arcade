@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "rainfrog_oasis_ranch",
+  "title": "Rain Frog Oasis Ranch",
+  "genre": "cozy_animal_farm",
+  "tagline": "Tend lush oasis berries alongside chubby Desert Rain Frogs, Axolotls, Zebras & Horses!",
+  "pantry_assets": ["animal_zebra", "animal_horse", "env_plaza_fountain", "arch_cottage_c"],
+  "theme": { "meadow": "#0d9488", "pasture": "#99f6e4" },
+  "animals": [
+    { "name": "Puddles Frog", "species": "rain_frog", "color": "#84cc16", "spot": "#3f6212", "x": 480, "y": 290 },
+    { "name": "Bubbles Axolotl", "species": "axolotl", "color": "#f472b6", "spot": "#db2777", "x": 760, "y": 270 },
+    { "name": "Ziggy Zebra", "species": "zebra", "color": "#f8fafc", "spot": "#0f172a", "x": 910, "y": 430 },
+    { "name": "Sunny Horse", "species": "horse", "color": "#d97706", "spot": "#78350f", "x": 640, "y": 460 }
+  ]
+}

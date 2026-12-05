@@ -1,0 +1,17 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "garden_terrace_voxel",
+  "genre": "voxel_builder_mini",
+  "mode": "world_builder",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 30,
+  "allowed_actions": [
+    "place_block",
+    "break_block",
+    "select_material",
+    "rollback_snapshot"
+  ],
+  "rollback_supported": true,
+  "atomic_backup_required": true
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "aurora_sky_glider",
+  "genre": "glider_rings",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "pitch_up",
+    "pitch_down",
+    "boost_glide",
+    "chat_callout"
+  ],
+  "rollback_supported": false
+}

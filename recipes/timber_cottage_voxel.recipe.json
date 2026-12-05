@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "timber_cottage_voxel",
+  "title": "Timber Cottage Voxel Builder",
+  "genre": "voxel_builder_mini",
+  "tagline": "Stack Timber, Stone, Emerald & Gold blocks with full snapshot undo and Agent Passport rollback!",
+  "pantry_assets": ["voxel_brick", "voxel_coin_block", "arch_cottage_a"],
+  "goalBlocks": 12,
+  "theme": { "bg": "#0f172a" }
+}

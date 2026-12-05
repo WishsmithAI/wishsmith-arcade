@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "neon_cosmic_bowl",
+  "title": "Neon Cosmic Strike",
+  "genre": "physics_bowling",
+  "tagline": "Glow-in-the-dark midnight bowling with electric magenta curveballs and explosive pin cascades.",
+  "pantry_assets": ["char_rogue", "prop_coin_gold"],
+  "theme": { "bg": "#090d16", "lane": "#312e81", "ball": "#f472b6" }
+}

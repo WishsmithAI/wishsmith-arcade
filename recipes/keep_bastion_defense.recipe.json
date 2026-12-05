@@ -1,0 +1,11 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "keep_bastion_defense",
+  "title": "Lantern Keep Bastion",
+  "genre": "tower_defense",
+  "tagline": "Command Archer, Cannon, and Frost towers along the emerald keep road to hold back 5 waves of raiders.",
+  "pantry_assets": ["char_knight", "arch_cottage_c", "prop_flag_beacon"],
+  "theme": { "bg": "#14532d", "road": "#a16207" },
+  "path": [[80, 360], [340, 360], [340, 190], [740, 190], [740, 520], [1160, 520]],
+  "pads": [[230, 265], [450, 285], [630, 285], [850, 420], [1000, 420], [520, 460]]
+}

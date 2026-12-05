@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "clover_hollow_farm",
+  "title": "Clover Hollow Animal Farm",
+  "genre": "cozy_animal_farm",
+  "tagline": "Pet friendly Cows, Pigs, Sheep & Pugs while watering and harvesting golden meadow crops.",
+  "pantry_assets": ["animal_cow", "animal_pig", "animal_sheep", "animal_pug", "arch_cottage_a"],
+  "theme": { "meadow": "#22c55e", "pasture": "#86efac" },
+  "animals": [
+    { "name": "Clover Cow", "species": "cow", "color": "#f8fafc", "spot": "#1e293b", "x": 450, "y": 270 },
+    { "name": "Pip Pig", "species": "pig", "color": "#f9a8d4", "spot": "#ec4899", "x": 740, "y": 280 },
+    { "name": "Woolly Sheep", "species": "sheep", "color": "#fef9c3", "spot": "#78350f", "x": 910, "y": 420 },
+    { "name": "Biscuit Pug", "species": "pug", "color": "#fcd34d", "spot": "#78350f", "x": 620, "y": 440 }
+  ]
+}

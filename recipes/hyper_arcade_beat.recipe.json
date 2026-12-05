@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "hyper_arcade_beat",
+  "title": "Hyper Arcade 140 BPM",
+  "genre": "rhythm_beat",
+  "tagline": "Fast-paced 140 BPM arcade synth highway for rhythm masters chasing 100% Perfect streaks!",
+  "pantry_assets": ["vehicle_kart_purple", "prop_coin_gold"],
+  "bpm": 140,
+  "theme": { "bg": "#1e1b4b" }
+}

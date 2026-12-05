@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "willow_creek_fishing",
+  "title": "Willow Creek Fishing Pond",
+  "genre": "fishing_pond",
+  "tagline": "Cast from a sunlit timber dock, watch the bobber splash, and reel in Goldfish, Trout, Koi & Axolotl Friends!",
+  "pantry_assets": ["env_tree_grove", "arch_cottage_a", "prop_barrel_small"],
+  "theme": { "sky": "#38bdf8", "water_top": "#0284c7", "water_bot": "#0c4a6e" }
+}

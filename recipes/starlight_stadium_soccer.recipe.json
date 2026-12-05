@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "starlight_stadium_soccer",
+  "title": "Starlight Stadium Brawl",
+  "genre": "soccer_brawl",
+  "tagline": "Floodlit midnight arena 2v2 soccer with blazing dash-kicks and rapid-fire kickoffs.",
+  "pantry_assets": ["char_barbarian", "char_rogue", "prop_racing_tents"],
+  "theme": { "bg": "#1e3a8a" }
+}

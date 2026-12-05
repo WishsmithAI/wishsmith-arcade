@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "biology_food_web_portal",
+  "title": "Critter Food Web Biology Portal",
+  "genre": "homeschool_portal",
+  "subject": "Biology",
+  "tagline": "COPPA-safe interactive biology meadow! Explore producers, herbivores (Cows & Koalas), and decomposers.",
+  "pantry_assets": ["animal_cow", "animal_sheep", "env_tree_grove"],
+  "theme": { "bg": "#064e3b", "ground": "#15803d" },
+  "stations": [
+    { "label": "Producers", "x": 380, "y": 290, "question": "Which organism makes its own food from sunlight?", "choices": ["Green Meadow Grass", "Dairy Cow", "Barn Owl"], "answer": 0, "explain": "Plants are producers that convert sunlight via photosynthesis!" },
+    { "label": "Herbivores", "x": 660, "y": 430, "question": "Which living Pantry animal eats ONLY plants (eucalyptus/grass)?", "choices": ["Jumping Spider", "Koala & Cow", "Great White Shark"], "answer": 1, "explain": "Koalas and Cows are classic plant-eating herbivores!" },
+    { "label": "Decomposers", "x": 960, "y": 290, "question": "Which creature enriches soil by breaking down fallen leaves?", "choices": ["Earthworm", "Bald Eagle", "Dolphin"], "answer": 0, "explain": "Earthworms are vital soil decomposers that recycle nutrients!" }
+  ]
+}

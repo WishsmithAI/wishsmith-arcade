@@ -1,0 +1,18 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "harbor_cargo_sokoban",
+  "genre": "puzzle_sokoban",
+  "mode": "turn_based_tactical",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 15,
+  "allowed_actions": [
+    "step_up",
+    "step_down",
+    "step_left",
+    "step_right",
+    "undo"
+  ],
+  "rollback_supported": true,
+  "atomic_backup_required": false
+}

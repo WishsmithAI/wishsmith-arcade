@@ -1,0 +1,13 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "barn_crate_sokoban",
+  "title": "Barn Crate Sokoban",
+  "genre": "puzzle_sokoban",
+  "tagline": "Push harvest crates onto glowing green barn pads across 2 brain-teasing farm warehouse puzzles.",
+  "pantry_assets": ["food_crate_carrots", "prop_crate_wood", "animal_cow"],
+  "theme": { "bg": "#064e3b", "wall": "#78350f", "floor": "#1e293b" },
+  "levels": [
+    ["########","#..T...#","#.P.B..#","#...B.T#","#......#","########"],
+    ["#########","#T..#..T#","#.B.P.B.#","#...B...#","#...T...#","#########"]
+  ]
+}

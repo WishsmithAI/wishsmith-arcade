@@ -1,0 +1,12 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "canyon_drift_kart",
+  "title": "Red Rock Canyon Drift",
+  "genre": "kart_racer",
+  "tagline": "Master S-curve desert drift boosts across terracotta mesas with double turbo chicanes.",
+  "pantry_assets": ["vehicle_kart_yellow", "vehicle_kart_purple", "track_bump", "track_corner"],
+  "theme": { "grass": "#9a3412", "road": "#44403c", "curb": "#facc15" },
+  "waypoints": [[240, 200], [620, 160], [1030, 220], [1060, 480], [660, 560], [240, 490]],
+  "boosts": [[620, 160], [1045, 350], [660, 560]],
+  "laps": 3
+}

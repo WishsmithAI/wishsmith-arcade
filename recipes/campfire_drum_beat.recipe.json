@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "campfire_drum_beat",
+  "title": "Campfire Drum Circle",
+  "genre": "rhythm_beat",
+  "tagline": "Warm acoustic-tempo 105 BPM rhythm jam under starry skies with escalating combo chimes.",
+  "pantry_assets": ["animal_cow", "prop_torch_lit"],
+  "bpm": 105,
+  "theme": { "bg": "#1c1917" }
+}

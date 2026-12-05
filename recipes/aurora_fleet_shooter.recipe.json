@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "aurora_fleet_shooter",
+  "title": "Aurora Fleet Defender",
+  "genre": "space_shooter",
+  "tagline": "Defend the polar orbital station under glowing emerald auroras with rapid twin-lasers.",
+  "pantry_assets": ["char_mage", "prop_coin_gold"],
+  "theme": { "bg": "#042f2e", "ship": "#4ade80", "enemy": "#c084fc" }
+}

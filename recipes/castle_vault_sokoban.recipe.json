@@ -1,0 +1,13 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "castle_vault_sokoban",
+  "title": "Castle Vault Sokoban",
+  "genre": "puzzle_sokoban",
+  "tagline": "Slide heavy treasure chests onto royal rune tiles inside the stone keep vault.",
+  "pantry_assets": ["prop_crate_small", "prop_barrel_large", "char_knight"],
+  "theme": { "bg": "#0f172a", "wall": "#475569", "floor": "#1e1b4b" },
+  "levels": [
+    ["########","#.T..T.#","#..BB..#","#..P...#","#......#","########"],
+    ["#########","#..T.T..#","#.B.P.B.#","#...B...#","#...T...#","#########"]
+  ]
+}

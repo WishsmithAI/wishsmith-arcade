@@ -1,0 +1,11 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "frost_pass_defense",
+  "title": "Frost Pass Citadel",
+  "genre": "tower_defense",
+  "tagline": "Freeze marching frost-goblins along a zigzag glacial ridge using Frost Slow + Cannon splash combos.",
+  "pantry_assets": ["char_mage", "arch_wall_low", "env_cloud_sky"],
+  "theme": { "bg": "#0f172a", "road": "#38bdf8" },
+  "path": [[80, 200], [420, 200], [420, 530], [820, 530], [820, 220], [1160, 220]],
+  "pads": [[260, 300], [540, 420], [700, 420], [700, 270], [950, 320], [310, 440]]
+}

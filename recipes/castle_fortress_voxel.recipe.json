@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "castle_fortress_voxel",
+  "title": "Castle Fortress Voxel Lab",
+  "genre": "voxel_builder_mini",
+  "tagline": "Construct multi-story stone battlements and golden towers with 1-key rollback safety.",
+  "pantry_assets": ["voxel_brick", "arch_dungeon_pillar", "char_knight"],
+  "goalBlocks": 16,
+  "theme": { "bg": "#1e1b4b" }
+}

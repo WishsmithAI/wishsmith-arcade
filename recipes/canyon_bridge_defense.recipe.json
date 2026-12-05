@@ -1,0 +1,11 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "canyon_bridge_defense",
+  "title": "Red Canyon Bridge Defense",
+  "genre": "tower_defense",
+  "tagline": "Guard the timber canyon crossing against swift desert swarms across 5 escalating tactical waves.",
+  "pantry_assets": ["char_barbarian", "arch_cottage_d", "prop_coin_gold"],
+  "theme": { "bg": "#7c2d12", "road": "#d97706" },
+  "path": [[80, 520], [360, 520], [520, 220], [840, 220], [960, 460], [1160, 460]],
+  "pads": [[240, 420], [490, 360], [670, 320], [800, 360], [1030, 360], [670, 140]]
+}

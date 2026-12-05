@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "meadow_cup_soccer",
+  "title": "Meadow Cup 2v2 Soccer",
+  "genre": "soccer_brawl",
+  "tagline": "Fast-paced 2v2 arcade soccer with power-kick dashes, elastic wall bounces, and goal explosions!",
+  "pantry_assets": ["char_explorer", "char_knight", "prop_flag_beacon"],
+  "theme": { "bg": "#15803d" }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "starlight_circuit_kart",
+  "title": "Starlight Neon Circuit",
+  "genre": "kart_racer",
+  "tagline": "High-speed midnight cosmic speedway with neon cyan curbs and triple boost pads.",
+  "pantry_assets": ["vehicle_kart_purple", "vehicle_motorcycle", "track_finish"],
+  "theme": { "grass": "#0f172a", "road": "#1e293b", "curb": "#38bdf8" },
+  "waypoints": [[260, 180], [1020, 180], [1090, 360], [880, 555], [400, 555], [190, 360]],
+  "boosts": [[640, 180], [880, 555], [400, 555]],
+  "laps": 3
+}

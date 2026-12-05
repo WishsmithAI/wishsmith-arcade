@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "sunset_ridge_glider",
+  "title": "Sunset Ridge Thermal Flight",
+  "genre": "glider_rings",
+  "tagline": "Glide through amber twilight sky rings while chaining pitch-escalating combo boosts.",
+  "pantry_assets": ["env_cloud_sky", "prop_flag_beacon"],
+  "theme": { "sky_top": "#7c2d12", "sky_bot": "#fdba74" }
+}

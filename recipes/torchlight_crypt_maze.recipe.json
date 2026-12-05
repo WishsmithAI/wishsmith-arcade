@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "torchlight_crypt_maze",
+  "title": "Torchlight Crypt Vault",
+  "genre": "maze_adventure",
+  "tagline": "Navigate ancient stone corridors, claim 3 treasure vault keys, and escape the dungeon labyrinth.",
+  "pantry_assets": ["prop_torch_lit", "prop_key_gold", "char_skeleton_warrior"],
+  "theme": { "bg": "#090d16", "wall": "#475569", "floor": "#1e1b4b" },
+  "grid": [
+    "###############",
+    "#P....#K.....E#",
+    "#.###.#.#####.#",
+    "#.#...#.....#.#",
+    "#.#.#######.#.#",
+    "#...#..K..#...#",
+    "###.#.###.#.###",
+    "#K..#.....#...#",
+    "###############"
+  ]
+}

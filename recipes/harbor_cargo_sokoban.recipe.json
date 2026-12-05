@@ -1,0 +1,13 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "harbor_cargo_sokoban",
+  "title": "Harbor Cargo Pusher",
+  "genre": "puzzle_sokoban",
+  "tagline": "Organize seaside dock crates onto emerald shipping bays with unlimited undo support.",
+  "pantry_assets": ["prop_city_box_a", "prop_barrel_small"],
+  "theme": { "bg": "#0c4a6e", "wall": "#334155", "floor": "#1e293b" },
+  "levels": [
+    ["########","#..T...#","#.P.B..#","#..B..T#","#......#","########"],
+    ["#########","#T.....T#","#..B.B..#","#...P...#","#..B.T..#","#########"]
+  ]
+}

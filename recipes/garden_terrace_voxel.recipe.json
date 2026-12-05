@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "garden_terrace_voxel",
+  "title": "Garden Terrace Voxel Sandbox",
+  "genre": "voxel_builder_mini",
+  "tagline": "Sculpt cozy emerald garden beds and timber gazebos with instant undo snapshots.",
+  "pantry_assets": ["platform_grass_round", "env_tree_grove", "animal_sheep"],
+  "goalBlocks": 10,
+  "theme": { "bg": "#064e3b" }
+}

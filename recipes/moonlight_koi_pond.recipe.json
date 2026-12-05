@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "moonlight_koi_pond",
+  "title": "Moonlight Koi Sanctuary",
+  "genre": "fishing_pond",
+  "tagline": "Midnight lantern fishing for rare Golden Koi, Moon Carp, and glowing Starlight Tadpoles.",
+  "pantry_assets": ["prop_candle_lit", "env_plaza_fountain", "char_mage"],
+  "theme": { "sky": "#1e1b4b", "water_top": "#312e81", "water_bot": "#090d16" }
+}

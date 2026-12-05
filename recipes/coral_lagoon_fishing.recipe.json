@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "coral_lagoon_fishing",
+  "title": "Coral Lagoon Angler",
+  "genre": "fishing_pond",
+  "tagline": "Reel in colorful tropical reef swimmers from a breezy turquoise island pier.",
+  "pantry_assets": ["env_cloud_sky", "prop_crate_wood"],
+  "theme": { "sky": "#7dd3fc", "water_top": "#14b8a6", "water_bot": "#115e59" }
+}

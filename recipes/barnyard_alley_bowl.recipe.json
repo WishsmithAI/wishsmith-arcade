@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "barnyard_alley_bowl",
+  "title": "Barnyard Alley Bowling",
+  "genre": "physics_bowling",
+  "tagline": "Hook your curveball down polished oak lanes for thunderous 10-pin strikes across 3 arcade frames!",
+  "pantry_assets": ["animal_pig", "animal_cow", "prop_racing_tents"],
+  "theme": { "bg": "#1e293b", "lane": "#d97706", "ball": "#38bdf8" }
+}

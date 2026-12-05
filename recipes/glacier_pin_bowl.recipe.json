@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "glacier_pin_bowl",
+  "title": "Glacier Ice-Pin Bowling",
+  "genre": "physics_bowling",
+  "tagline": "Slide crisp frost-blue bowling spheres across glacial lanes to scatter all 10 alpine pins.",
+  "pantry_assets": ["animal_sheep", "env_cloud_sky"],
+  "theme": { "bg": "#0f172a", "lane": "#0284c7", "ball": "#fde047" }
+}

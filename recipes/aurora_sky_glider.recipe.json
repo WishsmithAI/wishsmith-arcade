@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "aurora_sky_glider",
+  "title": "Aurora Sky Ring Soarer",
+  "genre": "glider_rings",
+  "tagline": "Soar beneath shimmering northern lights through glowing emerald and gold sky hoops.",
+  "pantry_assets": ["env_cloud_sky", "char_mage"],
+  "theme": { "sky_top": "#0f172a", "sky_bot": "#14b8a6" }
+}

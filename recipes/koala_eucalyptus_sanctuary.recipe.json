@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "koala_eucalyptus_sanctuary",
+  "title": "Koala Eucalyptus Sanctuary",
+  "genre": "cozy_animal_farm",
+  "tagline": "Care for cuddly Koalas, Capybaras, Llamas & Owls in a breezy eucalyptus wildlife sanctuary.",
+  "pantry_assets": ["animal_llama", "animal_horse", "env_tree_tall_grove", "arch_cottage_b"],
+  "theme": { "meadow": "#15803d", "pasture": "#bbf7d0" },
+  "animals": [
+    { "name": "Koko Koala", "species": "koala", "color": "#94a3b8", "spot": "#475569", "x": 470, "y": 260 },
+    { "name": "Capy Chill", "species": "capybara", "color": "#b45309", "spot": "#78350f", "x": 770, "y": 310 },
+    { "name": "Luna Llama", "species": "llama", "color": "#fef3c7", "spot": "#d97706", "x": 930, "y": 440 },
+    { "name": "Hoot Owl", "species": "owl", "color": "#d6d3d1", "spot": "#57534e", "x": 630, "y": 450 }
+  ]
+}
