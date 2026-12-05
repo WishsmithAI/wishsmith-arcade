@@ -1,0 +1,32 @@
+{
+	"findings": [],
+	"ok": true,
+	"schema": "wishsmith.probe_report/2",
+	"stats": {
+		"bot_playtest": {
+			"executed": true,
+			"modal_checked": false,
+			"net_displacement_m": 0.217,
+			"reason": "",
+			"stations_completed": 0,
+			"stations_total": 0,
+			"ticks": 3
+		},
+		"cameras": 1,
+		"collision_objects": 2,
+		"entities_checked": 8,
+		"ground_y": 0.0,
+		"hud_audit": {
+			"clipped": 0,
+			"controls_checked": 1,
+			"overlaps": 0,
+			"viewport": [
+				64,
+				64
+			]
+		},
+		"playthrough_ok": true,
+		"raycast_samples": 40,
+		"schema": "wishsmith.probe_report/2"
+	}
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "wishsmith.arcade_catalog/1",
+  "version": "0.1.0",
+  "total_games": 6,
+  "kits": [
+    "mini_golf",
+    "platformer_3d",
+    "party_minigame"
+  ],
+  "games": [
+    {
+      "id": "barnyard_bash_party",
+      "title": "Barnyard Bash 4-Round Party",
+      "genre": "party_minigame",
+      "tagline": "Mario Party-style 4-round festival medley! Dash-bump Cow, Pig, and Sheep rivals across Coin Dash, Falling Tiles, Bumper Ring & Star Sprint.",
+      "pantry_assets": [
+        "animal_cow",
+        "animal_pig",
+        "animal_sheep",
+        "animal_pug",
+        "prop_racing_tents"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "barnyard_bash_party",
+        "genre": "party_minigame",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_bump",
+          "target_coin",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "ember_ruins_dash",
+      "title": "Ember Ruins Dash",
+      "genre": "platformer_3d",
+      "tagline": "Sprint across sunset temple pillars, chain stomp-bounces over ember beetles, and claim the ancient banner.",
+      "pantry_assets": [
+        "char_knight",
+        "platform_stone",
+        "prop_coin_gold",
+        "prop_flag_beacon"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "ember_ruins_dash",
+        "genre": "platformer_3d",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "stomp_target",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "glacier_bank_golf",
+      "title": "Glacier Bank-Shot Golf",
+      "genre": "mini_golf",
+      "tagline": "Glide across low-friction ice sheets and turbo boost rails in a crisp alpine 3-hole trick-shot course.",
+      "pantry_assets": [
+        "animal_llama",
+        "prop_flag_beacon",
+        "env_cloud_sky"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "glacier_bank_golf",
+        "genre": "mini_golf",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_angle",
+          "putt_power",
+          "reset_hole",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "starlight_crown_party",
+      "title": "Starlight Crown Party Medley",
+      "genre": "party_minigame",
+      "tagline": "Battle Knight, Mage, and Rogue rivals across 4 rapid-fire cosmic minigames to claim the Starlight Crown!",
+      "pantry_assets": [
+        "char_knight",
+        "char_mage",
+        "char_rogue",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "starlight_crown_party",
+        "genre": "party_minigame",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_bump",
+          "target_coin",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "sunbeam_sky_hop",
+      "title": "Sunbeam Sky Hop",
+      "genre": "platformer_3d",
+      "tagline": "Mario-feel 120ms coyote jumps, moving golden sky bridges, magnetic coin arcs, and bouncy critter stomps!",
+      "pantry_assets": [
+        "char_explorer",
+        "platform_grass_round",
+        "prop_coin_gold",
+        "prop_flag_beacon"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "sunbeam_sky_hop",
+        "genre": "platformer_3d",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "stomp_target",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "windmill_meadow_golf",
+      "title": "Windmill Meadow Mini-Golf",
+      "genre": "mini_golf",
+      "tagline": "Bank around wooden barn walls, time the spinning meadow windmill, and sink under par across 3 sunny holes.",
+      "pantry_assets": [
+        "animal_cow",
+        "animal_sheep",
+        "prop_flag_beacon",
+        "env_tree_grove"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "windmill_meadow_golf",
+        "genre": "mini_golf",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_angle",
+          "putt_power",
+          "reset_hole",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "glacier_bank_golf",
+  "title": "Glacier Bank-Shot Golf",
+  "genre": "mini_golf",
+  "tagline": "Glide across low-friction ice sheets and turbo boost rails in a crisp alpine 3-hole trick-shot course.",
+  "pantry_assets": ["animal_llama", "prop_flag_beacon", "env_cloud_sky"],
+  "theme": {
+    "bg_top": "#0f172a",
+    "bg_bottom": "#1e3a8a",
+    "scenery": "#334155",
+    "border": "#475569",
+    "green": "#0ea5e9",
+    "wall": "#38bdf8"
+  },
+  "holes": [
+    {
+      "name": "Frost Glide",
+      "par": 2,
+      "bounds": { "x": 160, "y": 170, "w": 960, "h": 380 },
+      "tee": [250, 360],
+      "cup": [1010, 360],
+      "walls": [
+        { "x": 610, "y": 270, "w": 44, "h": 180 }
+      ],
+      "zones": [
+        { "kind": "ice", "x": 380, "y": 190, "w": 460, "h": 340 }
+      ]
+    },
+    {
+      "name": "Crystal Ricochet",
+      "par": 3,
+      "bounds": { "x": 160, "y": 150, "w": 960, "h": 420 },
+      "tee": [240, 220],
+      "cup": [1020, 490],
+      "walls": [
+        { "x": 460, "y": 150, "w": 40, "h": 270 },
+        { "x": 770, "y": 290, "w": 40, "h": 280 }
+      ],
+      "zones": [
+        { "kind": "ice", "x": 200, "y": 420, "w": 520, "h": 130 },
+        { "kind": "boost", "x": 540, "y": 450, "w": 160, "h": 70, "dx": 1, "dy": -0.3 }
+      ]
+    },
+    {
+      "name": "Summit Turbine",
+      "par": 4,
+      "bounds": { "x": 140, "y": 150, "w": 1000, "h": 420 },
+      "tee": [220, 480],
+      "cup": [1040, 230],
+      "walls": [
+        { "x": 450, "y": 290, "w": 38, "h": 280 },
+        { "x": 790, "y": 150, "w": 38, "h": 240 }
+      ],
+      "zones": [
+        { "kind": "ice", "x": 490, "y": 160, "w": 290, "h": 400 },
+        { "kind": "slope", "x": 840, "y": 280, "w": 160, "h": 180, "dx": 0, "dy": -1 }
+      ],
+      "windmill": { "x": 630, "y": 360 }
+    }
+  ]
+}

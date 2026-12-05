@@ -1,0 +1,19 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "barnyard_bash_party",
+  "title": "Barnyard Bash 4-Round Party",
+  "genre": "party_minigame",
+  "tagline": "Mario Party-style 4-round festival medley! Dash-bump Cow, Pig, and Sheep rivals across Coin Dash, Falling Tiles, Bumper Ring & Star Sprint.",
+  "pantry_assets": ["animal_cow", "animal_pig", "animal_sheep", "animal_pug", "prop_racing_tents"],
+  "theme": {
+    "bg_top": "#065f46",
+    "bg_bottom": "#064e3b",
+    "arena": "#1e293b"
+  },
+  "contestants": [
+    { "name": "You", "color": "#38bdf8" },
+    { "name": "Moo-Moo", "color": "#f8fafc" },
+    { "name": "Oinkers", "color": "#f472b6" },
+    { "name": "Woolly", "color": "#facc15" }
+  ]
+}

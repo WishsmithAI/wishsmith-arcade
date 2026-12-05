@@ -1,0 +1,38 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "ember_ruins_dash",
+  "title": "Ember Ruins Dash",
+  "genre": "platformer_3d",
+  "tagline": "Sprint across sunset temple pillars, chain stomp-bounces over ember beetles, and claim the ancient banner.",
+  "pantry_assets": ["char_knight", "platform_stone", "prop_coin_gold", "prop_flag_beacon"],
+  "theme": {
+    "sky_top": "#7c2d12",
+    "sky_bottom": "#fb923c",
+    "hill": "#9a3412",
+    "grass": "#f59e0b",
+    "dirt": "#451a03",
+    "hero": "#f8fafc",
+    "critter": "#7c3aed"
+  },
+  "platforms": [
+    { "x": 20, "y": 540, "w": 360, "h": 180 },
+    { "x": 460, "y": 450, "w": 190, "h": 40 },
+    { "x": 730, "y": 370, "w": 220, "h": 38 },
+    { "x": 1040, "y": 440, "w": 200, "h": 38, "moveX": 85, "speed": 2.1 },
+    { "x": 1380, "y": 500, "w": 300, "h": 220 },
+    { "x": 1760, "y": 410, "w": 450, "h": 310 }
+  ],
+  "coins": [
+    [240, 480], [290, 480],
+    [530, 390], [580, 370],
+    [810, 310], [870, 310],
+    [1140, 370], [1480, 440], [1540, 440], [1600, 440],
+    [1880, 350], [1950, 350]
+  ],
+  "critters": [
+    { "x": 780, "y": 338, "minX": 740, "maxX": 900, "speed": 110 },
+    { "x": 1460, "y": 468, "minX": 1395, "maxX": 1630, "speed": 125 },
+    { "x": 1860, "y": 378, "minX": 1780, "maxX": 2020, "speed": 115 }
+  ],
+  "goal": [2110, 410]
+}

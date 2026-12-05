@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="wishsmith-kid-safe" content="true" />
+  <title>Barnyard Bash 4-Round Party — Wishsmith Arcade Party Medley</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { width:100%; height:100%; overflow:hidden; background:#0f172a; font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:#f8fafc; }
+    canvas { display:block; width:1280px; height:720px; }
+    #hud-tl { position:fixed; top:14px; left:18px; background:rgba(15,23,42,0.88); border:2px solid rgba(244,114,182,0.8); border-radius:12px; padding:8px 16px; }
+    #hud-tl .t { font-size:19px; font-weight:800; color:#fef08a; }
+    #hud-tl .s { font-size:13px; color:#fbcfe8; }
+    #score-box { position:fixed; top:14px; right:18px; background:rgba(15,23,42,0.88); border:2px solid rgba(251,191,36,0.85); border-radius:12px; padding:10px 18px; font-size:16px; font-weight:800; color:#fde047; }
+    #hint-box { position:fixed; bottom:14px; left:180px; right:180px; text-align:center; background:rgba(15,23,42,0.86); border-radius:10px; padding:9px 16px; font-size:15px; color:#e2e8f0; }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="hud-tl" data-hud="true"><div class="t">Barnyard Bash 4-Round Party</div><div class="s" id="round-sub">Round 1/4: Coin Dash Arena</div></div>
+  <div id="score-box" data-hud="true">Time: 18s</div>
+  <div id="hint-box" data-hud="true">WASD / Arrows: Move · SPACE / E: Dash Bump · R: Restart Medley</div>
+  <script src="./game.js"></script>
+</body>
+</html>

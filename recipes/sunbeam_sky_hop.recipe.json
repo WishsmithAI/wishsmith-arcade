@@ -1,0 +1,38 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "sunbeam_sky_hop",
+  "title": "Sunbeam Sky Hop",
+  "genre": "platformer_3d",
+  "tagline": "Mario-feel 120ms coyote jumps, moving golden sky bridges, magnetic coin arcs, and bouncy critter stomps!",
+  "pantry_assets": ["char_explorer", "platform_grass_round", "prop_coin_gold", "prop_flag_beacon"],
+  "theme": {
+    "sky_top": "#0284c7",
+    "sky_bottom": "#bae6fd",
+    "hill": "#4ade80",
+    "grass": "#22c55e",
+    "dirt": "#92400e",
+    "hero": "#2563eb",
+    "critter": "#e11d48"
+  },
+  "platforms": [
+    { "x": 20, "y": 540, "w": 420, "h": 180 },
+    { "x": 510, "y": 470, "w": 220, "h": 42 },
+    { "x": 810, "y": 410, "w": 210, "h": 38, "moveX": 70, "speed": 1.6 },
+    { "x": 1130, "y": 480, "w": 310, "h": 240 },
+    { "x": 1520, "y": 400, "w": 190, "h": 38, "moveX": 65, "speed": 1.9 },
+    { "x": 1810, "y": 430, "w": 460, "h": 290 }
+  ],
+  "coins": [
+    [260, 480], [310, 460], [360, 480],
+    [590, 410], [640, 395],
+    [910, 345], [960, 345],
+    [1250, 420], [1310, 420], [1370, 420],
+    [1610, 330], [1940, 370], [2000, 370]
+  ],
+  "critters": [
+    { "x": 560, "y": 438, "minX": 520, "maxX": 680, "speed": 85 },
+    { "x": 1220, "y": 448, "minX": 1150, "maxX": 1390, "speed": 105 },
+    { "x": 1900, "y": 398, "minX": 1830, "maxX": 2060, "speed": 95 }
+  ],
+  "goal": [2150, 430]
+}

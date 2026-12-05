@@ -1,0 +1,65 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "windmill_meadow_golf",
+  "title": "Windmill Meadow Mini-Golf",
+  "genre": "mini_golf",
+  "tagline": "Bank around wooden barn walls, time the spinning meadow windmill, and sink under par across 3 sunny holes.",
+  "pantry_assets": ["animal_cow", "animal_sheep", "prop_flag_beacon", "env_tree_grove"],
+  "theme": {
+    "bg_top": "#1e40af",
+    "bg_bottom": "#0f766e",
+    "scenery": "#166534",
+    "border": "#7c4a21",
+    "green": "#2f9e44",
+    "wall": "#b45309"
+  },
+  "holes": [
+    {
+      "name": "Clover Straightaway",
+      "par": 2,
+      "bounds": { "x": 160, "y": 170, "w": 960, "h": 380 },
+      "tee": [260, 360],
+      "cup": [990, 360],
+      "walls": [
+        { "x": 580, "y": 170, "w": 36, "h": 145 },
+        { "x": 580, "y": 405, "w": 36, "h": 145 }
+      ],
+      "zones": [
+        { "kind": "sand", "x": 690, "y": 210, "w": 110, "h": 100 }
+      ],
+      "windmill": { "x": 598, "y": 360 }
+    },
+    {
+      "name": "Barn Bank-Shot",
+      "par": 3,
+      "bounds": { "x": 160, "y": 150, "w": 960, "h": 420 },
+      "tee": [250, 470],
+      "cup": [1010, 240],
+      "walls": [
+        { "x": 450, "y": 290, "w": 42, "h": 280 },
+        { "x": 760, "y": 150, "w": 42, "h": 270 }
+      ],
+      "zones": [
+        { "kind": "boost", "x": 540, "y": 200, "w": 150, "h": 60, "dx": 1, "dy": 0 },
+        { "kind": "sand", "x": 850, "y": 410, "w": 150, "h": 110 }
+      ]
+    },
+    {
+      "name": "Hilltop Windmill Finale",
+      "par": 4,
+      "bounds": { "x": 140, "y": 150, "w": 1000, "h": 420 },
+      "tee": [220, 230],
+      "cup": [1040, 480],
+      "walls": [
+        { "x": 420, "y": 150, "w": 36, "h": 250 },
+        { "x": 660, "y": 310, "w": 36, "h": 260 },
+        { "x": 860, "y": 150, "w": 36, "h": 210 }
+      ],
+      "zones": [
+        { "kind": "slope", "x": 480, "y": 420, "w": 150, "h": 130, "dx": 1, "dy": 0 },
+        { "kind": "boost", "x": 720, "y": 180, "w": 110, "h": 70, "dx": 1, "dy": 0.4 }
+      ],
+      "windmill": { "x": 678, "y": 230 }
+    }
+  ]
+}

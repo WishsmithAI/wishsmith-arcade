@@ -1,0 +1,19 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "starlight_crown_party",
+  "title": "Starlight Crown Party Medley",
+  "genre": "party_minigame",
+  "tagline": "Battle Knight, Mage, and Rogue rivals across 4 rapid-fire cosmic minigames to claim the Starlight Crown!",
+  "pantry_assets": ["char_knight", "char_mage", "char_rogue", "prop_coin_gold"],
+  "theme": {
+    "bg_top": "#312e81",
+    "bg_bottom": "#0f172a",
+    "arena": "#1e1b4b"
+  },
+  "contestants": [
+    { "name": "You", "color": "#38bdf8" },
+    { "name": "Sir Clank", "color": "#fb923c" },
+    { "name": "Arcana", "color": "#c084fc" },
+    { "name": "Shade", "color": "#4ade80" }
+  ]
+}
