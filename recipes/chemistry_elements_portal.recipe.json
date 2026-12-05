@@ -1,0 +1,58 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "chemistry_elements_portal",
+  "title": "Kitchen Chemistry Portal",
+  "genre": "homeschool_portal",
+  "subject": "Chemistry",
+  "tagline": "COPPA-safe interactive matter & elements lab! Explore solids, liquids, gases & H2O.",
+  "pantry_assets": [
+    "prop_bottle_green",
+    "prop_bottle_labeled_green",
+    "char_mage"
+  ],
+  "theme": {
+    "bg": "#1e1b4b",
+    "ground": "#0f766e"
+  },
+  "stations": [
+    {
+      "label": "Water",
+      "x": 380,
+      "y": 300,
+      "question": "What is the chemical formula for pure water?",
+      "choices": [
+        "CO2",
+        "H2O",
+        "NaCl"
+      ],
+      "answer": 1,
+      "explain": "H2O means 2 Hydrogen atoms bonded with 1 Oxygen atom!"
+    },
+    {
+      "label": "States",
+      "x": 660,
+      "y": 430,
+      "question": "When liquid water freezes at 0°C, what state does it become?",
+      "choices": [
+        "Solid Ice",
+        "Gas Steam",
+        "Plasma"
+      ],
+      "answer": 0,
+      "explain": "Freezing turns liquid water into solid ice crystals!"
+    },
+    {
+      "label": "Air",
+      "x": 960,
+      "y": 300,
+      "question": "Which gas do green plants release that humans breathe in?",
+      "choices": [
+        "Helium",
+        "Oxygen",
+        "Neon"
+      ],
+      "answer": 1,
+      "explain": "Plants release fresh Oxygen during photosynthesis!"
+    }
+  ]
+}

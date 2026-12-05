@@ -1,0 +1,58 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "tundra_ice_kart",
+  "title": "Tundra Ice Speedway",
+  "genre": "kart_racer",
+  "tagline": "Drift across frosty alpine hairpins with 3 rivals and full 60Hz Agent Passport co-play!",
+  "pantry_assets": [
+    "vehicle_kart_green",
+    "env_hex_mountain_b",
+    "track_finish"
+  ],
+  "theme": {
+    "grass": "#0284c7",
+    "road": "#cbd5e1",
+    "curb": "#1d4ed8"
+  },
+  "waypoints": [
+    [
+      280,
+      180
+    ],
+    [
+      990,
+      180
+    ],
+    [
+      1085,
+      360
+    ],
+    [
+      990,
+      545
+    ],
+    [
+      280,
+      545
+    ],
+    [
+      190,
+      360
+    ]
+  ],
+  "boosts": [
+    [
+      640,
+      180
+    ],
+    [
+      1085,
+      360
+    ],
+    [
+      640,
+      545
+    ]
+  ],
+  "laps": 3
+}

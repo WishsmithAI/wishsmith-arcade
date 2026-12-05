@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "emerald_temple_breakout",
+  "title": "Emerald Temple Breakout",
+  "genre": "breakout_paddle",
+  "tagline": "Shatter jade temple tiles with precision paddle rebounds and escalating ZzFX chimes!",
+  "pantry_assets": [
+    "medieval_castle_green",
+    "voxel_brick"
+  ],
+  "theme": {
+    "bg": "#064e3b",
+    "paddle": "#4ade80"
+  }
+}

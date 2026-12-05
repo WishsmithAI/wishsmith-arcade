@@ -1,0 +1,14 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "glacier_rink_soccer",
+  "title": "Glacier Rink 2v2 Brawl",
+  "genre": "soccer_brawl",
+  "tagline": "Fast-paced frozen arena 2v2 soccer where every dash-kick rockets toward the net!",
+  "pantry_assets": [
+    "char_knight",
+    "env_hex_mountain_b"
+  ],
+  "theme": {
+    "bg": "#0284c7"
+  }
+}

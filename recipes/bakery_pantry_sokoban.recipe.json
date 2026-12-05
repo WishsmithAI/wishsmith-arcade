@@ -1,0 +1,35 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "bakery_pantry_sokoban",
+  "title": "Cozy Bakery Crate Sokoban",
+  "genre": "puzzle_sokoban",
+  "tagline": "Organize warm bread and cheese crates onto kitchen prep mats with instant undo!",
+  "pantry_assets": [
+    "food_crate_buns",
+    "food_crate_cheese",
+    "prop_stove_kitchen"
+  ],
+  "theme": {
+    "bg": "#1c1917",
+    "wall": "#78350f",
+    "floor": "#292524"
+  },
+  "levels": [
+    [
+      "########",
+      "#.T..T.#",
+      "#..BB..#",
+      "#..P...#",
+      "#......#",
+      "########"
+    ],
+    [
+      "#########",
+      "#..T.T..#",
+      "#.B.P.B.#",
+      "#...B...#",
+      "#...T...#",
+      "#########"
+    ]
+  ]
+}

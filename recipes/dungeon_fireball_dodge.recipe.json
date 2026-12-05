@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "dungeon_fireball_dodge",
+  "title": "Dungeon Fireball Arena",
+  "genre": "dodge_meteor",
+  "tagline": "Evade ricocheting dungeon fireballs while collecting royal treasure stars!",
+  "pantry_assets": [
+    "char_skeleton_mage",
+    "prop_torch_lit"
+  ],
+  "theme": {
+    "bg": "#1c1917",
+    "meteor": "#ef4444"
+  }
+}

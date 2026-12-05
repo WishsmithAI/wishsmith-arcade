@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "treehouse_village_voxel",
+  "title": "Treehouse Village Voxel Lab",
+  "genre": "voxel_builder_mini",
+  "tagline": "Build emerald canopy treehouses with 4 materials, snapshot undo, and Passport rollback!",
+  "pantry_assets": [
+    "env_tree_grove",
+    "voxel_brick",
+    "medieval_home_a_green"
+  ],
+  "goalBlocks": 14,
+  "theme": {
+    "bg": "#064e3b"
+  }
+}

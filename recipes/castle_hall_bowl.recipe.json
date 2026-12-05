@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "castle_hall_bowl",
+  "title": "Royal Castle Hall Bowling",
+  "genre": "physics_bowling",
+  "tagline": "Send cannonball curve-shots thundering down the grand medieval banquet hall!",
+  "pantry_assets": [
+    "medieval_castle_blue",
+    "prop_keg_wood"
+  ],
+  "theme": {
+    "bg": "#1e1b4b",
+    "lane": "#78350f",
+    "ball": "#facc15"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "bamboo_panda_sanctuary",
+  "title": "Red Panda Bamboo Grove",
+  "genre": "cozy_animal_farm",
+  "tagline": "Care for playful Red Pandas, Capybaras, Owls & Penguins in a peaceful bamboo sanctuary!",
+  "pantry_assets": [
+    "env_tree_grove",
+    "medieval_well_blue"
+  ],
+  "theme": {
+    "meadow": "#047857",
+    "pasture": "#6ee7b7"
+  },
+  "animals": [
+    {
+      "name": "Rusty Panda",
+      "species": "red_panda",
+      "color": "#ea580c",
+      "spot": "#431407",
+      "x": 460,
+      "y": 270
+    },
+    {
+      "name": "Mochi Capy",
+      "species": "capybara",
+      "color": "#a16207",
+      "spot": "#422006",
+      "x": 750,
+      "y": 280
+    },
+    {
+      "name": "Pippin Penguin",
+      "species": "penguin",
+      "color": "#1e293b",
+      "spot": "#f8fafc",
+      "x": 910,
+      "y": 430
+    },
+    {
+      "name": "Olive Owl",
+      "species": "owl",
+      "color": "#d6d3d1",
+      "spot": "#78716c",
+      "x": 630,
+      "y": 450
+    }
+  ]
+}

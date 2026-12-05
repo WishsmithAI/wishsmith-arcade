@@ -1,0 +1,54 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "harbor_sunset_kart",
+  "title": "Harbor Sunset Grand Prix",
+  "genre": "kart_racer",
+  "tagline": "Golden-hour waterfront circuit packed with drift sparks and double turbo straights!",
+  "pantry_assets": [
+    "vehicle_kart_red",
+    "medieval_watermill_blue",
+    "track_corner"
+  ],
+  "theme": {
+    "grass": "#9a3412",
+    "road": "#1e293b",
+    "curb": "#f59e0b"
+  },
+  "waypoints": [
+    [
+      260,
+      195
+    ],
+    [
+      640,
+      155
+    ],
+    [
+      1020,
+      210
+    ],
+    [
+      1065,
+      495
+    ],
+    [
+      640,
+      560
+    ],
+    [
+      230,
+      485
+    ]
+  ],
+  "boosts": [
+    [
+      640,
+      155
+    ],
+    [
+      640,
+      560
+    ]
+  ],
+  "laps": 3
+}

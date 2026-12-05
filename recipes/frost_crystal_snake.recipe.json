@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "frost_crystal_snake",
+  "title": "Frost Crystal Serpent",
+  "genre": "snake_garden",
+  "tagline": "Glide across a sparkling winter grid collecting ruby frost-berries!",
+  "pantry_assets": [
+    "env_hex_mountain_a",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "bg": "#0c4a6e",
+    "garden": "#1e3a8a",
+    "snake": "#38bdf8"
+  }
+}

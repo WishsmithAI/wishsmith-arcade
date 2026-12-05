@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "orchard_apple_snake",
+  "genre": "snake_garden",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 30,
+  "allowed_actions": [
+    "turn_up",
+    "turn_down",
+    "turn_left",
+    "turn_right"
+  ],
+  "rollback_supported": false
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "tiki_beach_bowl",
+  "title": "Tropical Tiki Bowling",
+  "genre": "physics_bowling",
+  "tagline": "Roll coconut curveballs down sunny bamboo beach lanes for explosive 10-pin strikes!",
+  "pantry_assets": [
+    "prop_barrel_small",
+    "env_tree_grove"
+  ],
+  "theme": {
+    "bg": "#0f766e",
+    "lane": "#eab308",
+    "ball": "#f97316"
+  }
+}

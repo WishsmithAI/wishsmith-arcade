@@ -1,0 +1,28 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "crystal_cavern_maze",
+  "title": "Crystal Cavern Labyrinth",
+  "genre": "maze_adventure",
+  "tagline": "Explore glowing sapphire crystal tunnels to recover 3 golden keys and unlock the portal.",
+  "pantry_assets": [
+    "prop_key_gold",
+    "prop_candle_triple",
+    "char_mage"
+  ],
+  "theme": {
+    "bg": "#0c4a6e",
+    "wall": "#0284c7",
+    "floor": "#0f172a"
+  },
+  "grid": [
+    "###############",
+    "#P..#..K..#..E#",
+    "#.#.#.###.#.#.#",
+    "#.#...#...#.#.#",
+    "#.###.#.###.#.#",
+    "#...#...K...#.#",
+    "###.#######.#.#",
+    "#K..#.......#.#",
+    "###############"
+  ]
+}

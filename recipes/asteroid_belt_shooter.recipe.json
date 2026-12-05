@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "asteroid_belt_shooter",
+  "title": "Asteroid Belt Blaster",
+  "genre": "space_shooter",
+  "tagline": "Weave through deep-space squadrons with twin plasma cannons and crisp ZzFX explosions!",
+  "pantry_assets": [
+    "char_knight",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "bg": "#090d16",
+    "ship": "#facc15",
+    "enemy": "#ef4444"
+  }
+}

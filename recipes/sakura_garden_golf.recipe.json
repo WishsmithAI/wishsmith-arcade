@@ -1,0 +1,131 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "sakura_garden_golf",
+  "title": "Sakura Koi Mini-Golf",
+  "genre": "mini_golf",
+  "tagline": "Tranquil cherry-blossom courtyard mini-golf with gentle slope hills and stone lanterns.",
+  "pantry_assets": [
+    "env_plaza_fountain",
+    "prop_flag_beacon"
+  ],
+  "theme": {
+    "bg_top": "#831843",
+    "bg_bottom": "#4c1d95",
+    "scenery": "#be185d",
+    "border": "#78350f",
+    "green": "#10b981",
+    "wall": "#f472b6"
+  },
+  "holes": [
+    {
+      "name": "Blossom Bridge",
+      "par": 2,
+      "bounds": {
+        "x": 160,
+        "y": 170,
+        "w": 960,
+        "h": 380
+      },
+      "tee": [
+        250,
+        360
+      ],
+      "cup": [
+        1000,
+        360
+      ],
+      "walls": [
+        {
+          "x": 580,
+          "y": 170,
+          "w": 36,
+          "h": 140
+        },
+        {
+          "x": 580,
+          "y": 410,
+          "w": 36,
+          "h": 140
+        }
+      ],
+      "zones": [
+        {
+          "kind": "slope",
+          "x": 700,
+          "y": 200,
+          "w": 140,
+          "h": 140,
+          "dx": 0,
+          "dy": 1
+        }
+      ]
+    },
+    {
+      "name": "Lantern Curve",
+      "par": 3,
+      "bounds": {
+        "x": 160,
+        "y": 150,
+        "w": 960,
+        "h": 420
+      },
+      "tee": [
+        240,
+        220
+      ],
+      "cup": [
+        1010,
+        480
+      ],
+      "walls": [
+        {
+          "x": 500,
+          "y": 150,
+          "w": 40,
+          "h": 260
+        }
+      ],
+      "zones": [
+        {
+          "kind": "boost",
+          "x": 580,
+          "y": 440,
+          "w": 160,
+          "h": 70,
+          "dx": 1,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "name": "Pagoda Windmill",
+      "par": 4,
+      "bounds": {
+        "x": 140,
+        "y": 150,
+        "w": 1000,
+        "h": 420
+      },
+      "tee": [
+        220,
+        470
+      ],
+      "cup": [
+        1040,
+        230
+      ],
+      "walls": [
+        {
+          "x": 460,
+          "y": 280,
+          "w": 36,
+          "h": 290
+        }
+      ],
+      "windmill": {
+        "x": 700,
+        "y": 360
+      }
+    }
+  ]
+}

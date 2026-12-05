@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "thunder_cloud_dodge",
+  "title": "Thunder Cloud Sky Dodge",
+  "genre": "dodge_meteor",
+  "tagline": "Dash between bouncing storm orbs in the clouds to snatch golden lightning stars!",
+  "pantry_assets": [
+    "env_hex_cloud_big",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "bg": "#1e3a8a",
+    "meteor": "#fde047"
+  }
+}

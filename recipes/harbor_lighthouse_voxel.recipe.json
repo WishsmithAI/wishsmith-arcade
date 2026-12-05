@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "harbor_lighthouse_voxel",
+  "title": "Harbor Lighthouse Voxel Studio",
+  "genre": "voxel_builder_mini",
+  "tagline": "Stack stone piers and golden lighthouse beacons with full atomic rollback safety.",
+  "pantry_assets": [
+    "medieval_tower_a_blue",
+    "voxel_coin_block"
+  ],
+  "goalBlocks": 15,
+  "theme": {
+    "bg": "#0c4a6e"
+  }
+}

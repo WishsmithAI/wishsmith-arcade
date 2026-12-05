@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "arctic_ice_fishing",
+  "title": "Arctic Ice-Hole Fishing",
+  "genre": "fishing_pond",
+  "tagline": "Drop your bobber into frosty alpine waters to catch Silver Salmon and Glacier Trout!",
+  "pantry_assets": [
+    "env_hex_mountain_a",
+    "prop_crate_small"
+  ],
+  "theme": {
+    "sky": "#1e3a8a",
+    "water_top": "#38bdf8",
+    "water_bot": "#0f172a"
+  }
+}

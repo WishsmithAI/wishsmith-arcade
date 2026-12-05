@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "solar_prism_breakout",
+  "title": "Solar Prism Smash",
+  "genre": "breakout_paddle",
+  "tagline": "Crack fiery amber and gold brick walls with fast-paced angled shots!",
+  "pantry_assets": [
+    "prop_torch_lit",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "bg": "#450a0a",
+    "paddle": "#facc15"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "jungle_canopy_hop",
+  "title": "Jungle Canopy Hop",
+  "genre": "platformer_3d",
+  "tagline": "Leap across emerald treetop branches, stomp jungle beetles, and grab golden sun coins!",
+  "pantry_assets": [
+    "env_tree_tall_grove",
+    "char_explorer",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "sky_top": "#047857",
+    "sky_bottom": "#a7f3d0",
+    "hill": "#10b981",
+    "grass": "#16a34a",
+    "dirt": "#713f12",
+    "hero": "#facc15",
+    "critter": "#f97316"
+  },
+  "platforms": [
+    {
+      "x": 20,
+      "y": 540,
+      "w": 400,
+      "h": 180
+    },
+    {
+      "x": 490,
+      "y": 450,
+      "w": 220,
+      "h": 40
+    },
+    {
+      "x": 790,
+      "y": 380,
+      "w": 210,
+      "h": 38,
+      "moveX": 75,
+      "speed": 1.7
+    },
+    {
+      "x": 1120,
+      "y": 470,
+      "w": 320,
+      "h": 250
+    },
+    {
+      "x": 1530,
+      "y": 390,
+      "w": 190,
+      "h": 38,
+      "moveX": 70,
+      "speed": 2
+    },
+    {
+      "x": 1820,
+      "y": 430,
+      "w": 440,
+      "h": 290
+    }
+  ],
+  "coins": [
+    [
+      260,
+      480
+    ],
+    [
+      320,
+      460
+    ],
+    [
+      580,
+      390
+    ],
+    [
+      640,
+      390
+    ],
+    [
+      900,
+      320
+    ],
+    [
+      1260,
+      410
+    ],
+    [
+      1330,
+      410
+    ],
+    [
+      1620,
+      330
+    ],
+    [
+      1950,
+      370
+    ]
+  ],
+  "critters": [
+    {
+      "x": 540,
+      "y": 418,
+      "minX": 500,
+      "maxX": 670,
+      "speed": 90
+    },
+    {
+      "x": 1220,
+      "y": 438,
+      "minX": 1140,
+      "maxX": 1400,
+      "speed": 110
+    }
+  ],
+  "goal": [
+    2140,
+    430
+  ]
+}

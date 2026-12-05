@@ -1,0 +1,135 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "volcano_caldera_golf",
+  "title": "Volcano Caldera Mini-Golf",
+  "genre": "mini_golf",
+  "tagline": "Bank shots across basalt ledges and lava-boost strips on a fiery 3-hole caldera course!",
+  "pantry_assets": [
+    "medieval_mine_red",
+    "prop_flag_beacon"
+  ],
+  "theme": {
+    "bg_top": "#450a0a",
+    "bg_bottom": "#7c2d12",
+    "scenery": "#9a3412",
+    "border": "#57534e",
+    "green": "#b45309",
+    "wall": "#ef4444"
+  },
+  "holes": [
+    {
+      "name": "Magma Straight",
+      "par": 2,
+      "bounds": {
+        "x": 160,
+        "y": 170,
+        "w": 960,
+        "h": 380
+      },
+      "tee": [
+        240,
+        360
+      ],
+      "cup": [
+        1010,
+        360
+      ],
+      "walls": [
+        {
+          "x": 600,
+          "y": 240,
+          "w": 40,
+          "h": 240
+        }
+      ],
+      "zones": [
+        {
+          "kind": "boost",
+          "x": 380,
+          "y": 200,
+          "w": 140,
+          "h": 70,
+          "dx": 1,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "name": "Basalt Zigzag",
+      "par": 3,
+      "bounds": {
+        "x": 160,
+        "y": 150,
+        "w": 960,
+        "h": 420
+      },
+      "tee": [
+        230,
+        480
+      ],
+      "cup": [
+        1020,
+        220
+      ],
+      "walls": [
+        {
+          "x": 460,
+          "y": 280,
+          "w": 40,
+          "h": 290
+        },
+        {
+          "x": 760,
+          "y": 150,
+          "w": 40,
+          "h": 270
+        }
+      ],
+      "zones": [
+        {
+          "kind": "sand",
+          "x": 840,
+          "y": 400,
+          "w": 160,
+          "h": 110
+        }
+      ]
+    },
+    {
+      "name": "Obsidian Mill",
+      "par": 4,
+      "bounds": {
+        "x": 140,
+        "y": 150,
+        "w": 1000,
+        "h": 420
+      },
+      "tee": [
+        220,
+        230
+      ],
+      "cup": [
+        1030,
+        480
+      ],
+      "walls": [
+        {
+          "x": 440,
+          "y": 150,
+          "w": 38,
+          "h": 250
+        },
+        {
+          "x": 780,
+          "y": 310,
+          "w": 38,
+          "h": 260
+        }
+      ],
+      "windmill": {
+        "x": 620,
+        "y": 360
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "emerald_bridge_defense",
+  "title": "Emerald River Crossing TD",
+  "genre": "tower_defense",
+  "tagline": "Defend the stone river bridge against swift waves using Archer & Frost tower combos.",
+  "pantry_assets": [
+    "medieval_tower_a_green",
+    "medieval_watermill_green"
+  ],
+  "theme": {
+    "bg": "#064e3b",
+    "road": "#0284c7"
+  },
+  "path": [
+    [
+      80,
+      220
+    ],
+    [
+      400,
+      220
+    ],
+    [
+      560,
+      480
+    ],
+    [
+      860,
+      480
+    ],
+    [
+      980,
+      240
+    ],
+    [
+      1160,
+      240
+    ]
+  ],
+  "pads": [
+    [
+      260,
+      320
+    ],
+    [
+      490,
+      320
+    ],
+    [
+      700,
+      380
+    ],
+    [
+      820,
+      360
+    ],
+    [
+      1040,
+      350
+    ],
+    [
+      700,
+      180
+    ]
+  ]
+}

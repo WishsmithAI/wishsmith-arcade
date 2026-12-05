@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "sunset_bay_fishing",
+  "title": "Sunset Harbor Pier Fishing",
+  "genre": "fishing_pond",
+  "tagline": "Relax on a warm twilight boardwalk reeling in Golden Snapper and Starlight Carp!",
+  "pantry_assets": [
+    "medieval_watermill_yellow",
+    "prop_barrel_large"
+  ],
+  "theme": {
+    "sky": "#9a3412",
+    "water_top": "#0ea5e9",
+    "water_bot": "#1e3a8a"
+  }
+}

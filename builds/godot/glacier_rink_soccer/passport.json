@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "glacier_rink_soccer",
+  "genre": "soccer_brawl",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "dash_kick",
+    "defend_goal",
+    "chat_callout"
+  ],
+  "rollback_supported": false
+}

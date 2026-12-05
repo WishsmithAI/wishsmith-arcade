@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "starlight_wing_glider",
+  "title": "Starlight Midnight Glider",
+  "genre": "glider_rings",
+  "tagline": "Glide beneath glowing constellations chaining golden sky-ring combos!",
+  "pantry_assets": [
+    "env_hex_cloud_small",
+    "char_mage"
+  ],
+  "theme": {
+    "sky_top": "#020617",
+    "sky_bot": "#312e81"
+  }
+}

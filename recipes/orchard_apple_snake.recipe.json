@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "orchard_apple_snake",
+  "title": "Orchard Apple Caterpillar",
+  "genre": "snake_garden",
+  "tagline": "Slither through sunlit orchard rows chomping crisp apples to grow longer!",
+  "pantry_assets": [
+    "env_tree_grove",
+    "food_crate_lettuce"
+  ],
+  "theme": {
+    "bg": "#14532d",
+    "garden": "#166534",
+    "snake": "#a3e635"
+  }
+}

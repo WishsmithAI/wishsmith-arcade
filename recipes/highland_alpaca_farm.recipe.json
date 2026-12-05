@@ -1,0 +1,50 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "highland_alpaca_farm",
+  "title": "Highland Llama & Horse Farm",
+  "genre": "cozy_animal_farm",
+  "tagline": "Pet fluffy Highland Llamas, Horses, Sheep & Pugs while harvesting golden mountain wheat!",
+  "pantry_assets": [
+    "animal_llama",
+    "animal_horse",
+    "medieval_windmill_green"
+  ],
+  "theme": {
+    "meadow": "#16a34a",
+    "pasture": "#a7f3d0"
+  },
+  "animals": [
+    {
+      "name": "Albie Llama",
+      "species": "llama",
+      "color": "#fef3c7",
+      "spot": "#b45309",
+      "x": 440,
+      "y": 270
+    },
+    {
+      "name": "Maple Horse",
+      "species": "horse",
+      "color": "#b45309",
+      "spot": "#451a03",
+      "x": 760,
+      "y": 290
+    },
+    {
+      "name": "Cloud Sheep",
+      "species": "sheep",
+      "color": "#f8fafc",
+      "spot": "#475569",
+      "x": 920,
+      "y": 420
+    },
+    {
+      "name": "Waffles Pug",
+      "species": "pug",
+      "color": "#fde68a",
+      "spot": "#78350f",
+      "x": 610,
+      "y": 450
+    }
+  ]
+}

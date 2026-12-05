@@ -1,0 +1,121 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "frost_peak_leap",
+  "title": "Frost Peak Sky Leap",
+  "genre": "platformer_3d",
+  "tagline": "Conquer snowy alpine floating ledges with 120ms coyote jumps and glacial moving bridges!",
+  "pantry_assets": [
+    "env_hex_mountain_a",
+    "char_knight",
+    "prop_flag_beacon"
+  ],
+  "theme": {
+    "sky_top": "#1e3a8a",
+    "sky_bottom": "#e0f2fe",
+    "hill": "#93c5fd",
+    "grass": "#38bdf8",
+    "dirt": "#334155",
+    "hero": "#ef4444",
+    "critter": "#6366f1"
+  },
+  "platforms": [
+    {
+      "x": 20,
+      "y": 540,
+      "w": 380,
+      "h": 180
+    },
+    {
+      "x": 470,
+      "y": 460,
+      "w": 210,
+      "h": 40
+    },
+    {
+      "x": 760,
+      "y": 400,
+      "w": 200,
+      "h": 38,
+      "moveX": 80,
+      "speed": 1.8
+    },
+    {
+      "x": 1090,
+      "y": 460,
+      "w": 300,
+      "h": 260
+    },
+    {
+      "x": 1490,
+      "y": 380,
+      "w": 200,
+      "h": 38,
+      "moveX": 65,
+      "speed": 2.1
+    },
+    {
+      "x": 1790,
+      "y": 420,
+      "w": 460,
+      "h": 300
+    }
+  ],
+  "coins": [
+    [
+      250,
+      480
+    ],
+    [
+      540,
+      400
+    ],
+    [
+      600,
+      400
+    ],
+    [
+      860,
+      340
+    ],
+    [
+      1220,
+      400
+    ],
+    [
+      1280,
+      400
+    ],
+    [
+      1590,
+      320
+    ],
+    [
+      1920,
+      360
+    ],
+    [
+      1990,
+      360
+    ]
+  ],
+  "critters": [
+    {
+      "x": 1170,
+      "y": 428,
+      "minX": 1105,
+      "maxX": 1350,
+      "speed": 100
+    },
+    {
+      "x": 1870,
+      "y": 388,
+      "minX": 1810,
+      "maxX": 2050,
+      "speed": 115
+    }
+  ],
+  "goal": [
+    2130,
+    420
+  ]
+}

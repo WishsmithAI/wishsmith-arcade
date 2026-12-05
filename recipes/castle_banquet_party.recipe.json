@@ -1,0 +1,35 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "castle_banquet_party",
+  "title": "Royal Castle 4-Round Party",
+  "genre": "party_minigame",
+  "tagline": "Compete in the royal courtyard against Skeleton Warrior, Barbarian & Mage in 4 chaotic minigames!",
+  "pantry_assets": [
+    "medieval_castle_yellow",
+    "char_skeleton_warrior",
+    "char_barbarian"
+  ],
+  "theme": {
+    "bg_top": "#4c1d95",
+    "bg_bottom": "#1e1b4b",
+    "arena": "#334155"
+  },
+  "contestants": [
+    {
+      "name": "You",
+      "color": "#38bdf8"
+    },
+    {
+      "name": "Skelly",
+      "color": "#e2e8f0"
+    },
+    {
+      "name": "Brute",
+      "color": "#fb923c"
+    },
+    {
+      "name": "Merlin",
+      "color": "#c084fc"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "rooftop_city_soccer",
+  "title": "Rooftop City 2v2 Soccer",
+  "genre": "soccer_brawl",
+  "tagline": "High-altitude skyline 2v2 arcade soccer with blazing power-kicks and wall rebounds!",
+  "pantry_assets": [
+    "arch_city_building_a",
+    "char_explorer"
+  ],
+  "theme": {
+    "bg": "#334155"
+  }
+}

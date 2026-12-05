@@ -1,0 +1,35 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "pirate_cove_party",
+  "title": "Pirate Cove 4-Round Party",
+  "genre": "party_minigame",
+  "tagline": "Dash-bump buccaneer rivals across Treasure Dash, Crumbling Deck, Plank Ring & Crown Sprint!",
+  "pantry_assets": [
+    "char_rogue",
+    "prop_barrel_large",
+    "prop_coin_stack_large"
+  ],
+  "theme": {
+    "bg_top": "#0c4a6e",
+    "bg_bottom": "#082f49",
+    "arena": "#78350f"
+  },
+  "contestants": [
+    {
+      "name": "You",
+      "color": "#38bdf8"
+    },
+    {
+      "name": "Capt. Hook",
+      "color": "#ef4444"
+    },
+    {
+      "name": "Barnacle",
+      "color": "#facc15"
+    },
+    {
+      "name": "Parrot",
+      "color": "#4ade80"
+    }
+  ]
+}

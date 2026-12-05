@@ -1,0 +1,23 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "farm_harvest_memory",
+  "title": "Farm Harvest Memory Match",
+  "genre": "memory_match",
+  "tagline": "Match Carrots, Cheese, Apples, Corn, Bread & Milk pairs across a cozy farm board!",
+  "pantry_assets": [
+    "food_crate_carrots",
+    "food_crate_cheese",
+    "food_crate_buns"
+  ],
+  "symbols": [
+    "CARROT",
+    "CHEESE",
+    "APPLE",
+    "CORN",
+    "BREAD",
+    "MILK"
+  ],
+  "theme": {
+    "bg": "#451a03"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "dino_fossils_portal",
+  "title": "Dinosaur Fossils Science Portal",
+  "genre": "homeschool_portal",
+  "subject": "Paleontology",
+  "tagline": "COPPA-safe interactive dinosaur fossil dig! Learn about herbivores, carnivores & fossils.",
+  "pantry_assets": [
+    "env_hex_hills_a",
+    "char_explorer"
+  ],
+  "theme": {
+    "bg": "#451a03",
+    "ground": "#b45309"
+  },
+  "stations": [
+    {
+      "label": "Herbivore",
+      "x": 380,
+      "y": 300,
+      "question": "Which dinosaur had three horns and ate plants?",
+      "choices": [
+        "T-Rex",
+        "Triceratops",
+        "Velociraptor"
+      ],
+      "answer": 1,
+      "explain": "Triceratops was a plant-eating dinosaur with 3 horns!"
+    },
+    {
+      "label": "Fossils",
+      "x": 660,
+      "y": 430,
+      "question": "What do we call preserved remains of ancient life in rock?",
+      "choices": [
+        "Fossils",
+        "Clouds",
+        "Magnets"
+      ],
+      "answer": 0,
+      "explain": "Fossils form over millions of years inside sedimentary rock!"
+    },
+    {
+      "label": "Era",
+      "x": 960,
+      "y": 300,
+      "question": "Which age is known as the Age of Dinosaurs?",
+      "choices": [
+        "Ice Age",
+        "Mesozoic Era",
+        "Bronze Age"
+      ],
+      "answer": 1,
+      "explain": "Dinosaurs thrived throughout the Mesozoic Era!"
+    }
+  ]
+}

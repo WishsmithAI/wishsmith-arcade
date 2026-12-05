@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "cyber_nebula_shooter",
+  "title": "Cyber Nebula Vanguard",
+  "genre": "space_shooter",
+  "tagline": "Defend the violet nebula relay with rapid-fire magenta-core starfighter thrusters!",
+  "pantry_assets": [
+    "char_mage",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "bg": "#1e1b4b",
+    "ship": "#38bdf8",
+    "enemy": "#f472b6"
+  }
+}

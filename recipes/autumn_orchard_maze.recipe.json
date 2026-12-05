@@ -1,0 +1,28 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "autumn_orchard_maze",
+  "title": "Autumn Orchard Hedge Maze",
+  "genre": "maze_adventure",
+  "tagline": "Wind through golden autumn apple hedges to gather 3 harvest keys before sunset!",
+  "pantry_assets": [
+    "prop_key_gold",
+    "food_crate_carrots",
+    "char_explorer"
+  ],
+  "theme": {
+    "bg": "#451a03",
+    "wall": "#d97706",
+    "floor": "#1c1917"
+  },
+  "grid": [
+    "###############",
+    "#P....#K.....E#",
+    "#.###.#.#####.#",
+    "#.#...#.....#.#",
+    "#.#.#####.#.#.#",
+    "#...#..K..#...#",
+    "###.#.###.#.###",
+    "#K..#.....#...#",
+    "###############"
+  ]
+}

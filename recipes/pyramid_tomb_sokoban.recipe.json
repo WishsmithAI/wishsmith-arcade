@@ -1,0 +1,34 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "pyramid_tomb_sokoban",
+  "title": "Pyramid Relic Sokoban",
+  "genre": "puzzle_sokoban",
+  "tagline": "Slide sandstone relic blocks onto glowing emerald glyphs inside the pharaoh vault!",
+  "pantry_assets": [
+    "prop_crate_wood",
+    "arch_dungeon_pillar"
+  ],
+  "theme": {
+    "bg": "#451a03",
+    "wall": "#b45309",
+    "floor": "#292524"
+  },
+  "levels": [
+    [
+      "########",
+      "#..T...#",
+      "#.P.B..#",
+      "#..B..T#",
+      "#......#",
+      "########"
+    ],
+    [
+      "#########",
+      "#T..#..T#",
+      "#.B.P.B.#",
+      "#...B...#",
+      "#...T...#",
+      "#########"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "lofi_meadow_beat",
+  "title": "Lo-Fi Meadow Beat Chill",
+  "genre": "rhythm_beat",
+  "tagline": "Groove to a relaxed 98 BPM cozy synth melody with smooth 4-lane combo multipliers.",
+  "pantry_assets": [
+    "animal_sheep",
+    "prop_candle_lit"
+  ],
+  "bpm": 98,
+  "theme": {
+    "bg": "#064e3b"
+  }
+}

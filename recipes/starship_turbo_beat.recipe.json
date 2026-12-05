@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "starship_turbo_beat",
+  "title": "Starship Turbo 135 BPM",
+  "genre": "rhythm_beat",
+  "tagline": "High-energy cosmic synth highway testing your reflex accuracy at 135 BPM!",
+  "pantry_assets": [
+    "char_rogue_hooded",
+    "prop_coin_gold"
+  ],
+  "bpm": 135,
+  "theme": {
+    "bg": "#312e81"
+  }
+}

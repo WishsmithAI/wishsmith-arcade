@@ -1,0 +1,67 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "volcano_citadel_defense",
+  "title": "Volcano Citadel Defense",
+  "genre": "tower_defense",
+  "tagline": "Hold the magma fortress causeway with Cannon splash and Frost towers across 5 waves!",
+  "pantry_assets": [
+    "medieval_castle_red",
+    "medieval_tower_catapult_red"
+  ],
+  "theme": {
+    "bg": "#450a0a",
+    "road": "#78350f"
+  },
+  "path": [
+    [
+      80,
+      360
+    ],
+    [
+      360,
+      360
+    ],
+    [
+      360,
+      520
+    ],
+    [
+      760,
+      520
+    ],
+    [
+      760,
+      200
+    ],
+    [
+      1160,
+      200
+    ]
+  ],
+  "pads": [
+    [
+      240,
+      260
+    ],
+    [
+      480,
+      420
+    ],
+    [
+      640,
+      420
+    ],
+    [
+      640,
+      280
+    ],
+    [
+      920,
+      300
+    ],
+    [
+      920,
+      120
+    ]
+  ]
+}

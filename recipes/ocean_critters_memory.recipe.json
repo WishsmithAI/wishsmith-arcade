@@ -1,0 +1,22 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "ocean_critters_memory",
+  "title": "Ocean Critters Memory",
+  "genre": "memory_match",
+  "tagline": "Flip turquoise reef tiles to match Whale, Octopus, Crab, Turtle, Coral & Pearl pairs!",
+  "pantry_assets": [
+    "env_plaza_fountain",
+    "prop_coin_gold"
+  ],
+  "symbols": [
+    "WHALE",
+    "OCTO",
+    "CRAB",
+    "TURTLE",
+    "CORAL",
+    "PEARL"
+  ],
+  "theme": {
+    "bg": "#0c4a6e"
+  }
+}

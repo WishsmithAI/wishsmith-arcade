@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "canyon_jet_glider",
+  "title": "Red Canyon Thermal Glider",
+  "genre": "glider_rings",
+  "tagline": "Thread golden hoops through terracotta canyon winds with thermal boost bursts!",
+  "pantry_assets": [
+    "env_hex_cloud_big",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "sky_top": "#9a3412",
+    "sky_bot": "#fed7aa"
+  }
+}
