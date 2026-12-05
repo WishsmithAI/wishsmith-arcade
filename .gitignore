@@ -3,3 +3,6 @@
 .godot/
 node_modules/
 wave1_gamefeel_spec.json
+
+.wishsmith-cache/
+*.uid
