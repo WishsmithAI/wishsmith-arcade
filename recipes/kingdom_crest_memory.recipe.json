@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "kingdom_crest_memory",
+  "title": "Kingdom Crest Memory",
+  "genre": "memory_match",
+  "tagline": "Match royal Knight, Mage, Crown, Shield, Sword & Dragon crests across a 12-tile castle board.",
+  "pantry_assets": ["char_knight", "char_mage", "medieval_castle_red"],
+  "symbols": ["KNIGHT", "MAGE", "CROWN", "SHIELD", "SWORD", "DRAGON"],
+  "theme": { "bg": "#1e1b4b" }
+}

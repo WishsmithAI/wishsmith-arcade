@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "desert_cactus_snake",
+  "title": "Sunset Oasis Runner",
+  "genre": "snake_garden",
+  "tagline": "Weave across warm desert dunes gathering crimson prickly-pear fruit!",
+  "pantry_assets": ["animal_llama", "arch_cottage_d"],
+  "theme": { "bg": "#451a03", "garden": "#78350f", "snake": "#fbbf24" }
+}

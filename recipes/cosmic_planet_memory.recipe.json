@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "cosmic_planet_memory",
+  "title": "Cosmic Planet Memory",
+  "genre": "memory_match",
+  "tagline": "Explore the galaxy by matching Sun, Moon, Mars, Saturn, Comet & Rocket pairs!",
+  "pantry_assets": ["env_cloud_sky", "prop_coin_gold"],
+  "symbols": ["SUN", "MOON", "MARS", "SATURN", "COMET", "ROCKET"],
+  "theme": { "bg": "#020617" }
+}

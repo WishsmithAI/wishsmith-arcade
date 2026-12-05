@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "neon_cyber_breakout",
+  "title": "Neon Cyber Paddle",
+  "genre": "breakout_paddle",
+  "tagline": "Midnight neon arcade brick-breaker with blazing synth combo multipliers.",
+  "pantry_assets": ["char_rogue", "prop_coin_gold"],
+  "theme": { "bg": "#1e1b4b", "paddle": "#f472b6" }
+}

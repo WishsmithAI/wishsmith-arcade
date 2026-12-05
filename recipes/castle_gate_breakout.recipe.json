@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "castle_gate_breakout",
+  "title": "Castle Gate Brick Smash",
+  "genre": "breakout_paddle",
+  "tagline": "Shatter ancient fortress masonry bricks with golden bouncing orbs and crisp paddle rebounds.",
+  "pantry_assets": ["medieval_castle_blue", "voxel_brick"],
+  "theme": { "bg": "#1c1917", "paddle": "#facc15" }
+}

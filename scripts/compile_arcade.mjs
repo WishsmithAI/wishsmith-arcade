@@ -22,6 +22,10 @@ import { buildVoxelMiniGodot, buildVoxelMiniPassport, buildVoxelMiniWeb } from '
 import { buildSoccerGodot, buildSoccerPassport, buildSoccerWeb } from '../kits/soccer_brawl.mjs';
 import { buildGliderGodot, buildGliderPassport, buildGliderWeb } from '../kits/glider_rings.mjs';
 import { buildHomeschoolGodot, buildHomeschoolPassport, buildHomeschoolWeb } from '../kits/homeschool_portal.mjs';
+import { buildBreakoutGodot, buildBreakoutPassport, buildBreakoutWeb } from '../kits/breakout_paddle.mjs';
+import { buildMemoryGodot, buildMemoryPassport, buildMemoryWeb } from '../kits/memory_match.mjs';
+import { buildSnakeGodot, buildSnakePassport, buildSnakeWeb } from '../kits/snake_garden.mjs';
+import { buildMeteorGodot, buildMeteorPassport, buildMeteorWeb } from '../kits/dodge_meteor.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -163,6 +167,22 @@ function compileOne(recipe) {
     web = buildHomeschoolWeb(recipe);
     godot = buildHomeschoolGodot(recipe);
     passport = buildHomeschoolPassport(recipe);
+  } else if (recipe.genre === 'breakout_paddle') {
+    web = buildBreakoutWeb(recipe);
+    godot = buildBreakoutGodot(recipe);
+    passport = buildBreakoutPassport(recipe);
+  } else if (recipe.genre === 'memory_match') {
+    web = buildMemoryWeb(recipe);
+    godot = buildMemoryGodot(recipe);
+    passport = buildMemoryPassport(recipe);
+  } else if (recipe.genre === 'snake_garden') {
+    web = buildSnakeWeb(recipe);
+    godot = buildSnakeGodot(recipe);
+    passport = buildSnakePassport(recipe);
+  } else if (recipe.genre === 'dodge_meteor') {
+    web = buildMeteorWeb(recipe);
+    godot = buildMeteorGodot(recipe);
+    passport = buildMeteorPassport(recipe);
   } else {
     throw new Error(`Unsupported genre: ${recipe.genre}`);
   }
@@ -193,7 +213,7 @@ function buildArcadeHub(games) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wishsmith Arcade v0.4.0 — ${games.length} Playable HTML5 &amp; Godot 4.4 Games</title>
+  <title>Wishsmith Arcade v0.5.0 — ${games.length} Playable HTML5 &amp; Godot 4.4 Games</title>
   <style>
     :root { --bg:#070b14; --card:#111827; --border:#1f2937; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -222,7 +242,7 @@ function buildArcadeHub(games) {
 <body>
   <header>
     <div>
-      <h1>Wishsmith Arcade v0.4.0</h1>
+      <h1>Wishsmith Arcade v0.5.0</h1>
       <div class="sub">Zero-Install Offline HTML5 + Godot 4.4.1 3D · ZzFX &amp; Procedural Audio · Agent Passport Hooks · COPPA-Safe</div>
     </div>
     <div class="stats">
@@ -271,7 +291,7 @@ function buildArcadeHub(games) {
   writeFileSync(join(ROOT, 'site', 'index.html'), html);
   writeFileSync(join(ROOT, 'arcade_catalog.json'), JSON.stringify({
     schema: 'wishsmith.arcade_catalog/1',
-    version: '0.4.0',
+    version: '0.5.0',
     total_games: games.length,
     kits,
     games,

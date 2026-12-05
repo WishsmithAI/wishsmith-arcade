@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "berry_patch_snake",
+  "title": "Berry Patch Caterpillar",
+  "genre": "snake_garden",
+  "tagline": "Munch sweet red garden berries and grow your friendly caterpillar across wraparound meadow beds!",
+  "pantry_assets": ["env_grass_meadow", "food_crate_tomatoes"],
+  "theme": { "bg": "#064e3b", "garden": "#14532d", "snake": "#4ade80" }
+}

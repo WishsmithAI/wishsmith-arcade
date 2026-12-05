@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "comet_storm_dodge",
+  "title": "Comet Storm Survival",
+  "genre": "dodge_meteor",
+  "tagline": "Dash between bouncing fireballs and snatch glowing golden stars in a rapid-fire cosmic arena!",
+  "pantry_assets": ["char_explorer", "prop_coin_gold"],
+  "theme": { "bg": "#090d16", "meteor": "#f97316" }
+}

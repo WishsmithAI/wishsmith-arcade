@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "volcano_boulder_dodge",
+  "title": "Volcano Boulder Dash",
+  "genre": "dodge_meteor",
+  "tagline": "Evade rolling magma boulders inside the caldera arena while collecting ancient sun gems.",
+  "pantry_assets": ["char_barbarian", "medieval_mine_red"],
+  "theme": { "bg": "#270a0a", "meteor": "#ef4444" }
+}

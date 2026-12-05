@@ -1,20 +1,24 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "0.4.0",
-  "total_games": 45,
+  "version": "0.5.0",
+  "total_games": 60,
   "kits": [
+    "breakout_paddle",
     "cozy_animal_farm",
+    "dodge_meteor",
     "fishing_pond",
     "glider_rings",
     "homeschool_portal",
     "kart_racer",
     "maze_adventure",
+    "memory_match",
     "mini_golf",
     "party_minigame",
     "physics_bowling",
     "platformer_3d",
     "puzzle_sokoban",
     "rhythm_beat",
+    "snake_garden",
     "soccer_brawl",
     "space_shooter",
     "tower_defense",
@@ -186,6 +190,32 @@
       }
     },
     {
+      "id": "berry_patch_snake",
+      "title": "Berry Patch Caterpillar",
+      "genre": "snake_garden",
+      "tagline": "Munch sweet red garden berries and grow your friendly caterpillar across wraparound meadow beds!",
+      "pantry_assets": [
+        "env_grass_meadow",
+        "food_crate_tomatoes"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "berry_patch_snake",
+        "genre": "snake_garden",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "turn_up",
+          "turn_down",
+          "turn_left",
+          "turn_right"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "biology_food_web_portal",
       "title": "Critter Food Web Biology Portal",
       "genre": "homeschool_portal",
@@ -322,6 +352,31 @@
       }
     },
     {
+      "id": "castle_gate_breakout",
+      "title": "Castle Gate Brick Smash",
+      "genre": "breakout_paddle",
+      "tagline": "Shatter ancient fortress masonry bricks with golden bouncing orbs and crisp paddle rebounds.",
+      "pantry_assets": [
+        "medieval_castle_blue",
+        "voxel_brick"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "castle_gate_breakout",
+        "genre": "breakout_paddle",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_paddle_x",
+          "launch_ball",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "castle_vault_sokoban",
       "title": "Castle Vault Sokoban",
       "genre": "puzzle_sokoban",
@@ -407,6 +462,32 @@
       }
     },
     {
+      "id": "comet_storm_dodge",
+      "title": "Comet Storm Survival",
+      "genre": "dodge_meteor",
+      "tagline": "Dash between bouncing fireballs and snatch glowing golden stars in a rapid-fire cosmic arena!",
+      "pantry_assets": [
+        "char_explorer",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "comet_storm_dodge",
+        "genre": "dodge_meteor",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_evade",
+          "grab_star",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "coral_lagoon_fishing",
       "title": "Coral Lagoon Angler",
       "genre": "fishing_pond",
@@ -428,6 +509,83 @@
           "reel_in",
           "move_dock",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "cosmic_planet_memory",
+      "title": "Cosmic Planet Memory",
+      "genre": "memory_match",
+      "tagline": "Explore the galaxy by matching Sun, Moon, Mars, Saturn, Comet & Rocket pairs!",
+      "pantry_assets": [
+        "env_cloud_sky",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "cosmic_planet_memory",
+        "genre": "memory_match",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "move_cursor",
+          "flip_card",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "critter_pairs_memory",
+      "title": "Critter Pairs Memory Match",
+      "genre": "memory_match",
+      "tagline": "Flip cozy cards to match Cow, Koala, Frog, Owl, Bee & Star pairs in as few moves as possible!",
+      "pantry_assets": [
+        "animal_cow",
+        "animal_sheep",
+        "animal_pig"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "critter_pairs_memory",
+        "genre": "memory_match",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "move_cursor",
+          "flip_card",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "desert_cactus_snake",
+      "title": "Sunset Oasis Runner",
+      "genre": "snake_garden",
+      "tagline": "Weave across warm desert dunes gathering crimson prickly-pear fruit!",
+      "pantry_assets": [
+        "animal_llama",
+        "arch_cottage_d"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "desert_cactus_snake",
+        "genre": "snake_garden",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "turn_up",
+          "turn_down",
+          "turn_left",
+          "turn_right"
         ],
         "rollback_supported": false
       }
@@ -540,6 +698,33 @@
         ],
         "rollback_supported": true,
         "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "geography_biomes_portal",
+      "title": "World Biomes Geography Portal",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe world biomes adventure! Match rainforests, deserts, and polar habitats with their wildlife.",
+      "pantry_assets": [
+        "animal_llama",
+        "animal_zebra",
+        "env_tree_tall_grove"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "geography_biomes_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
       }
     },
     {
@@ -671,6 +856,32 @@
           "place_tower",
           "upgrade_tower",
           "select_pad",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "kingdom_crest_memory",
+      "title": "Kingdom Crest Memory",
+      "genre": "memory_match",
+      "tagline": "Match royal Knight, Mage, Crown, Shield, Sword & Dragon crests across a 12-tile castle board.",
+      "pantry_assets": [
+        "char_knight",
+        "char_mage",
+        "medieval_castle_red"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "kingdom_crest_memory",
+        "genre": "memory_match",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "move_cursor",
+          "flip_card",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -816,6 +1027,32 @@
       }
     },
     {
+      "id": "music_intervals_portal",
+      "title": "Harmony Meadow Music Portal",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe music theory quest! Discover rhythm beats, octaves, and tempo markings with ZzFX chimes.",
+      "pantry_assets": [
+        "medieval_market_green",
+        "prop_flag_beacon"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "music_intervals_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "nebula_wing_shooter",
       "title": "Nebula Wing Starfighter",
       "genre": "space_shooter",
@@ -868,6 +1105,57 @@
       }
     },
     {
+      "id": "neon_cyber_breakout",
+      "title": "Neon Cyber Paddle",
+      "genre": "breakout_paddle",
+      "tagline": "Midnight neon arcade brick-breaker with blazing synth combo multipliers.",
+      "pantry_assets": [
+        "char_rogue",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "neon_cyber_breakout",
+        "genre": "breakout_paddle",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_paddle_x",
+          "launch_ball",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "neon_grid_snake",
+      "title": "Neon Cyber Serpent",
+      "genre": "snake_garden",
+      "tagline": "Classic arcade snake reimagined on a glowing midnight synth grid with escalating ZzFX chimes.",
+      "pantry_assets": [
+        "prop_coin_gold",
+        "char_rogue"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "neon_grid_snake",
+        "genre": "snake_garden",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "turn_up",
+          "turn_down",
+          "turn_left",
+          "turn_right"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "neon_synth_beat",
       "title": "Neon Synth Beat Highway",
       "genre": "rhythm_beat",
@@ -889,6 +1177,31 @@
           "hit_lane_1",
           "hit_lane_2",
           "hit_lane_3"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "prism_wall_breakout",
+      "title": "Prism Wall Breakout",
+      "genre": "breakout_paddle",
+      "tagline": "Smash 55 glowing rainbow prism bricks with angled paddle trick-shots and escalating ZzFX combos!",
+      "pantry_assets": [
+        "voxel_brick",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "prism_wall_breakout",
+        "genre": "breakout_paddle",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_paddle_x",
+          "launch_ball",
+          "chat_callout"
         ],
         "rollback_supported": false
       }
@@ -923,6 +1236,33 @@
       }
     },
     {
+      "id": "reading_town_portal",
+      "title": "Willow Creek Reading Town",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe phonics & story sequencing portal! Visit 3 cozy town stations to master rhymes, nouns & plot.",
+      "pantry_assets": [
+        "arch_cottage_a",
+        "medieval_tavern_blue",
+        "char_explorer"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "reading_town_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "sand_dune_soccer",
       "title": "Sunburst Beach Soccer",
       "genre": "soccer_brawl",
@@ -943,6 +1283,32 @@
           "move_vector",
           "dash_kick",
           "defend_goal",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "snowball_avalanche_dodge",
+      "title": "Snowball Avalanche Arena",
+      "genre": "dodge_meteor",
+      "tagline": "Duck and dash around bouncing giant snowballs to collect frosty alpine stars!",
+      "pantry_assets": [
+        "animal_sheep",
+        "env_cloud_sky"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "snowball_avalanche_dodge",
+        "genre": "dodge_meteor",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_evade",
+          "grab_star",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -1186,6 +1552,32 @@
           "move_vector",
           "seek_key",
           "seek_exit",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "volcano_boulder_dodge",
+      "title": "Volcano Boulder Dash",
+      "genre": "dodge_meteor",
+      "tagline": "Evade rolling magma boulders inside the caldera arena while collecting ancient sun gems.",
+      "pantry_assets": [
+        "char_barbarian",
+        "medieval_mine_red"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "volcano_boulder_dodge",
+        "genre": "dodge_meteor",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_evade",
+          "grab_star",
           "chat_callout"
         ],
         "rollback_supported": false

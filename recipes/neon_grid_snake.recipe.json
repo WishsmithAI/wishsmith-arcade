@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "neon_grid_snake",
+  "title": "Neon Cyber Serpent",
+  "genre": "snake_garden",
+  "tagline": "Classic arcade snake reimagined on a glowing midnight synth grid with escalating ZzFX chimes.",
+  "pantry_assets": ["prop_coin_gold", "char_rogue"],
+  "theme": { "bg": "#090d16", "garden": "#1e1b4b", "snake": "#38bdf8" }
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "critter_pairs_memory",
+  "title": "Critter Pairs Memory Match",
+  "genre": "memory_match",
+  "tagline": "Flip cozy cards to match Cow, Koala, Frog, Owl, Bee & Star pairs in as few moves as possible!",
+  "pantry_assets": ["animal_cow", "animal_sheep", "animal_pig"],
+  "symbols": ["COW", "KOALA", "FROG", "OWL", "BEE", "STAR"],
+  "theme": { "bg": "#064e3b" }
+}

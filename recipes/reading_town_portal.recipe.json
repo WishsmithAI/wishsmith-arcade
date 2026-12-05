@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "reading_town_portal",
+  "title": "Willow Creek Reading Town",
+  "genre": "homeschool_portal",
+  "subject": "Reading",
+  "tagline": "COPPA-safe phonics & story sequencing portal! Visit 3 cozy town stations to master rhymes, nouns & plot.",
+  "pantry_assets": ["arch_cottage_a", "medieval_tavern_blue", "char_explorer"],
+  "theme": { "bg": "#312e81", "ground": "#15803d" },
+  "stations": [
+    { "label": "Rhymes", "x": 380, "y": 300, "question": "Which word rhymes with BRIGHT?", "choices": ["LIGHT", "BREAD", "CLOUD"], "answer": 0, "explain": "BRIGHT and LIGHT share the -ight ending sound!" },
+    { "label": "Nouns", "x": 660, "y": 430, "question": "Which word is a NOUN (a person, place, or thing)?", "choices": ["Quickly", "Koala", "Jump"], "answer": 1, "explain": "Koala is a noun — an adorable animal!" },
+    { "label": "Story Order", "x": 960, "y": 300, "question": "In a story, what happens FIRST?", "choices": ["The Ending", "The Beginning", "The Epilogue"], "answer": 1, "explain": "Every great adventure starts at the Beginning!" }
+  ]
+}

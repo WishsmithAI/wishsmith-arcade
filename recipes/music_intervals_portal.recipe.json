@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "music_intervals_portal",
+  "title": "Harmony Meadow Music Portal",
+  "genre": "homeschool_portal",
+  "subject": "Music",
+  "tagline": "COPPA-safe music theory quest! Discover rhythm beats, octaves, and tempo markings with ZzFX chimes.",
+  "pantry_assets": ["medieval_market_green", "prop_flag_beacon"],
+  "theme": { "bg": "#4c1d95", "ground": "#0f766e" },
+  "stations": [
+    { "label": "Tempo", "x": 380, "y": 300, "question": "What does the musical word ALLEGRO mean?", "choices": ["Very Slow", "Fast and Lively", "Silent"], "answer": 1, "explain": "Allegro means brisk, bright, and cheerful!" },
+    { "label": "Notes", "x": 660, "y": 430, "question": "How many letter names are in the musical alphabet (A to G)?", "choices": ["5", "7", "10"], "answer": 1, "explain": "The musical alphabet repeats 7 letters: A, B, C, D, E, F, G!" },
+    { "label": "Dynamics", "x": 960, "y": 300, "question": "What does FORTE (f) tell a musician to play?", "choices": ["Loud and Strong", "Whisper Soft", "Backwards"], "answer": 0, "explain": "Forte means strong and loud!" }
+  ]
+}

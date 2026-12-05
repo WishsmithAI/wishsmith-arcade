@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "snowball_avalanche_dodge",
+  "title": "Snowball Avalanche Arena",
+  "genre": "dodge_meteor",
+  "tagline": "Duck and dash around bouncing giant snowballs to collect frosty alpine stars!",
+  "pantry_assets": ["animal_sheep", "env_cloud_sky"],
+  "theme": { "bg": "#0c4a6e", "meteor": "#bae6fd" }
+}

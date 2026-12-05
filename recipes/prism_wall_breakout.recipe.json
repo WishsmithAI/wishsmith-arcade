@@ -1,0 +1,9 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "prism_wall_breakout",
+  "title": "Prism Wall Breakout",
+  "genre": "breakout_paddle",
+  "tagline": "Smash 55 glowing rainbow prism bricks with angled paddle trick-shots and escalating ZzFX combos!",
+  "pantry_assets": ["voxel_brick", "prop_coin_gold"],
+  "theme": { "bg": "#090d16", "paddle": "#38bdf8" }
+}

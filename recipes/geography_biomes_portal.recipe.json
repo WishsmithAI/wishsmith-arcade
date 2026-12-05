@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "geography_biomes_portal",
+  "title": "World Biomes Geography Portal",
+  "genre": "homeschool_portal",
+  "subject": "Geography",
+  "tagline": "COPPA-safe world biomes adventure! Match rainforests, deserts, and polar habitats with their wildlife.",
+  "pantry_assets": ["animal_llama", "animal_zebra", "env_tree_tall_grove"],
+  "theme": { "bg": "#0f766e", "ground": "#166534" },
+  "stations": [
+    { "label": "Desert", "x": 380, "y": 300, "question": "Which biome is very dry with sandy dunes and desert rain frogs?", "choices": ["Rainforest", "Desert", "Tundra"], "answer": 1, "explain": "Deserts receive very little rainfall each year!" },
+    { "label": "Polar", "x": 660, "y": 430, "question": "Where do Emperor Penguins live in the wild?", "choices": ["Antarctica", "Sahara", "Amazon"], "answer": 0, "explain": "Emperor Penguins thrive on the icy coast of Antarctica!" },
+    { "label": "Eucalyptus", "x": 960, "y": 300, "question": "Which continent is the natural home of wild Koalas?", "choices": ["Europe", "Australia", "South America"], "answer": 1, "explain": "Koalas live in Australia's eucalyptus forests!" }
+  ]
+}

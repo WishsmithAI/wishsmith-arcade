@@ -1,0 +1,15 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "kingdom_crest_memory",
+  "genre": "memory_match",
+  "mode": "turn_based_tactical",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 15,
+  "allowed_actions": [
+    "move_cursor",
+    "flip_card",
+    "chat_callout"
+  ],
+  "rollback_supported": false
+}
