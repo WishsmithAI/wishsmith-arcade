@@ -1,0 +1,19 @@
+name: Arcade CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recompile All 100 Dual-Target Games & Verify Passport Hooks
+        run: |
+          node ./scripts/compile_arcade.mjs
+          node -e "const c=JSON.parse(require('fs').readFileSync('arcade_catalog.json','utf8')); if(c.total_games<100||c.kits.length<20) process.exit(1); console.log('ARCADE_OK', c.total_games, 'games,', c.kits.length, 'kits');"
