@@ -1,0 +1,19 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "familiar_p2",
+  "genre": "familiar_p2",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "jump",
+    "p2_move",
+    "p2_place",
+    "p2_cycle_tool",
+    "toggle_ai",
+    "restart"
+  ],
+  "rollback_supported": false
+}

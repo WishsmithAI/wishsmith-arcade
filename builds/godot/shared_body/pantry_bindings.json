@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "id": "anim_dairy_cow",
+      "file": "res://assets/anim_dairy_cow.glb",
+      "pivot_y": -0.0306
+    },
+    {
+      "id": "anim_hero_wizard",
+      "file": "res://assets/anim_hero_wizard.glb",
+      "pivot_y": 0.0011
+    },
+    {
+      "id": "plat_spring_bumper",
+      "file": "res://assets/plat_spring_bumper.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_gift_box",
+      "file": "res://assets/party_gift_box.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "race_boost_pad",
+      "file": "res://assets/race_boost_pad.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_treasure_chest",
+      "file": "res://assets/anim_party_treasure_chest.glb",
+      "pivot_y": 0
+    }
+  ]
+}

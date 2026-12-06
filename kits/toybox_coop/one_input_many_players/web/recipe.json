@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "one_input_many_players",
+  "title": "Four-Button Barnyard Bonanza",
+  "genre": "one_input_many_players",
+  "tagline": "4-player one-button slapstick chaos across sweeping beams, trampoline sumo & confetti dashes!",
+  "pantry_assets": [
+    "anim_koala_cute",
+    "anim_penguin_waddle",
+    "anim_red_panda",
+    "anim_rain_frog",
+    "party_cannon_confetti",
+    "party_podium_winners"
+  ],
+  "theme": {
+    "sky": "#ec4899",
+    "ground": "#fde047",
+    "accent": "#38bdf8"
+  }
+}

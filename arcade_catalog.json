@@ -1,11 +1,13 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "2.2.1",
-  "total_games": 110,
+  "version": "2.3.0",
+  "total_games": 116,
   "kits": [
     "breakout_paddle",
+    "chained_players",
     "cozy_animal_farm",
     "dodge_meteor",
+    "familiar_p2",
     "fishing_pond",
     "glider_rings",
     "homeschool_portal",
@@ -13,11 +15,15 @@
     "maze_adventure",
     "memory_match",
     "mini_golf",
+    "one_input_many_players",
     "party_minigame",
+    "physics_ball_sport",
     "physics_bowling",
     "platformer_3d",
     "puzzle_sokoban",
     "rhythm_beat",
+    "seek_and_scan",
+    "shared_body",
     "snake_garden",
     "soccer_brawl",
     "space_shooter",
@@ -647,6 +653,38 @@
       }
     },
     {
+      "id": "chained_players",
+      "title": "Tethered Tower Tumble",
+      "genre": "chained_players",
+      "tagline": "Two heroes linked by a stretchy Verlet sky-rope scale floating islands together!",
+      "pantry_assets": [
+        "anim_hero_adventurer",
+        "anim_hero_knight",
+        "plat_floating_island",
+        "anim_plat_spring_bounce",
+        "plat_star_coin",
+        "plat_goal_flagpole"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "chained_players",
+        "genre": "chained_players",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "anchor_reel",
+          "toggle_ai",
+          "reset",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "chemistry_elements_portal",
       "title": "Kitchen Chemistry Portal",
       "genre": "homeschool_portal",
@@ -1119,6 +1157,39 @@
           "move_paddle_x",
           "launch_ball",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "familiar_p2",
+      "title": "Frog & Wizard Sky-Builder",
+      "genre": "familiar_p2",
+      "tagline": "P1 runs fractured sky islands while P2 flies a helper familiar placing spring pads live mid-air!",
+      "pantry_assets": [
+        "anim_hero_adventurer",
+        "anim_rain_frog",
+        "anim_hero_wizard",
+        "anim_plat_spring_bounce",
+        "plat_floating_island",
+        "plat_goal_flagpole"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "familiar_p2",
+        "genre": "familiar_p2",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "p2_move",
+          "p2_place",
+          "p2_cycle_tool",
+          "toggle_ai",
+          "restart"
         ],
         "rollback_supported": false
       }
@@ -1952,6 +2023,39 @@
       }
     },
     {
+      "id": "one_input_many_players",
+      "title": "Four-Button Barnyard Bonanza",
+      "genre": "one_input_many_players",
+      "tagline": "4-player one-button slapstick chaos across sweeping beams, trampoline sumo & confetti dashes!",
+      "pantry_assets": [
+        "anim_koala_cute",
+        "anim_penguin_waddle",
+        "anim_red_panda",
+        "anim_rain_frog",
+        "party_cannon_confetti",
+        "party_podium_winners"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "one_input_many_players",
+        "genre": "one_input_many_players",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "p1_tap",
+          "p1_hold",
+          "p1_release",
+          "p2_tap",
+          "p3_tap",
+          "p4_tap",
+          "restart"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "orchard_apple_snake",
       "title": "Orchard Apple Caterpillar",
       "genre": "snake_garden",
@@ -2004,6 +2108,36 @@
         ],
         "rollback_supported": true,
         "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "physics_ball_sport",
+      "title": "Dino-Koala Mega Bounce Cup",
+      "genre": "physics_ball_sport",
+      "tagline": "Oversized springy physics soccer starring Batch 7 animated Koala, Dairy Cow & Baby T-Rex!",
+      "pantry_assets": [
+        "anim_koala_cute",
+        "anim_dairy_cow",
+        "anim_baby_trex",
+        "plat_bouncy_mushroom",
+        "race_boost_pad",
+        "party_trophy_cup"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "physics_ball_sport",
+        "genre": "physics_ball_sport",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_kick",
+          "toggle_p2_ai",
+          "reset_match"
+        ],
+        "rollback_supported": false
       }
     },
     {
@@ -2243,6 +2377,71 @@
           "dash_kick",
           "defend_goal",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "seek_and_scan",
+      "title": "Lantern Meadow Treasure Hunt",
+      "genre": "seek_and_scan",
+      "tagline": "Cozy lantern-sonar treasure hunt with hot/cold chime feedback & 2P beam triangulation!",
+      "pantry_assets": [
+        "anim_hero_gardener",
+        "anim_cozy_lantern_sway",
+        "anim_party_treasure_chest",
+        "anim_earthworm_buddy",
+        "plat_star_coin",
+        "party_gift_box"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "seek_and_scan",
+        "genre": "seek_and_scan",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_p1",
+          "move_p2",
+          "dig_p1",
+          "dig_p2",
+          "toggle_ai_p2",
+          "reset_hunt"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "shared_body",
+      "title": "Turbo Turtle Mech",
+      "genre": "shared_body",
+      "tagline": "Dual-driver giant turtle-mech: P1 steers & stomps while P2 aims the recoil water cannon!",
+      "pantry_assets": [
+        "anim_dairy_cow",
+        "anim_hero_wizard",
+        "plat_spring_bumper",
+        "party_gift_box",
+        "race_boost_pad",
+        "anim_party_treasure_chest"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "shared_body",
+        "genre": "shared_body",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "steer_drive",
+          "boost_dash",
+          "turbo_stomp",
+          "aim_turret",
+          "fire_cannon",
+          "toggle_ai_copilot",
+          "reset_arena"
         ],
         "rollback_supported": false
       }

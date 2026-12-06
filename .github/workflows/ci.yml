@@ -17,4 +17,4 @@ jobs:
         run: |
           node ./scripts/compile_arcade.mjs
           node ./scripts/provenance_check.mjs
-          node -e "const c=JSON.parse(require('fs').readFileSync('arcade_catalog.json','utf8')); if(c.total_games<110||c.kits.length<20) process.exit(1); console.log('ARCADE_OK', c.total_games, 'games,', c.kits.length, 'kits');"
+          node -e "const c=JSON.parse(require('fs').readFileSync('arcade_catalog.json','utf8')); if(c.total_games<116||c.kits.length<26) process.exit(1); console.log('ARCADE_OK', c.total_games, 'games,', c.kits.length, 'kits');"

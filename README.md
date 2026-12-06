@@ -1,17 +1,24 @@
-# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v2.2.1`)
+# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v2.3.0`)
 
-**Dual-Target Open-Source Game Arcade (`HTML5 Canvas` + `Godot 4.4.1 3D`)** — **20 Genre Technique Kits · 110 Verified Playable Games (220 Live-Tested Builds)** with Real Pantry 3D `.glb`s & Sprites (including Wave 7 Forged PBR Showcase), `WS_JUICE` screen-shake/popups/medals, Procedural Looping Music (`WS_MUSIC`) + `ZzFX` + Godot `AudioStreamGenerator`, URL-Shareable Remix Studio (`#r=`), Zero-Server P2P Room Links (`#room=`), Universal Agent Passport Hooks (`wishsmith.passport_hook/1`), and **100.0% Live Multi-Engine QA**.
+![Wishsmith Arcade 15-Second Hero Demo](site/media/hero_demo_15s.gif)
 
-**Play All 110 Games Instantly Online (GitHub Pages):** https://wishsmithai.github.io/wishsmith-arcade/
+**Dual-Target Open-Source Game Arcade (`HTML5 WebGL2 3D / Canvas` + `Godot 4.4.1` / opt-in `4.7.2`)** — **26 Genre Technique Kits · 116 Verified Playable Games (232 Live-Tested Builds)** starring Batch 7 dual-physics upright rigged animated GLBs from `WishsmithAI/wishsmith-pantry v2.1.1`, `tools/toybox_juice` (Three.js critically damped springs + Godot `Juicee`/`WiggleBone`), Apache-2.0 Kokoro Opus/Vorbis character voices, `WS_JUICE` + `WS_MUSIC`, URL-Shareable Remix Studio (`#r=`), Zero-Server P2P Room Links (`#room=`), Universal Agent Passport Hooks (`wishsmith.passport_hook/1`), and **RTX 5050 Hardware GPU + Godot 4 QA**.
 
-## What's New in `v2.2.1`
-- **Wave 7 Forged PBR Showcase (`100 -> 110` Games / `220` Dual-Target Builds):** Added 10 showcase games starring Wishsmith Pantry Forged MIT PBR dinosaurs, otter, unicorn, corgi, pirate ship, submarine, airship, griffin, and steam train (`20/20` Wave 7 QA PASS, `110/110` real gameplay screenshots).
-- **Provenance & Clean-Room CI (`package.json`, `licenses.yaml`, `scripts/provenance_check.mjs`):** Automated SPDX allowlist/denylist, build parity across all 220 builds, and zero-leak verification in GitHub Actions.
-- **Netflix-Grade Visual Storefront (`site/index.html`):** Real headless Chrome CDP gameplay screenshots (`site/thumbs/*.png`) for all 110 games, instant genre filter pills, search, and **1-click Copy Embed `<iframe>`** for blogs/classrooms.
-- **Real Pantry 3D `.glb`s in Godot 4.4.1 (`scripts/pantry_loader.gd`):** Every Godot 4.4.1 build bundles verified CC0/MIT `.glb` models from `WishsmithAI/wishsmith-pantry` with automatic world-AABB grounding and `StaticBody3D` plinth support.
-- **Procedural Looping Soundtracks (`WS_MUSIC`) + Real Pantry Sprites (`scripts/arcade_runtime_kit.js`):** Toggleable procedural chiptune/lofi Web Audio soundtrack (`M` key), real Pantry cast sprites (`./sprites/*.png`), **URL-Shareable Remix Studio** (`#r=<base64>`), **Zero-Server P2P Room Links** (`#room=XXXX`), and the **Universal `window.__WISHSMITH_PASSPORT__`** bridge.
+**Play All 116 Games Instantly Online (GitHub Pages):** https://wishsmithai.github.io/wishsmith-arcade/
 
-## 20 Verified Genre Technique Kits (`v2.2.1` — 110 Games / 220 Builds)
+## What's New in `v2.3.0` — Toybox Life Blitz & 6 Couch-Co-Op Verb Flagships
+- **6 Brand-New Asymmetric & Couch-Co-Op Verbs (`110 -> 116` Games / `232` Dual-Target Builds):** Full dual-target WebGL2 Three.js + Godot 4.4.1 (and opt-in 4.7.2) flagships with P1 keyboard/gamepad (`WASD + Space`), P2 keyboard/gamepad (`Arrows + Enter`), and toggleable P2 AI co-op buddies (`Tab`):
+  - `chained_players` — **Tethered Tower Tumble** (elastic rope physics, tension launch & summit rescue)
+  - `shared_body` — **Turbo Turtle Mech** (driver WASD + independent turret gunner coop rings & fire hazards)
+  - `one_input_many_players` — **Four-Button Barnyard Bonanza** (4-player 1-button sweeper beam & knockout ring party)
+  - `physics_ball_sport` — **Dino-Koala Mega Bounce Cup** (huge bouncy ball physics, dash tackle & goal bursts)
+  - `seek_and_scan` — **Lantern Meadow Treasure Hunt** (warm/cold harmonic sonar + 2P triangulation beams)
+  - `familiar_p2` — **Frog & Wizard Sky-Builder** (P1 platformer + P2 airborne wizard spawning spring pads & safety clouds)
+- **Live Rigged Animations, Springs & Apache-2.0 Kokoro Voices (`tools/toybox_juice/`):** Offline MIT Three.js WebGL2 runtime + `SpringScalar`/`SpringVec3`/`SpringSquashStretch`/`HitStop`/`CameraShake`, Godot `JuiceeBridge`/`WiggleBoneBridge`/`Batch7Animator`, and 36 Kokoro voice lines (`assets/voices/opus/*.ogg` + `godot_vorbis/*.ogg`).
+- **RTX 5050 Hardware GPU Gate (`scripts/gpu_gate.mjs`):** Verifies Chrome ANGLE Vulkan WebGL2 (`!= SwiftShader`, live input motion diff, zero console/404 errors), `wishsmith check --tier full` on Godot `4.4.1` (6/6 PASS) + opt-in Godot `4.7.2` (6/6 PASS), and captures the 15-second Hero Demo MP4 + GIF.
+- **v2.2.1 Foundations Retained:** Provenance & clean-room CI (`package.json`, `licenses.yaml`, `scripts/provenance_check.mjs`), Netflix-style `site/index.html` with 1-click Copy Embed `<iframe>`, and offline COPPA-minimal bundles.
+
+## 26 Verified Genre Technique Kits (`v2.3.0` — 116 Games / 232 Builds)
 
 | # | Genre Kit | Games | Passport Hook Mode | Live QA (Web + Godot 4.4.1) |
 |---|---|---:|---|---|
@@ -35,15 +42,24 @@
 | 18 | `memory_match` | 5 | `turn_based_tactical` | 10 / 10 PASS |
 | 19 | `snake_garden` | 5 | `dual_loop_realtime` | 10 / 10 PASS |
 | 20 | `dodge_meteor` | 5 | `dual_loop_realtime` (60 Hz) | 10 / 10 PASS |
-| **Total** | **20 Genre Kits** | **110 Games** | **110 `passport.json` Hooks** | **220 / 220 PASS (100%)** |
+| 21 | `chained_players` *(Co-Op)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 22 | `shared_body` *(Co-Op)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 23 | `one_input_many_players` *(Co-Op)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 24 | `physics_ball_sport` *(Co-Op)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 25 | `seek_and_scan` *(Co-Op)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 26 | `familiar_p2` *(Co-Op)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| **Total** | **26 Genre Kits** | **116 Games** | **116 `passport.json` Hooks** | **232 / 232 PASS (100%)** |
 
 ## Quickstart
 ```bash
-# Recompile all 110 JSON recipes -> builds/web/*, builds/godot/*, passport.json & interactive site/index.html
+# Recompile all 116 JSON recipes -> builds/web/*, builds/godot/*, passport.json & interactive site/index.html
 npm run compile
 
-# Verify provenance, SPDX allowlist, clean-room firewall, and 220-build parity
+# Verify provenance, SPDX allowlist, clean-room firewall, and 232-build parity
 npm run provenance
+
+# Run hardware RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 gate on all 6 Toybox Co-Op Flagships
+npm run gpu-gate
 
 # Capture real headless Chrome CDP gameplay screenshots into site/thumbs/
 npm run screenshots

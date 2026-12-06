@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "shared_body",
+  "title": "Turbo Turtle Mech",
+  "genre": "shared_body",
+  "tagline": "Dual-driver giant turtle-mech: P1 steers & stomps while P2 aims the recoil water cannon!",
+  "pantry_assets": [
+    "anim_dairy_cow",
+    "anim_hero_wizard",
+    "plat_spring_bumper",
+    "party_gift_box",
+    "race_boost_pad",
+    "anim_party_treasure_chest"
+  ],
+  "theme": {
+    "sky": "#0284c7",
+    "ground": "#0f766e",
+    "accent": "#fb923c"
+  }
+}

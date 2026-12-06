@@ -1,0 +1,19 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "one_input_many_players",
+  "genre": "one_input_many_players",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "p1_tap",
+    "p1_hold",
+    "p1_release",
+    "p2_tap",
+    "p3_tap",
+    "p4_tap",
+    "restart"
+  ],
+  "rollback_supported": false
+}

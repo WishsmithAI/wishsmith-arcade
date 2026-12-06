@@ -13,7 +13,7 @@
 			"ticks": 8
 		},
 		"cameras": 1,
-		"collision_objects": 7,
+		"collision_objects": 9,
 		"entities_checked": 6,
 		"ground_y": 0.0,
 		"hud_audit": {
@@ -26,7 +26,7 @@
 			]
 		},
 		"playthrough_ok": true,
-		"raycast_samples": 30,
+		"raycast_samples": 25,
 		"schema": "wishsmith.probe_report/2"
 	}
 }

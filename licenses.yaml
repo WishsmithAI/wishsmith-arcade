@@ -1,6 +1,6 @@
 schema: wishsmith.licenses/1
 package: wishsmith-arcade
-version: "2.2.1"
+version: "2.3.0"
 code_license: MIT
 allowlist:
   - MIT

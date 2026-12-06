@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "physics_ball_sport",
+  "title": "Dino-Koala Mega Bounce Cup",
+  "genre": "physics_ball_sport",
+  "tagline": "Oversized springy physics soccer starring Batch 7 animated Koala, Dairy Cow & Baby T-Rex!",
+  "pantry_assets": [
+    "anim_koala_cute",
+    "anim_dairy_cow",
+    "anim_baby_trex",
+    "plat_bouncy_mushroom",
+    "race_boost_pad",
+    "party_trophy_cup"
+  ],
+  "theme": {
+    "sky": "#0ea5e9",
+    "ground": "#15803d",
+    "accent": "#facc15"
+  }
+}

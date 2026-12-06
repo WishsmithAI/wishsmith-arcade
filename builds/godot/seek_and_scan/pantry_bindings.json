@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_gardener",
+      "file": "res://assets/anim_hero_gardener.glb",
+      "pivot_y": 0.0014
+    },
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_treasure_chest",
+      "file": "res://assets/anim_party_treasure_chest.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_earthworm_buddy",
+      "file": "res://assets/anim_earthworm_buddy.glb",
+      "pivot_y": -0.0183
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_gift_box",
+      "file": "res://assets/party_gift_box.glb",
+      "pivot_y": 0
+    }
+  ]
+}

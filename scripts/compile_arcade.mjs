@@ -3,7 +3,7 @@
  * Wishsmith Arcade — Dual-Target Compiler (HTML5 Web + Godot 4.4.1 3D + passport.json + Arcade Hub)
  * Zero npm dependencies.
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildMiniGolfGodot, buildMiniGolfPassport, buildMiniGolfWeb } from '../kits/mini_golf.mjs';
@@ -26,6 +26,27 @@ import { buildBreakoutGodot, buildBreakoutPassport, buildBreakoutWeb } from '../
 import { buildMemoryGodot, buildMemoryPassport, buildMemoryWeb } from '../kits/memory_match.mjs';
 import { buildSnakeGodot, buildSnakePassport, buildSnakeWeb } from '../kits/snake_garden.mjs';
 import { buildMeteorGodot, buildMeteorPassport, buildMeteorWeb } from '../kits/dodge_meteor.mjs';
+import { buildPassport as buildChainedPassport, buildWeb as buildChainedWeb } from '../kits/toybox_coop/chained_players/web/web.mjs';
+import { buildGodot as buildChainedGodot } from '../kits/toybox_coop/chained_players/godot/godot.mjs';
+import { buildPassport as buildSharedBodyPassport, buildWeb as buildSharedBodyWeb } from '../kits/toybox_coop/shared_body/web/web.mjs';
+import { buildGodot as buildSharedBodyGodot } from '../kits/toybox_coop/shared_body/godot/godot.mjs';
+import { buildPassport as buildOneInputPassport, buildWeb as buildOneInputWeb } from '../kits/toybox_coop/one_input_many_players/web/web.mjs';
+import { buildGodot as buildOneInputGodot } from '../kits/toybox_coop/one_input_many_players/godot/godot.mjs';
+import { buildPassport as buildBallSportPassport, buildWeb as buildBallSportWeb } from '../kits/toybox_coop/physics_ball_sport/web/web.mjs';
+import { buildGodot as buildBallSportGodot } from '../kits/toybox_coop/physics_ball_sport/godot/godot.mjs';
+import { buildPassport as buildSeekScanPassport, buildWeb as buildSeekScanWeb } from '../kits/toybox_coop/seek_and_scan/web/web.mjs';
+import { buildGodot as buildSeekScanGodot } from '../kits/toybox_coop/seek_and_scan/godot/godot.mjs';
+import { buildPassport as buildFamiliarPassport, buildWeb as buildFamiliarWeb } from '../kits/toybox_coop/familiar_p2/web/web.mjs';
+import { buildGodot as buildFamiliarGodot } from '../kits/toybox_coop/familiar_p2/godot/godot.mjs';
+
+const COOP_GENRES = new Set([
+  'chained_players',
+  'shared_body',
+  'one_input_many_players',
+  'physics_ball_sport',
+  'seek_and_scan',
+  'familiar_p2',
+]);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -189,6 +210,30 @@ function compileOne(recipe) {
     web = buildMeteorWeb(recipe);
     godot = buildMeteorGodot(recipe);
     passport = buildMeteorPassport(recipe);
+  } else if (recipe.genre === 'chained_players') {
+    web = buildChainedWeb(recipe);
+    godot = buildChainedGodot(recipe);
+    passport = buildChainedPassport(recipe);
+  } else if (recipe.genre === 'shared_body') {
+    web = buildSharedBodyWeb(recipe);
+    godot = buildSharedBodyGodot(recipe);
+    passport = buildSharedBodyPassport(recipe);
+  } else if (recipe.genre === 'one_input_many_players') {
+    web = buildOneInputWeb(recipe);
+    godot = buildOneInputGodot(recipe);
+    passport = buildOneInputPassport(recipe);
+  } else if (recipe.genre === 'physics_ball_sport') {
+    web = buildBallSportWeb(recipe);
+    godot = buildBallSportGodot(recipe);
+    passport = buildBallSportPassport(recipe);
+  } else if (recipe.genre === 'seek_and_scan') {
+    web = buildSeekScanWeb(recipe);
+    godot = buildSeekScanGodot(recipe);
+    passport = buildSeekScanPassport(recipe);
+  } else if (recipe.genre === 'familiar_p2') {
+    web = buildFamiliarWeb(recipe);
+    godot = buildFamiliarGodot(recipe);
+    passport = buildFamiliarPassport(recipe);
   } else {
     throw new Error(`Unsupported genre: ${recipe.genre}`);
   }
@@ -215,13 +260,44 @@ function compileOne(recipe) {
   writeFileSync(join(webDir, 'game.js'), web.js);
   writeFileSync(join(webDir, 'passport.json'), JSON.stringify(passport, null, 2));
 
+  const isCoop = COOP_GENRES.has(recipe.genre);
+  if (isCoop) {
+    const juiceWebSrc = join(ROOT, 'tools', 'toybox_juice', 'web');
+    if (existsSync(juiceWebSrc)) {
+      cpSync(juiceWebSrc, join(webDir, 'toybox_juice'), { recursive: true });
+    }
+    const voiceDir = join(ROOT, 'assets', 'voices');
+    const webVoiceDir = join(webDir, 'voices');
+    mkdirSync(join(webVoiceDir, 'opus'), { recursive: true });
+    if (existsSync(join(voiceDir, 'voice_manifest.json'))) {
+      copyFileSync(join(voiceDir, 'voice_manifest.json'), join(webVoiceDir, 'voice_manifest.json'));
+    }
+    if (existsSync(join(voiceDir, 'opus'))) {
+      cpSync(join(voiceDir, 'opus'), join(webVoiceDir, 'opus'), { recursive: true });
+    }
+  }
+
   const gdDir = join(GODOT_OUT, recipe.id);
   mkdirSync(join(gdDir, 'scenes'), { recursive: true });
   mkdirSync(join(gdDir, 'scripts'), { recursive: true });
   mkdirSync(join(gdDir, 'assets'), { recursive: true });
-  // Bundle up to 2 primary Pantry .glb models into Godot res://assets/ (patching EXT_texture_webp source for Godot 4.4 GLTFDocument!)
+  if (isCoop) {
+    mkdirSync(join(webDir, 'assets'), { recursive: true });
+    const juiceGdSrc = join(ROOT, 'tools', 'toybox_juice', 'godot');
+    if (existsSync(juiceGdSrc)) {
+      for (const f of readdirSync(juiceGdSrc).filter((x) => x.endsWith('.gd'))) {
+        copyFileSync(join(juiceGdSrc, f), join(gdDir, 'scripts', f));
+      }
+    }
+    const gdVoiceSrc = join(ROOT, 'assets', 'voices', 'godot_vorbis');
+    if (existsSync(gdVoiceSrc)) {
+      cpSync(gdVoiceSrc, join(gdDir, 'voices', 'godot_vorbis'), { recursive: true });
+    }
+  }
+  // Bundle Pantry .glb models into Godot res://assets/ (plus web ./assets/ for 3D Toybox Co-Op kits!)
   const bundledGlbs = [];
-  for (const aid of (recipe.pantry_assets || []).slice(0, 2)) {
+  const assetSlice = isCoop ? (recipe.pantry_assets || []).slice(0, 6) : (recipe.pantry_assets || []).slice(0, 2);
+  for (const aid of assetSlice) {
     const spec = PANTRY_MAP.get(aid);
     if (spec && spec.glb_path) {
       const srcGlb = join(PANTRY_ROOT, spec.glb_path);
@@ -270,18 +346,25 @@ function compileOne(recipe) {
         } else {
           copyFileSync(srcGlb, dstGlb);
         }
+        if (isCoop) {
+          copyFileSync(dstGlb, join(webDir, 'assets', `${aid}.glb`));
+        }
         bundledGlbs.push({ id: aid, file: `res://assets/${aid}.glb`, pivot_y: spec.pivot_y_offset || 0 });
       }
     }
   }
   writeFileSync(join(gdDir, 'project.godot'), makeProjectGodot(recipe.title));
   writeFileSync(join(gdDir, 'scenes', 'main.tscn'), makeMainTscn());
-  // Inject real Pantry 3D .glb showcase loader into main.gd _ready()
-  const pantryHook = '\tvar pl_script = load("res://scripts/pantry_loader.gd")\n\tif pl_script: add_child(pl_script.new())\n';
-  const enrichedGd = godot.mainGd.replace('add_child(sfx)\n', `add_child(sfx)\n${pantryHook}`);
-  writeFileSync(join(gdDir, 'scripts', 'main.gd'), enrichedGd);
+  if (isCoop) {
+    writeFileSync(join(gdDir, 'scripts', 'main.gd'), godot.mainGd);
+  } else {
+    // Inject real Pantry 3D .glb showcase loader into main.gd _ready()
+    const pantryHook = '\tvar pl_script = load("res://scripts/pantry_loader.gd")\n\tif pl_script: add_child(pl_script.new())\n';
+    const enrichedGd = godot.mainGd.replace('add_child(sfx)\n', `add_child(sfx)\n${pantryHook}`);
+    writeFileSync(join(gdDir, 'scripts', 'main.gd'), enrichedGd);
+    copyFileSync(join(ROOT, 'scripts', 'pantry_loader.gd'), join(gdDir, 'scripts', 'pantry_loader.gd'));
+  }
   copyFileSync(SFXR_SRC, join(gdDir, 'scripts', 'sfxr.gd'));
-  copyFileSync(join(ROOT, 'scripts', 'pantry_loader.gd'), join(gdDir, 'scripts', 'pantry_loader.gd'));
   writeFileSync(join(gdDir, 'passport.json'), JSON.stringify(passport, null, 2));
   writeFileSync(join(gdDir, 'pantry_bindings.json'), JSON.stringify({ assets: bundledGlbs }, null, 2));
 
@@ -290,13 +373,15 @@ function compileOne(recipe) {
 
 function buildArcadeHub(games) {
   const kits = [...new Set(games.map((g) => g.genre))].sort();
+  const coopGames = games.filter((g) => COOP_GENRES.has(g.genre));
+  const hasHeroGif = existsSync(join(ROOT, 'site', 'media', 'hero_demo_15s.gif'));
   const gamesJson = JSON.stringify(games);
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wishsmith Arcade v2.2.1 — ${games.length} Playable HTML5 &amp; Godot 4.4 Games</title>
+  <title>Wishsmith Arcade v2.3.0 — ${games.length} Playable HTML5 WebGL2 &amp; Godot 4.4 Games</title>
   <style>
     :root { --bg:#070b14; --card:#111827; --border:#1f2937; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -306,6 +391,18 @@ function buildArcadeHub(games) {
     .sub { color:var(--muted); margin-top:6px; font-size:14px; }
     .stats { display:flex; gap:10px; flex-wrap:wrap; }
     .pill { font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; background:rgba(34,197,94,0.16); color:var(--ok); border:1px solid rgba(34,197,94,0.35); }
+    .coop-hero { max-width:1360px; margin:0 auto 28px; background:linear-gradient(135deg, rgba(14,165,233,0.14), rgba(168,85,247,0.14)); border:1px solid rgba(56,189,248,0.35); border-radius:18px; padding:20px; }
+    .coop-top { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+    .coop-top h2 { font-size:22px; color:#fef08a; margin-bottom:4px; }
+    .coop-top p { font-size:13px; color:#cbd5e1; }
+    .hero-gif { max-width:340px; width:100%; border-radius:12px; border:1px solid rgba(250,204,21,0.45); display:block; }
+    .coop-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:12px; }
+    .coop-card { background:#0f172a; border:1px solid #334155; border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; transition:transform .15s, border-color .15s; }
+    .coop-card:hover { transform:translateY(-3px); border-color:var(--gold); }
+    .coop-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#020617; }
+    .coop-card .ct { padding:10px 12px; }
+    .coop-card .cv { font-size:10px; font-weight:800; text-transform:uppercase; color:var(--accent); letter-spacing:.05em; }
+    .coop-card .cn { font-size:14px; font-weight:800; color:#fef9c3; margin-top:2px; }
     .controls { max-width:1360px; margin:0 auto 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
     input { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 16px; font-size:14px; min-width:260px; flex:1; }
     .tabs { display:flex; flex-wrap:wrap; gap:7px; }
@@ -332,15 +429,27 @@ function buildArcadeHub(games) {
 <body>
   <header>
     <div>
-      <h1>Wishsmith Arcade v2.2.1</h1>
-      <div class="sub">Zero-Install Offline HTML5 + Godot 4.4.1 3D · Pantry Art · ZzFXM Music · Remix Studio · P2P Rooms · Agent Passport</div>
+      <h1>Wishsmith Arcade v2.3.0</h1>
+      <div class="sub">Zero-Install Offline WebGL2 3D + Godot 4.4.1 · Rigged Batch 7 Smart GLBs · Three.js Springs · Apache-2.0 Kokoro Voices · Agent Passport</div>
     </div>
     <div class="stats">
       <div class="pill">${games.length} Playable Games (${games.length * 2} Builds)</div>
       <div class="pill">${kits.length} Genre Kits</div>
-      <div class="pill">100% Live QA Verified</div>
+      <div class="pill">RTX 5050 GPU + Godot 4 Verified</div>
     </div>
   </header>
+  ${coopGames.length ? `<section class="coop-hero">
+    <div class="coop-top">
+      <div>
+        <h2>Toybox Co-Op Flagships (WebGL2 3D + Godot 4 + Batch 7 Animated + Kokoro Voices)</h2>
+        <p>6 brand-new asymmetric &amp; couch-co-op verbs with Three.js critically damped springs, Godot Juicee/WiggleBone, and Apache-2.0 Kokoro voice barks.</p>
+      </div>
+      ${hasHeroGif ? `<img class="hero-gif" src="./media/hero_demo_15s.gif" alt="Wishsmith Arcade 15-second Hero Demo" />` : ''}
+    </div>
+    <div class="coop-grid">
+      ${coopGames.map((g) => `<a class="coop-card" href="../builds/web/${g.id}/index.html"><img src="./thumbs/${g.id}.png" alt="${g.title}" loading="lazy" /><div class="ct"><div class="cv">${g.genre.replace(/_/g, ' ')}</div><div class="cn">${g.title}</div></div></a>`).join('')}
+    </div>
+  </section>` : ''}
   <div class="controls">
     <input id="q" type="search" placeholder="Search ${games.length} games: golf, kart, koala, party, sokoban, homeschool..." />
     <div id="tabs" class="tabs"></div>
@@ -395,7 +504,7 @@ function buildArcadeHub(games) {
   writeFileSync(join(ROOT, 'site', 'index.html'), html);
   writeFileSync(join(ROOT, 'arcade_catalog.json'), JSON.stringify({
     schema: 'wishsmith.arcade_catalog/1',
-    version: '2.2.1',
+    version: '2.3.0',
     total_games: games.length,
     kits,
     games,

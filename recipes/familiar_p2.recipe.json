@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "familiar_p2",
+  "title": "Frog & Wizard Sky-Builder",
+  "genre": "familiar_p2",
+  "tagline": "P1 runs fractured sky islands while P2 flies a helper familiar placing spring pads live mid-air!",
+  "pantry_assets": [
+    "anim_hero_adventurer",
+    "anim_rain_frog",
+    "anim_hero_wizard",
+    "anim_plat_spring_bounce",
+    "plat_floating_island",
+    "plat_goal_flagpole"
+  ],
+  "theme": {
+    "sky": "#38bdf8",
+    "ground": "#22c55e",
+    "accent": "#a855f7"
+  }
+}

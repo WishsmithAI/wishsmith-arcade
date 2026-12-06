@@ -8,4 +8,6 @@ wave1_gamefeel_spec.json
 *.uid
 
 .cdp_shots_tmp/
+tools/hero_capture/out/
+
 

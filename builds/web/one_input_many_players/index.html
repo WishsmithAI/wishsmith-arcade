@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="wishsmith-kid-safe" content="true" />
+  <title>Four-Button Barnyard Bonanza — Wishsmith Arcade</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1e1b4b;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #f8fafc;
+      user-select: none;
+    }
+    #game-canvas {
+      display: block;
+      width: 1280px;
+      height: 720px;
+      max-width: 100vw;
+      max-height: 100vh;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+    #hud-tl {
+      position: fixed;
+      top: 14px;
+      left: 18px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 2px solid rgba(56, 189, 248, 0.9);
+      border-radius: 14px;
+      padding: 9px 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    #hud-tl .t {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.2px;
+    }
+    #hud-tl .s {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fbcfe8;
+      margin-top: 2px;
+    }
+    #score-box {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 2px solid rgba(250, 204, 21, 0.9);
+      border-radius: 14px;
+      padding: 9px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fef08a;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      text-align: right;
+    }
+    #hint-box {
+      position: fixed;
+      left:180px;right:180px;bottom:14px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.86);
+      border: 2px solid rgba(236, 72, 153, 0.85);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="hud-tl" data-hud="true">
+    <div class="t">Four-Button Barnyard Bonanza</div>
+    <div class="s" id="round-sub">Round 1/3: Sweeper Beam Jump-Off — Tap to Hop, Hold for Super-Flip!</div>
+  </div>
+  <div id="score-box" data-hud="true">12s | P1:0 P2:0 P3:0 P4:0</div>
+  <div id="hint-box" data-hud="true">One-Button Party: P1 SPACE/Click · P2 ENTER · P3 Q · P4 P · Gamepads 1–4 · R Restart</div>
+  <script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"one_input_many_players","title":"Four-Button Barnyard Bonanza","genre":"one_input_many_players","pantry_assets":["anim_koala_cute","anim_penguin_waddle","anim_red_panda","anim_rain_frog","party_cannon_confetti","party_podium_winners"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

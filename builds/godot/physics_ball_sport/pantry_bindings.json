@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "id": "anim_koala_cute",
+      "file": "res://assets/anim_koala_cute.glb",
+      "pivot_y": -0.0274
+    },
+    {
+      "id": "anim_dairy_cow",
+      "file": "res://assets/anim_dairy_cow.glb",
+      "pivot_y": -0.0306
+    },
+    {
+      "id": "anim_baby_trex",
+      "file": "res://assets/anim_baby_trex.glb",
+      "pivot_y": -0.078
+    },
+    {
+      "id": "plat_bouncy_mushroom",
+      "file": "res://assets/plat_bouncy_mushroom.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "race_boost_pad",
+      "file": "res://assets/race_boost_pad.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_trophy_cup",
+      "file": "res://assets/party_trophy_cup.glb",
+      "pivot_y": 0
+    }
+  ]
+}

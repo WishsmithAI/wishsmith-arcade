@@ -1,0 +1,18 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "seek_and_scan",
+  "genre": "seek_and_scan",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_p1",
+    "move_p2",
+    "dig_p1",
+    "dig_p2",
+    "toggle_ai_p2",
+    "reset_hunt"
+  ],
+  "rollback_supported": false
+}

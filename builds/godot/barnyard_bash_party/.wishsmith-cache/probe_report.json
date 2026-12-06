@@ -13,7 +13,7 @@
 			"ticks": 3
 		},
 		"cameras": 1,
-		"collision_objects": 4,
+		"collision_objects": 6,
 		"entities_checked": 10,
 		"ground_y": 0.0,
 		"hud_audit": {

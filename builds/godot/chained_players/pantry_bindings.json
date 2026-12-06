@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_adventurer",
+      "file": "res://assets/anim_hero_adventurer.glb",
+      "pivot_y": 0.0011
+    },
+    {
+      "id": "anim_hero_knight",
+      "file": "res://assets/anim_hero_knight.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_floating_island",
+      "file": "res://assets/plat_floating_island.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_plat_spring_bounce",
+      "file": "res://assets/anim_plat_spring_bounce.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_goal_flagpole",
+      "file": "res://assets/plat_goal_flagpole.glb",
+      "pivot_y": 0
+    }
+  ]
+}

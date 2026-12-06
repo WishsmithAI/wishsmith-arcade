@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "chained_players",
+  "title": "Tethered Tower Tumble",
+  "genre": "chained_players",
+  "tagline": "Two heroes linked by a stretchy Verlet sky-rope scale floating islands together!",
+  "pantry_assets": [
+    "anim_hero_adventurer",
+    "anim_hero_knight",
+    "plat_floating_island",
+    "anim_plat_spring_bounce",
+    "plat_star_coin",
+    "plat_goal_flagpole"
+  ],
+  "theme": {
+    "sky": "#38bdf8",
+    "ground": "#16a34a",
+    "accent": "#facc15"
+  }
+}

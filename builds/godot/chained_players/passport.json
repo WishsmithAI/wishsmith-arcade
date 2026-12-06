@@ -1,0 +1,18 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "chained_players",
+  "genre": "chained_players",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "jump",
+    "anchor_reel",
+    "toggle_ai",
+    "reset",
+    "chat_callout"
+  ],
+  "rollback_supported": false
+}

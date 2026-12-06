@@ -1,13 +1,14 @@
 {
   "name": "@wishsmith/arcade",
-  "version": "2.2.1",
-  "description": "Dual-target open-source game arcade (HTML5 + Godot 4.4.1) — 20 Genre Technique Kits, 110 playable games (220 builds), Pantry 3D assets, procedural audio, and Agent Passport hooks.",
+  "version": "2.3.0",
+  "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 26 Genre Technique Kits, 116 playable games (232 builds), 6 Toybox Co-Op Flagships, Batch 7 rigged animations, Three.js springs, Godot Juicee/WiggleBone, Apache-2.0 Kokoro voices & Agent Passport hooks.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "compile": "node scripts/compile_arcade.mjs",
     "provenance": "node scripts/provenance_check.mjs",
     "qa": "node scripts/qa_all.mjs",
+    "gpu-gate": "node scripts/gpu_gate.mjs --all-coop",
     "screenshots": "node scripts/capture_screenshots.mjs",
     "verify": "node scripts/compile_arcade.mjs && node scripts/provenance_check.mjs"
   },
