@@ -1,0 +1,16 @@
+{
+  "id": "airship_sky_glider",
+  "title": "Airship Sky Rings",
+  "genre": "glider_rings",
+  "wave": 7,
+  "theme": {
+    "sky": "#0284c7",
+    "cloud": "#e0f2fe"
+  },
+  "pantry_assets": [
+    "vehicle_airship_cozy",
+    "vehicle_biplane_red",
+    "prop_hot_air_balloon",
+    "animal_parrot_macaw"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "creature_griffin_cub",
+      "file": "res://assets/creature_griffin_cub.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "creature_golem_mossy",
+      "file": "res://assets/creature_golem_mossy.glb",
+      "pivot_y": 0
+    }
+  ]
+}

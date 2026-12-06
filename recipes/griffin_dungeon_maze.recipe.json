@@ -1,0 +1,17 @@
+{
+  "id": "griffin_dungeon_maze",
+  "title": "Griffin Portal Labyrinth",
+  "genre": "maze_adventure",
+  "wave": 7,
+  "theme": {
+    "bg": "#1e1b4b",
+    "wall": "#4338ca",
+    "floor": "#312e81"
+  },
+  "pantry_assets": [
+    "creature_griffin_cub",
+    "creature_golem_mossy",
+    "creature_slime_crystal",
+    "landmark_magic_portal"
+  ]
+}

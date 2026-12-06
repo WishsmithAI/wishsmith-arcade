@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_corgi",
+      "file": "res://assets/animal_corgi.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_cat_calico",
+      "file": "res://assets/animal_cat_calico.glb",
+      "pivot_y": 0
+    }
+  ]
+}

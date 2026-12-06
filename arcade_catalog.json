@@ -1,7 +1,7 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "2.0.0",
-  "total_games": 100,
+  "version": "2.2.0",
+  "total_games": 110,
   "kits": [
     "breakout_paddle",
     "cozy_animal_farm",
@@ -25,6 +25,33 @@
     "voxel_builder_mini"
   ],
   "games": [
+    {
+      "id": "airship_sky_glider",
+      "title": "Airship Sky Rings",
+      "genre": "glider_rings",
+      "pantry_assets": [
+        "vehicle_airship_cozy",
+        "vehicle_biplane_red",
+        "prop_hot_air_balloon",
+        "animal_parrot_macaw"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "airship_sky_glider",
+        "genre": "glider_rings",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "pitch_up",
+          "pitch_down",
+          "boost_glide",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
     {
       "id": "amber_temple_maze",
       "title": "Amber Sun Temple Maze",
@@ -755,6 +782,33 @@
       }
     },
     {
+      "id": "corgi_bakery_party",
+      "title": "Corgi Bakery Party",
+      "genre": "party_minigame",
+      "pantry_assets": [
+        "animal_corgi",
+        "animal_cat_calico",
+        "landmark_bakery_cottage",
+        "animal_hedgehog"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "corgi_bakery_party",
+        "genre": "party_minigame",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_bump",
+          "target_coin",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "cosmic_planet_memory",
       "title": "Cosmic Planet Memory",
       "genre": "memory_match",
@@ -905,6 +959,33 @@
           "walk_to_station",
           "submit_choice",
           "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "dino_park_defense",
+      "title": "Jurassic Keep Defense",
+      "genre": "tower_defense",
+      "pantry_assets": [
+        "dino_stegosaurus",
+        "dino_ankylosaurus",
+        "dino_brachiosaurus",
+        "landmark_castle_keep"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "dino_park_defense",
+        "genre": "tower_defense",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_tower",
+          "upgrade_tower",
+          "select_pad",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -1277,6 +1358,33 @@
           "move_vector",
           "dash_kick",
           "defend_goal",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "griffin_dungeon_maze",
+      "title": "Griffin Portal Labyrinth",
+      "genre": "maze_adventure",
+      "pantry_assets": [
+        "creature_griffin_cub",
+        "creature_golem_mossy",
+        "creature_slime_crystal",
+        "landmark_magic_portal"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "griffin_dungeon_maze",
+        "genre": "maze_adventure",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_vector",
+          "seek_key",
+          "seek_exit",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -1870,6 +1978,62 @@
       }
     },
     {
+      "id": "otter_river_sanctuary",
+      "title": "Otter River Sanctuary",
+      "genre": "cozy_animal_farm",
+      "pantry_assets": [
+        "animal_otter",
+        "animal_duckling",
+        "animal_turtle",
+        "animal_bunny",
+        "prop_treehouse_cozy"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "otter_river_sanctuary",
+        "genre": "cozy_animal_farm",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_to",
+          "pet_animal",
+          "tend_crop",
+          "chat_callout"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "pirate_cove_golf",
+      "title": "Pirate Cove Links",
+      "genre": "mini_golf",
+      "pantry_assets": [
+        "prop_pirate_ship",
+        "prop_lighthouse_coastal",
+        "prop_treasure_chest",
+        "animal_crab_reef"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "pirate_cove_golf",
+        "genre": "mini_golf",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_angle",
+          "putt_power",
+          "reset_hole",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "pirate_cove_party",
       "title": "Pirate Cove 4-Round Party",
       "genre": "party_minigame",
@@ -2321,6 +2485,62 @@
       }
     },
     {
+      "id": "steam_train_sokoban",
+      "title": "Steam Express Yard",
+      "genre": "puzzle_sokoban",
+      "pantry_assets": [
+        "vehicle_train_locomotive",
+        "vehicle_tractor_farm",
+        "landmark_market_stall",
+        "landmark_wishing_well"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "steam_train_sokoban",
+        "genre": "puzzle_sokoban",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "step_up",
+          "step_down",
+          "step_left",
+          "step_right",
+          "undo"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": false
+      }
+    },
+    {
+      "id": "submarine_reef_shooter",
+      "title": "Yellow Sub Reef Patrol",
+      "genre": "space_shooter",
+      "pantry_assets": [
+        "vehicle_submarine_yellow",
+        "animal_dolphin",
+        "animal_whale_baby",
+        "animal_clownfish"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "submarine_reef_shooter",
+        "genre": "space_shooter",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "fire_laser",
+          "dodge_threat",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "sunbeam_sky_hop",
       "title": "Sunbeam Sky Hop",
       "genre": "platformer_3d",
@@ -2536,6 +2756,33 @@
       }
     },
     {
+      "id": "trex_canyon_kart",
+      "title": "Dino Canyon Grand Prix",
+      "genre": "kart_racer",
+      "pantry_assets": [
+        "dino_trex_baby",
+        "dino_triceratops",
+        "vehicle_kart_racer",
+        "landmark_wooden_bridge"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "trex_canyon_kart",
+        "genre": "kart_racer",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "set_race_strategy",
+          "steer_target",
+          "trigger_boost",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "tundra_ice_kart",
       "title": "Tundra Ice Speedway",
       "genre": "kart_racer",
@@ -2557,6 +2804,33 @@
           "set_race_strategy",
           "steer_target",
           "trigger_boost",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "unicorn_cloud_hop",
+      "title": "Unicorn Cloud Hop",
+      "genre": "platformer_3d",
+      "pantry_assets": [
+        "animal_unicorn_baby",
+        "creature_phoenix_chick",
+        "prop_hot_air_balloon",
+        "landmark_magic_portal"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "unicorn_cloud_hop",
+        "genre": "platformer_3d",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "stomp_target",
           "chat_callout"
         ],
         "rollback_supported": false

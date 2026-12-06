@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_airship_cozy",
+      "file": "res://assets/vehicle_airship_cozy.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "vehicle_biplane_red",
+      "file": "res://assets/vehicle_biplane_red.glb",
+      "pivot_y": 0
+    }
+  ]
+}

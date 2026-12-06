@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_train_locomotive",
+      "file": "res://assets/vehicle_train_locomotive.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "vehicle_tractor_farm",
+      "file": "res://assets/vehicle_tractor_farm.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_otter",
+      "file": "res://assets/animal_otter.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_duckling",
+      "file": "res://assets/animal_duckling.glb",
+      "pivot_y": 0
+    }
+  ]
+}

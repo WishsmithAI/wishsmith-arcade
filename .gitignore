@@ -6,3 +6,6 @@ wave1_gamefeel_spec.json
 
 .wishsmith-cache/
 *.uid
+
+.cdp_shots_tmp/
+

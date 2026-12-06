@@ -1,0 +1,16 @@
+{
+  "id": "corgi_bakery_party",
+  "title": "Corgi Bakery Party",
+  "genre": "party_minigame",
+  "wave": 7,
+  "theme": {
+    "bg": "#7c2d12",
+    "floor": "#fed7aa"
+  },
+  "pantry_assets": [
+    "animal_corgi",
+    "animal_cat_calico",
+    "landmark_bakery_cottage",
+    "animal_hedgehog"
+  ]
+}

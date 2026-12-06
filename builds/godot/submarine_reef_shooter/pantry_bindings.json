@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_submarine_yellow",
+      "file": "res://assets/vehicle_submarine_yellow.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_dolphin",
+      "file": "res://assets/animal_dolphin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

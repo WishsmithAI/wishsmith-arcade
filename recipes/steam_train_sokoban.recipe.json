@@ -1,0 +1,17 @@
+{
+  "id": "steam_train_sokoban",
+  "title": "Steam Express Yard",
+  "genre": "puzzle_sokoban",
+  "wave": 7,
+  "theme": {
+    "bg": "#1c1917",
+    "floor": "#57534e",
+    "wall": "#78350f"
+  },
+  "pantry_assets": [
+    "vehicle_train_locomotive",
+    "vehicle_tractor_farm",
+    "landmark_market_stall",
+    "landmark_wishing_well"
+  ]
+}

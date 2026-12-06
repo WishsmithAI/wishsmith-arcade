@@ -1,0 +1,51 @@
+{
+  "id": "otter_river_sanctuary",
+  "title": "Otter River Sanctuary",
+  "genre": "cozy_animal_farm",
+  "wave": 7,
+  "theme": {
+    "meadow": "#10b981",
+    "pasture": "#6ee7b7"
+  },
+  "pantry_assets": [
+    "animal_otter",
+    "animal_duckling",
+    "animal_turtle",
+    "animal_bunny",
+    "prop_treehouse_cozy"
+  ],
+  "animals": [
+    {
+      "name": "Pebble Otter",
+      "species": "otter",
+      "color": "#92400e",
+      "spot": "#38bdf8",
+      "x": 420,
+      "y": 270
+    },
+    {
+      "name": "Sunny Duckling",
+      "species": "duckling",
+      "color": "#facc15",
+      "spot": "#f97316",
+      "x": 740,
+      "y": 260
+    },
+    {
+      "name": "Mossy Turtle",
+      "species": "turtle",
+      "color": "#16a34a",
+      "spot": "#854d0e",
+      "x": 640,
+      "y": 460
+    },
+    {
+      "name": "Clover Bunny",
+      "species": "bunny",
+      "color": "#d97706",
+      "spot": "#fbcfe8",
+      "x": 930,
+      "y": 390
+    }
+  ]
+}

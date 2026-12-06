@@ -1,0 +1,16 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "dino_park_defense",
+  "genre": "tower_defense",
+  "mode": "turn_based_tactical",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 30,
+  "allowed_actions": [
+    "place_tower",
+    "upgrade_tower",
+    "select_pad",
+    "chat_callout"
+  ],
+  "rollback_supported": false
+}

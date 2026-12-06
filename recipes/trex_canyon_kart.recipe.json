@@ -1,0 +1,18 @@
+{
+  "id": "trex_canyon_kart",
+  "title": "Dino Canyon Grand Prix",
+  "genre": "kart_racer",
+  "wave": 7,
+  "theme": {
+    "grass": "#b45309",
+    "curb": "#f59e0b",
+    "road": "#44403c"
+  },
+  "pantry_assets": [
+    "dino_trex_baby",
+    "dino_triceratops",
+    "vehicle_kart_racer",
+    "landmark_wooden_bridge"
+  ],
+  "laps": 3
+}

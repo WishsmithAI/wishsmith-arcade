@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "prop_pirate_ship",
+      "file": "res://assets/prop_pirate_ship.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_lighthouse_coastal",
+      "file": "res://assets/prop_lighthouse_coastal.glb",
+      "pivot_y": 0
+    }
+  ]
+}

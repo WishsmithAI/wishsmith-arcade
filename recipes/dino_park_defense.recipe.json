@@ -1,0 +1,16 @@
+{
+  "id": "dino_park_defense",
+  "title": "Jurassic Keep Defense",
+  "genre": "tower_defense",
+  "wave": 7,
+  "theme": {
+    "bg": "#14532d",
+    "path": "#a16207"
+  },
+  "pantry_assets": [
+    "dino_stegosaurus",
+    "dino_ankylosaurus",
+    "dino_brachiosaurus",
+    "landmark_castle_keep"
+  ]
+}

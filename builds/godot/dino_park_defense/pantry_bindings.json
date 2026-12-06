@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "dino_stegosaurus",
+      "file": "res://assets/dino_stegosaurus.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "dino_ankylosaurus",
+      "file": "res://assets/dino_ankylosaurus.glb",
+      "pivot_y": 0
+    }
+  ]
+}

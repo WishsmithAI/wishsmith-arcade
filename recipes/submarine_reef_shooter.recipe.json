@@ -1,0 +1,17 @@
+{
+  "id": "submarine_reef_shooter",
+  "title": "Yellow Sub Reef Patrol",
+  "genre": "space_shooter",
+  "wave": 7,
+  "theme": {
+    "bg": "#083344",
+    "star": "#67e8f9",
+    "hero": "#facc15"
+  },
+  "pantry_assets": [
+    "vehicle_submarine_yellow",
+    "animal_dolphin",
+    "animal_whale_baby",
+    "animal_clownfish"
+  ]
+}

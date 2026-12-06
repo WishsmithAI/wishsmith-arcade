@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_unicorn_baby",
+      "file": "res://assets/animal_unicorn_baby.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "creature_phoenix_chick",
+      "file": "res://assets/creature_phoenix_chick.glb",
+      "pivot_y": 0
+    }
+  ]
+}

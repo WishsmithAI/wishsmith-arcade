@@ -1,0 +1,25 @@
+{
+  "id": "unicorn_cloud_hop",
+  "title": "Unicorn Cloud Hop",
+  "genre": "platformer_3d",
+  "wave": 7,
+  "theme": {
+    "sky_top": "#a855f7",
+    "sky_bottom": "#fbcfe8",
+    "hill": "#c084fc",
+    "grass": "#f472b6",
+    "dirt": "#6d28d9",
+    "hero": "#ec4899",
+    "critter": "#f97316"
+  },
+  "pantry_assets": [
+    "animal_unicorn_baby",
+    "creature_phoenix_chick",
+    "prop_hot_air_balloon",
+    "landmark_magic_portal"
+  ],
+  "goal": [
+    2150,
+    480
+  ]
+}
