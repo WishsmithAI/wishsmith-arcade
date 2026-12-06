@@ -471,6 +471,7 @@ for (const pad of BOOST_PADS) {
     scale: 1.35,
     fallbackColor: '#fb923c',
     fallbackShape: 'box',
+    upright: true,
   });
   const glowRing = new THREE.Mesh(
     new THREE.RingGeometry(1.15, 1.45, 24),
@@ -495,6 +496,7 @@ for (const b of BUMPERS) {
     scale: 1.25,
     fallbackColor: '#f43f5e',
     fallbackShape: 'sphere',
+    upright: true,
   });
   const baseRing = new THREE.Mesh(
     new THREE.RingGeometry(0.95, 1.25, 20),
@@ -635,6 +637,7 @@ const chestActor = app.loadGlbActor('anim_party_treasure_chest', {
   scale: 1.45,
   fallbackColor: '#f59e0b',
   fallbackShape: 'box',
+  upright: true,
 });
 const chestLockMat = new THREE.MeshBasicMaterial({
   color: '#fb923c',

@@ -253,7 +253,9 @@ const mushrooms = MUSHROOM_COORDS.map(([mx, mz]) => {
     scale: 1.25,
     fallbackColor: '#fb7185',
     fallbackShape: 'tree',
+    upright: true,
   });
+  actor.group.rotation.set(0, 0, 0);
   return { x: mx, z: mz, actor, cooldown: 0 };
 });
 
@@ -277,6 +279,7 @@ const boostPads = BOOST_COORDS.map(([bx, bz]) => {
     scale: 1.1,
     fallbackColor: '#facc15',
     fallbackShape: 'box',
+    upright: true,
   });
   return { x: bx, z: bz, actor, glow: padGlow };
 });
@@ -302,7 +305,9 @@ const trophies = TROPHY_COORDS.map(([tx, tz], idx) => {
     scale: 1.15,
     fallbackColor: '#facc15',
     fallbackShape: 'cone',
+    upright: true,
   });
+  actor.group.rotation.set(0, 0, 0);
   return { actor, baseAngle: idx * 0.7 };
 });
 
@@ -711,6 +716,7 @@ function scoreGoal(scoringTeam) {
 
   const gx = scoringTeam === 'blue' ? HALF_W + 0.45 : -HALF_W - 0.45;
   const colors = ['#facc15', '#38bdf8', '#fb7185', '#4ade80'];
+  app.spawnBurst([gx, 1.35, 0], '#fde047', 26);
   for (let i = 0; i < 4; i++) {
     app.spawnBurst([gx, 1.2 + i * 0.35, (i - 1.5) * 0.85], colors[i], 18);
   }
@@ -749,8 +755,10 @@ app.startLoop((dt, rawDt, elapsed) => {
     updateHud();
   }
 
-  // Rotate & gently bob sideline trophies
+  // Rotate & keep sideline trophies and corner mushrooms strictly upright
   for (const t of trophies) {
+    t.actor.group.rotation.x = 0;
+    t.actor.group.rotation.z = 0;
     t.actor.setFacing(elapsed * 0.9 + t.baseAngle);
     t.actor.update(dt, false);
   }
@@ -761,6 +769,9 @@ app.startLoop((dt, rawDt, elapsed) => {
   }
   for (const m of mushrooms) {
     if (m.cooldown > 0) m.cooldown = Math.max(0, m.cooldown - dt);
+    m.actor.group.position.y = 0;
+    m.actor.group.rotation.x = 0;
+    m.actor.group.rotation.z = 0;
     m.actor.update(dt, false);
   }
 

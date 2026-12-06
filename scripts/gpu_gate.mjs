@@ -218,8 +218,18 @@ async function runChromeGpuGate(slug, chromeBin, thumbOut) {
     await cdp.send('Page.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
 
-    // Wait for game scene / assets to load
-    await new Promise((r) => setTimeout(r, 2200));
+    // Wait for document ready, canvas, and __WISHSMITH_PASSPORT__ (up to 8s under load)
+    const waitDeadline = Date.now() + 8000;
+    while (Date.now() < waitDeadline) {
+      const readyEval = await cdp.send('Runtime.evaluate', {
+        expression: `Boolean(document.readyState !== 'loading' && document.querySelector('canvas') && window.__WISHSMITH_PASSPORT__)`,
+        returnByValue: true,
+      });
+      if (readyEval?.result?.value === true) break;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    // Allow GLB textures / initial animation frames to settle
+    await new Promise((r) => setTimeout(r, 1500));
 
     // Evaluate WebGL2 renderer & Passport hook
     console.log(`  [cdp] ${slug}: evaluating webgl & passport...`);

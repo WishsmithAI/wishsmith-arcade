@@ -1,5 +1,10 @@
 # Changelog — Wishsmith Arcade
 
+## v2.5.0 (2026-12-06)
+- **1-Click Playable Public GitHub Pages Showcase (`site/index.html`):** Upgraded the Arcade Hub with an inline 16:9 playable stage modal across all 12 Featured Co-Op & Wave 8 Flagships (and all 122 games), live Xbox/Gamepad controller detection, Range-206 Pantry streaming status (`assets/pantry_pack_index.json`), procedural soundtracks for all 32 genres (`scripts/arcade_runtime_kit.js`), and Play Random Co-Op CTA.
+- **Wave 9 Visual Polish & Range-206 Pantry Streaming (`tools/toybox_juice/`):** Added `pantry_range_stream.js` (real HTTP `206 Partial Content` streaming with offline-safe local default), `wave9_polish.js` (ACES Filmic tone mapping, rim fill light, pooled additive GLSL shockwave rings & starbursts), upright mushroom/trophy alignment in `physics_ball_sport`, and HUD clearances across all 6 Sprint 2 flagships (`test_range_206_stream.mjs` verified).
+- **Wave 8 Hero Sizzle Reel & RTX 5050 `GameCoder-4B-v04` Proof (`tools/hero_capture/`, `tools/rtx5050_bench/`):** Captured fresh 15-second Wave 8 Hero Sizzle Reel MP4 + `< 6 MB` GIF (`site/media/wave8_sizzle_15s.gif`) + 6 `1280x720` flagship screenshots, and verified `WishsmithAI/wishsmith-gamecoder v0.4.0` (`1.933 GiB` Apache-2.0 GGUF) locally via Ollama on RTX 5050 Laptop (8 GB VRAM).
+
 ## v2.4.0 (2026-12-06)
 - **Wave 8 Co-Op Expansion (`116 -> 122` Games / `244` Builds / `32` Kits):** Integrated 6 new dual-target co-op flagships (`gravity_flip_relay`, `stack_and_balance`, `rhythm_cooking_chaos`, `magnet_heist_duo`, `critter_band_parade`, `domino_rube_sandbox`) with full real Pantry GLB bundling (`<= 10` assets/game), Kokoro voices, Web HUD clearance, and Godot 4.4.1 / 4.7.2 verification.
 - **4 Dual-Target Shaders (`shaders/`):** Added `toon_cel_outline`, `cozy_water_caustics`, `stylized_wind_foliage`, and `toybox_vfx_bursts` (Three.js `.web.mjs` + Godot 4 `.gdshader`).

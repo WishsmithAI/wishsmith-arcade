@@ -37,6 +37,7 @@
     cosmic:  [196.0, 246.9, 293.7, 392.0, 329.6, 293.7, 246.9, 220.0],
     dungeon: [146.8, 174.6, 220.0, 207.7, 174.6, 164.8, 146.8, 130.8],
     chill:   [261.6, 293.7, 329.6, 392.0, 329.6, 293.7, 261.6, 220.0],
+    parade:  [329.6, 392.0, 440.0, 523.3, 440.0, 392.0, 349.2, 392.0],
   };
   const GENRE_TRACK = {
     mini_golf: 'meadow', cozy_animal_farm: 'meadow', fishing_pond: 'chill',
@@ -45,6 +46,10 @@
     maze_adventure: 'dungeon', tower_defense: 'dungeon', puzzle_sokoban: 'chill',
     platformer_3d: 'meadow', physics_bowling: 'chill', voxel_builder_mini: 'chill',
     homeschool_portal: 'meadow', memory_match: 'chill', snake_garden: 'meadow',
+    chained_players: 'chill', shared_body: 'turbo', one_input_many_players: 'parade',
+    physics_ball_sport: 'turbo', seek_and_scan: 'meadow', familiar_p2: 'chill',
+    gravity_flip_relay: 'turbo', stack_and_balance: 'meadow', rhythm_cooking_chaos: 'parade',
+    magnet_heist_duo: 'dungeon', critter_band_parade: 'parade', domino_rube_sandbox: 'chill',
   };
 
   let musicOn = false;
@@ -309,7 +314,24 @@
     if (pb) pb.textContent = 'P2P:' + room;
   }
 
-  // 6. Universal Live Agent Passport Bridge (all 20 Genre Kits!)
+  window.__WISHSMITH_RANGE_STREAM__ = window.__WISHSMITH_RANGE_STREAM__ || {
+    ready: true,
+    mode: 'local',
+    assetsStreamed: 0,
+    bytesStreamed: 0,
+  };
+
+  function countConnectedGamepads() {
+    try {
+      if (!navigator.getGamepads) return 0;
+      const pads = navigator.getGamepads() || [];
+      let n = 0;
+      for (let i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) n++;
+      return n;
+    } catch { return 0; }
+  }
+
+  // 6. Universal Live Agent Passport Bridge (all 32 Genre Kits!)
   const existingPassport = window.__WISHSMITH_PASSPORT__ || {};
   window.__WISHSMITH_PASSPORT__ = {
     ...existingPassport,
@@ -317,15 +339,24 @@
     game_id: META.id,
     genre: META.genre,
     pantry_assets: META.pantry_assets || [],
-    getState: () => ({
-      game_id: META.id,
-      genre: META.genre,
-      hud_score: document.getElementById('score-box')?.textContent || '',
-      hud_sub: document.getElementById('sub-box')?.textContent || document.getElementById('hole-sub')?.textContent || document.getElementById('round-sub')?.textContent || '',
-      music_on: musicOn,
-      peers: peers.size + 1,
-    }),
+    getState: () => {
+      const base = typeof existingPassport.getState === 'function' ? (existingPassport.getState() || {}) : {};
+      return {
+        ...base,
+        game_id: META.id,
+        genre: META.genre,
+        hud_score: document.getElementById('score-box')?.textContent || '',
+        hud_sub: document.getElementById('sub-box')?.textContent || document.getElementById('hole-sub')?.textContent || document.getElementById('round-sub')?.textContent || '',
+        music_on: musicOn,
+        peers: peers.size + 1,
+        gamepads: countConnectedGamepads(),
+      };
+    },
     sendKey: (code, holdMs = 180) => {
+      if (typeof existingPassport.sendKey === 'function') {
+        existingPassport.sendKey(code, holdMs);
+        return;
+      }
       window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }));
       setTimeout(() => window.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true })), holdMs);
     },

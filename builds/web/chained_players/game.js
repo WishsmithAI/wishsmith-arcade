@@ -119,6 +119,7 @@ for (const isl of ISLANDS) {
     scale: Math.max(0.75, isl.w * 0.16),
     fallbackColor: '#92400e',
     fallbackShape: 'prop',
+    upright: true,
   });
 }
 
@@ -135,6 +136,7 @@ for (const [vx, vy, vz, sc] of vistaOffsets) {
     scale: sc,
     fallbackColor: '#22c55e',
     fallbackShape: 'prop',
+    upright: true,
   });
 }
 
@@ -181,6 +183,7 @@ const springs = SPRINGS_CFG.map((s) => {
     scale: 1.05,
     fallbackColor: '#f97316',
     fallbackShape: 'cone',
+    upright: true,
   });
 
   return { ...s, pad, ring, actor, cooldown: 0 };
@@ -208,6 +211,7 @@ const goalActor = app.loadGlbActor('plat_goal_flagpole', {
   scale: 1.4,
   fallbackColor: '#facc15',
   fallbackShape: 'cone',
+  upright: true,
 });
 const goalRingGeo = new THREE.TorusGeometry(1.55, 0.1, 10, 32);
 goalRingGeo.rotateX(Math.PI / 2);

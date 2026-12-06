@@ -46,6 +46,41 @@ const FLAGSHIP_SLUGS = [
   'familiar_p2',
 ];
 
+const WAVE8_SLUGS = [
+  'gravity_flip_relay',
+  'stack_and_balance',
+  'rhythm_cooking_chaos',
+  'magnet_heist_duo',
+  'critter_band_parade',
+  'domino_rube_sandbox',
+];
+
+function getCaptureConfig(argv) {
+  const isWave8 = argv.includes('--wave8');
+  if (isWave8) {
+    return {
+      mode: 'wave8',
+      introFile: 'wish_wave8_intro.html',
+      slugs: WAVE8_SLUGS,
+      mp4Name: 'wishsmith_wave8_sizzle_15s.mp4',
+      gifName: 'wishsmith_wave8_sizzle_15s.gif',
+      contactName: 'wave8_contact_sheet.png',
+      actionSnapPrefix: 'flagship_wave8_',
+      contactGameFrameIdx: 18,
+    };
+  }
+  return {
+    mode: 'default',
+    introFile: 'wish_intro.html',
+    slugs: FLAGSHIP_SLUGS,
+    mp4Name: 'wishsmith_hero_demo_15s.mp4',
+    gifName: 'wishsmith_hero_demo_15s.gif',
+    contactName: 'hero_contact_sheet.png',
+    actionSnapPrefix: null,
+    contactGameFrameIdx: 15,
+  };
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -84,15 +119,17 @@ function isSafeChild(parentDir, targetPath) {
   return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
 }
 
-function startStaticServer() {
+function startStaticServer(introFile = 'wish_intro.html') {
   const server = http.createServer(async (req, res) => {
     try {
       const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
       let pathname = decodeURIComponent(reqUrl.pathname);
 
       let filePath = null;
-      if (pathname === '/' || pathname === '/wish_intro.html') {
-        filePath = path.join(HERO_DIR, 'wish_intro.html');
+      if (pathname === '/') {
+        filePath = path.join(HERO_DIR, introFile);
+      } else if (pathname === '/wish_intro.html' || pathname === '/wish_wave8_intro.html') {
+        filePath = path.join(HERO_DIR, pathname.slice(1));
       } else if (pathname.startsWith('/builds/web/')) {
         const sub = pathname.slice('/builds/web/'.length);
         const candidate = path.resolve(BUILDS_WEB_DIR, sub);
@@ -458,7 +495,7 @@ async function captureFrames(cdp, count, startFrameIndex, perFrameCallback) {
   return { nextFrameIndex: frameIndex, savedPaths };
 }
 
-function buildInputSchedule() {
+function buildInputSchedule(isWave8 = false) {
   // 30 frames (2.0s @ 15fps) lively P1 + P2 co-op choreography
   const schedule = new Map();
   const add = (frame, action, keys) => {
@@ -472,7 +509,13 @@ function buildInputSchedule() {
   add(10, 'rawKeyDown', ['Space', 'Enter']);
   add(14, 'keyUp', ['KeyD', 'ArrowRight', 'Space', 'Enter']);
   add(16, 'rawKeyDown', ['KeyA', 'ArrowLeft']);
-  add(19, 'rawKeyDown', ['Space', 'Enter']);
+  if (isWave8) {
+    add(17, 'rawKeyDown', ['Space', 'Enter']);
+    add(20, 'keyUp', ['Space', 'Enter']);
+    add(22, 'rawKeyDown', ['Space', 'Enter']);
+  } else {
+    add(19, 'rawKeyDown', ['Space', 'Enter']);
+  }
   add(23, 'keyUp', ['Space', 'Enter', 'KeyW', 'ArrowUp']);
   add(26, 'rawKeyDown', ['KeyD', 'ArrowRight', 'Space', 'Enter']);
   add(29, 'keyUp', ['KeyD', 'KeyA', 'KeyW', 'Space', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'Enter']);
@@ -488,11 +531,11 @@ function runCommandChecked(cmd, args, label) {
   }
 }
 
-async function encodeDeliverables(contactFramePaths) {
-  const mp4Path = path.join(OUT_DIR, 'wishsmith_hero_demo_15s.mp4');
-  const gifPath = path.join(OUT_DIR, 'wishsmith_hero_demo_15s.gif');
+async function encodeDeliverables(contactFramePaths, config) {
+  const mp4Path = path.join(OUT_DIR, config.mp4Name);
+  const gifPath = path.join(OUT_DIR, config.gifName);
   const palettePath = path.join(OUT_DIR, '_palette_tmp.png');
-  const contactPath = path.join(OUT_DIR, 'hero_contact_sheet.png');
+  const contactPath = path.join(OUT_DIR, config.contactName);
   const framePattern = path.join(FRAMES_DIR, 'frame_%04d.png');
 
   // 1. Encode 1280x720 30fps H.264 MP4 (~15.0s)
@@ -521,6 +564,7 @@ async function encodeDeliverables(contactFramePaths) {
     { fps: 10, width: 560, maxColors: 96 },
     { fps: 10, width: 480, maxColors: 64 },
     { fps: 8, width: 440, maxColors: 48 },
+    { fps: 8, width: 384, maxColors: 32 },
   ];
 
   let gifEncoded = false;
@@ -629,17 +673,20 @@ async function encodeDeliverables(contactFramePaths) {
 }
 
 async function main() {
+  const config = getCaptureConfig(process.argv.slice(2));
   await fsp.rm(FRAMES_DIR, { recursive: true, force: true });
   await fsp.mkdir(FRAMES_DIR, { recursive: true });
+  await fsp.mkdir(OUT_DIR, { recursive: true });
 
   const userDataDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'wishsmith-hero-chrome-'));
-  const { server, port } = await startStaticServer();
+  const { server, port } = await startStaticServer(config.introFile);
   const baseUrl = `http://127.0.0.1:${port}`;
-  console.log(`[server] Listening at ${baseUrl}`);
+  console.log(`[server] Mode=${config.mode}, listening at ${baseUrl}`);
 
   let chromeProc = null;
   let cdp = null;
   const rendererReport = [];
+  const actionSnapshots = [];
 
   try {
     const launched = await launchChrome(userDataDir);
@@ -659,18 +706,18 @@ async function main() {
     let nextFrameIndex = 1;
     const contactFramePaths = [];
 
-    // Segment 0: 3.0s wish_intro.html (45 frames @ 15fps)
-    console.log('[capture] Capturing wish_intro.html (45 frames / 3.0s)...');
-    await navigateAndWaitReady(cdp, `${baseUrl}/wish_intro.html`);
+    // Segment 0: 3.0s intro card (45 frames @ 15fps)
+    console.log(`[capture] Capturing ${config.introFile} (45 frames / 3.0s)...`);
+    await navigateAndWaitReady(cdp, `${baseUrl}/${config.introFile}`);
     await sleep(120);
     const introRes = await captureFrames(cdp, 45, nextFrameIndex);
     nextFrameIndex = introRes.nextFrameIndex;
     contactFramePaths.push(introRes.savedPaths[28]);
 
-    // Segments 1..6: 2.0s each of the 6 flagship builds (30 frames @ 15fps each)
-    const inputSchedule = buildInputSchedule();
+    // Segments 1..6: 2.0s each of the 6 featured builds (30 frames @ 15fps each)
+    const inputSchedule = buildInputSchedule(config.mode === 'wave8');
 
-    for (const slug of FLAGSHIP_SLUGS) {
+    for (const slug of config.slugs) {
       const gameUrl = `${baseUrl}/builds/web/${slug}/index.html`;
       console.log(`[capture] Loading ${slug}...`);
       await navigateAndWaitReady(cdp, gameUrl);
@@ -692,7 +739,15 @@ async function main() {
       });
 
       nextFrameIndex = gameRes.nextFrameIndex;
-      contactFramePaths.push(gameRes.savedPaths[15]);
+      const pickedFramePath = gameRes.savedPaths[config.contactGameFrameIdx];
+      contactFramePaths.push(pickedFramePath);
+
+      if (config.actionSnapPrefix) {
+        const snapPath = path.join(OUT_DIR, `${config.actionSnapPrefix}${slug}.png`);
+        await fsp.copyFile(pickedFramePath, snapPath);
+        actionSnapshots.push(snapPath);
+        console.log(`[capture] Saved mid-action PNG: ${snapPath}`);
+      }
     }
 
     const totalFrames = nextFrameIndex - 1;
@@ -701,15 +756,18 @@ async function main() {
       throw new Error(`Expected 225 total frames, captured ${totalFrames}`);
     }
 
-    const result = await encodeDeliverables(contactFramePaths);
+    const result = await encodeDeliverables(contactFramePaths, config);
 
     // Clean up temporary frame directory after successful encode
     await fsp.rm(FRAMES_DIR, { recursive: true, force: true });
 
-    console.log('\n=== HERO CAPTURE COMPLETE ===');
+    console.log(`\n=== HERO CAPTURE COMPLETE (${config.mode.toUpperCase()}) ===`);
     console.log(`MP4: ${result.mp4Path} (${result.mp4Bytes} bytes, ${result.mp4Width}x${result.mp4Height}, ${result.mp4Fps} fps, ${result.mp4Duration.toFixed(3)}s)`);
     console.log(`GIF: ${result.gifPath} (${result.gifBytes} bytes)`);
     console.log(`CONTACT SHEET: ${result.contactPath} (${result.contactBytes} bytes)`);
+    if (actionSnapshots.length > 0) {
+      console.log(`ACTION SNAPSHOTS (${actionSnapshots.length}):`, JSON.stringify(actionSnapshots));
+    }
     console.log('VERIFIED RENDERERS:', JSON.stringify(rendererReport));
   } finally {
     if (cdp) {

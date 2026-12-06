@@ -162,6 +162,7 @@ for (const [lx, lz] of cornerLandmarks) {
     scale: 0.85,
     fallbackColor: '#f472b6',
     fallbackShape: 'box',
+    upright: true,
   });
 }
 
@@ -402,6 +403,7 @@ function spawnHunt() {
       scale: 0.95,
       fallbackColor: '#fbbf24',
       fallbackShape: 'box',
+      upright: true,
     });
     actor.group.visible = false;
 

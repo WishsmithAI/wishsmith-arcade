@@ -16,6 +16,8 @@ import {
   SpringRigController,
 } from './spring_physics.js';
 import { KokoroVoiceBank } from './kokoro_voice_bank.js';
+import { resolvePantryGlb } from './pantry_range_stream.js';
+import { attachWave9Juice } from './wave9_polish.js';
 
 export {
   THREE,
@@ -32,6 +34,12 @@ if (typeof window !== 'undefined') {
   window.__WISHSMITH_PASSPORT__ = {
     ...(window.__WISHSMITH_PASSPORT__ || {}),
     schema: 'wishsmith.passport_runtime/1',
+  };
+  window.__WISHSMITH_RANGE_STREAM__ = window.__WISHSMITH_RANGE_STREAM__ || {
+    ready: true,
+    mode: 'local',
+    assetsStreamed: 0,
+    bytesStreamed: 0,
   };
 }
 
@@ -162,17 +170,26 @@ function toVec3Tuple(pos) {
   return [0, 0, 0];
 }
 
-export function createToyboxApp({
-  canvas = null,
-  width = 1280,
-  height = 720,
-  skyColor = '#0ea5e9',
-  groundColor = '#15803d',
-  fogColor = null,
-  cameraPos = [0, 8, 13],
-  cameraLookAt = [0, 0.5, 0],
-  gameMeta = {},
-} = {}) {
+export function createToyboxApp(opts = {}) {
+  const {
+    canvas = null,
+    width = 1280,
+    height = 720,
+    skyColor = '#0ea5e9',
+    groundColor = '#15803d',
+    fogColor = null,
+    cameraPos = [0, 8, 13],
+    cameraLookAt = [0, 0.5, 0],
+    gameMeta = {},
+  } = opts;
+  if (typeof window !== 'undefined') {
+    window.__WISHSMITH_RANGE_STREAM__ = window.__WISHSMITH_RANGE_STREAM__ || {
+      ready: true,
+      mode: 'local',
+      assetsStreamed: 0,
+      bytesStreamed: 0,
+    };
+  }
   let targetCanvas = canvas;
   if (!targetCanvas && typeof document !== 'undefined') {
     targetCanvas = document.getElementById('game-canvas');
@@ -237,6 +254,8 @@ export function createToyboxApp({
   const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 220);
   camera.position.set(cameraPos[0], cameraPos[1], cameraPos[2]);
   camera.lookAt(cameraLookAt[0], cameraLookAt[1], cameraLookAt[2]);
+
+  const wave9 = attachWave9Juice(THREE, scene, renderer, camera, opts);
 
   const shake = new CameraShake();
   const hitStop = new HitStop();
@@ -386,19 +405,53 @@ export function createToyboxApp({
 
   function loadGltfOnce(id) {
     if (!gltfCache.has(id)) {
-      const url = `./assets/${id}.glb`;
-      const promise = new Promise((resolve) => {
+      const localUrl = `./assets/${id}.glb`;
+      const indexUrl = './assets/pantry_pack_index.json';
+      const promise = (async () => {
         try {
-          gltfLoader.load(
-            url,
-            (gltf) => resolve(gltf),
-            undefined,
-            () => resolve(null)
-          );
+          const res = await resolvePantryGlb(id, { localUrl, indexUrl });
+          if (res && res.buffer) {
+            return await new Promise((resolve) => {
+              try {
+                gltfLoader.parse(
+                  res.buffer,
+                  './assets/',
+                  (gltf) => resolve(gltf),
+                  () => resolve(null)
+                );
+              } catch {
+                resolve(null);
+              }
+            });
+          }
+          const targetUrl = (res && res.url) || localUrl;
+          return await new Promise((resolve) => {
+            try {
+              gltfLoader.load(
+                targetUrl,
+                (gltf) => resolve(gltf),
+                undefined,
+                () => resolve(null)
+              );
+            } catch {
+              resolve(null);
+            }
+          });
         } catch {
-          resolve(null);
+          return await new Promise((resolve) => {
+            try {
+              gltfLoader.load(
+                localUrl,
+                (gltf) => resolve(gltf),
+                undefined,
+                () => resolve(null)
+              );
+            } catch {
+              resolve(null);
+            }
+          });
         }
-      });
+      })();
       gltfCache.set(id, promise);
     }
     return gltfCache.get(id);
@@ -406,7 +459,13 @@ export function createToyboxApp({
 
   function loadGlbActor(
     id,
-    { position = [0, 0, 0], scale = 1, fallbackColor = '#38bdf8', fallbackShape = 'capsule' } = {}
+    {
+      position = [0, 0, 0],
+      scale = 1,
+      fallbackColor = '#38bdf8',
+      fallbackShape = 'capsule',
+      upright = false,
+    } = {}
   ) {
     const [px, py, pz] = toVec3Tuple(position);
     const group = new THREE.Group();
@@ -461,7 +520,12 @@ export function createToyboxApp({
         handle._updatedThisFrame = true;
         if (mixer && dt > 0) mixer.update(dt);
         squashCtrl.step(dt);
-        rigCtrl.update(dt, isMoving);
+        if (upright) {
+          rigWrapper.position.set(0, 0, 0);
+          rigWrapper.rotation.set(0, 0, 0);
+        } else {
+          rigCtrl.update(dt, isMoving);
+        }
       },
     };
 
@@ -505,7 +569,9 @@ export function createToyboxApp({
           activeAction = clips.idle;
           activeName = 'idle';
         }
-        rigCtrl.attachRig(model);
+        if (!upright) {
+          rigCtrl.attachRig(model);
+        }
         squashCtrl.squash(1.16, 0.86, 1.16);
         handle.ready = true;
         if (activeName && clips[activeName]) {
@@ -522,6 +588,14 @@ export function createToyboxApp({
   function spawnBurst(pos, color = '#facc15', count = 14) {
     const [bx, by, bz] = toVec3Tuple(pos);
     const total = Math.max(1, Math.min(48, count | 0));
+    if (wave9) {
+      if (typeof wave9.burstRing === 'function') {
+        wave9.burstRing([bx, by, bz], color, 1.4);
+      }
+      if (count >= 16 && typeof wave9.burstStar === 'function') {
+        wave9.burstStar([bx, by, bz], color, 1.8);
+      }
+    }
     for (let i = 0; i < total; i++) {
       const mat = new THREE.MeshBasicMaterial({
         color,
@@ -693,6 +767,10 @@ export function createToyboxApp({
         b.mesh.scale.setScalar(0.4 + alpha * 0.9);
       }
 
+      if (wave9 && typeof wave9.update === 'function') {
+        wave9.update(dt, elapsed);
+      }
+
       input._endFrame();
 
       const camOff = shake.step(rawDt);
@@ -736,5 +814,6 @@ export function createToyboxApp({
     triggerVoice,
     registerPassport,
     startLoop,
+    wave9,
   };
 }

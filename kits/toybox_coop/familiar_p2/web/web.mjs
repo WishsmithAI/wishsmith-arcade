@@ -101,7 +101,7 @@ export function buildWeb(recipe) {
     #hint-box {
       position: fixed;
       left: 180px;
-      right: 180px;
+      right: 196px;
       bottom: 14px;
       text-align: center;
       background: rgba(15, 23, 42, 0.86);
@@ -268,6 +268,7 @@ for (let i = 0; i < ISLANDS.length; i++) {
     scale: i === ISLANDS.length - 1 ? 2.15 : 1.75,
     fallbackColor: '#4ade80',
     fallbackShape: 'prop',
+    upright: true,
   });
   islandVisuals.push({ deck, glbIsland, baseY: isl.y });
 }
@@ -280,6 +281,7 @@ const goalFlagActor = app.loadGlbActor('plat_goal_flagpole', {
   scale: 1.35,
   fallbackColor: '#facc15',
   fallbackShape: 'cone',
+  upright: true,
 });
 
 // Glowing goal beacon ring
@@ -475,6 +477,7 @@ function createSpringPadVisual(pos, isAi) {
     scale: 1.18,
     fallbackColor: '#c084fc',
     fallbackShape: 'box',
+    upright: true,
   });
   actor.squash(1.32, 0.65, 1.32);
   return { root: ring, actor };

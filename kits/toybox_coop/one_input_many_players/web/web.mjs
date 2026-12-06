@@ -130,7 +130,7 @@ export function buildWeb(recipe = {}) {
     }
     #hint-box {
       position: fixed;
-      left:180px;right:180px;bottom:14px;
+      left:180px;right:196px;bottom:14px;
       text-align: center;
       background: rgba(15, 23, 42, 0.86);
       border: 2px solid rgba(236, 72, 153, 0.85);
@@ -367,6 +367,7 @@ const cannonLeft = loadGlbActor('party_cannon_confetti', {
   scale: 1.25,
   fallbackColor: '#f43f5e',
   fallbackShape: 'cone',
+  upright: true,
 });
 cannonLeft.setFacing(Math.PI * 0.35);
 
@@ -375,6 +376,7 @@ const cannonRight = loadGlbActor('party_cannon_confetti', {
   scale: 1.25,
   fallbackColor: '#38bdf8',
   fallbackShape: 'cone',
+  upright: true,
 });
 cannonRight.setFacing(-Math.PI * 0.35);
 
@@ -383,6 +385,7 @@ const podiumProp = loadGlbActor('party_podium_winners', {
   scale: 1.35,
   fallbackColor: '#facc15',
   fallbackShape: 'box',
+  upright: true,
 });
 
 // --- Dynamic Pools: Sumo Shockwaves & Floating Balloons ---
@@ -641,6 +644,7 @@ function enterPodium() {
     p.actor.kick(rank === 0 ? 6.0 : 3.5);
   });
   fireConfettiCannons('#fde047', '#f472b6');
+  spawnBurst([0, 2.2, -3.5], '#fde047', 26);
   playSfx('win');
   triggerVoice('guide_party_win');
   shake.addTrauma(0.28);

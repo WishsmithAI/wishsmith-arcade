@@ -313,6 +313,11 @@ function compileOne(recipe) {
     }
   }
 
+  if (existsSync(join(ROOT, 'assets', 'pantry_pack_index.json'))) {
+    mkdirSync(join(webDir, 'assets'), { recursive: true });
+    copyFileSync(join(ROOT, 'assets', 'pantry_pack_index.json'), join(webDir, 'assets', 'pantry_pack_index.json'));
+  }
+
   const gdDir = join(GODOT_OUT, recipe.id);
   mkdirSync(join(gdDir, 'scenes'), { recursive: true });
   mkdirSync(join(gdDir, 'scripts'), { recursive: true });
@@ -407,17 +412,66 @@ function compileOne(recipe) {
   return { id: recipe.id, title: recipe.title, genre: recipe.genre, tagline: recipe.tagline, pantry_assets: recipe.pantry_assets || [], passport };
 }
 
+function syncPantryPackIndex(games) {
+  const idxPath = join(ROOT, 'assets', 'pantry_pack_index.json');
+  const manifestPath = join(PANTRY_ROOT, 'packs', 'pack_manifest.json');
+  if (existsSync(manifestPath)) {
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    const neededIds = new Set();
+    for (const g of games) {
+      for (const aid of (g.pantry_assets || [])) neededIds.add(aid);
+    }
+    const assetsOut = {};
+    for (const aid of [...neededIds].sort()) {
+      const entry = manifest.assets?.[aid];
+      if (entry) assetsOut[aid] = entry;
+    }
+    mkdirSync(join(ROOT, 'assets'), { recursive: true });
+    writeFileSync(idxPath, JSON.stringify({
+      schema: 'wishsmith.pantry_packs/1',
+      version: manifest.version || '2.1.1',
+      total_assets: Object.keys(assetsOut).length,
+      total_pantry_assets: manifest.total_assets || 643,
+      default_pack_base: 'https://github.com/WishsmithAI/wishsmith-pantry/releases/download/v2.1.1/',
+      packs: manifest.packs || [],
+      assets: assetsOut,
+    }, null, 2));
+  }
+  if (existsSync(idxPath)) {
+    mkdirSync(join(ROOT, 'site'), { recursive: true });
+    copyFileSync(idxPath, join(ROOT, 'site', 'pantry_pack_index.json'));
+  }
+}
+
 function buildArcadeHub(games) {
   const kits = [...new Set(games.map((g) => g.genre))].sort();
-  const coopGames = games.filter((g) => COOP_GENRES.has(g.genre));
-  const hasHeroGif = existsSync(join(ROOT, 'site', 'media', 'hero_demo_15s.gif'));
+  const coopOrder = [
+    'gravity_flip_relay',
+    'stack_and_balance',
+    'rhythm_cooking_chaos',
+    'magnet_heist_duo',
+    'critter_band_parade',
+    'domino_rube_sandbox',
+    'chained_players',
+    'shared_body',
+    'one_input_many_players',
+    'physics_ball_sport',
+    'seek_and_scan',
+    'familiar_p2',
+  ];
+  const gameById = new Map(games.map((g) => [g.id, g]));
+  const coopGames = coopOrder.map((id) => gameById.get(id)).filter(Boolean);
+  const wave8Set = new Set(coopOrder.slice(0, 6));
+  const hasWave8Gif = existsSync(join(ROOT, 'site', 'media', 'wave8_sizzle_15s.gif'));
+  const hasHeroGif = hasWave8Gif || existsSync(join(ROOT, 'site', 'media', 'hero_demo_15s.gif'));
+  const heroGifSrc = hasWave8Gif ? './media/wave8_sizzle_15s.gif' : './media/hero_demo_15s.gif';
   const gamesJson = JSON.stringify(games);
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wishsmith Arcade v2.4.0 — ${games.length} Playable HTML5 WebGL2 &amp; Godot 4.4 Games</title>
+  <title>Wishsmith Arcade v2.5.0 — ${games.length} Playable HTML5 WebGL2 &amp; Godot 4.4 Games</title>
   <style>
     :root { --bg:#070b14; --card:#111827; --border:#1f2937; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -425,20 +479,29 @@ function buildArcadeHub(games) {
     header { max-width:1360px; margin:0 auto 22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--border); padding-bottom:18px; }
     h1 { font-size:34px; color:var(--gold); letter-spacing:-0.02em; }
     .sub { color:var(--muted); margin-top:6px; font-size:14px; }
-    .stats { display:flex; gap:10px; flex-wrap:wrap; }
+    .stats { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
     .pill { font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; background:rgba(34,197,94,0.16); color:var(--ok); border:1px solid rgba(34,197,94,0.35); }
+    .pill.pad-on { background:rgba(56,189,248,0.22); color:#38bdf8; border-color:#38bdf8; }
     .coop-hero { max-width:1360px; margin:0 auto 28px; background:linear-gradient(135deg, rgba(14,165,233,0.14), rgba(168,85,247,0.14)); border:1px solid rgba(56,189,248,0.35); border-radius:18px; padding:20px; }
     .coop-top { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; margin-bottom:16px; }
-    .coop-top h2 { font-size:22px; color:#fef08a; margin-bottom:4px; }
-    .coop-top p { font-size:13px; color:#cbd5e1; }
-    .hero-gif { max-width:340px; width:100%; border-radius:12px; border:1px solid rgba(250,204,21,0.45); display:block; }
+    .coop-top h2 { font-size:22px; color:#fef08a; margin-bottom:6px; }
+    .coop-top p { font-size:13px; color:#cbd5e1; max-width:760px; line-height:1.5; }
+    .hero-cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center; }
+    .cta-btn { background:linear-gradient(90deg, #0284c7, #6366f1); color:#fff; border:0; border-radius:10px; padding:9px 16px; font-size:13px; font-weight:800; cursor:pointer; }
+    .cta-btn:hover { filter:brightness(1.12); }
+    .hero-gif { max-width:360px; width:100%; border-radius:12px; border:1px solid rgba(250,204,21,0.5); display:block; }
     .coop-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:12px; }
-    .coop-card { background:#0f172a; border:1px solid #334155; border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; transition:transform .15s, border-color .15s; }
+    .coop-card { background:#0f172a; border:1px solid #334155; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; transition:transform .15s, border-color .15s; }
     .coop-card:hover { transform:translateY(-3px); border-color:var(--gold); }
-    .coop-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#020617; }
-    .coop-card .ct { padding:10px 12px; }
+    .coop-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#020617; cursor:pointer; }
+    .coop-card .ct { padding:10px 12px; flex:1; display:flex; flex-direction:column; }
+    .coop-card .cv-row { display:flex; justify-content:space-between; align-items:center; gap:6px; }
     .coop-card .cv { font-size:10px; font-weight:800; text-transform:uppercase; color:var(--accent); letter-spacing:.05em; }
-    .coop-card .cn { font-size:14px; font-weight:800; color:#fef9c3; margin-top:2px; }
+    .coop-card .w8 { font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; background:rgba(250,204,21,0.18); color:var(--gold); border:1px solid rgba(250,204,21,0.4); }
+    .coop-card .cn { font-size:14px; font-weight:800; color:#fef9c3; margin-top:4px; margin-bottom:8px; }
+    .coop-btns { margin-top:auto; display:flex; gap:6px; }
+    .mini-play { flex:1; background:rgba(56,189,248,0.22); color:#7dd3fc; border:1px solid rgba(56,189,248,0.65); border-radius:7px; padding:5px 8px; font-size:11px; font-weight:800; cursor:pointer; }
+    .mini-open { background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:7px; padding:5px 8px; font-size:11px; font-weight:700; text-decoration:none; }
     .controls { max-width:1360px; margin:0 auto 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
     input { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 16px; font-size:14px; min-width:260px; flex:1; }
     .tabs { display:flex; flex-wrap:wrap; gap:7px; }
@@ -447,7 +510,7 @@ function buildArcadeHub(games) {
     .grid { max-width:1360px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; }
     .card { display:flex; flex-direction:column; background:linear-gradient(180deg,#131c2e,#0e1525); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:transform .15s, border-color .15s, box-shadow .15s; }
     .card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:0 12px 30px rgba(56,189,248,0.16); }
-    .shot { width:100%; aspect-ratio:16/9; background:#020617; overflow:hidden; position:relative; display:block; }
+    .shot { width:100%; aspect-ratio:16/9; background:#020617; overflow:hidden; position:relative; display:block; cursor:pointer; border:0; }
     .shot img { width:100%; height:100%; object-fit:cover; display:block; }
     .body { padding:14px 16px 16px; display:flex; flex-direction:column; flex:1; }
     .row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
@@ -456,56 +519,153 @@ function buildArcadeHub(games) {
     h2 { font-size:17px; margin-bottom:5px; color:#fef9c3; }
     h2 a { color:inherit; text-decoration:none; }
     p { font-size:12.5px; color:#cbd5e1; line-height:1.45; flex:1; }
-    .actions { margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .play-btn { background:rgba(56,189,248,0.2); color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; text-decoration:none; }
-    .embed-btn { background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer; }
+    .actions { margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
+    .play-btn { background:rgba(56,189,248,0.22); color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer; }
+    .embed-btn { background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer; text-decoration:none; }
     .embed-btn:hover { border-color:var(--gold); color:var(--gold); }
+    #ws-player-modal { position:fixed; inset:0; background:rgba(2,6,23,0.88); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; z-index:999; padding:18px; }
+    #ws-player-modal.open { display:flex; }
+    .pm-box { width:min(1160px, 100%); background:#0b1120; border:1px solid rgba(56,189,248,0.55); border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.65); }
+    .pm-head { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; background:#0f172a; border-bottom:1px solid #1e293b; }
+    .pm-title { font-size:18px; font-weight:800; color:#fef08a; }
+    .pm-meta { font-size:12px; color:#94a3b8; }
+    .pm-btns { display:flex; gap:8px; flex-wrap:wrap; }
+    .pm-frame-wrap { position:relative; width:100%; aspect-ratio:16/9; background:#020617; }
+    .pm-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+    .pm-foot { padding:10px 16px; background:#0f172a; border-top:1px solid #1e293b; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; font-size:12px; color:#cbd5e1; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Wishsmith Arcade v2.4.0</h1>
-      <div class="sub">Zero-Install Offline WebGL2 3D + Godot 4.4.1 · 12 Toybox Co-Op &amp; Wave 8 Flagships · 4 Dual-Target Shaders · 3 Packs · Apache-2.0 Kokoro Voices</div>
+      <h1>Wishsmith Arcade v2.5.0</h1>
+      <div class="sub">1-Click Playable Public Showcase · WebGL2 3D + Godot 4.4.1/4.7.2 · 12 Featured Co-Op &amp; Wave 8 Games · Xbox Controller + Keyboard · 36 Kokoro Voices · Range-206 Pantry Streaming</div>
     </div>
     <div class="stats">
       <div class="pill">${games.length} Playable Games (${games.length * 2} Builds)</div>
       <div class="pill">${kits.length} Genre Kits</div>
-      <div class="pill">RTX 5050 GPU + Godot 4 Verified</div>
+      <div class="pill" id="ws-hub-pad-pill">🎮 Gamepad Ready (Xbox / P1+P2)</div>
+      <div class="pill">RTX 5050 Vulkan WebGL2 Verified</div>
     </div>
   </header>
   ${coopGames.length ? `<section class="coop-hero">
     <div class="coop-top">
       <div>
-        <h2>Toybox Co-Op &amp; Wave 8 Flagships (WebGL2 3D + Godot 4 + Batch 7 Animated + Kokoro Voices)</h2>
-        <p>12 asymmetric, physics, rhythm &amp; couch-co-op verbs with Three.js critically damped springs, Godot Juicee/WiggleBone, 4 dual-target shaders, 3 packs &amp; Apache-2.0 Kokoro voice barks.</p>
+        <h2>Featured 12 Co-Op &amp; Wave 8 Flagships (Play Instantly in Browser)</h2>
+        <p>P1: <b>WASD + Space</b> · P2: <b>Arrows + Enter</b> · AI Buddy: <b>Tab / H</b> · Music: <b>M</b> · Plug in Xbox / USB controllers for instant local multiplayer! Backed by 643 verified Smart GLBs (8 Range-206 packs) &amp; 36 Apache-2.0 Kokoro voices.</p>
+        <div class="hero-cta-row">
+          <button class="cta-btn" onclick="playRandomCoop()">▶ Play Random Co-Op Flagship</button>
+          <span class="pill">📦 Range-206 Pantry Pack Streaming Ready</span>
+          <span class="pill">🔊 36 Kokoro Voices + Procedural Music</span>
+        </div>
       </div>
-      ${hasHeroGif ? `<img class="hero-gif" src="./media/hero_demo_15s.gif" alt="Wishsmith Arcade 15-second Hero Demo" />` : ''}
+      ${hasHeroGif ? `<img class="hero-gif" src="${heroGifSrc}" alt="Wishsmith Arcade v2.5.0 Hero Sizzle Reel" />` : ''}
     </div>
     <div class="coop-grid">
-      ${coopGames.map((g) => `<a class="coop-card" href="../builds/web/${g.id}/index.html"><img src="./thumbs/${g.id}.png" alt="${g.title}" loading="lazy" /><div class="ct"><div class="cv">${g.genre.replace(/_/g, ' ')}</div><div class="cn">${g.title}</div></div></a>`).join('')}
+      ${coopGames.map((g) => `<div class="coop-card"><img src="./thumbs/${g.id}.png" alt="${g.title}" loading="lazy" onclick="openGame('${g.id}')" /><div class="ct"><div class="cv-row"><span class="cv">${g.genre.replace(/_/g, ' ')}</span>${wave8Set.has(g.id) ? '<span class="w8">WAVE 8</span>' : ''}</div><div class="cn">${g.title}</div><div class="coop-btns"><button class="mini-play" onclick="openGame('${g.id}')">▶ Play Here</button><a class="mini-open" href="../builds/web/${g.id}/index.html">Full Tab</a></div></div></div>`).join('')}
     </div>
   </section>` : ''}
   <div class="controls">
-    <input id="q" type="search" placeholder="Search ${games.length} games: golf, kart, koala, party, sokoban, homeschool..." />
+    <input id="q" type="search" placeholder="Search ${games.length} games: gravity flip, cooking, magnet, domino, golf, kart, koala..." />
     <div id="tabs" class="tabs"></div>
   </div>
   <div id="grid" class="grid"></div>
+  <div id="ws-player-modal" role="dialog" aria-modal="true">
+    <div class="pm-box">
+      <div class="pm-head">
+        <div>
+          <div class="pm-title" id="pm-title">Loading...</div>
+          <div class="pm-meta" id="pm-meta"></div>
+        </div>
+        <div class="pm-btns">
+          <button class="embed-btn" id="pm-fullscreen">Fullscreen</button>
+          <a class="embed-btn" id="pm-open-tab" href="#" target="_blank" rel="noopener">Open Standalone Tab</a>
+          <button class="embed-btn" id="pm-copy-embed">Copy &lt;iframe&gt;</button>
+          <button class="play-btn" id="pm-close">✕ Close (Esc)</button>
+        </div>
+      </div>
+      <div class="pm-frame-wrap">
+        <iframe id="pm-iframe" title="Wishsmith Arcade Live Game" allow="gamepad; autoplay; fullscreen"></iframe>
+      </div>
+      <div class="pm-foot">
+        <span>P1: WASD + Space · P2: Arrows + Enter · Gamepad 1 &amp; 2 supported · Music: M · Toggle AI: Tab / H</span>
+        <span id="pm-pad-status">Checking controllers...</span>
+      </div>
+    </div>
+  </div>
   <script>
     const GAMES = ${gamesJson};
     const KITS = ${JSON.stringify(kits)};
+    const COOP_IDS = ${JSON.stringify(coopGames.map((g) => g.id))};
     let activeKit = '';
+    let currentModalId = '';
     const qEl = document.getElementById('q');
     const tabsEl = document.getElementById('tabs');
     const gridEl = document.getElementById('grid');
+    const modalEl = document.getElementById('ws-player-modal');
+    const iframeEl = document.getElementById('pm-iframe');
 
+    window.openGame = (id) => {
+      const g = GAMES.find((x) => x.id === id);
+      if (!g) return;
+      currentModalId = id;
+      const gameUrl = '../builds/web/' + id + '/index.html';
+      document.getElementById('pm-title').textContent = g.title;
+      document.getElementById('pm-meta').textContent = g.genre.replace(/_/g, ' ').toUpperCase() + ' · ' + (g.tagline || '');
+      document.getElementById('pm-open-tab').href = gameUrl;
+      iframeEl.src = gameUrl;
+      modalEl.classList.add('open');
+      setTimeout(() => { try { iframeEl.focus(); } catch {} }, 120);
+    };
+    window.closeGame = () => {
+      modalEl.classList.remove('open');
+      iframeEl.src = 'about:blank';
+      currentModalId = '';
+    };
+    window.playRandomCoop = () => {
+      const pool = COOP_IDS.length ? COOP_IDS : GAMES.map((g) => g.id);
+      window.openGame(pool[Math.floor(Math.random() * pool.length)]);
+    };
     window.copyEmbed = (id, btn) => {
       const url = new URL('../builds/web/' + id + '/index.html', window.location.href).href;
-      const code = '<iframe src="' + url + '" width="1280" height="720" style="border:0;border-radius:12px;" allowfullscreen></iframe>';
+      const code = '<iframe src="' + url + '" width="1280" height="720" style="border:0;border-radius:12px;" allow="gamepad; autoplay; fullscreen" allowfullscreen></iframe>';
       navigator.clipboard?.writeText(code).catch(() => {});
       btn.textContent = 'Copied!';
       setTimeout(() => { btn.textContent = 'Embed <iframe>'; }, 1200);
     };
+
+    document.getElementById('pm-close').onclick = window.closeGame;
+    document.getElementById('pm-fullscreen').onclick = () => {
+      try { iframeEl.requestFullscreen?.(); } catch {}
+    };
+    document.getElementById('pm-copy-embed').onclick = (ev) => {
+      if (currentModalId) window.copyEmbed(currentModalId, ev.currentTarget);
+    };
+    modalEl.addEventListener('click', (ev) => { if (ev.target === modalEl) window.closeGame(); });
+    window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && modalEl.classList.contains('open')) window.closeGame(); });
+
+    function refreshGamepads() {
+      let connected = [];
+      try {
+        const pads = navigator.getGamepads ? (navigator.getGamepads() || []) : [];
+        for (const p of pads) if (p && p.connected) connected.push(p.id || 'Controller');
+      } catch {}
+      const hubPill = document.getElementById('ws-hub-pad-pill');
+      const footPad = document.getElementById('pm-pad-status');
+      if (connected.length > 0) {
+        hubPill.classList.add('pad-on');
+        hubPill.textContent = '🎮 ' + connected.length + ' Controller' + (connected.length > 1 ? 's' : '') + ' Connected';
+        if (footPad) footPad.textContent = '🎮 Active: ' + connected[0].slice(0, 38);
+      } else {
+        hubPill.classList.remove('pad-on');
+        hubPill.textContent = '🎮 Xbox / Gamepad Ready';
+        if (footPad) footPad.textContent = '🎮 Plug in Xbox / USB controller or play with Keyboard';
+      }
+    }
+    window.addEventListener('gamepadconnected', refreshGamepads);
+    window.addEventListener('gamepaddisconnected', refreshGamepads);
+    setInterval(refreshGamepads, 1500);
+    refreshGamepads();
 
     function renderTabs() {
       tabsEl.innerHTML = [''].concat(KITS).map(k =>
@@ -518,13 +678,14 @@ function buildArcadeHub(games) {
       const list = GAMES.filter(g => (!activeKit || g.genre === activeKit) && (!q || g.title.toLowerCase().includes(q) || g.genre.includes(q) || (g.tagline||'').toLowerCase().includes(q)));
       gridEl.innerHTML = list.map(g => \`
         <div class="card">
-          <a class="shot" href="../builds/web/\${g.id}/index.html"><img src="./thumbs/\${g.id}.png" alt="\${g.title}" loading="lazy" /></a>
+          <button class="shot" onclick="openGame('\${g.id}')"><img src="./thumbs/\${g.id}.png" alt="\${g.title}" loading="lazy" /></button>
           <div class="body">
             <div class="row"><span class="badge">\${g.genre.replace(/_/g,' ')}</span><span class="qa">PASS 100%</span></div>
             <h2><a href="../builds/web/\${g.id}/index.html">\${g.title}</a></h2>
             <p>\${g.tagline || ''}</p>
             <div class="actions">
-              <a class="play-btn" href="../builds/web/\${g.id}/index.html">Play Now</a>
+              <button class="play-btn" onclick="openGame('\${g.id}')">▶ Play Here</button>
+              <a class="embed-btn" href="../builds/web/\${g.id}/index.html">Open Tab</a>
               <button class="embed-btn" onclick="copyEmbed('\${g.id}', this)">Embed &lt;iframe&gt;</button>
             </div>
           </div>
@@ -540,7 +701,7 @@ function buildArcadeHub(games) {
   writeFileSync(join(ROOT, 'site', 'index.html'), html);
   writeFileSync(join(ROOT, 'arcade_catalog.json'), JSON.stringify({
     schema: 'wishsmith.arcade_catalog/1',
-    version: '2.4.0',
+    version: '2.5.0',
     total_games: games.length,
     kits,
     games,
@@ -551,9 +712,10 @@ function main() {
   mkdirSync(WEB_OUT, { recursive: true });
   if (existsSync(RUNTIME_KIT_SRC)) copyFileSync(RUNTIME_KIT_SRC, join(WEB_OUT, '_runtime_kit.js'));
   const files = readdirSync(RECIPES_DIR).filter((f) => f.endsWith('.recipe.json')).sort();
+  const compiledPre = files.map((f) => JSON.parse(readFileSync(join(RECIPES_DIR, f), 'utf8')));
+  syncPantryPackIndex(compiledPre);
   const compiled = [];
-  for (const f of files) {
-    const recipe = JSON.parse(readFileSync(join(RECIPES_DIR, f), 'utf8'));
+  for (const recipe of compiledPre) {
     const out = compileOne(recipe);
     compiled.push(out);
     console.log(`[COMPILED] ${out.id} (${out.genre}) -> web + godot + passport.json`);

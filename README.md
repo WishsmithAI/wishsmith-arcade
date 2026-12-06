@@ -1,10 +1,26 @@
-# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v2.4.0`)
+# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v2.5.0`)
 
-![Wishsmith Arcade 15-Second Hero Demo](site/media/hero_demo_15s.gif)
+![Wishsmith Arcade Wave 8 15-Second Sizzle Reel](site/media/wave8_sizzle_15s.gif)
 
-**Dual-Target Open-Source Game Arcade (`HTML5 WebGL2 3D / Canvas` + `Godot 4.4.1` / opt-in `4.7.2`)** — **32 Genre Technique Kits · 122 Verified Playable Games (244 Live-Tested Builds)** starring Batch 7 dual-physics upright rigged animated GLBs from `WishsmithAI/wishsmith-pantry v2.1.1`, `tools/toybox_juice` (Three.js critically damped springs + Godot `Juicee`/`WiggleBone`), 4 Dual-Target Shaders (`shaders/`), 3 Reusable Studio Packs (`packs/`), Apache-2.0 Kokoro Opus/Vorbis character voices, `WS_JUICE` + `WS_MUSIC`, URL-Shareable Remix Studio (`#r=`), Zero-Server P2P Room Links (`#room=`), Universal Agent Passport Hooks (`wishsmith.passport_hook/1`), and **RTX 5050 Hardware GPU + Godot 4 QA**.
+**Dual-Target Open-Source Game Arcade (`HTML5 WebGL2 3D / Canvas` + `Godot 4.4.1` / opt-in `4.7.2`)** — **32 Genre Technique Kits · 122 Verified Playable Games (244 Live-Tested Builds)** starring Batch 7 dual-physics upright rigged animated GLBs from `WishsmithAI/wishsmith-pantry v2.1.1`, Range-206 Pantry streaming (`assets/pantry_pack_index.json`), `tools/toybox_juice` (Wave 9 ACES Filmic + pooled GLSL VFX bursts + critically damped springs + Godot `Juicee`/`WiggleBone`), 4 Dual-Target Shaders (`shaders/`), 3 Reusable Studio Packs (`packs/`), 36 Apache-2.0 Kokoro Opus/Vorbis character voices, `WS_JUICE` + `WS_MUSIC`, URL-Shareable Remix Studio (`#r=`), Zero-Server P2P Room Links (`#room=`), Universal Agent Passport Hooks (`wishsmith.passport_hook/1`), and **RTX 5050 Hardware GPU + Godot 4 + 4B-v04 QA**.
 
 **Play All 122 Games Instantly Online (GitHub Pages):** https://wishsmithai.github.io/wishsmith-arcade/
+
+## What's New in `v2.5.0` — 1-Click Playable Public Showcase, Wave 9 Polish & Real RTX 5050 4B-v04 Proof
+- **1-Click Playable Public Showcase (`site/index.html`):** Featured Top 12 Co-Op & Wave 8 Flagship showcase with an inline 16:9 Play Modal (`#ws-player-modal`), Fullscreen launcher, 1-click Copy Embed `<iframe>`, live Xbox / Gamepad polling badge, 36 Kokoro voices, and Range-206 Pantry streaming (`?stream=206` across `153` indexed assets in `8` packs, verified via `npm run verify-range`).
+- **Wave 9 Visual & Shader Polish (`tools/toybox_juice/web/wave9_polish.js`):** ACES Filmic tone mapping, warm rim lighting, pooled additive GLSL starburst & shockwave VFX bursts, upright prop grounding, and HUD clearance (`#hint-box`) across all 12 Toybox Co-Op & Wave 8 flagships (`12/12` RTX 5050 Vulkan WebGL2 + Godot `4.4.1` / `4.7.2` PASS).
+- **Wave 8 Hero Sizzle Reel & 6 `1280x720` Flagship Screenshots:** Attached to Release `v2.5.0` (`wishsmith_wave8_sizzle_15s.mp4`, `< 6 MB` `wave8_sizzle_15s.gif`, and 6 crisp `1280x720` Wave 8 flagship PNGs) for `04_GALLERY` mirroring.
+- **Consumer-Laptop GPU Proof (`WishsmithAI/wishsmith-gamecoder v0.4.0` on RTX 5050 Laptop 8 GB VRAM):**
+
+| Metric | Verified Measurement (`tools/rtx5050_bench/rtx5050_4b_v04_proof.json`) |
+|---|---|
+| GPU & VRAM Capacity | `NVIDIA GeForce RTX 5050 Laptop GPU` (`8151 MiB` total VRAM) |
+| Model & Weight | `wishsmith-gamecoder:4b-v04` (`wishsmith-gamecoder-4b-v0.4-Q3_K_M.gguf`, `2,075,616,192` bytes, `Apache-2.0`) |
+| Ollama Runtime (`ollama ps`) | `3.5 GB`, **`100% GPU`**, `8192` context (`llamacpp`) |
+| VRAM Footprint (`nvidia-smi`) | `10 MiB` idle → **`3395 MiB`** loaded (`41.7%` of `8151 MiB`) |
+| Cold-Run Benchmark Throughput | **`63.54 tok/s`** generation (`298` tokens; `2.55 tok/s` prompt eval w/ `40.7s` initial load) |
+| Warm Kit-Heal Throughput | **`92.38 tok/s`** generation (`628` tokens in `7.05s`) |
+| Real Arcade Kit Heal (`seek_and_scan`) | Injected `shake.add(0.22)` → **Before:** `FAIL` (`FC-RT-ERR: TypeError: shake.add is not a function`) → **4B-v04 Heal → After:** **PASS** (`wishsmith check --engine web --tier full`) |
 
 ## What's New in `v2.4.0` — Wave 8 Co-Op Kits, Dual-Target Shaders & Packs
 - **6 New Wave 8 Co-Op Flagships (`116 -> 122` Games / `244` Builds / `32` Kits):** Integrated & verified on Web RTX 5050 Vulkan WebGL2 + Godot `4.4.1` / `4.7.2` with full real Pantry GLB bundling (`<= 10` GLBs/game) & Kokoro voices:
@@ -17,6 +33,9 @@
 - **4 Dual-Target Shaders (`shaders/`) & 3 Studio Packs (`packs/`):** `toon_cel_outline`, `cozy_water_caustics`, `stylized_wind_foliage`, and `toybox_vfx_bursts` (Three.js + Godot `.gdshader`), plus `music_themes` (6 themes, Web + Godot), `gamepad_couch_kit` (1–4P couch lobby, Web + Godot), and `arcade_remix_presets` (24 `#r=` mutators) verified via `npm run verify-extras`.
 
 ## What's New in `v2.3.0` — Toybox Life Blitz & 6 Couch-Co-Op Verb Flagships
+
+![Wishsmith Arcade 15-Second Hero Demo](site/media/hero_demo_15s.gif)
+
 - **6 Brand-New Asymmetric & Couch-Co-Op Verbs (`110 -> 116` Games / `232` Dual-Target Builds):** Full dual-target WebGL2 Three.js + Godot 4.4.1 (and opt-in 4.7.2) flagships with P1 keyboard/gamepad (`WASD + Space`), P2 keyboard/gamepad (`Arrows + Enter`), and toggleable P2 AI co-op buddies (`Tab`):
   - `chained_players` — **Tethered Tower Tumble** (elastic rope physics, tension launch & summit rescue)
   - `shared_body` — **Turbo Turtle Mech** (driver WASD + independent turret gunner coop rings & fire hazards)
@@ -28,7 +47,7 @@
 - **RTX 5050 Hardware GPU Gate (`scripts/gpu_gate.mjs`):** Verifies Chrome ANGLE Vulkan WebGL2 (`!= SwiftShader`, live input motion diff, zero console/404 errors), `wishsmith check --tier full` on Godot `4.4.1` (6/6 PASS) + opt-in Godot `4.7.2` (6/6 PASS), and captures the 15-second Hero Demo MP4 + GIF.
 - **v2.2.1 Foundations Retained:** Provenance & clean-room CI (`package.json`, `licenses.yaml`, `scripts/provenance_check.mjs`), Netflix-style `site/index.html` with 1-click Copy Embed `<iframe>`, and offline COPPA-minimal bundles.
 
-## 32 Verified Genre Technique Kits (`v2.4.0` — 122 Games / 244 Builds)
+## 32 Verified Genre Technique Kits (`v2.5.0` — 122 Games / 244 Builds)
 
 | # | Genre Kit | Games | Passport Hook Mode | Live QA (Web + Godot 4.4.1) |
 |---|---|---:|---|---|
@@ -79,6 +98,12 @@ npm run verify-extras
 
 # Run hardware RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 gate on all 12 Toybox Co-Op & Wave 8 Flagships
 npm run gpu-gate
+
+# Verify Range-206 Pantry streaming index (and local HTTP 206 byte-range transfer)
+npm run verify-range
+
+# Run consumer RTX 5050 Wishsmith-GameCoder-4B-v0.4 Ollama benchmark + live kit heal proof
+npm run bench-4b
 
 # Capture real headless Chrome CDP gameplay screenshots into site/thumbs/
 npm run screenshots

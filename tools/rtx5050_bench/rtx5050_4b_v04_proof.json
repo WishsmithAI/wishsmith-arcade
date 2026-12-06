@@ -1,0 +1,35 @@
+{
+  "schema": "wishsmith.rtx5050_proof/1",
+  "timestamp_utc": "2026-12-06T17:42:06.003Z",
+  "model": "wishsmith-gamecoder:4b-v04",
+  "release_repo": "WishsmithAI/wishsmith-gamecoder",
+  "release_tag": "v0.4.0",
+  "gguf_file": "wishsmith-gamecoder-4b-v0.4-Q3_K_M.gguf",
+  "gguf_bytes": 2075616192,
+  "license": "Apache-2.0",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "vram_total_mib": 8151,
+    "vram_idle_mib": 10,
+    "vram_loaded_mib": 3395
+  },
+  "ollama_ps": "NAME                          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nwishsmith-gamecoder:4b-v04    50625e2253d3    3.5 GB    100% GPU     8192       llamacpp    4 minutes from now",
+  "benchmark": {
+    "prompt_eval_count": 109,
+    "prompt_tok_s": 2.55,
+    "eval_count": 298,
+    "gen_tok_s": 63.54,
+    "load_ms": 40687.1,
+    "total_ms": 88201.8
+  },
+  "kit_heal": {
+    "target_game": "seek_and_scan",
+    "injected_bug": "shake.add(0.22) inside spawnHunt()",
+    "before_ok": false,
+    "before_error": "FC-RT-ERR: TypeError: shake.add is not a function",
+    "after_ok": true,
+    "heal_eval_count": 628,
+    "heal_gen_tok_s": 92.38,
+    "heal_total_ms": 7050.2
+  }
+}

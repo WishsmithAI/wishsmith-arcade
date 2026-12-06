@@ -1,7 +1,7 @@
 {
   "name": "@wishsmith/arcade",
-  "version": "2.4.0",
-  "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 32 Genre Technique Kits, 122 playable games (244 builds), 12 Toybox Co-Op & Wave 8 Flagships, 4 Dual-Target Shaders, 3 Studio Packs, Batch 7 rigged animations, Three.js springs, Godot Juicee/WiggleBone, Apache-2.0 Kokoro voices & Agent Passport hooks.",
+  "version": "2.5.0",
+  "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 1-Click Playable Public Showcase, 32 Genre Kits, 122 playable games (244 builds), 12 Featured Co-Op & Wave 8 Flagships, Range-206 Pantry streaming, Xbox controller + 36 Kokoro voices, 4 Shaders, 3 Packs & local RTX 5050 GameCoder-4B-v04 proof.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -10,8 +10,10 @@
     "qa": "node scripts/qa_all.mjs",
     "gpu-gate": "node scripts/gpu_gate.mjs --all-coop",
     "verify-extras": "node scripts/verify_wave8_extras.mjs",
+    "verify-range": "node tools/toybox_juice/tests/test_range_206_stream.mjs",
+    "bench-4b": "node tools/rtx5050_bench/bench_gamecoder_v04.mjs",
     "screenshots": "node scripts/capture_screenshots.mjs",
-    "verify": "node scripts/compile_arcade.mjs && node scripts/provenance_check.mjs && node scripts/verify_wave8_extras.mjs --skip-godot"
+    "verify": "node scripts/compile_arcade.mjs && node scripts/provenance_check.mjs && node scripts/verify_wave8_extras.mjs --skip-godot && node tools/toybox_juice/tests/test_range_206_stream.mjs --manifest-only"
   },
   "keywords": [
     "wishsmith",

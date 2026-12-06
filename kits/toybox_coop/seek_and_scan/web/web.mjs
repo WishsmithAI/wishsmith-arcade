@@ -61,7 +61,7 @@ export function buildWeb(recipe) {
     #hud-tl .t { font-size:19px; font-weight:800; color:#fef08a; }
     #hud-tl .s { font-size:13px; color:#bae6fd; margin-top:2px; }
     #score-box { position:fixed; top:14px; right:18px; background:rgba(15,23,42,0.88); border:2px solid rgba(56,189,248,0.85); border-radius:12px; padding:10px 18px; font-size:16px; font-weight:800; color:#fde047; text-align:right; }
-    #hint-box { position:fixed; left:180px;right:180px;bottom:14px; text-align:center; background:rgba(15,23,42,0.86); border:1px solid rgba(251,191,36,0.45); border-radius:10px; padding:9px 16px; font-size:14px; color:#e2e8f0; }
+    #hint-box { position:fixed; left:180px;right:196px;bottom:14px; text-align:center; background:rgba(15,23,42,0.86); border:1px solid rgba(251,191,36,0.45); border-radius:10px; padding:9px 16px; font-size:14px; color:#e2e8f0; }
   </style>
 </head>
 <body>
@@ -240,6 +240,7 @@ for (const [lx, lz] of cornerLandmarks) {
     scale: 0.85,
     fallbackColor: '#f472b6',
     fallbackShape: 'box',
+    upright: true,
   });
 }
 
@@ -480,6 +481,7 @@ function spawnHunt() {
       scale: 0.95,
       fallbackColor: '#fbbf24',
       fallbackShape: 'box',
+      upright: true,
     });
     actor.group.visible = false;
 
