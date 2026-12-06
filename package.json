@@ -1,0 +1,30 @@
+{
+  "name": "@wishsmith/arcade",
+  "version": "2.2.1",
+  "description": "Dual-target open-source game arcade (HTML5 + Godot 4.4.1) — 20 Genre Technique Kits, 110 playable games (220 builds), Pantry 3D assets, procedural audio, and Agent Passport hooks.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile_arcade.mjs",
+    "provenance": "node scripts/provenance_check.mjs",
+    "qa": "node scripts/qa_all.mjs",
+    "screenshots": "node scripts/capture_screenshots.mjs",
+    "verify": "node scripts/compile_arcade.mjs && node scripts/provenance_check.mjs"
+  },
+  "keywords": [
+    "wishsmith",
+    "arcade",
+    "html5",
+    "godot4",
+    "webgl2",
+    "games",
+    "mit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WishsmithAI/wishsmith-arcade.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

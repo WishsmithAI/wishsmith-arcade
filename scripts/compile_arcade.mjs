@@ -296,7 +296,7 @@ function buildArcadeHub(games) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wishsmith Arcade v2.0.0 — ${games.length} Playable HTML5 &amp; Godot 4.4 Games</title>
+  <title>Wishsmith Arcade v2.2.1 — ${games.length} Playable HTML5 &amp; Godot 4.4 Games</title>
   <style>
     :root { --bg:#070b14; --card:#111827; --border:#1f2937; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -332,7 +332,7 @@ function buildArcadeHub(games) {
 <body>
   <header>
     <div>
-      <h1>Wishsmith Arcade v2.0.0</h1>
+      <h1>Wishsmith Arcade v2.2.1</h1>
       <div class="sub">Zero-Install Offline HTML5 + Godot 4.4.1 3D · Pantry Art · ZzFXM Music · Remix Studio · P2P Rooms · Agent Passport</div>
     </div>
     <div class="stats">
@@ -342,7 +342,7 @@ function buildArcadeHub(games) {
     </div>
   </header>
   <div class="controls">
-    <input id="q" type="search" placeholder="Search 100 games: golf, kart, koala, party, sokoban, homeschool..." />
+    <input id="q" type="search" placeholder="Search ${games.length} games: golf, kart, koala, party, sokoban, homeschool..." />
     <div id="tabs" class="tabs"></div>
   </div>
   <div id="grid" class="grid"></div>
@@ -395,7 +395,7 @@ function buildArcadeHub(games) {
   writeFileSync(join(ROOT, 'site', 'index.html'), html);
   writeFileSync(join(ROOT, 'arcade_catalog.json'), JSON.stringify({
     schema: 'wishsmith.arcade_catalog/1',
-    version: '2.2.0',
+    version: '2.2.1',
     total_games: games.length,
     kits,
     games,
