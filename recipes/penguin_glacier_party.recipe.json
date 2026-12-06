@@ -1,0 +1,27 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "penguin_glacier_party",
+  "title": "Penguin Glacier Party",
+  "genre": "party_minigame",
+  "tagline": "Waddle, dash-bump, and sprint for golden stars across 4 chilly minigame rounds to win the Glacier Cup!",
+  "pantry_assets": [
+    "anim_penguin_waddle",
+    "animal_penguin",
+    "party_balloon_arch",
+    "party_dice_block",
+    "party_trophy_cup",
+    "party_prize_wheel",
+    "party_cannon_confetti"
+  ],
+  "theme": {
+    "bg_top": "#0284c7",
+    "bg_bottom": "#0f172a",
+    "arena": "#0c4a6e"
+  },
+  "contestants": [
+    { "name": "You", "color": "#38bdf8" },
+    { "name": "Pebbles", "color": "#f472b6" },
+    { "name": "Flipper", "color": "#facc15" },
+    { "name": "Snowball", "color": "#4ade80" }
+  ]
+}

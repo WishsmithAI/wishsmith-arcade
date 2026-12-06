@@ -1,0 +1,64 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "red_panda_bamboo_golf",
+  "title": "Red Panda Bamboo Golf",
+  "genre": "mini_golf",
+  "tagline": "Putt through serene bamboo groves, bank shots off mossy garden walls, and dodge the spinning windmill!",
+  "pantry_assets": [
+    "anim_red_panda",
+    "animal_red_panda",
+    "golf_flag_hole",
+    "golf_windmill_red",
+    "golf_castle_arch",
+    "anim_golf_windmill_spin"
+  ],
+  "theme": {
+    "bg_top": "#064e3b",
+    "bg_bottom": "#14532d",
+    "scenery": "#15803d",
+    "border": "#78350f",
+    "green": "#22c55e",
+    "wall": "#a3e635"
+  },
+  "holes": [
+    {
+      "name": "Bamboo Gate",
+      "par": 2,
+      "bounds": { "x": 160, "y": 170, "w": 960, "h": 380 },
+      "tee": [250, 360],
+      "cup": [1010, 360],
+      "walls": [
+        { "x": 580, "y": 170, "w": 36, "h": 135 },
+        { "x": 580, "y": 415, "w": 36, "h": 135 }
+      ],
+      "zones": [
+        { "kind": "boost", "x": 670, "y": 325, "w": 150, "h": 70, "dx": 1, "dy": 0 }
+      ]
+    },
+    {
+      "name": "Terrace Bend",
+      "par": 3,
+      "bounds": { "x": 160, "y": 150, "w": 960, "h": 420 },
+      "tee": [240, 230],
+      "cup": [1020, 480],
+      "walls": [
+        { "x": 490, "y": 150, "w": 40, "h": 250 },
+        { "x": 760, "y": 320, "w": 40, "h": 250 }
+      ],
+      "zones": [
+        { "kind": "slope", "x": 560, "y": 420, "w": 160, "h": 120, "dx": 1, "dy": 0 }
+      ]
+    },
+    {
+      "name": "Panda Windmill",
+      "par": 4,
+      "bounds": { "x": 140, "y": 150, "w": 1000, "h": 420 },
+      "tee": [220, 470],
+      "cup": [1040, 235],
+      "walls": [
+        { "x": 460, "y": 285, "w": 36, "h": 285 }
+      ],
+      "windmill": { "x": 710, "y": 360 }
+    }
+  ]
+}

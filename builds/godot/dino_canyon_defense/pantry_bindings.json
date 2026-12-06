@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "dino_trex_baby",
+      "file": "res://assets/dino_trex_baby.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_baby_trex",
+      "file": "res://assets/anim_baby_trex.glb",
+      "pivot_y": -0.078
+    }
+  ]
+}

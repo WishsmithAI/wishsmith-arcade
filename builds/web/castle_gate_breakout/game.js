@@ -69,7 +69,29 @@ const WS_SFX = (() => {
   const W = 1280, H = 720;
   const COLORS = ['#ef4444', '#f97316', '#facc15', '#4ade80', '#38bdf8'];
 
-  let paddle, ball, bricks, score, lives, combo, keys = new Set();
+  let paddle, ball, bricks, score, lives, combo, flashAlpha = 0, flashColor = '#fde047', prevPadBtn = false, keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, down: false, left: false, right: false, action: false, justPressed: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.down = Boolean(gp.buttons?.[13]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    prevPadBtn = out.action;
+    return out;
+  }
 
   function reset() {
     paddle = { x: 560, y: 630, w: 160, h: 18 };
@@ -80,7 +102,7 @@ const WS_SFX = (() => {
         bricks.push({ x: 115 + c * 96, y: 110 + r * 36, w: 88, h: 26, alive: true, color: COLORS[r] });
       }
     }
-    score = 0; lives = 3; combo = 0;
+    score = 0; lives = 3; combo = 0; flashAlpha = 0;
     updateHud();
   }
 
@@ -98,9 +120,16 @@ const WS_SFX = (() => {
   window.addEventListener('keyup', (e) => keys.delete(e.code));
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) WS_SFX.unlock();
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.5);
     if (lives <= 0 || bricks.every((b) => !b.alive)) return;
-    if (keys.has('ArrowLeft') || keys.has('KeyA')) paddle.x = Math.max(40, paddle.x - 560 * dt);
-    if (keys.has('ArrowRight') || keys.has('KeyD')) paddle.x = Math.min(W - 40 - paddle.w, paddle.x + 560 * dt);
+
+    let moveX = 0;
+    if (keys.has('ArrowLeft') || keys.has('KeyA') || gp.left) moveX -= 1;
+    if (keys.has('ArrowRight') || keys.has('KeyD') || gp.right) moveX += 1;
+    if (moveX === 0 && gp.ax) moveX = gp.ax;
+    if (moveX !== 0) paddle.x = Math.max(40, Math.min(W - 40 - paddle.w, paddle.x + moveX * 560 * dt));
 
     ball.x += ball.vx * dt;
     ball.y += ball.vy * dt;
@@ -114,6 +143,7 @@ const WS_SFX = (() => {
       ball.vy = -Math.abs(ball.vy);
       combo = 0;
       WS_SFX.play('putt');
+      if (window.WS_JUICE) window.WS_JUICE.shake(2.5, 0.07);
     }
 
     for (const b of bricks) {
@@ -122,9 +152,18 @@ const WS_SFX = (() => {
         b.alive = false;
         ball.vy *= -1;
         combo++;
-        score += 50 * Math.min(4, combo);
+        const pts = 50 * Math.min(4, combo);
+        score += pts;
         WS_SFX.play('coin', 0.9 + Math.min(8, combo) * 0.08);
-        if (bricks.every((x) => !x.alive)) WS_SFX.play('victory');
+        const cleared = bricks.every((x) => !x.alive);
+        if (cleared) WS_SFX.play('victory');
+        flashAlpha = cleared ? 0.3 : Math.min(0.22, 0.08 + combo * 0.02);
+        flashColor = cleared ? '#4ade80' : b.color;
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(cleared ? 8 : Math.min(6, 2.5 + combo * 0.5), cleared ? 0.24 : 0.1);
+          window.WS_JUICE.popup(b.x + b.w * 0.5, b.y, cleared ? 'BOARD CLEARED!!' : (combo > 1 ? '+' + pts + ' (' + combo + 'x!)' : '+' + pts), cleared ? '#4ade80' : '#fde047');
+          window.WS_JUICE.saveBest(score);
+        }
         updateHud();
         break;
       }
@@ -132,15 +171,29 @@ const WS_SFX = (() => {
 
     if (ball.y > H + 20) {
       lives--;
+      combo = 0;
       WS_SFX.play('fail');
+      flashAlpha = 0.28;
+      flashColor = '#ef4444';
+      if (window.WS_JUICE) {
+        window.WS_JUICE.shake(7, 0.2);
+        window.WS_JUICE.popup(paddle.x + paddle.w * 0.5, paddle.y - 26, lives <= 0 ? 'GAME OVER!' : 'BALL LOST!', '#fb7185');
+        if (lives <= 0) window.WS_JUICE.saveBest(score);
+      }
       ball = { x: paddle.x + paddle.w * 0.5, y: paddle.y - 24, vx: 240, vy: -380, r: 11 };
       updateHud();
     }
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     ctx.fillStyle = CFG.theme.bg || '#090d16';
     ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,0.5)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
     for (const b of bricks) {
       if (!b.alive) continue;
       ctx.fillStyle = b.color;
@@ -150,10 +203,25 @@ const WS_SFX = (() => {
     ctx.beginPath(); ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8); ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.66);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(2,6,23,0.4)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
-  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(); requestAnimationFrame(loop); }
+  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(dt); requestAnimationFrame(loop); }
   reset();
   requestAnimationFrame(loop);
 })();

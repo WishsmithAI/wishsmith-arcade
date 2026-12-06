@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_clownfish",
+      "file": "res://assets/animal_clownfish.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_crab_reef",
+      "file": "res://assets/animal_crab_reef.glb",
+      "pivot_y": 0
+    }
+  ]
+}

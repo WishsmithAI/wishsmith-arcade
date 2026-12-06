@@ -1,0 +1,19 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "comet_nebula_shooter",
+  "title": "Comet Nebula Squadron",
+  "genre": "space_shooter",
+  "tagline": "Pilot the retro rocket through comet trails and blast waves of violet nebula drones!",
+  "pantry_assets": [
+    "vehicle_rocket_retro",
+    "human_astronaut_kid",
+    "plat_star_coin",
+    "creature_phoenix_chick",
+    "prop_coin_gold"
+  ],
+  "theme": {
+    "bg": "#0f172a",
+    "ship": "#f43f5e",
+    "enemy": "#a855f7"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "lantern_forest_maze",
+  "title": "Lantern Forest Maze",
+  "genre": "maze_adventure",
+  "tagline": "Follow warm swaying lanterns through mossy woodland hedges to gather 3 golden keys and reach the gate!",
+  "pantry_assets": [
+    "anim_cozy_lantern_sway",
+    "creature_forest_sprite",
+    "animal_fox",
+    "prop_key_gold",
+    "human_adventurer_girl"
+  ],
+  "theme": {
+    "bg": "#064e3b",
+    "wall": "#15803d",
+    "floor": "#022c22"
+  },
+  "grid": [
+    "###############",
+    "#P....#..K...E#",
+    "#.###.#.##.#.##",
+    "#.#...#....#..#",
+    "#.#.#####.###.#",
+    "#...#...K...#.#",
+    "###.#.#####.#.#",
+    "#K..........#.#",
+    "###############"
+  ]
+}

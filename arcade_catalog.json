@@ -1,7 +1,7 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
   "version": "3.0.0",
-  "total_games": 130,
+  "total_games": 142,
   "kits": [
     "breakout_paddle",
     "bungee_rescue_crew",
@@ -152,6 +152,36 @@
       }
     },
     {
+      "id": "astronaut_orbit_hop",
+      "title": "Astronaut Orbit Hop",
+      "genre": "platformer_3d",
+      "tagline": "Leap across low-gravity floating moon islands, bounce off spring pads, and stomp crystal slimes!",
+      "pantry_assets": [
+        "human_astronaut_kid",
+        "plat_floating_island",
+        "plat_star_coin",
+        "plat_spring_bumper",
+        "plat_goal_flagpole",
+        "creature_slime_crystal"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "astronaut_orbit_hop",
+        "genre": "platformer_3d",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "stomp_target",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "aurora_fleet_shooter",
       "title": "Aurora Fleet Defender",
       "genre": "space_shooter",
@@ -228,6 +258,38 @@
           "chat_callout"
         ],
         "rollback_supported": false
+      }
+    },
+    {
+      "id": "axolotl_lagoon_sanctuary",
+      "title": "Axolotl Lagoon Sanctuary",
+      "genre": "cozy_animal_farm",
+      "tagline": "Tend shimmering lotus beds and share cozy hearts with Axolotls, Capybaras, Rain Frogs, and Sea Turtles!",
+      "pantry_assets": [
+        "animal_axolotl",
+        "animal_capybara",
+        "anim_rain_frog",
+        "animal_turtle",
+        "animal_seahorse",
+        "prop_treehouse_cozy",
+        "landmark_wooden_bridge"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "axolotl_lagoon_sanctuary",
+        "genre": "cozy_animal_farm",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_to",
+          "pet_animal",
+          "tend_crop",
+          "chat_callout"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
       }
     },
     {
@@ -419,6 +481,35 @@
           "walk_to_station",
           "submit_choice",
           "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "biplane_archipelago_glider",
+      "title": "Biplane Archipelago Glider",
+      "genre": "glider_rings",
+      "tagline": "Bank your red biplane over sunlit tropical islands, catch warm updrafts, and chain golden sky rings!",
+      "pantry_assets": [
+        "vehicle_biplane_red",
+        "env_cloud_sky",
+        "prop_lighthouse_coastal",
+        "vehicle_sailboat_island",
+        "animal_parrot_macaw"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "biplane_archipelago_glider",
+        "genre": "glider_rings",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "pitch_up",
+          "pitch_down",
+          "boost_glide",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -850,6 +941,35 @@
       }
     },
     {
+      "id": "comet_nebula_shooter",
+      "title": "Comet Nebula Squadron",
+      "genre": "space_shooter",
+      "tagline": "Pilot the retro rocket through comet trails and blast waves of violet nebula drones!",
+      "pantry_assets": [
+        "vehicle_rocket_retro",
+        "human_astronaut_kid",
+        "plat_star_coin",
+        "creature_phoenix_chick",
+        "prop_coin_gold"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "comet_nebula_shooter",
+        "genre": "space_shooter",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "fire_laser",
+          "dodge_threat",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "comet_storm_dodge",
       "title": "Comet Storm Survival",
       "genre": "dodge_meteor",
@@ -923,6 +1043,37 @@
           "move_vector",
           "dash_bump",
           "target_coin",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "corgi_cloud_kart",
+      "title": "Corgi Cloud Kart GP",
+      "genre": "kart_racer",
+      "tagline": "Zoom across puffy skyways as a fluffy Corgi racer, hit rainbow boost pads, and drift to the finish!",
+      "pantry_assets": [
+        "animal_corgi",
+        "vehicle_kart_racer",
+        "human_kart_racer",
+        "race_boost_pad",
+        "anim_hero_racer",
+        "env_cloud_sky",
+        "track_finish"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "corgi_cloud_kart",
+        "genre": "kart_racer",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "set_race_strategy",
+          "steer_target",
+          "trigger_boost",
           "chat_callout"
         ],
         "rollback_supported": false
@@ -1092,6 +1243,36 @@
           "turn_down",
           "turn_left",
           "turn_right"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "dino_canyon_defense",
+      "title": "Dino Canyon Keep Defense",
+      "genre": "tower_defense",
+      "tagline": "Place Archer, Cannon, and Frost towers along the sandstone gorge to protect the Canyon Keep from dino waves!",
+      "pantry_assets": [
+        "dino_trex_baby",
+        "anim_baby_trex",
+        "dino_triceratops",
+        "dino_ankylosaurus",
+        "human_archer_ranger",
+        "landmark_castle_keep"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "dino_canyon_defense",
+        "genre": "tower_defense",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_tower",
+          "upgrade_tower",
+          "select_pad",
+          "chat_callout"
         ],
         "rollback_supported": false
       }
@@ -1902,6 +2083,35 @@
       }
     },
     {
+      "id": "koala_beach_soccer",
+      "title": "Koala Beach 2v2 Soccer",
+      "genre": "soccer_brawl",
+      "tagline": "Fast 2v2 sandy shoreline soccer! Dash-kick past reef rivals and celebrate sunny beach goals.",
+      "pantry_assets": [
+        "anim_koala_cute",
+        "animal_koala",
+        "animal_crab_reef",
+        "prop_flag_beacon",
+        "party_trophy_cup"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "koala_beach_soccer",
+        "genre": "soccer_brawl",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_kick",
+          "defend_goal",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "koala_eucalyptus_sanctuary",
       "title": "Koala Eucalyptus Sanctuary",
       "genre": "cozy_animal_farm",
@@ -1928,6 +2138,35 @@
         ],
         "rollback_supported": true,
         "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "lantern_forest_maze",
+      "title": "Lantern Forest Maze",
+      "genre": "maze_adventure",
+      "tagline": "Follow warm swaying lanterns through mossy woodland hedges to gather 3 golden keys and reach the gate!",
+      "pantry_assets": [
+        "anim_cozy_lantern_sway",
+        "creature_forest_sprite",
+        "animal_fox",
+        "prop_key_gold",
+        "human_adventurer_girl"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "lantern_forest_maze",
+        "genre": "maze_adventure",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_vector",
+          "seek_key",
+          "seek_exit",
+          "chat_callout"
+        ],
+        "rollback_supported": false
       }
     },
     {
@@ -2194,6 +2433,35 @@
       }
     },
     {
+      "id": "music_theory_studio_portal",
+      "title": "Music Theory Studio Portal",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe melody studio! Master beat counts, major scales, and musical harmony with ZzFX chimes.",
+      "pantry_assets": [
+        "human_musician_bard",
+        "anim_koala_cute",
+        "anim_cozy_lantern_sway",
+        "landmark_market_stall",
+        "prop_flag_beacon"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "music_theory_studio_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "nebula_wing_shooter",
       "title": "Nebula Wing Starfighter",
       "genre": "space_shooter",
@@ -2323,6 +2591,36 @@
       }
     },
     {
+      "id": "ocean_biology_reef_portal",
+      "title": "Coral Reef Biology Portal",
+      "genre": "homeschool_portal",
+      "tagline": "COPPA-safe underwater science quest! Learn coral symbiosis, reef zones, and ocean food chains.",
+      "pantry_assets": [
+        "animal_clownfish",
+        "animal_crab_reef",
+        "animal_seahorse",
+        "animal_dolphin",
+        "human_diver_reef",
+        "animal_whale_baby"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "ocean_biology_reef_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "ocean_critters_memory",
       "title": "Ocean Critters Memory",
       "genre": "memory_match",
@@ -2433,6 +2731,37 @@
         ],
         "rollback_supported": true,
         "atomic_backup_required": true
+      }
+    },
+    {
+      "id": "penguin_glacier_party",
+      "title": "Penguin Glacier Party",
+      "genre": "party_minigame",
+      "tagline": "Waddle, dash-bump, and sprint for golden stars across 4 chilly minigame rounds to win the Glacier Cup!",
+      "pantry_assets": [
+        "anim_penguin_waddle",
+        "animal_penguin",
+        "party_balloon_arch",
+        "party_dice_block",
+        "party_trophy_cup",
+        "party_prize_wheel",
+        "party_cannon_confetti"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "penguin_glacier_party",
+        "genre": "party_minigame",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_bump",
+          "target_coin",
+          "chat_callout"
+        ],
+        "rollback_supported": false
       }
     },
     {
@@ -2658,6 +2987,36 @@
           "walk_to_station",
           "submit_choice",
           "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "red_panda_bamboo_golf",
+      "title": "Red Panda Bamboo Golf",
+      "genre": "mini_golf",
+      "tagline": "Putt through serene bamboo groves, bank shots off mossy garden walls, and dodge the spinning windmill!",
+      "pantry_assets": [
+        "anim_red_panda",
+        "animal_red_panda",
+        "golf_flag_hole",
+        "golf_windmill_red",
+        "golf_castle_arch",
+        "anim_golf_windmill_spin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "red_panda_bamboo_golf",
+        "genre": "mini_golf",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_angle",
+          "putt_power",
+          "reset_hole",
           "chat_callout"
         ],
         "rollback_supported": false

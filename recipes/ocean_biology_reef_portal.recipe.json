@@ -1,0 +1,49 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "ocean_biology_reef_portal",
+  "title": "Coral Reef Biology Portal",
+  "genre": "homeschool_portal",
+  "subject": "Ocean Biology",
+  "tagline": "COPPA-safe underwater science quest! Learn coral symbiosis, reef zones, and ocean food chains.",
+  "pantry_assets": [
+    "animal_clownfish",
+    "animal_crab_reef",
+    "animal_seahorse",
+    "animal_dolphin",
+    "human_diver_reef",
+    "animal_whale_baby"
+  ],
+  "theme": {
+    "bg": "#0c4a6e",
+    "ground": "#0284c7"
+  },
+  "stations": [
+    {
+      "label": "Symbiosis",
+      "x": 370,
+      "y": 295,
+      "question": "Which stinging reef home protects Clownfish from predators?",
+      "choices": ["Sea Anemone", "Kelp Forest", "Driftwood Log"],
+      "answer": 0,
+      "explain": "Clownfish have a special mucus coat so they can live safely inside sea anemones!"
+    },
+    {
+      "label": "Reef Zones",
+      "x": 655,
+      "y": 435,
+      "question": "Why do shallow coral reefs need bright sunlight?",
+      "choices": ["Coral algae make food from light", "To melt ocean ice", "To help crabs fly"],
+      "answer": 0,
+      "explain": "Tiny algae inside coral polyps use sunlight for photosynthesis to feed the reef!"
+    },
+    {
+      "label": "Marine Mammals",
+      "x": 960,
+      "y": 295,
+      "question": "How do Dolphins and Baby Whales breathe in the ocean?",
+      "choices": ["Through fish gills", "By surfacing for air with lungs", "Through their fins"],
+      "answer": 1,
+      "explain": "Dolphins and whales are marine mammals with lungs that breathe air through a blowhole!"
+    }
+  ]
+}

@@ -547,9 +547,10 @@ function buildArcadeHub(games) {
   const coopGames = coopOrder.map((id) => gameById.get(id)).filter(Boolean);
   const wave10Set = new Set(coopOrder.slice(0, 8));
   const wave8Set = new Set(coopOrder.slice(8, 14));
+  const hasWave10Gif = existsSync(join(ROOT, 'site', 'media', 'wave10_sizzle_15s.gif'));
   const hasWave8Gif = existsSync(join(ROOT, 'site', 'media', 'wave8_sizzle_15s.gif'));
-  const hasHeroGif = hasWave8Gif || existsSync(join(ROOT, 'site', 'media', 'hero_demo_15s.gif'));
-  const heroGifSrc = hasWave8Gif ? './media/wave8_sizzle_15s.gif' : './media/hero_demo_15s.gif';
+  const hasHeroGif = hasWave10Gif || hasWave8Gif || existsSync(join(ROOT, 'site', 'media', 'hero_demo_15s.gif'));
+  const heroGifSrc = hasWave10Gif ? './media/wave10_sizzle_15s.gif' : (hasWave8Gif ? './media/wave8_sizzle_15s.gif' : './media/hero_demo_15s.gif');
   const gamesJson = JSON.stringify(games);
   const html = `<!doctype html>
 <html lang="en">
@@ -641,6 +642,7 @@ function buildArcadeHub(games) {
         <p>P1: <b>WASD + Space</b> · P2: <b>Arrows + Enter</b> · AI Buddy: <b>Tab / H</b> · Music: <b>M</b> · Plug in Xbox / USB controllers for instant local multiplayer! Backed by 643 verified Smart GLBs (8 Range-206 packs) &amp; 36 Apache-2.0 Kokoro voices.</p>
         <div class="hero-cta-row">
           <button class="cta-btn" onclick="playRandomCoop()">▶ Play Random Co-Op Flagship</button>
+          <a class="cta-btn" href="./studio_gallery.html" style="text-decoration:none;background:linear-gradient(90deg,#9333ea,#0ea5e9);">🎨 Live Shader Studio</a>
           <span class="pill">📦 Range-206 Pantry Pack Streaming Ready</span>
           <span class="pill">🔊 36 Kokoro Voices + Procedural Music</span>
         </div>
@@ -783,6 +785,7 @@ function buildArcadeHub(games) {
   </script>
   <script src="./remix_studio.js"></script>
   <script src="./party_hub.js"></script>
+  <script src="./accessibility_bar.js"></script>
 </body>
 </html>`;
   mkdirSync(join(ROOT, 'site'), { recursive: true });

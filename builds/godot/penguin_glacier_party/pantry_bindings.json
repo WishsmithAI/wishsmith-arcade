@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "anim_penguin_waddle",
+      "file": "res://assets/anim_penguin_waddle.glb",
+      "pivot_y": -0.0014
+    },
+    {
+      "id": "animal_penguin",
+      "file": "res://assets/animal_penguin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

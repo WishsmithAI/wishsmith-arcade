@@ -1,0 +1,53 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "astronaut_orbit_hop",
+  "title": "Astronaut Orbit Hop",
+  "genre": "platformer_3d",
+  "tagline": "Leap across low-gravity floating moon islands, bounce off spring pads, and stomp crystal slimes!",
+  "pantry_assets": [
+    "human_astronaut_kid",
+    "plat_floating_island",
+    "plat_star_coin",
+    "plat_spring_bumper",
+    "plat_goal_flagpole",
+    "creature_slime_crystal"
+  ],
+  "theme": {
+    "sky_top": "#0f172a",
+    "sky_bottom": "#312e81",
+    "hill": "#4338ca",
+    "grass": "#38bdf8",
+    "dirt": "#1e1b4b",
+    "hero": "#f8fafc",
+    "critter": "#f472b6"
+  },
+  "platforms": [
+    { "x": 20, "y": 540, "w": 400, "h": 180 },
+    { "x": 490, "y": 465, "w": 220, "h": 40 },
+    { "x": 790, "y": 395, "w": 200, "h": 36, "moveX": 65, "speed": 1.7 },
+    { "x": 1110, "y": 470, "w": 320, "h": 250 },
+    { "x": 1510, "y": 385, "w": 200, "h": 36, "moveX": 70, "speed": 1.9 },
+    { "x": 1810, "y": 430, "w": 460, "h": 290 }
+  ],
+  "coins": [
+    [250, 480],
+    [300, 460],
+    [350, 480],
+    [575, 405],
+    [625, 390],
+    [885, 335],
+    [935, 335],
+    [1220, 410],
+    [1280, 410],
+    [1340, 410],
+    [1600, 320],
+    [1940, 370],
+    [2000, 370]
+  ],
+  "critters": [
+    { "x": 550, "y": 433, "minX": 505, "maxX": 680, "speed": 85 },
+    { "x": 1220, "y": 438, "minX": 1135, "maxX": 1395, "speed": 100 },
+    { "x": 1910, "y": 398, "minX": 1835, "maxX": 2060, "speed": 95 }
+  ],
+  "goal": [2150, 430]
+}

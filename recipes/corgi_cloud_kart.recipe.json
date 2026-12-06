@@ -1,0 +1,36 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "corgi_cloud_kart",
+  "title": "Corgi Cloud Kart GP",
+  "genre": "kart_racer",
+  "tagline": "Zoom across puffy skyways as a fluffy Corgi racer, hit rainbow boost pads, and drift to the finish!",
+  "pantry_assets": [
+    "animal_corgi",
+    "vehicle_kart_racer",
+    "human_kart_racer",
+    "race_boost_pad",
+    "anim_hero_racer",
+    "env_cloud_sky",
+    "track_finish"
+  ],
+  "theme": {
+    "grass": "#38bdf8",
+    "road": "#334155",
+    "curb": "#fbbf24"
+  },
+  "waypoints": [
+    [280, 175],
+    [980, 175],
+    [1100, 355],
+    [980, 545],
+    [640, 485],
+    [280, 545],
+    [175, 360]
+  ],
+  "boosts": [
+    [630, 175],
+    [460, 515],
+    [820, 515]
+  ],
+  "laps": 3
+}

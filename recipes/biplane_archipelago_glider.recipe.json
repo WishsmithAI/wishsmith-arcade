@@ -1,0 +1,18 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "biplane_archipelago_glider",
+  "title": "Biplane Archipelago Glider",
+  "genre": "glider_rings",
+  "tagline": "Bank your red biplane over sunlit tropical islands, catch warm updrafts, and chain golden sky rings!",
+  "pantry_assets": [
+    "vehicle_biplane_red",
+    "env_cloud_sky",
+    "prop_lighthouse_coastal",
+    "vehicle_sailboat_island",
+    "animal_parrot_macaw"
+  ],
+  "theme": {
+    "sky_top": "#0369a1",
+    "sky_bot": "#fde68a"
+  }
+}

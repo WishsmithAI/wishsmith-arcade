@@ -58,7 +58,29 @@ export function buildMeteorWeb(recipe) {
   const subBox = document.getElementById('sub-box');
   const W = 1280, H = 720;
 
-  let player, meteors, star, stars, alive, elapsed, dashT, keys = new Set();
+  let player, meteors, star, stars, alive, elapsed, dashT, flashAlpha = 0, flashColor = '#fde047', prevPadBtn = false, keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, down: false, left: false, right: false, action: false, justPressed: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.down = Boolean(gp.buttons?.[13]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    prevPadBtn = out.action;
+    return out;
+  }
 
   function spawnStar() { star = { x: 140 + Math.random() * (W - 280), y: 140 + Math.random() * (H - 260) }; }
 
@@ -71,28 +93,46 @@ export function buildMeteorWeb(recipe) {
       vy: (i % 3 ? 1 : -1) * (130 + i * 15),
       r: 22,
     }));
-    stars = 0; alive = true; elapsed = 0; dashT = 0;
+    stars = 0; alive = true; elapsed = 0; dashT = 0; flashAlpha = 0;
     spawnStar();
     subBox.textContent = 'Dodge bouncing meteors & grab golden stars!';
+  }
+
+  function triggerDash() {
+    if (alive && dashT <= 0) {
+      dashT = 0.25;
+      WS_SFX.play('boost');
+      flashAlpha = 0.14;
+      flashColor = '#38bdf8';
+      if (window.WS_JUICE) {
+        window.WS_JUICE.shake(4, 0.1);
+        window.WS_JUICE.popup(player.x, player.y - 24, 'DASH!', '#38bdf8');
+      }
+    }
   }
 
   window.addEventListener('keydown', (e) => {
     WS_SFX.unlock();
     keys.add(e.code);
-    if (e.code === 'Space' && alive && dashT <= 0) { dashT = 0.25; WS_SFX.play('boost'); }
+    if (e.code === 'Space') triggerDash();
     if (e.code === 'KeyR') reset();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) { WS_SFX.unlock(); triggerDash(); }
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.5);
     if (!alive) return;
     elapsed += dt;
     if (dashT > 0) dashT -= dt;
     let dx = 0, dy = 0;
-    if (keys.has('ArrowLeft') || keys.has('KeyA')) dx -= 1;
-    if (keys.has('ArrowRight') || keys.has('KeyD')) dx += 1;
-    if (keys.has('ArrowUp') || keys.has('KeyW')) dy -= 1;
-    if (keys.has('ArrowDown') || keys.has('KeyS')) dy += 1;
+    if (keys.has('ArrowLeft') || keys.has('KeyA') || gp.left) dx -= 1;
+    if (keys.has('ArrowRight') || keys.has('KeyD') || gp.right) dx += 1;
+    if (keys.has('ArrowUp') || keys.has('KeyW') || gp.up) dy -= 1;
+    if (keys.has('ArrowDown') || keys.has('KeyS') || gp.down) dy += 1;
+    if (dx === 0 && gp.ax) dx = gp.ax;
+    if (dy === 0 && gp.ay) dy = gp.ay;
     const len = Math.hypot(dx, dy);
     const sp = dashT > 0 ? 540 : 310;
     if (len > 0) {
@@ -107,35 +147,80 @@ export function buildMeteorWeb(recipe) {
       if (Math.hypot(m.x - player.x, m.y - player.y) < m.r + player.r - 4) {
         alive = false;
         WS_SFX.play('fail');
+        flashAlpha = 0.32;
+        flashColor = '#ef4444';
         subBox.textContent = 'METEOR HIT! Survived ' + elapsed.toFixed(1) + 's · Press R to Retry';
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(9, 0.25);
+          window.WS_JUICE.popup(player.x, player.y - 28, 'METEOR HIT!', '#fb7185');
+          window.WS_JUICE.saveBest(stars * 100 + Math.round(elapsed * 10));
+        }
       }
     }
 
     if (Math.hypot(star.x - player.x, star.y - player.y) < 34) {
       stars++;
       WS_SFX.play('coin', 1 + Math.min(6, stars) * 0.08);
+      flashAlpha = 0.16;
+      flashColor = '#fde047';
+      if (window.WS_JUICE) {
+        window.WS_JUICE.shake(4, 0.12);
+        window.WS_JUICE.popup(star.x, star.y - 22, '+1 STAR (' + stars + ')', '#fde047');
+        window.WS_JUICE.saveBest(stars * 100 + Math.round(elapsed * 10));
+      }
       spawnStar();
     }
     scoreBox.textContent = 'Stars: ' + stars + ' · Time: ' + elapsed.toFixed(1) + 's';
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     ctx.fillStyle = CFG.theme.bg || '#090d16';
     ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(250,204,21,0.65)';
+    ctx.shadowBlur = 12;
     ctx.fillStyle = '#facc15';
     ctx.beginPath(); ctx.arc(star.x, star.y, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,0.5)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
     for (const m of meteors) {
       ctx.fillStyle = CFG.theme.meteor || '#f97316';
       ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.stroke();
     }
+    if (dashT > 0) {
+      ctx.strokeStyle = 'rgba(56,189,248,0.7)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(player.x, player.y, player.r + 7, 0, Math.PI * 2); ctx.stroke();
+    }
     ctx.fillStyle = dashT > 0 ? '#fde047' : '#38bdf8';
     ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.restore();
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.66);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(2,6,23,0.4)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
-  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(); requestAnimationFrame(loop); }
+  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(dt); requestAnimationFrame(loop); }
   reset();
   requestAnimationFrame(loop);
 })();`;

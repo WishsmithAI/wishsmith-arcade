@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "anim_koala_cute",
+      "file": "res://assets/anim_koala_cute.glb",
+      "pivot_y": -0.0274
+    },
+    {
+      "id": "animal_koala",
+      "file": "res://assets/animal_koala.glb",
+      "pivot_y": 0
+    }
+  ]
+}

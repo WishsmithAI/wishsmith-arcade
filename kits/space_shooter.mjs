@@ -58,7 +58,29 @@ export function buildSpaceShooterWeb(recipe) {
   const subBox = document.getElementById('sub-box');
   const W = 1280, H = 720;
 
-  let ship, stars, lasers, enemies, particles, score, shields, wave, fireCd, spawnT, keys = new Set();
+  let ship, stars, lasers, enemies, particles, score, shields, wave, fireCd, spawnT, flashAlpha = 0, flashColor = '#fde047', prevPadBtn = false, keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, down: false, left: false, right: false, action: false, justPressed: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.down = Boolean(gp.buttons?.[13]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    prevPadBtn = out.action;
+    return out;
+  }
 
   function reset() {
     ship = { x: 640, y: 580, speed: 390 };
@@ -71,6 +93,7 @@ export function buildSpaceShooterWeb(recipe) {
     wave = 1;
     fireCd = 0;
     spawnT = 0.4;
+    flashAlpha = 0;
     updateHud();
   }
 
@@ -94,14 +117,19 @@ export function buildSpaceShooterWeb(recipe) {
   window.addEventListener('keyup', (e) => keys.delete(e.code));
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) WS_SFX.unlock();
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.6);
     for (const s of stars) { s.y += s.s * 75 * dt; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
     if (shields <= 0) return;
 
     let dx = 0, dy = 0;
-    if (keys.has('ArrowLeft') || keys.has('KeyA')) dx -= 1;
-    if (keys.has('ArrowRight') || keys.has('KeyD')) dx += 1;
-    if (keys.has('ArrowUp') || keys.has('KeyW')) dy -= 1;
-    if (keys.has('ArrowDown') || keys.has('KeyS')) dy += 1;
+    if (keys.has('ArrowLeft') || keys.has('KeyA') || gp.left) dx -= 1;
+    if (keys.has('ArrowRight') || keys.has('KeyD') || gp.right) dx += 1;
+    if (keys.has('ArrowUp') || keys.has('KeyW') || gp.up) dy -= 1;
+    if (keys.has('ArrowDown') || keys.has('KeyS') || gp.down) dy += 1;
+    if (dx === 0 && gp.ax) dx = gp.ax;
+    if (dy === 0 && gp.ay) dy = gp.ay;
     const len = Math.hypot(dx, dy);
     if (len > 0) {
       ship.x = Math.max(45, Math.min(W - 45, ship.x + (dx / len) * ship.speed * dt));
@@ -109,7 +137,7 @@ export function buildSpaceShooterWeb(recipe) {
     }
 
     fireCd = Math.max(0, fireCd - dt);
-    if ((keys.has('Space') || keys.has('KeyE')) && fireCd <= 0) {
+    if ((keys.has('Space') || keys.has('KeyE') || gp.action) && fireCd <= 0) {
       lasers.push({ x: ship.x - 12, y: ship.y - 20, vy: -720 });
       lasers.push({ x: ship.x + 12, y: ship.y - 20, vy: -720 });
       fireCd = 0.16;
@@ -139,31 +167,55 @@ export function buildSpaceShooterWeb(recipe) {
       }
       if (hit) {
         enemies.splice(i, 1);
+        const prevWave = wave;
         score += 100;
         wave = 1 + Math.floor(score / 800);
         WS_SFX.play('stomp');
         boom(en.x, en.y, '#facc15', 12);
+        flashAlpha = wave > prevWave ? 0.22 : 0.12;
+        flashColor = wave > prevWave ? '#38bdf8' : '#facc15';
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(wave > prevWave ? 7 : 4, 0.12);
+          window.WS_JUICE.popup(en.x, en.y - 18, wave > prevWave ? 'WAVE ' + wave + '!' : '+100', wave > prevWave ? '#38bdf8' : '#fde047');
+          window.WS_JUICE.saveBest(score);
+        }
         updateHud();
       } else if (en.y > H + 20 || Math.hypot(en.x - ship.x, en.y - ship.y) < 34) {
         enemies.splice(i, 1);
         shields = Math.max(0, shields - 1);
         WS_SFX.play('fail');
         boom(ship.x, ship.y, '#ef4444', 14);
+        flashAlpha = 0.28;
+        flashColor = '#ef4444';
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(8, 0.22);
+          window.WS_JUICE.popup(ship.x, ship.y - 28, shields <= 0 ? 'SHIELDS DOWN!' : 'SHIELD HIT!', '#fb7185');
+          if (shields <= 0) window.WS_JUICE.saveBest(score);
+        }
         updateHud();
       }
     }
     particles = particles.filter((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     ctx.fillStyle = CFG.theme.bg || '#020617';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#e2e8f0';
     for (const s of stars) ctx.fillRect(s.x, s.y, s.s, s.s);
 
+    ctx.save();
+    ctx.shadowColor = 'rgba(56,189,248,0.65)';
+    ctx.shadowBlur = 10;
     ctx.fillStyle = '#38bdf8';
     for (const l of lasers) ctx.fillRect(l.x - 3, l.y - 12, 6, 22);
+    ctx.restore();
 
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,0.5)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
     for (const en of enemies) {
       ctx.fillStyle = CFG.theme.enemy || '#f43f5e';
       ctx.beginPath(); ctx.moveTo(en.x, en.y + 18); ctx.lineTo(en.x - 20, en.y - 14); ctx.lineTo(en.x + 20, en.y - 14); ctx.closePath(); ctx.fill();
@@ -171,16 +223,31 @@ export function buildSpaceShooterWeb(recipe) {
 
     ctx.fillStyle = CFG.theme.ship || '#38bdf8';
     ctx.beginPath(); ctx.moveTo(ship.x, ship.y - 26); ctx.lineTo(ship.x - 22, ship.y + 18); ctx.lineTo(ship.x + 22, ship.y + 18); ctx.closePath(); ctx.fill();
+    ctx.restore();
 
     for (const p of particles) {
       ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, p.life * 2);
       ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.66);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(2,6,23,0.4)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
-  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(); requestAnimationFrame(loop); }
+  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(dt); requestAnimationFrame(loop); }
   reset();
   requestAnimationFrame(loop);
 })();`;

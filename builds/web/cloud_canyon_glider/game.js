@@ -67,29 +67,67 @@ const WS_SFX = (() => {
   const scoreBox = document.getElementById('score-box');
   const W = 1280, H = 720;
 
-  let glider, rings, clouds, score, combo, boostT, keys = new Set();
+  let glider, rings, clouds, score, combo, boostT, flashAlpha = 0, flashColor = '#fde047', prevPadBtn = false, keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, down: false, left: false, right: false, action: false, justPressed: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.down = Boolean(gp.buttons?.[13]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    prevPadBtn = out.action;
+    return out;
+  }
 
   function reset() {
     glider = { x: 240, y: 360, vy: 0 };
     rings = Array.from({ length: 5 }, (_, i) => ({ x: 520 + i * 260, y: 180 + Math.random() * 340, hit: false }));
     clouds = Array.from({ length: 8 }, (_, i) => ({ x: i * 190, y: 120 + (i % 4) * 140, r: 35 + (i % 3) * 14 }));
-    score = 0; combo = 0; boostT = 0;
+    score = 0; combo = 0; boostT = 0; flashAlpha = 0;
     scoreBox.textContent = 'Rings: 0 · Combo: 0x';
+  }
+
+  function triggerBoost() {
+    boostT = 0.7;
+    WS_SFX.play('boost');
+    flashAlpha = 0.16;
+    flashColor = '#38bdf8';
+    if (window.WS_JUICE) {
+      window.WS_JUICE.shake(4, 0.12);
+      window.WS_JUICE.popup(glider.x + 20, glider.y - 24, 'THERMAL!', '#bae6fd');
+    }
   }
 
   window.addEventListener('keydown', (e) => {
     WS_SFX.unlock();
     keys.add(e.code);
-    if (e.code === 'Space') { boostT = 0.7; WS_SFX.play('boost'); }
+    if (e.code === 'Space') triggerBoost();
     if (e.code === 'KeyR') reset();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) { WS_SFX.unlock(); triggerBoost(); }
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.4);
     if (boostT > 0) boostT -= dt;
     const speed = boostT > 0 ? 460 : 285;
-    if (keys.has('ArrowUp') || keys.has('KeyW')) glider.vy = Math.max(-310, glider.vy - 920 * dt);
-    else if (keys.has('ArrowDown') || keys.has('KeyS')) glider.vy = Math.min(310, glider.vy + 920 * dt);
+    const pitchUp = keys.has('ArrowUp') || keys.has('KeyW') || gp.up || gp.ay < -0.22;
+    const pitchDown = keys.has('ArrowDown') || keys.has('KeyS') || gp.down || gp.ay > 0.22;
+    if (pitchUp) glider.vy = Math.max(-310, glider.vy - 920 * dt);
+    else if (pitchDown) glider.vy = Math.min(310, glider.vy + 920 * dt);
     else glider.vy *= Math.pow(0.88, dt * 60);
     glider.y = Math.max(95, Math.min(H - 95, glider.y + glider.vy * dt));
 
@@ -100,6 +138,13 @@ const WS_SFX = (() => {
         r.hit = true;
         score++; combo++;
         WS_SFX.play('coin', 1 + Math.min(6, combo) * 0.08);
+        flashAlpha = Math.min(0.26, 0.1 + combo * 0.02);
+        flashColor = '#fde047';
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(3 + Math.min(4, combo * 0.6), 0.12);
+          window.WS_JUICE.popup(r.x, r.y - 26, combo > 1 ? 'RING ' + combo + 'x!' : '+1 RING', '#fde047');
+          window.WS_JUICE.saveBest(score);
+        }
         scoreBox.textContent = 'Rings: ' + score + ' · Combo: ' + combo + 'x';
       }
       if (r.x < -60) {
@@ -111,7 +156,8 @@ const WS_SFX = (() => {
     }
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     const t = CFG.theme;
     const grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, t.sky_top || '#0284c7');
@@ -122,24 +168,53 @@ const WS_SFX = (() => {
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
     for (const c of clouds) { ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill(); }
 
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,0.35)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
     for (const r of rings) {
       ctx.strokeStyle = r.hit ? '#4ade80' : '#facc15';
       ctx.lineWidth = 8;
       ctx.beginPath(); ctx.ellipse(r.x, r.y, 18, 46, 0, 0, Math.PI * 2); ctx.stroke();
     }
+    ctx.restore();
 
     ctx.save();
     ctx.translate(glider.x, glider.y);
     ctx.rotate(glider.vy * 0.0012);
+    if (boostT > 0) {
+      ctx.strokeStyle = 'rgba(253,224,71,0.75)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(-2, 0, 38, 22, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.shadowColor = 'rgba(15,23,42,0.45)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath(); ctx.moveTo(32, 0); ctx.lineTo(-24, -18); ctx.lineTo(-14, 0); ctx.lineTo(-24, 18); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
     ctx.fillStyle = '#ef4444';
     ctx.fillRect(-14, -4, 24, 8);
     ctx.restore();
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.66);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(15,23,42,0.28)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
-  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(); requestAnimationFrame(loop); }
+  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(dt); requestAnimationFrame(loop); }
   reset();
   requestAnimationFrame(loop);
 })();

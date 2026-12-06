@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "human_musician_bard",
+      "file": "res://assets/human_musician_bard.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_koala_cute",
+      "file": "res://assets/anim_koala_cute.glb",
+      "pivot_y": -0.0274
+    }
+  ]
+}

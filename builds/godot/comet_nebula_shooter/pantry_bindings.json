@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_rocket_retro",
+      "file": "res://assets/vehicle_rocket_retro.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "human_astronaut_kid",
+      "file": "res://assets/human_astronaut_kid.glb",
+      "pivot_y": 0
+    }
+  ]
+}

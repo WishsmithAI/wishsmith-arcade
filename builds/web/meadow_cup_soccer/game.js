@@ -67,7 +67,29 @@ const WS_SFX = (() => {
   const scoreBox = document.getElementById('score-box');
   const W = 1280, H = 720;
 
-  let ball, players, blue = 0, red = 0, keys = new Set();
+  let ball, players, blue = 0, red = 0, flashAlpha = 0, flashColor = '#fde047', prevPadBtn = false, keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, down: false, left: false, right: false, action: false, justPressed: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.down = Boolean(gp.buttons?.[13]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    prevPadBtn = out.action;
+    return out;
+  }
 
   function kickoff() {
     ball = { x: 640, y: 375, vx: 0, vy: 0, r: 15 };
@@ -80,37 +102,51 @@ const WS_SFX = (() => {
     scoreBox.textContent = 'Blue ' + blue + ' - ' + red + ' Red';
   }
 
+  function powerKick() {
+    const p = players[0];
+    const d = Math.hypot(ball.x - p.x, ball.y - p.y);
+    if (d < 70) {
+      const ang = Math.atan2(ball.y - p.y, ball.x - p.x);
+      ball.vx = Math.cos(ang) * 620;
+      ball.vy = Math.sin(ang) * 620;
+      WS_SFX.play('boost');
+      flashAlpha = 0.18;
+      flashColor = '#38bdf8';
+      if (window.WS_JUICE) {
+        window.WS_JUICE.shake(5, 0.14);
+        window.WS_JUICE.popup(ball.x, ball.y - 24, 'POWER KICK!', '#38bdf8');
+      }
+    }
+  }
+
   window.addEventListener('keydown', (e) => {
     WS_SFX.unlock();
     keys.add(e.code);
-    if (e.code === 'KeyR') { blue = 0; red = 0; kickoff(); }
-    if (e.code === 'Space') {
-      const p = players[0];
-      const d = Math.hypot(ball.x - p.x, ball.y - p.y);
-      if (d < 70) {
-        const ang = Math.atan2(ball.y - p.y, ball.x - p.x);
-        ball.vx = Math.cos(ang) * 620;
-        ball.vy = Math.sin(ang) * 620;
-        WS_SFX.play('boost');
-      }
-    }
+    if (e.code === 'KeyR') { blue = 0; red = 0; flashAlpha = 0; kickoff(); }
+    if (e.code === 'Space') powerKick();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) { WS_SFX.unlock(); powerKick(); }
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.4);
+
     for (const p of players) {
       let ax = 0, ay = 0;
       if (p.human) {
-        if (keys.has('ArrowLeft') || keys.has('KeyA')) ax -= 1;
-        if (keys.has('ArrowRight') || keys.has('KeyD')) ax += 1;
-        if (keys.has('ArrowUp') || keys.has('KeyW')) ay -= 1;
-        if (keys.has('ArrowDown') || keys.has('KeyS')) ay += 1;
+        if (keys.has('ArrowLeft') || keys.has('KeyA') || gp.left) ax -= 1;
+        if (keys.has('ArrowRight') || keys.has('KeyD') || gp.right) ax += 1;
+        if (keys.has('ArrowUp') || keys.has('KeyW') || gp.up) ay -= 1;
+        if (keys.has('ArrowDown') || keys.has('KeyS') || gp.down) ay += 1;
+        if (ax === 0 && gp.ax) ax = gp.ax;
+        if (ay === 0 && gp.ay) ay = gp.ay;
       } else {
         ax = ball.x - p.x; ay = ball.y - p.y;
       }
       const len = Math.hypot(ax, ay);
       const sp = p.human ? 310 : 185;
-      if (len > 1) { p.x += (ax / len) * sp * dt; p.y += (ay / len) * sp * dt; }
+      if (p.human ? len > 0.01 : len > 1) { p.x += (ax / len) * sp * dt; p.y += (ay / len) * sp * dt; }
       p.x = Math.max(130, Math.min(1150, p.x));
       p.y = Math.max(135, Math.min(615, p.y));
 
@@ -120,6 +156,7 @@ const WS_SFX = (() => {
         ball.x = p.x + nx * 36; ball.y = p.y + ny * 36;
         ball.vx = nx * 380; ball.vy = ny * 380;
         WS_SFX.play('putt');
+        if (window.WS_JUICE) window.WS_JUICE.shake(2.5, 0.08);
       }
     }
 
@@ -128,16 +165,34 @@ const WS_SFX = (() => {
 
     if (ball.y < 130 || ball.y > 620) { ball.vy *= -0.85; ball.y = Math.max(130, Math.min(620, ball.y)); WS_SFX.play('bank'); }
     if (ball.x < 120) {
-      if (ball.y > 295 && ball.y < 455) { red++; WS_SFX.play('fail'); kickoff(); return; }
+      if (ball.y > 295 && ball.y < 455) {
+        red++; WS_SFX.play('fail');
+        flashAlpha = 0.28; flashColor = '#ef4444';
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(7, 0.22);
+          window.WS_JUICE.popup(150, ball.y, 'RED GOAL!', '#fb7185');
+        }
+        kickoff(); return;
+      }
       ball.x = 120; ball.vx = Math.abs(ball.vx) * 0.85;
     }
     if (ball.x > 1160) {
-      if (ball.y > 295 && ball.y < 455) { blue++; WS_SFX.play('victory'); kickoff(); return; }
+      if (ball.y > 295 && ball.y < 455) {
+        blue++; WS_SFX.play('victory');
+        flashAlpha = 0.28; flashColor = '#fde047';
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(8, 0.24);
+          window.WS_JUICE.popup(1130, ball.y, 'GOAL!!', '#fde047');
+          window.WS_JUICE.saveBest(blue);
+        }
+        kickoff(); return;
+      }
       ball.x = 1160; ball.vx = -Math.abs(ball.vx) * 0.85;
     }
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     ctx.fillStyle = CFG.theme.bg || '#15803d';
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 4;
@@ -149,6 +204,10 @@ const WS_SFX = (() => {
     ctx.fillStyle = 'rgba(56,189,248,0.3)'; ctx.fillRect(80, 295, 30, 160);
     ctx.fillStyle = 'rgba(239,68,68,0.3)'; ctx.fillRect(1170, 295, 30, 160);
 
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,0.45)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
     for (const p of players) {
       ctx.fillStyle = p.color;
       ctx.beginPath(); ctx.arc(p.x, p.y, 20, 0, Math.PI * 2); ctx.fill();
@@ -157,10 +216,25 @@ const WS_SFX = (() => {
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.66);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(15,23,42,0.32)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
-  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(); requestAnimationFrame(loop); }
+  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); draw(dt); requestAnimationFrame(loop); }
   kickoff();
   requestAnimationFrame(loop);
 })();

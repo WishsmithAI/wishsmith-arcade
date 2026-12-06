@@ -1,0 +1,35 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "dino_canyon_defense",
+  "title": "Dino Canyon Keep Defense",
+  "genre": "tower_defense",
+  "tagline": "Place Archer, Cannon, and Frost towers along the sandstone gorge to protect the Canyon Keep from dino waves!",
+  "pantry_assets": [
+    "dino_trex_baby",
+    "anim_baby_trex",
+    "dino_triceratops",
+    "dino_ankylosaurus",
+    "human_archer_ranger",
+    "landmark_castle_keep"
+  ],
+  "theme": {
+    "bg": "#9a3412",
+    "road": "#f59e0b"
+  },
+  "path": [
+    [80, 500],
+    [340, 500],
+    [470, 210],
+    [790, 210],
+    [910, 480],
+    [1160, 480]
+  ],
+  "pads": [
+    [220, 405],
+    [455, 355],
+    [630, 310],
+    [760, 355],
+    [1015, 375],
+    [630, 130]
+  ]
+}

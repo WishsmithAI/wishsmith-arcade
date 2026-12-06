@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "anim_red_panda",
+      "file": "res://assets/anim_red_panda.glb",
+      "pivot_y": -0.0327
+    },
+    {
+      "id": "animal_red_panda",
+      "file": "res://assets/animal_red_panda.glb",
+      "pivot_y": 0
+    }
+  ]
+}

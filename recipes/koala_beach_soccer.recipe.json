@@ -1,0 +1,17 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "koala_beach_soccer",
+  "title": "Koala Beach 2v2 Soccer",
+  "genre": "soccer_brawl",
+  "tagline": "Fast 2v2 sandy shoreline soccer! Dash-kick past reef rivals and celebrate sunny beach goals.",
+  "pantry_assets": [
+    "anim_koala_cute",
+    "animal_koala",
+    "animal_crab_reef",
+    "prop_flag_beacon",
+    "party_trophy_cup"
+  ],
+  "theme": {
+    "bg": "#0d9488"
+  }
+}

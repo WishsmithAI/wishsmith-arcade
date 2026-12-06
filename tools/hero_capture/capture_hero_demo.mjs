@@ -55,7 +55,29 @@ const WAVE8_SLUGS = [
   'domino_rube_sandbox',
 ];
 
+const WAVE10_SLUGS = [
+  'cloud_glider_coop',
+  'potion_alchemy_relay',
+  'laser_mirror_vault',
+  'train_track_blitz',
+  'submarine_sonar_duo',
+  'fossil_dig_expedition',
+];
+
 function getCaptureConfig(argv) {
+  const isWave10 = argv.includes('--wave10');
+  if (isWave10) {
+    return {
+      mode: 'wave10',
+      introFile: 'wish_wave10_intro.html',
+      slugs: WAVE10_SLUGS,
+      mp4Name: 'wishsmith_wave10_sizzle_15s.mp4',
+      gifName: 'wishsmith_wave10_sizzle_15s.gif',
+      contactName: 'wave10_contact_sheet.png',
+      actionSnapPrefix: 'flagship_wave10_',
+      contactGameFrameIdx: 18,
+    };
+  }
   const isWave8 = argv.includes('--wave8');
   if (isWave8) {
     return {
@@ -128,7 +150,11 @@ function startStaticServer(introFile = 'wish_intro.html') {
       let filePath = null;
       if (pathname === '/') {
         filePath = path.join(HERO_DIR, introFile);
-      } else if (pathname === '/wish_intro.html' || pathname === '/wish_wave8_intro.html') {
+      } else if (
+        pathname === '/wish_intro.html' ||
+        pathname === '/wish_wave8_intro.html' ||
+        pathname === '/wish_wave10_intro.html'
+      ) {
         filePath = path.join(HERO_DIR, pathname.slice(1));
       } else if (pathname.startsWith('/builds/web/')) {
         const sub = pathname.slice('/builds/web/'.length);
@@ -715,7 +741,7 @@ async function main() {
     contactFramePaths.push(introRes.savedPaths[28]);
 
     // Segments 1..6: 2.0s each of the 6 featured builds (30 frames @ 15fps each)
-    const inputSchedule = buildInputSchedule(config.mode === 'wave8');
+    const inputSchedule = buildInputSchedule(config.mode === 'wave8' || config.mode === 'wave10');
 
     for (const slug of config.slugs) {
       const gameUrl = `${baseUrl}/builds/web/${slug}/index.html`;

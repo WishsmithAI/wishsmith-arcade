@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "creature_forest_sprite",
+      "file": "res://assets/creature_forest_sprite.glb",
+      "pivot_y": 0
+    }
+  ]
+}

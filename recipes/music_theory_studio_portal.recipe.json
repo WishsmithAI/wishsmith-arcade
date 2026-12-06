@@ -1,0 +1,48 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "music_theory_studio_portal",
+  "title": "Music Theory Studio Portal",
+  "genre": "homeschool_portal",
+  "subject": "Music Theory",
+  "tagline": "COPPA-safe melody studio! Master beat counts, major scales, and musical harmony with ZzFX chimes.",
+  "pantry_assets": [
+    "human_musician_bard",
+    "anim_koala_cute",
+    "anim_cozy_lantern_sway",
+    "landmark_market_stall",
+    "prop_flag_beacon"
+  ],
+  "theme": {
+    "bg": "#3b0764",
+    "ground": "#7e22ce"
+  },
+  "stations": [
+    {
+      "label": "Time & Rhythm",
+      "x": 380,
+      "y": 300,
+      "question": "In 4/4 time, how many quarter-note beats fill one measure?",
+      "choices": ["2 beats", "4 beats", "6 beats"],
+      "answer": 1,
+      "explain": "The top 4 in 4/4 time tells us there are 4 quarter-note beats in every measure!"
+    },
+    {
+      "label": "Intervals",
+      "x": 660,
+      "y": 430,
+      "question": "What do we call the distance from C up to the next higher C?",
+      "choices": ["An Octave", "A Quarter Rest", "A Staccato"],
+      "answer": 0,
+      "explain": "An octave spans 8 scale steps from one note name to the next note of the same name!"
+    },
+    {
+      "label": "Chords",
+      "x": 960,
+      "y": 300,
+      "question": "How many distinct notes make up a basic triad chord like C-E-G?",
+      "choices": ["Two notes", "Three notes", "Five notes"],
+      "answer": 1,
+      "explain": "A triad stacks three notes (root, third, and fifth) to create rich harmony!"
+    }
+  ]
+}

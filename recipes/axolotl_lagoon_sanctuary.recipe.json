@@ -1,0 +1,54 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "axolotl_lagoon_sanctuary",
+  "title": "Axolotl Lagoon Sanctuary",
+  "genre": "cozy_animal_farm",
+  "tagline": "Tend shimmering lotus beds and share cozy hearts with Axolotls, Capybaras, Rain Frogs, and Sea Turtles!",
+  "pantry_assets": [
+    "animal_axolotl",
+    "animal_capybara",
+    "anim_rain_frog",
+    "animal_turtle",
+    "animal_seahorse",
+    "prop_treehouse_cozy",
+    "landmark_wooden_bridge"
+  ],
+  "theme": {
+    "meadow": "#0f766e",
+    "pasture": "#5eead4"
+  },
+  "animals": [
+    {
+      "name": "Rosie Axolotl",
+      "species": "axolotl",
+      "color": "#f472b6",
+      "spot": "#fbcfe8",
+      "x": 410,
+      "y": 270
+    },
+    {
+      "name": "Mochi Capybara",
+      "species": "capybara",
+      "color": "#b45309",
+      "spot": "#78350f",
+      "x": 760,
+      "y": 255
+    },
+    {
+      "name": "Dewdrop Frog",
+      "species": "rain_frog",
+      "color": "#84cc16",
+      "spot": "#3f6212",
+      "x": 630,
+      "y": 465
+    },
+    {
+      "name": "Lagoon Turtle",
+      "species": "turtle",
+      "color": "#16a34a",
+      "spot": "#854d0e",
+      "x": 930,
+      "y": 410
+    }
+  ]
+}

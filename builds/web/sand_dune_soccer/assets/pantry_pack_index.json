@@ -1,7 +1,7 @@
 {
   "schema": "wishsmith.pantry_packs/1",
   "version": "2.1.1",
-  "total_assets": 158,
+  "total_assets": 175,
   "total_pantry_assets": 643,
   "default_pack_base": "https://github.com/WishsmithAI/wishsmith-pantry/releases/download/v2.1.1/",
   "packs": [
@@ -333,6 +333,20 @@
         "wave"
       ]
     },
+    "animal_axolotl": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 9630384,
+      "byte_length": 349836,
+      "sha256": "7820d4bdb1ee1d81df736d0a15f0a1fe198e4193e8aeca202ce7edf366e8ec93",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 2023,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "swim"
+      ]
+    },
     "animal_bunny": {
       "pack": "pantry_pack_01.bin",
       "byte_offset": 10639392,
@@ -345,6 +359,20 @@
       "animations": [
         "idle",
         "hop"
+      ]
+    },
+    "animal_capybara": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 11286480,
+      "byte_length": 340632,
+      "sha256": "4a410eda9c678ae162a944939f9019464238f670db22a845e04047d720c97356",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 2021,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk"
       ]
     },
     "animal_cat_calico": {
@@ -449,6 +477,20 @@
         "waddle"
       ]
     },
+    "animal_fox": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 16338160,
+      "byte_length": 346820,
+      "sha256": "21c62a174c316f59e69fd47340cbd7a6e44f8ae6165b28fd319cc4c018acd299",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 2022,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk"
+      ]
+    },
     "animal_hedgehog": {
       "pack": "pantry_pack_01.bin",
       "byte_offset": 17336112,
@@ -479,6 +521,20 @@
         "Armature|Armature|Run",
         "Armature|Armature|Walk",
         "Armature|Armature|WalkSlow"
+      ]
+    },
+    "animal_koala": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 18392768,
+      "byte_length": 344052,
+      "sha256": "1b79c99ccba5aeb50d2763e3bcaca655949594fcb221fc6af2add02275093db4",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 2017,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk"
       ]
     },
     "animal_llama": {
@@ -523,6 +579,20 @@
         "flap"
       ]
     },
+    "animal_penguin": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 21214992,
+      "byte_length": 342280,
+      "sha256": "90a81c593d110c93ac865e400a6ce9f3a7e1a5d82b3c58bd618b107d9f3f44c7",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 1970,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "waddle"
+      ]
+    },
     "animal_pig": {
       "pack": "pantry_pack_01.bin",
       "byte_offset": 21557280,
@@ -549,6 +619,20 @@
       "animations": [
         "Armature|Armature|Idle",
         "Armature|Armature|Jump"
+      ]
+    },
+    "animal_red_panda": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 22866032,
+      "byte_length": 344308,
+      "sha256": "472e1e14b8217ccbfdb76f3904f7338d935a82598e2aa56dad6e2b8492221d8f",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 2017,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk"
       ]
     },
     "animal_seahorse": {
@@ -1386,6 +1470,20 @@
         "Walking_D_Skeletons"
       ]
     },
+    "creature_forest_sprite": {
+      "pack": "pantry_pack_02.bin",
+      "byte_offset": 31330224,
+      "byte_length": 305916,
+      "sha256": "acb6e4431d14b8318112eb0f5ff6b4873402b086a34805bfc97ab400d9b6ded7",
+      "category": "fantasy",
+      "license": "MIT",
+      "triangles": 1668,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "float"
+      ]
+    },
     "creature_golem_mossy": {
       "pack": "pantry_pack_02.bin",
       "byte_offset": 31636144,
@@ -1702,6 +1800,72 @@
       "rigged": false,
       "animations": []
     },
+    "golf_flag_hole": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 1854208,
+      "byte_length": 299112,
+      "sha256": "a9856b0c522b228edd57b42f76fafe14d53408f744a25d8890326cf552b3221c",
+      "category": "minigolf",
+      "license": "MIT",
+      "triangles": 1868,
+      "rigged": false,
+      "animations": []
+    },
+    "golf_windmill_red": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 2783968,
+      "byte_length": 320384,
+      "sha256": "99c4f025407943bdb85214180ed0c6f34773ec354e22639466009d9f4325f193",
+      "category": "minigolf",
+      "license": "MIT",
+      "triangles": 1783,
+      "rigged": false,
+      "animations": []
+    },
+    "human_adventurer_girl": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 3431120,
+      "byte_length": 322352,
+      "sha256": "61b18769d6febebd99b65886a1cead4134511a0e829e388c0bd770a2f50b889c",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1805,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk",
+        "jump"
+      ]
+    },
+    "human_archer_ranger": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 3753472,
+      "byte_length": 321396,
+      "sha256": "290d40848bb1b3d38869706e7f3d6f00f8d8b96bd355a1443e2de2503ecb896b",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1818,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk"
+      ]
+    },
+    "human_astronaut_kid": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 4074880,
+      "byte_length": 317328,
+      "sha256": "6c4d270d7a6ba6cc50b396733d199b79ad972748c02e9d642a78e0b47fe3240e",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1800,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "bounce",
+        "wave"
+      ]
+    },
     "human_diver_reef": {
       "pack": "pantry_pack_04.bin",
       "byte_offset": 5028096,
@@ -1729,6 +1893,34 @@
         "idle",
         "walk",
         "scout"
+      ]
+    },
+    "human_kart_racer": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 6965440,
+      "byte_length": 316412,
+      "sha256": "75cad09fca6247baf24156ef1fce36e868fbd971cb2fc91189502859d9d2121c",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1796,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "cheer"
+      ]
+    },
+    "human_musician_bard": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 7929360,
+      "byte_length": 326000,
+      "sha256": "cd785f795d64d23cec8f847dca6db3d73d296972a72666c3670d567b4a07bd6f",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1833,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "play"
       ]
     },
     "landmark_bakery_cottage": {
@@ -2038,6 +2230,17 @@
       "category": "party",
       "license": "MIT",
       "triangles": 1826,
+      "rigged": false,
+      "animations": []
+    },
+    "party_prize_wheel": {
+      "pack": "pantry_pack_06.bin",
+      "byte_offset": 7139056,
+      "byte_length": 315180,
+      "sha256": "084226c0259436890c7ada97902fd200d96d0d70d302326f1569c20bcd575492",
+      "category": "party",
+      "license": "MIT",
+      "triangles": 1807,
       "rigged": false,
       "animations": []
     },
@@ -2536,6 +2739,34 @@
       "triangles": 960,
       "rigged": false,
       "animations": []
+    },
+    "vehicle_rocket_retro": {
+      "pack": "pantry_pack_08.bin",
+      "byte_offset": 4829968,
+      "byte_length": 318820,
+      "sha256": "524b54405e1a1404e415ff1da3cb4dd7ff5949c5ccf6609018ba93d70ebb5a25",
+      "category": "vehicles",
+      "license": "MIT",
+      "triangles": 1860,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "launch"
+      ]
+    },
+    "vehicle_sailboat_island": {
+      "pack": "pantry_pack_08.bin",
+      "byte_offset": 5148800,
+      "byte_length": 325756,
+      "sha256": "aa9bc50de42a9e83fc972e3be385f8d5e287a52fd5c937945c5c638571483e84",
+      "category": "vehicles",
+      "license": "MIT",
+      "triangles": 1846,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "sail"
+      ]
     },
     "vehicle_submarine_yellow": {
       "pack": "pantry_pack_08.bin",

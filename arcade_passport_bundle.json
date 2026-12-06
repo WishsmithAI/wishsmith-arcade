@@ -1,0 +1,1113 @@
+{
+  "schema": "wishsmith.arcade_passport_bundle/1",
+  "version": "3.0.0",
+  "total_kits": 40,
+  "total_games": 142,
+  "by_mode_counts": {
+    "dual_loop_realtime": 86,
+    "turn_based_tactical": 44,
+    "world_builder": 12
+  },
+  "canonical_by_mode_counts": {
+    "dual_loop_realtime": 31,
+    "turn_based_tactical": 7,
+    "world_builder": 2
+  },
+  "canonical_per_kit": [
+    {
+      "kit": "breakout_paddle",
+      "game_id": "castle_gate_breakout",
+      "title": "Castle Gate Brick Smash",
+      "genre": "breakout_paddle",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/castle_gate_breakout/passport.json",
+      "godot_passport_path": "builds/godot/castle_gate_breakout/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "castle_gate_breakout",
+        "genre": "breakout_paddle",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_paddle_x",
+          "launch_ball",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "bungee_rescue_crew",
+      "game_id": "bungee_rescue_crew",
+      "title": "Canyon Bungee Rescue",
+      "genre": "bungee_rescue_crew",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/bungee_rescue_crew/passport.json",
+      "godot_passport_path": "builds/godot/bungee_rescue_crew/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "bungee_rescue_crew",
+        "genre": "bungee_rescue_crew",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "chained_players",
+      "game_id": "chained_players",
+      "title": "Tethered Tower Tumble",
+      "genre": "chained_players",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/chained_players/passport.json",
+      "godot_passport_path": "builds/godot/chained_players/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "chained_players",
+        "genre": "chained_players",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "anchor_reel",
+          "toggle_ai",
+          "reset",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "cloud_glider_coop",
+      "game_id": "cloud_glider_coop",
+      "title": "Sky-Raft Wind Riders",
+      "genre": "cloud_glider_coop",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/cloud_glider_coop/passport.json",
+      "godot_passport_path": "builds/godot/cloud_glider_coop/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "cloud_glider_coop",
+        "genre": "cloud_glider_coop",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "boost",
+          "sail_trim",
+          "grapple_hook",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "cozy_animal_farm",
+      "game_id": "axolotl_lagoon_sanctuary",
+      "title": "Axolotl Lagoon Sanctuary",
+      "genre": "cozy_animal_farm",
+      "mode": "world_builder",
+      "games_in_kit": 7,
+      "web_passport_path": "builds/web/axolotl_lagoon_sanctuary/passport.json",
+      "godot_passport_path": "builds/godot/axolotl_lagoon_sanctuary/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "axolotl_lagoon_sanctuary",
+        "genre": "cozy_animal_farm",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_to",
+          "pet_animal",
+          "tend_crop",
+          "chat_callout"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    },
+    {
+      "kit": "critter_band_parade",
+      "game_id": "critter_band_parade",
+      "title": "Parade Groove March",
+      "genre": "critter_band_parade",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/critter_band_parade/passport.json",
+      "godot_passport_path": "builds/godot/critter_band_parade/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "critter_band_parade",
+        "genre": "critter_band_parade",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_jump",
+          "p2_jump",
+          "toggle_ai_partner",
+          "hop_on_beat"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "dodge_meteor",
+      "game_id": "comet_storm_dodge",
+      "title": "Comet Storm Survival",
+      "genre": "dodge_meteor",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/comet_storm_dodge/passport.json",
+      "godot_passport_path": "builds/godot/comet_storm_dodge/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "comet_storm_dodge",
+        "genre": "dodge_meteor",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_evade",
+          "grab_star",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "domino_rube_sandbox",
+      "game_id": "domino_rube_sandbox",
+      "title": "Toybox Domino Chain Lab",
+      "genre": "domino_rube_sandbox",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/domino_rube_sandbox/passport.json",
+      "godot_passport_path": "builds/godot/domino_rube_sandbox/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "domino_rube_sandbox",
+        "genre": "domino_rube_sandbox",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_place_piece",
+          "p2_place_piece",
+          "cycle_piece",
+          "start_chain_run",
+          "select_level",
+          "toggle_ai_helper",
+          "toggle_blueprint",
+          "clear_pieces"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "familiar_p2",
+      "game_id": "familiar_p2",
+      "title": "Frog & Wizard Sky-Builder",
+      "genre": "familiar_p2",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/familiar_p2/passport.json",
+      "godot_passport_path": "builds/godot/familiar_p2/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "familiar_p2",
+        "genre": "familiar_p2",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "p2_move",
+          "p2_place",
+          "p2_cycle_tool",
+          "toggle_ai",
+          "restart"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "fishing_pond",
+      "game_id": "arctic_ice_fishing",
+      "title": "Arctic Ice-Hole Fishing",
+      "genre": "fishing_pond",
+      "mode": "turn_based_tactical",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/arctic_ice_fishing/passport.json",
+      "godot_passport_path": "builds/godot/arctic_ice_fishing/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "arctic_ice_fishing",
+        "genre": "fishing_pond",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "cast_line",
+          "reel_in",
+          "move_dock",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "fossil_dig_expedition",
+      "game_id": "fossil_dig_expedition",
+      "title": "Dino Brush & Crane",
+      "genre": "fossil_dig_expedition",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/fossil_dig_expedition/passport.json",
+      "godot_passport_path": "builds/godot/fossil_dig_expedition/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "fossil_dig_expedition",
+        "genre": "fossil_dig_expedition",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "glider_rings",
+      "game_id": "aurora_sky_glider",
+      "title": "Aurora Sky Ring Soarer",
+      "genre": "glider_rings",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 7,
+      "web_passport_path": "builds/web/aurora_sky_glider/passport.json",
+      "godot_passport_path": "builds/godot/aurora_sky_glider/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "aurora_sky_glider",
+        "genre": "glider_rings",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "pitch_up",
+          "pitch_down",
+          "boost_glide",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "gravity_flip_relay",
+      "game_id": "gravity_flip_relay",
+      "title": "Upside-Down Barn Relay",
+      "genre": "gravity_flip_relay",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/gravity_flip_relay/passport.json",
+      "godot_passport_path": "builds/godot/gravity_flip_relay/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "gravity_flip_relay",
+        "genre": "gravity_flip_relay",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_flip_gravity",
+          "p2_flip_gravity",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "homeschool_portal",
+      "game_id": "biology_food_web_portal",
+      "title": "Critter Food Web Biology Portal",
+      "genre": "homeschool_portal",
+      "mode": "turn_based_tactical",
+      "games_in_kit": 10,
+      "web_passport_path": "builds/web/biology_food_web_portal/passport.json",
+      "godot_passport_path": "builds/godot/biology_food_web_portal/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "biology_food_web_portal",
+        "genre": "homeschool_portal",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "walk_to_station",
+          "submit_choice",
+          "celebrate",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "kart_racer",
+      "game_id": "meadow_gp_kart",
+      "title": "Meadow Grand Prix Kart",
+      "genre": "kart_racer",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 7,
+      "web_passport_path": "builds/web/meadow_gp_kart/passport.json",
+      "godot_passport_path": "builds/godot/meadow_gp_kart/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "meadow_gp_kart",
+        "genre": "kart_racer",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "set_race_strategy",
+          "steer_target",
+          "trigger_boost",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "laser_mirror_vault",
+      "game_id": "laser_mirror_vault",
+      "title": "Sunbeam Temple Mirrors",
+      "genre": "laser_mirror_vault",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/laser_mirror_vault/passport.json",
+      "godot_passport_path": "builds/godot/laser_mirror_vault/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "laser_mirror_vault",
+        "genre": "laser_mirror_vault",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_turn_mirror",
+          "p2_turn_mirror",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "magnet_heist_duo",
+      "game_id": "magnet_heist_duo",
+      "title": "Polaris Magnet Vault",
+      "genre": "magnet_heist_duo",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/magnet_heist_duo/passport.json",
+      "godot_passport_path": "builds/godot/magnet_heist_duo/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "magnet_heist_duo",
+        "genre": "magnet_heist_duo",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_magnet_toggle",
+          "p2_magnet_toggle",
+          "jump",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "maze_adventure",
+      "game_id": "amber_temple_maze",
+      "title": "Amber Sun Temple Maze",
+      "genre": "maze_adventure",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 7,
+      "web_passport_path": "builds/web/amber_temple_maze/passport.json",
+      "godot_passport_path": "builds/godot/amber_temple_maze/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "amber_temple_maze",
+        "genre": "maze_adventure",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "move_vector",
+          "seek_key",
+          "seek_exit",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "memory_match",
+      "game_id": "cosmic_planet_memory",
+      "title": "Cosmic Planet Memory",
+      "genre": "memory_match",
+      "mode": "turn_based_tactical",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/cosmic_planet_memory/passport.json",
+      "godot_passport_path": "builds/godot/cosmic_planet_memory/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "cosmic_planet_memory",
+        "genre": "memory_match",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "move_cursor",
+          "flip_card",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "mini_golf",
+      "game_id": "glacier_bank_golf",
+      "title": "Glacier Bank-Shot Golf",
+      "genre": "mini_golf",
+      "mode": "turn_based_tactical",
+      "games_in_kit": 6,
+      "web_passport_path": "builds/web/glacier_bank_golf/passport.json",
+      "godot_passport_path": "builds/godot/glacier_bank_golf/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "glacier_bank_golf",
+        "genre": "mini_golf",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_angle",
+          "putt_power",
+          "reset_hole",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "music_loop_factory",
+      "game_id": "music_loop_factory",
+      "title": "Toybox Beat Machine",
+      "genre": "music_loop_factory",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/music_loop_factory/passport.json",
+      "godot_passport_path": "builds/godot/music_loop_factory/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "music_loop_factory",
+        "genre": "music_loop_factory",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "one_input_many_players",
+      "game_id": "one_input_many_players",
+      "title": "Four-Button Barnyard Bonanza",
+      "genre": "one_input_many_players",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/one_input_many_players/passport.json",
+      "godot_passport_path": "builds/godot/one_input_many_players/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "one_input_many_players",
+        "genre": "one_input_many_players",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "p1_tap",
+          "p1_hold",
+          "p1_release",
+          "p2_tap",
+          "p3_tap",
+          "p4_tap",
+          "restart"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "party_minigame",
+      "game_id": "barnyard_bash_party",
+      "title": "Barnyard Bash 4-Round Party",
+      "genre": "party_minigame",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 6,
+      "web_passport_path": "builds/web/barnyard_bash_party/passport.json",
+      "godot_passport_path": "builds/godot/barnyard_bash_party/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "barnyard_bash_party",
+        "genre": "party_minigame",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_bump",
+          "target_coin",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "physics_ball_sport",
+      "game_id": "physics_ball_sport",
+      "title": "Dino-Koala Mega Bounce Cup",
+      "genre": "physics_ball_sport",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/physics_ball_sport/passport.json",
+      "godot_passport_path": "builds/godot/physics_ball_sport/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "physics_ball_sport",
+        "genre": "physics_ball_sport",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_kick",
+          "toggle_p2_ai",
+          "reset_match"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "physics_bowling",
+      "game_id": "barnyard_alley_bowl",
+      "title": "Barnyard Alley Bowling",
+      "genre": "physics_bowling",
+      "mode": "turn_based_tactical",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/barnyard_alley_bowl/passport.json",
+      "godot_passport_path": "builds/godot/barnyard_alley_bowl/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "barnyard_alley_bowl",
+        "genre": "physics_bowling",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "aim_lane_x",
+          "set_spin",
+          "roll_ball",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "platformer_3d",
+      "game_id": "astronaut_orbit_hop",
+      "title": "Astronaut Orbit Hop",
+      "genre": "platformer_3d",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 6,
+      "web_passport_path": "builds/web/astronaut_orbit_hop/passport.json",
+      "godot_passport_path": "builds/godot/astronaut_orbit_hop/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "astronaut_orbit_hop",
+        "genre": "platformer_3d",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "jump",
+          "stomp_target",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "potion_alchemy_relay",
+      "game_id": "potion_alchemy_relay",
+      "title": "Critter Brew Cauldron",
+      "genre": "potion_alchemy_relay",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/potion_alchemy_relay/passport.json",
+      "godot_passport_path": "builds/godot/potion_alchemy_relay/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "potion_alchemy_relay",
+        "genre": "potion_alchemy_relay",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_grab_drop",
+          "p2_crystal_stir_zap",
+          "toggle_ai_helper"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "puzzle_sokoban",
+      "game_id": "bakery_pantry_sokoban",
+      "title": "Cozy Bakery Crate Sokoban",
+      "genre": "puzzle_sokoban",
+      "mode": "turn_based_tactical",
+      "games_in_kit": 6,
+      "web_passport_path": "builds/web/bakery_pantry_sokoban/passport.json",
+      "godot_passport_path": "builds/godot/bakery_pantry_sokoban/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "bakery_pantry_sokoban",
+        "genre": "puzzle_sokoban",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 15,
+        "allowed_actions": [
+          "step_up",
+          "step_down",
+          "step_left",
+          "step_right",
+          "undo"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": false
+      }
+    },
+    {
+      "kit": "rhythm_beat",
+      "game_id": "campfire_drum_beat",
+      "title": "Campfire Drum Circle",
+      "genre": "rhythm_beat",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/campfire_drum_beat/passport.json",
+      "godot_passport_path": "builds/godot/campfire_drum_beat/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "campfire_drum_beat",
+        "genre": "rhythm_beat",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "hit_lane_0",
+          "hit_lane_1",
+          "hit_lane_2",
+          "hit_lane_3"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "rhythm_cooking_chaos",
+      "game_id": "rhythm_cooking_chaos",
+      "title": "Chef Cow Beat Kitchen",
+      "genre": "rhythm_cooking_chaos",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/rhythm_cooking_chaos/passport.json",
+      "godot_passport_path": "builds/godot/rhythm_cooking_chaos/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "rhythm_cooking_chaos",
+        "genre": "rhythm_cooking_chaos",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_chop",
+          "p2_catch",
+          "toggle_ai_helper"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "seek_and_scan",
+      "game_id": "seek_and_scan",
+      "title": "Lantern Meadow Treasure Hunt",
+      "genre": "seek_and_scan",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/seek_and_scan/passport.json",
+      "godot_passport_path": "builds/godot/seek_and_scan/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "seek_and_scan",
+        "genre": "seek_and_scan",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_p1",
+          "move_p2",
+          "dig_p1",
+          "dig_p2",
+          "toggle_ai_p2",
+          "reset_hunt"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "shared_body",
+      "game_id": "shared_body",
+      "title": "Turbo Turtle Mech",
+      "genre": "shared_body",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/shared_body/passport.json",
+      "godot_passport_path": "builds/godot/shared_body/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "shared_body",
+        "genre": "shared_body",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "steer_drive",
+          "boost_dash",
+          "turbo_stomp",
+          "aim_turret",
+          "fire_cannon",
+          "toggle_ai_copilot",
+          "reset_arena"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "snake_garden",
+      "game_id": "berry_patch_snake",
+      "title": "Berry Patch Caterpillar",
+      "genre": "snake_garden",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/berry_patch_snake/passport.json",
+      "godot_passport_path": "builds/godot/berry_patch_snake/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "berry_patch_snake",
+        "genre": "snake_garden",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "turn_up",
+          "turn_down",
+          "turn_left",
+          "turn_right"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "soccer_brawl",
+      "game_id": "glacier_rink_soccer",
+      "title": "Glacier Rink 2v2 Brawl",
+      "genre": "soccer_brawl",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 6,
+      "web_passport_path": "builds/web/glacier_rink_soccer/passport.json",
+      "godot_passport_path": "builds/godot/glacier_rink_soccer/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "glacier_rink_soccer",
+        "genre": "soccer_brawl",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "dash_kick",
+          "defend_goal",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "space_shooter",
+      "game_id": "asteroid_belt_shooter",
+      "title": "Asteroid Belt Blaster",
+      "genre": "space_shooter",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 7,
+      "web_passport_path": "builds/web/asteroid_belt_shooter/passport.json",
+      "godot_passport_path": "builds/godot/asteroid_belt_shooter/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "asteroid_belt_shooter",
+        "genre": "space_shooter",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "fire_laser",
+          "dodge_threat",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "stack_and_balance",
+      "game_id": "stack_and_balance",
+      "title": "Critter Totem Wobble",
+      "genre": "stack_and_balance",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/stack_and_balance/passport.json",
+      "godot_passport_path": "builds/godot/stack_and_balance/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "stack_and_balance",
+        "genre": "stack_and_balance",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_toss_or_prop",
+          "p2_toss_or_prop",
+          "toggle_ai_helper"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "submarine_sonar_duo",
+      "game_id": "submarine_sonar_duo",
+      "title": "Reef Explorer Sub",
+      "genre": "submarine_sonar_duo",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/submarine_sonar_duo/passport.json",
+      "godot_passport_path": "builds/godot/submarine_sonar_duo/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "submarine_sonar_duo",
+        "genre": "submarine_sonar_duo",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "tower_defense",
+      "game_id": "canyon_bridge_defense",
+      "title": "Red Canyon Bridge Defense",
+      "genre": "tower_defense",
+      "mode": "turn_based_tactical",
+      "games_in_kit": 7,
+      "web_passport_path": "builds/web/canyon_bridge_defense/passport.json",
+      "godot_passport_path": "builds/godot/canyon_bridge_defense/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "canyon_bridge_defense",
+        "genre": "tower_defense",
+        "mode": "turn_based_tactical",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_tower",
+          "upgrade_tower",
+          "select_pad",
+          "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "train_track_blitz",
+      "game_id": "train_track_blitz",
+      "title": "Express Critter Rail",
+      "genre": "train_track_blitz",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/train_track_blitz/passport.json",
+      "godot_passport_path": "builds/godot/train_track_blitz/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "train_track_blitz",
+        "genre": "train_track_blitz",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_flip_or_bridge",
+          "p2_boost",
+          "p2_brake",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "voxel_builder_mini",
+      "game_id": "castle_fortress_voxel",
+      "title": "Castle Fortress Voxel Lab",
+      "genre": "voxel_builder_mini",
+      "mode": "world_builder",
+      "games_in_kit": 5,
+      "web_passport_path": "builds/web/castle_fortress_voxel/passport.json",
+      "godot_passport_path": "builds/godot/castle_fortress_voxel/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "castle_fortress_voxel",
+        "genre": "voxel_builder_mini",
+        "mode": "world_builder",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 30,
+        "allowed_actions": [
+          "place_block",
+          "break_block",
+          "select_material",
+          "rollback_snapshot"
+        ],
+        "rollback_supported": true,
+        "atomic_backup_required": true
+      }
+    }
+  ]
+}

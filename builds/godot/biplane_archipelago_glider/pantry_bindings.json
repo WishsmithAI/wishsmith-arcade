@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_biplane_red",
+      "file": "res://assets/vehicle_biplane_red.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "env_cloud_sky",
+      "file": "res://assets/env_cloud_sky.glb",
+      "pivot_y": 0
+    }
+  ]
+}
