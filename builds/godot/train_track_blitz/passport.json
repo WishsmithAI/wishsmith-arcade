@@ -1,0 +1,20 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "train_track_blitz",
+  "genre": "train_track_blitz",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "primary_action",
+    "p2_action",
+    "reset",
+    "p1_flip_or_bridge",
+    "p2_boost",
+    "p2_brake",
+    "toggle_ai_partner"
+  ],
+  "rollback_supported": false
+}

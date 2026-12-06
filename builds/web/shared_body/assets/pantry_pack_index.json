@@ -1,7 +1,7 @@
 {
   "schema": "wishsmith.pantry_packs/1",
   "version": "2.1.1",
-  "total_assets": 153,
+  "total_assets": 158,
   "total_pantry_assets": 643,
   "default_pack_base": "https://github.com/WishsmithAI/wishsmith-pantry/releases/download/v2.1.1/",
   "packs": [
@@ -549,6 +549,20 @@
       "animations": [
         "Armature|Armature|Idle",
         "Armature|Armature|Jump"
+      ]
+    },
+    "animal_seahorse": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 23210352,
+      "byte_length": 332400,
+      "sha256": "bef3d3150901631942e5e4458a118c441ba99a70f70624e275186c8a7ad3cc61",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 1858,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "bob"
       ]
     },
     "animal_sheep": {
@@ -1688,6 +1702,35 @@
       "rigged": false,
       "animations": []
     },
+    "human_diver_reef": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 5028096,
+      "byte_length": 319392,
+      "sha256": "3fe31744bc285082939c3dcc0a1410dba1bade7c61450e490ceb71edc9072951",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1751,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "swim"
+      ]
+    },
+    "human_explorer_safari": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 5347488,
+      "byte_length": 324884,
+      "sha256": "a68287f7a0531f27ce5f90a3b4608d0c6c527c2e0bb5b5a4408dcfd894cbf6be",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1838,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk",
+        "scout"
+      ]
+    },
     "landmark_bakery_cottage": {
       "pack": "pantry_pack_04.bin",
       "byte_offset": 9540960,
@@ -1965,6 +2008,17 @@
       "rigged": false,
       "animations": []
     },
+    "party_dice_block": {
+      "pack": "pantry_pack_06.bin",
+      "byte_offset": 6174640,
+      "byte_length": 349180,
+      "sha256": "cd33f13c771c4a1acd00cbec0156682e84ae08cdde632d3c26c801b4a5887e2c",
+      "category": "party",
+      "license": "MIT",
+      "triangles": 2087,
+      "rigged": false,
+      "animations": []
+    },
     "party_gift_box": {
       "pack": "pantry_pack_06.bin",
       "byte_offset": 6523824,
@@ -2028,6 +2082,17 @@
       "category": "platformer",
       "license": "MIT",
       "triangles": 1856,
+      "rigged": false,
+      "animations": []
+    },
+    "plat_question_block": {
+      "pack": "pantry_pack_07.bin",
+      "byte_offset": 943632,
+      "byte_length": 281672,
+      "sha256": "979a0c6bc87c4d3866ff57aa6277992eb9dcfa04fcbfc896fbe20a78cc7b9bb7",
+      "category": "platformer",
+      "license": "MIT",
+      "triangles": 1710,
       "rigged": false,
       "animations": []
     },

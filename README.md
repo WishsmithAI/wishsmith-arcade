@@ -1,10 +1,24 @@
-# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v2.5.0`)
+# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v3.0.0`)
 
 ![Wishsmith Arcade Wave 8 15-Second Sizzle Reel](site/media/wave8_sizzle_15s.gif)
 
-**Dual-Target Open-Source Game Arcade (`HTML5 WebGL2 3D / Canvas` + `Godot 4.4.1` / opt-in `4.7.2`)** — **32 Genre Technique Kits · 122 Verified Playable Games (244 Live-Tested Builds)** starring Batch 7 dual-physics upright rigged animated GLBs from `WishsmithAI/wishsmith-pantry v2.1.1`, Range-206 Pantry streaming (`assets/pantry_pack_index.json`), `tools/toybox_juice` (Wave 9 ACES Filmic + pooled GLSL VFX bursts + critically damped springs + Godot `Juicee`/`WiggleBone`), 4 Dual-Target Shaders (`shaders/`), 3 Reusable Studio Packs (`packs/`), 36 Apache-2.0 Kokoro Opus/Vorbis character voices, `WS_JUICE` + `WS_MUSIC`, URL-Shareable Remix Studio (`#r=`), Zero-Server P2P Room Links (`#room=`), Universal Agent Passport Hooks (`wishsmith.passport_hook/1`), and **RTX 5050 Hardware GPU + Godot 4 + 4B-v04 QA**.
+**Dual-Target Open-Source Game Arcade (`HTML5 WebGL2 3D / Canvas` + `Godot 4.4.1` / opt-in `4.7.2`)** — **40 Genre Technique Kits · 130 Verified Playable Games (260 Live-Tested Builds)** starring Batch 7 dual-physics upright rigged animated GLBs from `WishsmithAI/wishsmith-pantry v2.2.0`, Range-206 Pantry streaming (`assets/pantry_pack_index.json`), `tools/toybox_juice` (Wave 9 ACES Filmic + pooled GLSL VFX bursts + critically damped springs + Godot `Juicee`/`WiggleBone`), **8 Dual-Target Shaders** (`shaders/`), **6 Reusable Studio Packs** (`packs/`), **Interactive Remix Studio Drawer (`#r=`) & Couch Party Bar + 4P Gamepad Tester**, 36 Apache-2.0 Kokoro Opus/Vorbis character voices, `WS_JUICE` + `WS_MUSIC`, Zero-Server P2P Room Links (`#room=`), Universal Agent Passport Hooks (`wishsmith.passport_hook/1`), and **20-Flagship RTX 5050 Vulkan WebGL2 + Godot 4 + `4B-v04` Studio QA**.
 
-**Play All 122 Games Instantly Online (GitHub Pages):** https://wishsmithai.github.io/wishsmith-arcade/
+**Play All 130 Games Instantly Online (GitHub Pages):** https://wishsmithai.github.io/wishsmith-arcade/
+
+## What's New in `v3.0.0` — Wave 10 Co-Op & STEM Worlds, 8 Shaders, 6 Packs, Remix Studio & Party Hub
+- **8 New Wave 10 Co-Op & STEM Flagships (`122 -> 130` Games / `260` Builds / `40` Kits):** Integrated and verified `8/8` on Chrome ANGLE Vulkan RTX 5050 WebGL2 (`!= SwiftShader`), Godot `4.4.1`, and opt-in Godot `4.7.2`:
+  - `cloud_glider_coop` — **Sky-Raft Wind Riders** (pilot + sail-trim/magnet-grapple co-op across sky rings & storm gusts)
+  - `potion_alchemy_relay` — **Critter Brew Cauldron** (timed co-op mushroom harvest & reagent cauldron kitchen)
+  - `laser_mirror_vault` — **Sunbeam Temple Mirrors** (co-op crystal prism mirror beam-routing puzzle)
+  - `train_track_blitz` — **Express Critter Rail** (dynamic bridge track laying + steam locomotive rescue)
+  - `bungee_rescue_crew` — **Canyon Bungee Rescue** (elastic dual-tether canyon critter rescue)
+  - `submarine_sonar_duo` — **Reef Explorer Sub** (pilot + directional sonar ping reef explorer)
+  - `music_loop_factory` — **Toybox Beat Machine** (16-beat 3D rhythm-sequencer bounce arena)
+  - `fossil_dig_expedition` — **Dino Brush & Crane** (paleontology scanner/brush + exhibit assembly)
+- **8 Dual-Target Shaders & 6 Studio Packs (`npm run verify-wave10`):** Added `hologram_scanline`, `lava_magma_flow`, `snow_sparkle_glint`, and `portal_vortex_swirl` (Three.js `.web.mjs` + Godot 4 `.gdshader`) plus `splitscreen_camera_rig`, `accessibility_assist_kit`, and `tournament_party_mode`.
+- **Interactive Public Hub Upgrades (`site/remix_studio.js`, `site/party_hub.js`) & `4B-v04` Studio CLI:** Added the 24-preset Remix Studio `#r=` drawer inside `#ws-player-modal`, 4-Round Couch Party Cup, `#room=XXXX` P2P launcher, Live 4P Gamepad Tester, gamepad + `WS_JUICE` polish across 5 classic kits, `_exit_tree()` generator cleanup in `scripts/godot_sfxr.gd`, and `npm run studio-4b` (`tools/rtx5050_bench/local_gamecoder_studio.mjs`).
+- **20-Flagship RTX 5050 Performance & Telemetry Audit (`npm run perf-audit`):** `PERF_AUDIT_OK 20/20` (`tools/perf_suite/rtx5050_telemetry_report.json`) — `all_hardware_gpu: true`, `all_zero_errors: true`, **`138.2` avg FPS** (up to `144.0` FPS) and `1783 ms` avg boot across all 20 Featured Co-Op, Wave 8, and Wave 10 flagships.
 
 ## What's New in `v2.5.0` — 1-Click Playable Public Showcase, Wave 9 Polish & Real RTX 5050 4B-v04 Proof
 - **1-Click Playable Public Showcase (`site/index.html`):** Featured Top 12 Co-Op & Wave 8 Flagship showcase with an inline 16:9 Play Modal (`#ws-player-modal`), Fullscreen launcher, 1-click Copy Embed `<iframe>`, live Xbox / Gamepad polling badge, 36 Kokoro voices, and Range-206 Pantry streaming (`?stream=206` across `153` indexed assets in `8` packs, verified via `npm run verify-range`).
@@ -47,7 +61,7 @@
 - **RTX 5050 Hardware GPU Gate (`scripts/gpu_gate.mjs`):** Verifies Chrome ANGLE Vulkan WebGL2 (`!= SwiftShader`, live input motion diff, zero console/404 errors), `wishsmith check --tier full` on Godot `4.4.1` (6/6 PASS) + opt-in Godot `4.7.2` (6/6 PASS), and captures the 15-second Hero Demo MP4 + GIF.
 - **v2.2.1 Foundations Retained:** Provenance & clean-room CI (`package.json`, `licenses.yaml`, `scripts/provenance_check.mjs`), Netflix-style `site/index.html` with 1-click Copy Embed `<iframe>`, and offline COPPA-minimal bundles.
 
-## 32 Verified Genre Technique Kits (`v2.5.0` — 122 Games / 244 Builds)
+## 40 Verified Genre Technique Kits (`v3.0.0` — 130 Games / 260 Builds)
 
 | # | Genre Kit | Games | Passport Hook Mode | Live QA (Web + Godot 4.4.1) |
 |---|---|---:|---|---|
@@ -83,27 +97,41 @@
 | 30 | `magnet_heist_duo` *(Wave 8)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
 | 31 | `critter_band_parade` *(Wave 8)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
 | 32 | `domino_rube_sandbox` *(Wave 8)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
-| **Total** | **32 Genre Kits** | **122 Games** | **122 `passport.json` Hooks** | **244 / 244 PASS (100%)** |
+| 33 | `cloud_glider_coop` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 34 | `potion_alchemy_relay` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 35 | `laser_mirror_vault` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 36 | `train_track_blitz` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 37 | `bungee_rescue_crew` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 38 | `submarine_sonar_duo` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 39 | `music_loop_factory` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| 40 | `fossil_dig_expedition` *(Wave 10)* | 1 | `dual_loop_realtime` (60 Hz) | RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 PASS |
+| **Total** | **40 Genre Kits** | **130 Games** | **130 `passport.json` Hooks** | **260 / 260 PASS (100%)** |
 
 ## Quickstart
 ```bash
-# Recompile all 122 JSON recipes -> builds/web/*, builds/godot/*, passport.json & interactive site/index.html
+# Recompile all 130 JSON recipes -> builds/web/*, builds/godot/*, passport.json & interactive site/index.html
 npm run compile
 
-# Verify provenance, SPDX allowlist, clean-room firewall, and 244-build parity
+# Verify provenance, SPDX allowlist, clean-room firewall, and 260-build parity
 npm run provenance
 
-# Verify all 4 Dual-Target Shaders (Three.js + Godot .gdshader) & 3 Reusable Studio Packs
-npm run verify-extras
+# Verify all 8 Dual-Target Shaders (Three.js + Godot .gdshader) & 6 Reusable Studio Packs
+npm run verify-wave10
 
-# Run hardware RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 gate on all 12 Toybox Co-Op & Wave 8 Flagships
+# Run hardware RTX 5050 WebGL2 + Godot 4.4.1/4.7.2 gate on all 20 Featured Flagships
 npm run gpu-gate
+
+# Benchmark all 20 Featured Flagships on RTX 5050 Vulkan WebGL2
+npm run perf-audit
 
 # Verify Range-206 Pantry streaming index (and local HTTP 206 byte-range transfer)
 npm run verify-range
 
 # Run consumer RTX 5050 Wishsmith-GameCoder-4B-v0.4 Ollama benchmark + live kit heal proof
 npm run bench-4b
+
+# Modify any Arcade web game via local RTX 5050 Ollama GameCoder-4B-v04 in a safe sandbox
+npm run studio-4b -- --game seek_and_scan --prompt "Add golden victory confetti burst"
 
 # Capture real headless Chrome CDP gameplay screenshots into site/thumbs/
 npm run screenshots

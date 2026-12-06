@@ -50,11 +50,11 @@ function main() {
 
   const catalog = JSON.parse(readFileSync(join(ROOT, 'arcade_catalog.json'), 'utf8'));
   const games = catalog.games || [];
-  if (games.length < 122) {
-    throw new Error(`Expected >= 122 games in arcade_catalog.json, got ${games.length}`);
+  if (games.length < 130) {
+    throw new Error(`Expected >= 130 games in arcade_catalog.json, got ${games.length}`);
   }
-  if ((catalog.kits || []).length < 32) {
-    throw new Error(`Expected >= 32 kits in arcade_catalog.json, got ${(catalog.kits || []).length}`);
+  if ((catalog.kits || []).length < 40) {
+    throw new Error(`Expected >= 40 kits in arcade_catalog.json, got ${(catalog.kits || []).length}`);
   }
 
   let webBuilds = 0;

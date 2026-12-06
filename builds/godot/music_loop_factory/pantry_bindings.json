@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "anim_koala_cute",
+      "file": "res://assets/anim_koala_cute.glb",
+      "pivot_y": -0.0274
+    },
+    {
+      "id": "anim_rain_frog",
+      "file": "res://assets/anim_rain_frog.glb",
+      "pivot_y": -0.0418
+    },
+    {
+      "id": "anim_penguin_waddle",
+      "file": "res://assets/anim_penguin_waddle.glb",
+      "pivot_y": -0.0014
+    },
+    {
+      "id": "anim_plat_spring_bounce",
+      "file": "res://assets/anim_plat_spring_bounce.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_dice_block",
+      "file": "res://assets/party_dice_block.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_cannon_confetti",
+      "file": "res://assets/party_cannon_confetti.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_podium_winners",
+      "file": "res://assets/party_podium_winners.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_prize_wheel_spin",
+      "file": "res://assets/anim_party_prize_wheel_spin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

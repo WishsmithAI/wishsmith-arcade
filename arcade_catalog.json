@@ -1,29 +1,35 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "2.5.0",
-  "total_games": 122,
+  "version": "3.0.0",
+  "total_games": 130,
   "kits": [
     "breakout_paddle",
+    "bungee_rescue_crew",
     "chained_players",
+    "cloud_glider_coop",
     "cozy_animal_farm",
     "critter_band_parade",
     "dodge_meteor",
     "domino_rube_sandbox",
     "familiar_p2",
     "fishing_pond",
+    "fossil_dig_expedition",
     "glider_rings",
     "gravity_flip_relay",
     "homeschool_portal",
     "kart_racer",
+    "laser_mirror_vault",
     "magnet_heist_duo",
     "maze_adventure",
     "memory_match",
     "mini_golf",
+    "music_loop_factory",
     "one_input_many_players",
     "party_minigame",
     "physics_ball_sport",
     "physics_bowling",
     "platformer_3d",
+    "potion_alchemy_relay",
     "puzzle_sokoban",
     "rhythm_beat",
     "rhythm_cooking_chaos",
@@ -33,7 +39,9 @@
     "soccer_brawl",
     "space_shooter",
     "stack_and_balance",
+    "submarine_sonar_duo",
     "tower_defense",
+    "train_track_blitz",
     "voxel_builder_mini"
   ],
   "games": [
@@ -417,6 +425,38 @@
       }
     },
     {
+      "id": "bungee_rescue_crew",
+      "title": "Canyon Bungee Rescue",
+      "genre": "bungee_rescue_crew",
+      "tagline": "Tie yourselves together over a canyon: one braces on the ledge, one dives on the stretchy tether to rescue stranded critters!",
+      "pantry_assets": [
+        "anim_hero_adventurer",
+        "anim_red_panda",
+        "anim_rain_frog",
+        "anim_penguin_waddle",
+        "plat_floating_island",
+        "anim_plat_spring_bounce",
+        "prop_treehouse_cozy",
+        "plat_star_coin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "bungee_rescue_crew",
+        "genre": "bungee_rescue_crew",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "campfire_drum_beat",
       "title": "Campfire Drum Circle",
       "genre": "rhythm_beat",
@@ -739,6 +779,42 @@
           "pitch_down",
           "boost_glide",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "cloud_glider_coop",
+      "title": "Sky-Raft Wind Riders",
+      "genre": "cloud_glider_coop",
+      "tagline": "Two friends steer one twin-prop sky-raft through floating wind rings: the pilot flies, the crew trims the sail and hooks sky coins.",
+      "pantry_assets": [
+        "vehicle_airship_cozy",
+        "prop_hot_air_balloon",
+        "anim_golf_windmill_spin",
+        "plat_floating_island",
+        "plat_star_coin",
+        "anim_hero_adventurer",
+        "anim_hero_racer",
+        "party_balloon_arch"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "cloud_glider_coop",
+        "genre": "cloud_glider_coop",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "boost",
+          "sail_trim",
+          "grapple_hook",
+          "toggle_ai_partner"
         ],
         "rollback_supported": false
       }
@@ -1303,6 +1379,38 @@
       }
     },
     {
+      "id": "fossil_dig_expedition",
+      "title": "Dino Brush & Crane",
+      "genre": "fossil_dig_expedition",
+      "tagline": "Scan, brush and crane glowing amber bones onto the plinth to wake a baby dino crew!",
+      "pantry_assets": [
+        "anim_baby_trex",
+        "dino_triceratops",
+        "dino_stegosaurus",
+        "dino_brachiosaurus",
+        "dino_ankylosaurus",
+        "human_explorer_safari",
+        "anim_hero_adventurer",
+        "party_trophy_cup"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "fossil_dig_expedition",
+        "genre": "fossil_dig_expedition",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "frost_crystal_snake",
       "title": "Frost Crystal Serpent",
       "genre": "snake_garden",
@@ -1823,6 +1931,41 @@
       }
     },
     {
+      "id": "laser_mirror_vault",
+      "title": "Sunbeam Temple Mirrors",
+      "genre": "laser_mirror_vault",
+      "tagline": "Turn crystal mirrors together, bounce the sunbeam around the temple pillars, melt mossy golem shields, and light the portal and vault chests!",
+      "pantry_assets": [
+        "anim_hero_knight",
+        "anim_hero_wizard",
+        "landmark_magic_portal",
+        "landmark_castle_keep",
+        "anim_party_treasure_chest",
+        "creature_golem_mossy",
+        "anim_cozy_lantern_sway",
+        "plat_question_block"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "laser_mirror_vault",
+        "genre": "laser_mirror_vault",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_turn_mirror",
+          "p2_turn_mirror",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "lofi_meadow_beat",
       "title": "Lo-Fi Meadow Beat Chill",
       "genre": "rhythm_beat",
@@ -2014,6 +2157,38 @@
           "submit_choice",
           "celebrate",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "music_loop_factory",
+      "title": "Toybox Beat Machine",
+      "genre": "music_loop_factory",
+      "tagline": "Two critters hop-stomp color-coded bounce pads in a 16-step loop to build a song, lock every layer, and blast the confetti cannon.",
+      "pantry_assets": [
+        "anim_koala_cute",
+        "anim_rain_frog",
+        "anim_penguin_waddle",
+        "anim_plat_spring_bounce",
+        "party_dice_block",
+        "party_cannon_confetti",
+        "party_podium_winners",
+        "anim_party_prize_wheel_spin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "music_loop_factory",
+        "genre": "music_loop_factory",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
         ],
         "rollback_supported": false
       }
@@ -2340,6 +2515,41 @@
           "dash_bump",
           "target_coin",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "potion_alchemy_relay",
+      "title": "Critter Brew Cauldron",
+      "genre": "potion_alchemy_relay",
+      "tagline": "Harvest glowing mushrooms, bounce wishing-well crystals and stir the cauldron before the slime gremlins swipe your reagents!",
+      "pantry_assets": [
+        "anim_hero_wizard",
+        "anim_hero_gardener",
+        "plat_bouncy_mushroom",
+        "creature_slime_crystal",
+        "anim_cozy_lantern_sway",
+        "prop_campfire_cozy",
+        "landmark_wishing_well",
+        "plat_star_coin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "potion_alchemy_relay",
+        "genre": "potion_alchemy_relay",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_grab_drop",
+          "p2_crystal_stir_zap",
+          "toggle_ai_helper"
         ],
         "rollback_supported": false
       }
@@ -2958,6 +3168,39 @@
       }
     },
     {
+      "id": "submarine_sonar_duo",
+      "title": "Reef Explorer Sub",
+      "genre": "submarine_sonar_duo",
+      "tagline": "Pilot the yellow sub through coral canyons while your sonar buddy pings hidden pearls, calms shy sea friends and cracks open sunken chests.",
+      "pantry_assets": [
+        "vehicle_submarine_yellow",
+        "human_diver_reef",
+        "animal_clownfish",
+        "animal_seahorse",
+        "animal_crab_reef",
+        "animal_dolphin",
+        "animal_whale_baby",
+        "anim_party_treasure_chest"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "submarine_sonar_duo",
+        "genre": "submarine_sonar_duo",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "sunbeam_sky_hop",
       "title": "Sunbeam Sky Hop",
       "genre": "platformer_3d",
@@ -3140,6 +3383,42 @@
           "seek_key",
           "seek_exit",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "train_track_blitz",
+      "title": "Express Critter Rail",
+      "genre": "train_track_blitz",
+      "tagline": "Lay the bridges, flip the switches and steam through the canyons to rescue every stranded cow and koala!",
+      "pantry_assets": [
+        "vehicle_train_locomotive",
+        "landmark_wooden_bridge",
+        "anim_dairy_cow",
+        "anim_koala_cute",
+        "anim_hero_racer",
+        "anim_plat_spring_bounce",
+        "plat_goal_flagpole",
+        "plat_star_coin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "train_track_blitz",
+        "genre": "train_track_blitz",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_flip_or_bridge",
+          "p2_boost",
+          "p2_brake",
+          "toggle_ai_partner"
         ],
         "rollback_supported": false
       }

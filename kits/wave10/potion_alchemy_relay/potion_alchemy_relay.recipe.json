@@ -1,0 +1,85 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "potion_alchemy_relay",
+  "title": "Critter Brew Cauldron",
+  "genre": "potion_alchemy_relay",
+  "tagline": "Harvest glowing mushrooms, bounce wishing-well crystals and stir the cauldron before the slime gremlins swipe your reagents!",
+  "pantry_assets": [
+    "anim_hero_wizard",
+    "anim_hero_gardener",
+    "plat_bouncy_mushroom",
+    "creature_slime_crystal",
+    "anim_cozy_lantern_sway",
+    "prop_campfire_cozy",
+    "landmark_wishing_well",
+    "plat_star_coin"
+  ],
+  "theme": {
+    "sky": "#4c1d95",
+    "ground": "#166534",
+    "accent": "#f0abfc"
+  },
+  "params": {
+    "lives": 5,
+    "comboWindow": 16,
+    "comboStep": 0.5,
+    "maxMult": 3,
+    "perItem": 40,
+    "freshMax": 60,
+    "coinValue": 15,
+    "coinLife": 10,
+    "zapScore": 25,
+    "roundBonus": 300,
+    "timeBonusPerSec": 5,
+    "sourPenalty": 20,
+    "sourFlush": 1.6,
+    "titleAuto": 3.5,
+    "briefTime": 2.4,
+    "clearTime": 3.0,
+    "speeds": { "p1": 7.0, "p2": 7.4 },
+    "arena": { "x": 9.6, "z": 5.6 },
+    "cauldron": { "x": 0, "z": -2.4, "r": 1.15, "dropR": 2.3, "stirR": 2.7 },
+    "well": { "x": 7.4, "z": 1.0, "useR": 2.4, "cooldown": 2.2, "flight": 0.9 },
+    "patches": [
+      { "x": -7.4, "z": -3.0, "kind": 0 },
+      { "x": -7.4, "z": 0.4, "kind": 1 },
+      { "x": -7.4, "z": 3.6, "kind": 2 }
+    ],
+    "grabR": 2.0,
+    "shooR": 1.9,
+    "zapR": 2.8,
+    "zapCd": 0.45,
+    "stirCd": 0.1,
+    "p1Start": { "x": -3.5, "z": 2.8 },
+    "p2Start": { "x": 3.5, "z": 2.8 },
+    "kinds": [
+      { "id": "ember", "name": "Ember", "color": "#fb7185" },
+      { "id": "frost", "name": "Frost", "color": "#67e8f9" },
+      { "id": "moss", "name": "Moss", "color": "#a3e635" },
+      { "id": "crystal", "name": "Crystal", "color": "#f0abfc" }
+    ],
+    "potions": [
+      { "name": "Spark Tonic", "recipe": [0, 1], "color": "#fb7185" },
+      { "name": "Mossy Mist", "recipe": [2, 2], "color": "#a3e635" },
+      { "name": "Glow Drops", "recipe": [2, 3], "color": "#f0abfc" },
+      { "name": "Frost Fizz", "recipe": [1, 1, 0], "color": "#67e8f9" },
+      { "name": "Dusk Delight", "recipe": [0, 2, 3], "color": "#c084fc" },
+      { "name": "Starlight Brew", "recipe": [1, 2, 3, 3], "color": "#fde047" },
+      { "name": "Gremlin Gulp", "recipe": [0, 0, 1, 2], "color": "#fb923c" }
+    ],
+    "rounds": {
+      "quota": [3, 4, 5, 6],
+      "time": [75, 80, 85, 90],
+      "patience": [48, 44, 40, 36],
+      "maxTickets": [2, 2, 3, 3],
+      "ticketGap": [8, 6.5, 5.5, 4.5],
+      "gremlinGap": [16, 12, 9, 7],
+      "gremlinMax": [1, 1, 2, 2],
+      "gremlinSpeed": [2.2, 2.6, 3.0, 3.4],
+      "stirTaps": [3, 4, 4, 5],
+      "regrow": [2.0, 2.6, 3.0, 3.4],
+      "pool": [[0, 1, 2], [0, 1, 2, 3], [2, 3, 4, 5], [3, 4, 5, 6]]
+    },
+    "seed": 20260612
+  }
+}

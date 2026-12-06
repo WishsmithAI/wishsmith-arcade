@@ -1,0 +1,160 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "laser_mirror_vault",
+  "title": "Sunbeam Temple Mirrors",
+  "genre": "laser_mirror_vault",
+  "tagline": "Turn crystal mirrors together, bounce the sunbeam around the temple pillars, melt mossy golem shields, and light the portal and vault chests!",
+  "pantry_assets": [
+    "anim_hero_knight",
+    "anim_hero_wizard",
+    "landmark_magic_portal",
+    "landmark_castle_keep",
+    "anim_party_treasure_chest",
+    "creature_golem_mossy",
+    "anim_cozy_lantern_sway",
+    "plat_question_block"
+  ],
+  "theme": {
+    "sky": "#fbbf24",
+    "ground": "#a16207",
+    "accent": "#fde047"
+  },
+  "params": {
+    "cell": 1.6,
+    "speed": 4.4,
+    "accel": 16,
+    "radius": 0.3,
+    "reach": 1.7,
+    "turn_cooldown": 0.16,
+    "melt_time": 1.5,
+    "golem_decay": 1.2,
+    "portal_hold": 0.6,
+    "vault_hold": 0.4,
+    "enter_radius": 0.95,
+    "enter_hold": 0.5,
+    "clear_delay": 4,
+    "retry_delay": 3,
+    "lives": 3,
+    "ai_press": 0.45,
+    "ai_free_lock": 8,
+    "hint_after": 14,
+    "score": {
+      "target": 150,
+      "golem": 200,
+      "chest": 500,
+      "clear": 1000,
+      "par_bonus": 600,
+      "par_step": 60,
+      "time_per_s": 5
+    },
+    "levels": [
+      {
+        "name": "Dawn Courtyard",
+        "tip": "Walk to a mirror and press your action key to turn it. Light the sun crystal!",
+        "time_limit": 80,
+        "par_time": 40,
+        "mk": [
+          1,
+          1
+        ],
+        "grid": [
+          ".....t.C......",
+          "..............",
+          ".....m....T...",
+          "...#......#...",
+          ".1............",
+          ".2............",
+          ">....m.......P",
+          ".............."
+        ]
+      },
+      {
+        "name": "Pillar Gallery",
+        "tip": "Blue mirrors obey the Knight, violet mirrors the Wizard. The prism splits the beam!",
+        "time_limit": 100,
+        "par_time": 60,
+        "mk": [
+          0,
+          3,
+          0
+        ],
+        "grid": [
+          ".......#......",
+          ">...b..#.T....",
+          ".1.....#......",
+          ".2.....#......",
+          ".......#......",
+          ".......#......",
+          "....w....x..T.",
+          ".........tC..P"
+        ]
+      },
+      {
+        "name": "Mossy Gate",
+        "tip": "Hold the beam on the golem for 1.5 seconds to melt its mossy shield.",
+        "time_limit": 120,
+        "par_time": 80,
+        "mk": [
+          0,
+          3,
+          0
+        ],
+        "grid": [
+          ".......#..T...",
+          ">..b...#......",
+          ".......#.....C",
+          "...m...G..w..t",
+          ".1.....#......",
+          ".2.....#......",
+          ".......#....P.",
+          ".......#......"
+        ]
+      },
+      {
+        "name": "Twin Vaults",
+        "tip": "Straighten the first mirror, split the beam, and open both golem gates.",
+        "time_limit": 150,
+        "par_time": 105,
+        "mk": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "grid": [
+          "..........T...",
+          "....b......T..",
+          "..............",
+          "####G#####.###",
+          ".......#......",
+          ">.m.x..G..w...",
+          ".1.....#......",
+          ".2.....#..tC.P"
+        ]
+      },
+      {
+        "name": "Sun Temple",
+        "tip": "Three crystals, two golems, two prisms. Talk it out and turn together!",
+        "time_limit": 170,
+        "par_time": 125,
+        "mk": [
+          1,
+          3,
+          2,
+          0,
+          3
+        ],
+        "grid": [
+          "...b........T.",
+          ".#.........#..",
+          "...G.....#....",
+          ">m.x..G..x...T",
+          ".1.....#.....#",
+          ".2............",
+          ".........w..T.",
+          ".......P.t.C.."
+        ]
+      }
+    ]
+  }
+}

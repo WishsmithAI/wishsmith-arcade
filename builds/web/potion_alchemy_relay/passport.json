@@ -1,0 +1,19 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "potion_alchemy_relay",
+  "genre": "potion_alchemy_relay",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "primary_action",
+    "p2_action",
+    "reset",
+    "p1_grab_drop",
+    "p2_crystal_stir_zap",
+    "toggle_ai_helper"
+  ],
+  "rollback_supported": false
+}

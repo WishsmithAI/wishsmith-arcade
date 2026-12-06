@@ -1,0 +1,17 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "submarine_sonar_duo",
+  "genre": "submarine_sonar_duo",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "primary_action",
+    "p2_action",
+    "reset",
+    "toggle_ai_partner"
+  ],
+  "rollback_supported": false
+}

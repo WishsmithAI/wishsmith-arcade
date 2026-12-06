@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_knight",
+      "file": "res://assets/anim_hero_knight.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_hero_wizard",
+      "file": "res://assets/anim_hero_wizard.glb",
+      "pivot_y": 0.0011
+    },
+    {
+      "id": "landmark_magic_portal",
+      "file": "res://assets/landmark_magic_portal.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_castle_keep",
+      "file": "res://assets/landmark_castle_keep.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_treasure_chest",
+      "file": "res://assets/anim_party_treasure_chest.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "creature_golem_mossy",
+      "file": "res://assets/creature_golem_mossy.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_question_block",
+      "file": "res://assets/plat_question_block.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "bungee_rescue_crew",
+  "title": "Canyon Bungee Rescue",
+  "genre": "bungee_rescue_crew",
+  "tagline": "Tie yourselves together over a canyon: one braces on the ledge, one dives on the stretchy tether to rescue stranded critters!",
+  "pantry_assets": [
+    "anim_hero_adventurer",
+    "anim_red_panda",
+    "anim_rain_frog",
+    "anim_penguin_waddle",
+    "plat_floating_island",
+    "anim_plat_spring_bounce",
+    "prop_treehouse_cozy",
+    "plat_star_coin"
+  ],
+  "theme": {
+    "sky": "#38bdf8",
+    "ground": "#78716c",
+    "accent": "#f472b6"
+  },
+  "params": {
+    "gravity": 18,
+    "lives": 3,
+    "p1Speed": 6.5,
+    "p1Accel": 38,
+    "p1Friction": 12,
+    "p1Mass": 3,
+    "p1Lim": 25,
+    "p2Mass": 1,
+    "p2Air": 24,
+    "p2Up": 15,
+    "p2Down": 22,
+    "p2Ground": 6.5,
+    "p2MaxSpeed": 24,
+    "airDrag": 0.25,
+    "braceDrag": 1.1,
+    "diveVel": 10,
+    "diveVx": 5,
+    "diveCd": 0.7,
+    "dropTime": 0.4,
+    "k": 11,
+    "damp": 3.4,
+    "braceK": 1.8,
+    "braceDamp": 2,
+    "warnK": 2,
+    "restMin": 2.5,
+    "restMax": 14,
+    "restStart": 6,
+    "reelSpeed": 5,
+    "warnLen": 15.5,
+    "snapLen": 17.5,
+    "invTime": 2,
+    "anchorY": 1,
+    "anchorY2": 0.9,
+    "shelfHalf": 31,
+    "floorY": -19,
+    "islandHalf": 1.8,
+    "treeX": -21,
+    "deliverR": 3.6,
+    "haulR": 9,
+    "grabR": 1.9,
+    "coinR": 1.15,
+    "padVel": 17,
+    "pads": [
+      -1.5,
+      7.5,
+      16
+    ],
+    "pointsCritter": 100,
+    "pointsCoin": 10,
+    "pointsBigCoin": 30,
+    "timeBonus": 2,
+    "comboBonus": 25,
+    "comboWindow": 14,
+    "clearPause": 3,
+    "rounds": [
+      {
+        "time": 80,
+        "critters": [
+          [
+            -12,
+            -5,
+            0
+          ],
+          [
+            -4,
+            -6.5,
+            1
+          ],
+          [
+            5,
+            -5.5,
+            2
+          ]
+        ]
+      },
+      {
+        "time": 95,
+        "critters": [
+          [
+            -14,
+            -7,
+            1
+          ],
+          [
+            -6,
+            -9,
+            2
+          ],
+          [
+            4,
+            -8,
+            0
+          ],
+          [
+            13,
+            -6.5,
+            1
+          ]
+        ]
+      },
+      {
+        "time": 110,
+        "critters": [
+          [
+            -16,
+            -8,
+            2
+          ],
+          [
+            -8,
+            -11,
+            0
+          ],
+          [
+            1,
+            -9.5,
+            1
+          ],
+          [
+            10,
+            -12,
+            2
+          ],
+          [
+            19,
+            -9,
+            0
+          ]
+        ]
+      }
+    ],
+    "humanIdle": 4,
+    "aiDecideAt": 3.5
+  }
+}

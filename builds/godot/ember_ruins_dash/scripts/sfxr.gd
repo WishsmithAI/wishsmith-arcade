@@ -75,3 +75,10 @@ func _process(_delta: float) -> void:
 			s = randf_range(-1.0, 1.0)
 		var out := s * env * _vol
 		pb.push_frame(Vector2(out, out))
+
+func _exit_tree() -> void:
+	if _player != null:
+		_player.stop()
+		_player.stream = null
+		_player = null
+	_gen = null

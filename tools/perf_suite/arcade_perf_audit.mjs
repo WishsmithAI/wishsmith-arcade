@@ -35,9 +35,21 @@ const WAVE8_SLUGS = [
   'domino_rube_sandbox',
 ];
 
+const WAVE10_SLUGS = [
+  'cloud_glider_coop',
+  'potion_alchemy_relay',
+  'laser_mirror_vault',
+  'train_track_blitz',
+  'bungee_rescue_crew',
+  'submarine_sonar_duo',
+  'music_loop_factory',
+  'fossil_dig_expedition',
+];
+
 const ALL_FLAGSHIP_SLUGS = [
   ...COOP_SLUGS.map((slug) => ({ slug, group: 'coop' })),
   ...WAVE8_SLUGS.map((slug) => ({ slug, group: 'wave8' })),
+  ...WAVE10_SLUGS.map((slug) => ({ slug, group: 'wave10' })),
 ];
 
 const MIME = {

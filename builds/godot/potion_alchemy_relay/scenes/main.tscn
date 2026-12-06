@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/wave10_decor_tagger.gd" id="2_tagger"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Wave10DecorTagger" type="Node" parent="."]
+script = ExtResource("2_tagger")

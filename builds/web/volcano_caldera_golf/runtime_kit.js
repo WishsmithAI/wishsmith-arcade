@@ -50,6 +50,9 @@
     physics_ball_sport: 'turbo', seek_and_scan: 'meadow', familiar_p2: 'chill',
     gravity_flip_relay: 'turbo', stack_and_balance: 'meadow', rhythm_cooking_chaos: 'parade',
     magnet_heist_duo: 'dungeon', critter_band_parade: 'parade', domino_rube_sandbox: 'chill',
+    cloud_glider_coop: 'chill', potion_alchemy_relay: 'meadow', laser_mirror_vault: 'dungeon',
+    train_track_blitz: 'turbo', bungee_rescue_crew: 'turbo', submarine_sonar_duo: 'chill',
+    music_loop_factory: 'parade', fossil_dig_expedition: 'meadow',
   };
 
   let musicOn = false;

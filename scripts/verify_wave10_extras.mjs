@@ -267,7 +267,15 @@ async function verifyWave10PacksNode(THREE) {
         typeof mod.createTournamentCup === 'function',
         'tournament_party_mode missing createTournamentCup export'
       );
-      const cup = mod.createTournamentCup(['g1', 'g2', 'g3', 'g4'], {});
+      const cup = mod.createTournamentCup(
+        [
+          { id: 'g1', title: 'Cloud Glider Co-Op' },
+          { id: 'g2', title: 'Potion Alchemy Relay' },
+          { id: 'g3', title: 'Laser Mirror Vault' },
+          { id: 'g4', title: 'Train Track Blitz' },
+        ],
+        { playVoice: false }
+      );
       assert(cup && typeof cup === 'object', 'createTournamentCup returned invalid object');
     }
     count++;

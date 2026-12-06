@@ -105,7 +105,7 @@ async function main() {
     }
     const ev1 = await send('Runtime.evaluate', {
       expression: `(() => {
-        window.openGame('gravity_flip_relay');
+        window.openGame('cloud_glider_coop');
         return {
           h1: document.querySelector('h1')?.textContent || '',
           coopCount: document.querySelectorAll('.coop-card').length,
@@ -123,7 +123,7 @@ async function main() {
       throw new Error(`Hub JS exception: ${ev1.exceptionDetails.exception?.description || ev1.exceptionDetails.text}`);
     }
     const info1 = ev1?.result?.value || {};
-    if (info1.coopCount !== 12 || info1.cardCount !== 122 || !info1.modalOpen || !info1.heroGifLoaded || !info1.hasRemixDrawer || !info1.hasPartyHub) {
+    if (info1.coopCount !== 20 || info1.cardCount !== 130 || !info1.modalOpen || !info1.heroGifLoaded || !info1.hasRemixDrawer || !info1.hasPartyHub) {
       throw new Error(`Hub DOM/modal check failed: ${JSON.stringify(info1)}`);
     }
 

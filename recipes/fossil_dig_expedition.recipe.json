@@ -1,0 +1,56 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "fossil_dig_expedition",
+  "title": "Dino Brush & Crane",
+  "genre": "fossil_dig_expedition",
+  "tagline": "Scan, brush and crane glowing amber bones onto the plinth to wake a baby dino crew!",
+  "pantry_assets": [
+    "anim_baby_trex",
+    "dino_triceratops",
+    "dino_stegosaurus",
+    "dino_brachiosaurus",
+    "dino_ankylosaurus",
+    "human_explorer_safari",
+    "anim_hero_adventurer",
+    "party_trophy_cup"
+  ],
+  "theme": {
+    "sky": "#fdba74",
+    "ground": "#d6a756",
+    "accent": "#fbbf24"
+  },
+  "params": {
+    "cols": 9,
+    "rows": 6,
+    "tile": 2.0,
+    "brushHits": 3,
+    "brushCooldown": 0.2,
+    "scanCooldown": 1.6,
+    "scanRadius": 3.5,
+    "scanGlow": 5.0,
+    "scanSpeed": 9.0,
+    "p1Speed": 6.2,
+    "p2Speed": 6.8,
+    "carrySlow": 0.8,
+    "pickupRange": 1.9,
+    "depositRange": 3.7,
+    "comboWindow": 7.0,
+    "comboMax": 5,
+    "comboStep": 0.5,
+    "brushPts": 5,
+    "uncoverPts": 50,
+    "bonePts": 100,
+    "completePts": 500,
+    "timePts": 10,
+    "slideWarn": 2.0,
+    "celebrate": 4.5,
+    "aiIdle": 2.5,
+    "digs": [
+      { "name": "Baby T-Rex Gulch", "bones": 4, "time": 90, "slide": 0, "companion": "anim_baby_trex" },
+      { "name": "Triceratops Ridge", "bones": 4, "time": 85, "slide": 0, "companion": "dino_triceratops" },
+      { "name": "Stegosaurus Flats", "bones": 5, "time": 90, "slide": 18, "companion": "dino_stegosaurus" },
+      { "name": "Brachiosaurus Basin", "bones": 5, "time": 85, "slide": 13, "companion": "dino_brachiosaurus" },
+      { "name": "Ankylosaurus Canyon", "bones": 6, "time": 95, "slide": 10, "companion": "dino_ankylosaurus" }
+    ]
+  }
+}

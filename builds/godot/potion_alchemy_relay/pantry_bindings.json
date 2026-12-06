@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_wizard",
+      "file": "res://assets/anim_hero_wizard.glb",
+      "pivot_y": 0.0011
+    },
+    {
+      "id": "anim_hero_gardener",
+      "file": "res://assets/anim_hero_gardener.glb",
+      "pivot_y": 0.0014
+    },
+    {
+      "id": "plat_bouncy_mushroom",
+      "file": "res://assets/plat_bouncy_mushroom.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "creature_slime_crystal",
+      "file": "res://assets/creature_slime_crystal.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_campfire_cozy",
+      "file": "res://assets/prop_campfire_cozy.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_wishing_well",
+      "file": "res://assets/landmark_wishing_well.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino Brush  Crane</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #2a1a08; overflow: hidden; font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; color: #fff7e0; }
+  #stage { position: relative; width: 1280px; height: 720px; transform-origin: 0 0; }
+  #game-canvas { display: block; width: 1280px; height: 720px; }
+  [data-hud] { position: absolute; box-sizing: border-box; padding: 6px 10px; background: rgba(70, 40, 8, 0.62); border: 2px solid #fbbf24; border-radius: 10px; font-weight: 700; font-size: 15px; line-height: 1.3; text-shadow: 0 1px 2px #000; pointer-events: none; }
+  #hud-tl { left: 8px; top: 8px; width: 164px; }
+  #score-box { right: 8px; top: 8px; width: 180px; text-align: right; }
+  #hint-box { top: 8px; left: 180px; right: 196px; text-align: center; pointer-events: none; }
+  #sub-box { left: 180px; right: 240px; bottom: 8px; text-align: center; font-size: 14px; }
+  #banner { position: absolute; left: 240px; right: 240px; top: 250px; text-align: center; font-size: 34px; font-weight: 800; line-height: 1.2; color: #fff3c4; text-shadow: 0 3px 6px #000, 0 0 18px #fbbf24; pointer-events: none; display: none; }
+  #banner small { display: block; margin-top: 10px; font-size: 18px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" data-hud="true">DIG 1/5</div>
+<div id="score-box" data-hud="true">SCORE 0</div>
+<div id="hint-box" data-hud="true">Loading the dig site...</div>
+<div id="sub-box" data-hud="true">P1 WASD + Space | P2 Arrows + Enter | Tab = AI buddy | R = reset</div>
+<div id="banner"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"fossil_dig_expedition","title":"Dino Brush & Crane","genre":"fossil_dig_expedition","pantry_assets":["anim_baby_trex","dino_triceratops","dino_stegosaurus","dino_brachiosaurus","dino_ankylosaurus","human_explorer_safari"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

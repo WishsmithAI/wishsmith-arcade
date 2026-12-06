@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "anim_baby_trex",
+      "file": "res://assets/anim_baby_trex.glb",
+      "pivot_y": -0.078
+    },
+    {
+      "id": "dino_triceratops",
+      "file": "res://assets/dino_triceratops.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "dino_stegosaurus",
+      "file": "res://assets/dino_stegosaurus.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "dino_brachiosaurus",
+      "file": "res://assets/dino_brachiosaurus.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "dino_ankylosaurus",
+      "file": "res://assets/dino_ankylosaurus.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "human_explorer_safari",
+      "file": "res://assets/human_explorer_safari.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_hero_adventurer",
+      "file": "res://assets/anim_hero_adventurer.glb",
+      "pivot_y": 0.0011
+    },
+    {
+      "id": "party_trophy_cup",
+      "file": "res://assets/party_trophy_cup.glb",
+      "pivot_y": 0
+    }
+  ]
+}

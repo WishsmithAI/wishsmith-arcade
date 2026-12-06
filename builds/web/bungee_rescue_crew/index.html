@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canyon Bungee Rescue</title>
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1220; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; margin: -360px 0 0 -640px; transform-origin: 50% 50%; }
+#game-canvas { display: block; width: 1280px; height: 720px; background: #38bdf8; }
+.hud { position: absolute; box-sizing: border-box; overflow: hidden; color: #f8fafc; background: rgba(28, 25, 23, 0.72); border: 2px solid rgba(244, 114, 182, 0.75); border-radius: 12px; padding: 5px 10px; line-height: 1.3; pointer-events: none; }
+#hud-tl { left: 8px; top: 8px; width: 164px; height: 60px; }
+#hud-tl .t { font-size: 14px; font-weight: 800; color: #fde68a; letter-spacing: 0.5px; }
+#hud-tl .s { font-size: 12px; color: #fbcfe8; }
+#score-box { right: 8px; top: 8px; width: 180px; height: 60px; text-align: right; font-size: 21px; font-weight: 800; color: #fde047; border-color: rgba(250, 204, 21, 0.85); }
+#score-box .cb { font-size: 13px; color: #f9a8d4; }
+#sub-box { left: 8px; top: 76px; width: 268px; height: 66px; font-size: 13px; font-weight: 700; color: #e0f2fe; }
+#sub-box .s { font-size: 12px; font-weight: 600; color: #fbcfe8; }
+#sub-box .bar { height: 9px; margin: 3px 0; background: rgba(255, 255, 255, 0.18); border-radius: 5px; overflow: hidden; }
+#sub-box .bar i { display: block; height: 100%; border-radius: 5px; }
+#hint-box { left: 180px; right: 196px; top: 8px; height: 60px; text-align: center; font-size: 12px; color: #e7e5e4; }
+#hint-box .h { font-size: 14px; font-weight: 700; color: #fde68a; margin-top: 3px; }
+#banner { position: absolute; left: 240px; right: 240px; top: 250px; display: none; text-align: center; font-size: 56px; font-weight: 900; color: #fde047; text-shadow: 0 4px 0 #9a3412, 0 0 24px rgba(244, 114, 182, 0.8); pointer-events: none; }
+#banner small { font-size: 22px; font-weight: 700; color: #ffffff; text-shadow: 0 2px 0 #44403c; }
+</style>
+<script>
+(function () {
+  var fit = function () {
+    var s = Math.min(1, window.innerWidth / 1280, window.innerHeight / 720);
+    var st = document.getElementById('stage');
+    if (st) st.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
+  };
+  window.addEventListener('resize', fit);
+  window.addEventListener('DOMContentLoaded', fit);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" class="hud" data-hud="true"></div>
+<div id="score-box" class="hud" data-hud="true"></div>
+<div id="sub-box" class="hud" data-hud="true"></div>
+<div id="hint-box" class="hud" data-hud="true"></div>
+<div id="banner"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"bungee_rescue_crew","title":"Canyon Bungee Rescue","genre":"bungee_rescue_crew","pantry_assets":["anim_hero_adventurer","anim_red_panda","anim_rain_frog","anim_penguin_waddle","plat_floating_island","anim_plat_spring_bounce"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

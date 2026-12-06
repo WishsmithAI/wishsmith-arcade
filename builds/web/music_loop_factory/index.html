@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toybox Beat Machine</title>
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e0a3c; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; margin: -360px 0 0 -640px; transform-origin: 50% 50%; }
+#game-canvas { display: block; width: 1280px; height: 720px; background: #7c3aed; }
+.hud { position: absolute; box-sizing: border-box; color: #f5f3ff; background: rgba(46, 16, 101, 0.78); border: 2px solid rgba(34, 211, 238, 0.6); border-radius: 12px; padding: 4px 10px; line-height: 1.25; overflow: hidden; pointer-events: none; }
+#hud-tl { left: 16px; top: 12px; width: 156px; height: 66px; }
+#hud-tl .t { font-size: 15px; font-weight: 800; color: #fde68a; letter-spacing: 1px; }
+#hud-tl .s { font-size: 12.5px; color: #a5f3fc; }
+#score-box { right: 16px; top: 12px; width: 168px; height: 66px; text-align: right; border-color: rgba(244, 114, 182, 0.8); }
+#score-box .k { font-size: 11px; color: #f9a8d4; letter-spacing: 2px; }
+#score-box .v { font-size: 24px; font-weight: 800; color: #fde047; line-height: 1.1; }
+#score-box .cb { font-size: 12.5px; color: #67e8f9; }
+#hint-box { left: 180px; right: 196px; top: 12px; height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12.5px; color: #ede9fe; pointer-events: none; }
+#sub-box { left: 180px; right: 196px; bottom: 10px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13.5px; font-weight: 700; color: #fef08a; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; }
+#banner { position: absolute; left: 240px; right: 240px; top: 96px; text-align: center; color: #fff; pointer-events: none; opacity: 0; transition: opacity 0.3s; text-shadow: 0 3px 0 #4c1d95, 0 0 18px rgba(34, 211, 238, 0.8); }
+#banner b { font-size: 34px; letter-spacing: 2px; }
+#banner span { font-size: 16px; font-weight: 700; color: #fde68a; }
+</style>
+<script>
+(function () {
+  var fit = function () {
+    var s = Math.min(1, window.innerWidth / 1280, window.innerHeight / 720);
+    var st = document.getElementById('stage');
+    if (st) st.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
+  };
+  window.addEventListener('resize', fit);
+  window.addEventListener('DOMContentLoaded', fit);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" class="hud" data-hud="true"></div>
+<div id="score-box" class="hud" data-hud="true"></div>
+<div id="hint-box" class="hud" data-hud="true"></div>
+<div id="sub-box" class="hud" data-hud="true"></div>
+<div id="banner"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"music_loop_factory","title":"Toybox Beat Machine","genre":"music_loop_factory","pantry_assets":["anim_koala_cute","anim_rain_frog","anim_penguin_waddle","anim_plat_spring_bounce","party_dice_block","party_cannon_confetti"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

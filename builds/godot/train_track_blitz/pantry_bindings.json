@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_train_locomotive",
+      "file": "res://assets/vehicle_train_locomotive.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_wooden_bridge",
+      "file": "res://assets/landmark_wooden_bridge.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_dairy_cow",
+      "file": "res://assets/anim_dairy_cow.glb",
+      "pivot_y": -0.0306
+    },
+    {
+      "id": "anim_koala_cute",
+      "file": "res://assets/anim_koala_cute.glb",
+      "pivot_y": -0.0274
+    },
+    {
+      "id": "anim_hero_racer",
+      "file": "res://assets/anim_hero_racer.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_plat_spring_bounce",
+      "file": "res://assets/anim_plat_spring_bounce.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_goal_flagpole",
+      "file": "res://assets/plat_goal_flagpole.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

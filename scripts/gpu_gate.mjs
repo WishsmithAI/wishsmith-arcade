@@ -40,7 +40,18 @@ const WAVE8_SLUGS = [
   'domino_rube_sandbox',
 ];
 
-const ALL_FLAGSHIP_SLUGS = [...COOP_SLUGS, ...WAVE8_SLUGS];
+const WAVE10_SLUGS = [
+  'cloud_glider_coop',
+  'potion_alchemy_relay',
+  'laser_mirror_vault',
+  'train_track_blitz',
+  'bungee_rescue_crew',
+  'submarine_sonar_duo',
+  'music_loop_factory',
+  'fossil_dig_expedition',
+];
+
+const ALL_FLAGSHIP_SLUGS = [...COOP_SLUGS, ...WAVE8_SLUGS, ...WAVE10_SLUGS];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -347,6 +358,7 @@ async function main() {
   const slugArg = getArg('--slug');
   const allCoop = process.argv.includes('--all-coop');
   const allWave8 = process.argv.includes('--all-wave8');
+  const allWave10 = process.argv.includes('--all-wave10');
   const chromeBin = getArg('--browser', DEFAULT_CHROME);
   const godot441 = getArg('--godot', DEFAULT_GODOT_441);
   const godot472 = getArg('--godot47', DEFAULT_GODOT_472);
@@ -355,10 +367,11 @@ async function main() {
 
   let slugs = [];
   if (slugArg) slugs = slugArg.split(',').map((s) => s.trim()).filter(Boolean);
+  else if (allWave10) slugs = WAVE10_SLUGS;
   else if (allWave8) slugs = WAVE8_SLUGS;
   else if (allCoop) slugs = ALL_FLAGSHIP_SLUGS;
   else {
-    console.error('Usage: node scripts/gpu_gate.mjs (--slug <id1,id2> | --all-coop | --all-wave8) [--skip-godot] [--skip-web]');
+    console.error('Usage: node scripts/gpu_gate.mjs (--slug <id1,id2> | --all-coop | --all-wave8 | --all-wave10) [--skip-godot] [--skip-web]');
     process.exit(2);
   }
 

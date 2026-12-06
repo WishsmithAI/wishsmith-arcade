@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_submarine_yellow",
+      "file": "res://assets/vehicle_submarine_yellow.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "human_diver_reef",
+      "file": "res://assets/human_diver_reef.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_clownfish",
+      "file": "res://assets/animal_clownfish.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_seahorse",
+      "file": "res://assets/animal_seahorse.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_crab_reef",
+      "file": "res://assets/animal_crab_reef.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_dolphin",
+      "file": "res://assets/animal_dolphin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_whale_baby",
+      "file": "res://assets/animal_whale_baby.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_treasure_chest",
+      "file": "res://assets/anim_party_treasure_chest.glb",
+      "pivot_y": 0
+    }
+  ]
+}

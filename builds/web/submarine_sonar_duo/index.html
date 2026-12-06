@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Reef Explorer Sub</title>
+<style>
+html, body { margin: 0; padding: 0; background: #06303c; overflow: hidden; font-family: Verdana, Geneva, sans-serif; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; }
+#game-canvas { display: block; width: 1280px; height: 720px; }
+[data-hud="true"] { position: absolute; box-sizing: border-box; background: rgba(6, 48, 62, 0.72); border: 2px solid #fb7185; border-radius: 12px; color: #ecfeff; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; text-shadow: 0 1px 2px #000; }
+#hud-tl { left: 10px; top: 10px; width: 164px; }
+#score-box { right: 10px; top: 10px; width: 180px; }
+#sub-box { right: 10px; top: 108px; width: 180px; }
+#hint-box { top: 10px; left: 180px; right: 196px; text-align: center; font-size: 15px; min-height: 40px; pointer-events: none; }
+#ctl-box { position: absolute; left: 180px; right: 196px; bottom: 8px; text-align: center; font-size: 12px; color: #cffafe; background: rgba(6, 48, 62, 0.55); border-radius: 10px; padding: 5px 8px; pointer-events: none; }
+.bar { height: 9px; background: #0b2530; border-radius: 5px; margin: 4px 0 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+#pops { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; overflow: hidden; }
+.pop { position: absolute; transform: translate(-50%, -50%); font-weight: bold; font-size: 20px; text-shadow: 0 2px 4px #000; white-space: nowrap; }
+#end-box { display: none; position: absolute; left: 400px; top: 210px; width: 480px; text-align: center; background: rgba(6, 40, 54, 0.9); border: 3px solid #fb7185; border-radius: 18px; color: #ecfeff; padding: 18px; pointer-events: none; }
+#end-box h2 { margin: 0 0 8px; font-size: 34px; color: #fb7185; }
+#end-box p { margin: 6px 0; font-size: 17px; }
+#end-box .sm { font-size: 13px; color: #a5f3fc; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="pops"></div>
+<div id="hud-tl" data-hud="true">REEF EXPLORER SUB</div>
+<div id="hint-box" data-hud="true">Loading the reef...</div>
+<div id="score-box" data-hud="true">SCORE 0</div>
+<div id="sub-box" data-hud="true">AIR 100</div>
+<div id="ctl-box">P1: W A S D swim, Space boost &nbsp;|&nbsp; P2: Arrows aim sonar, Enter ping &nbsp;|&nbsp; Tab AI buddy &nbsp;|&nbsp; R reset</div>
+<div id="end-box"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"submarine_sonar_duo","title":"Reef Explorer Sub","genre":"submarine_sonar_duo","pantry_assets":["vehicle_submarine_yellow","human_diver_reef","animal_clownfish","animal_seahorse","animal_crab_reef","animal_dolphin"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

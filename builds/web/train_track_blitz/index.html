@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="wishsmith-kid-safe" content="true">
+<title>Express Critter Rail</title>
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1b0f24; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; margin: -360px 0 0 -640px; transform-origin: 50% 50%; }
+#game-canvas { display: block; width: 1280px; height: 720px; background: #fb923c; }
+.hud { position: absolute; box-sizing: border-box; color: #fff7ed; background: rgba(32, 12, 40, 0.74); border: 2px solid rgba(253, 224, 71, 0.6); border-radius: 12px; padding: 4px 10px; line-height: 1.25; overflow: hidden; pointer-events: none; }
+#hud-tl { left: 12px; top: 8px; width: 156px; height: 84px; white-space: nowrap; }
+#hud-tl .t { font-size: 14px; font-weight: 800; color: #fde047; letter-spacing: 1px; }
+#hud-tl .s { font-size: 12.5px; color: #fed7aa; }
+#hud-tl .lv { color: #fb7185; font-weight: 800; }
+#score-box { right: 12px; top: 8px; width: 176px; height: 84px; text-align: right; border-color: rgba(253, 224, 71, 0.9); }
+#score-box .n { font-size: 30px; font-weight: 800; color: #fde047; line-height: 1.35; }
+#score-box .c { font-size: 12.5px; color: #67e8f9; }
+#hint-box { left: 180px; right: 196px; top: 8px; height: 46px; text-align: center; pointer-events: none; }
+#hint-box .a { font-size: 13.5px; font-weight: 700; color: #fef08a; }
+#hint-box .b { font-size: 11.5px; color: #fed7aa; margin-top: 2px; }
+#sub-box { left: 180px; right: 196px; top: 58px; height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13.5px; font-weight: 700; color: #fff7ed; white-space: nowrap; }
+#map-canvas { position: absolute; left: 12px; bottom: 10px; width: 1256px; height: 84px; border-radius: 12px; border: 2px solid rgba(253, 224, 71, 0.45); box-sizing: border-box; pointer-events: none; }
+#banner { position: absolute; left: 240px; right: 240px; top: 190px; text-align: center; pointer-events: none; display: none; }
+#banner .bt { font-size: 46px; font-weight: 900; color: #fde047; text-shadow: 0 3px 0 #7c2d12, 0 0 18px rgba(0, 0, 0, 0.6); letter-spacing: 2px; }
+#banner .bs { margin-top: 6px; font-size: 18px; font-weight: 700; color: #fff7ed; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); }
+#pop-layer { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; overflow: hidden; }
+.pop { position: absolute; transform: translate(-50%, -50%); font-size: 20px; font-weight: 900; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85); white-space: nowrap; display: none; }
+</style>
+<script>
+(function () {
+  if (window.__WISHSMITH_PASSPORT__) return;
+  window.__WISHSMITH_PASSPORT__ = {
+    schema: 'wishsmith.passport_runtime/1', game_id: 'train_track_blitz', genre: 'train_track_blitz',
+    getState: function () { return { score: 0, phase: 'loading', ai: true, p1: { x: 0, y: 0, z: 0 }, p2: { x: 0, y: 0, z: 0 } }; },
+    sendKey: function (code, holdMs) {
+      var ms = holdMs === undefined ? 120 : holdMs;
+      try { window.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: code, bubbles: true })); } catch (e) { }
+      setTimeout(function () { try { window.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: code, bubbles: true })); } catch (e) { } }, ms);
+    }
+  };
+  var fit = function () {
+    var s = Math.min(1, window.innerWidth / 1280, window.innerHeight / 720);
+    var st = document.getElementById('stage');
+    if (st) st.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
+  };
+  window.addEventListener('resize', fit);
+  window.addEventListener('DOMContentLoaded', fit);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="pop-layer"></div>
+<div id="banner"></div>
+<canvas id="map-canvas" width="1256" height="84"></canvas>
+<div id="hud-tl" class="hud" data-hud="true"></div>
+<div id="score-box" class="hud" data-hud="true"></div>
+<div id="sub-box" class="hud" data-hud="true"></div>
+<div id="hint-box" class="hud" data-hud="true"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"train_track_blitz","title":"Express Critter Rail","genre":"train_track_blitz","pantry_assets":["vehicle_train_locomotive","landmark_wooden_bridge","anim_dairy_cow","anim_koala_cute","anim_hero_racer","anim_plat_spring_bounce"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

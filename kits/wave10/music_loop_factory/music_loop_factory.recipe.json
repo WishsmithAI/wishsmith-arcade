@@ -1,0 +1,89 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "music_loop_factory",
+  "title": "Toybox Beat Machine",
+  "genre": "music_loop_factory",
+  "tagline": "Two critters hop-stomp color-coded bounce pads in a 16-step loop to build a song, lock every layer, and blast the confetti cannon.",
+  "pantry_assets": [
+    "anim_koala_cute",
+    "anim_rain_frog",
+    "anim_penguin_waddle",
+    "anim_plat_spring_bounce",
+    "party_dice_block",
+    "party_cannon_confetti",
+    "party_podium_winners",
+    "anim_party_prize_wheel_spin"
+  ],
+  "theme": {
+    "sky": "#7c3aed",
+    "ground": "#fde68a",
+    "accent": "#22d3ee",
+    "accent2": "#f472b6"
+  },
+  "params": {
+    "cols": 16,
+    "rows": 4,
+    "stepDiv": 2,
+    "hopTime": 0.2,
+    "hopHeight": 1.1,
+    "perfectWin": 0.075,
+    "goodWin": 0.16,
+    "moveSpeed": 9,
+    "padSpacingX": 1.25,
+    "padSpacingZ": 1.7,
+    "leadSteps": 4,
+    "warmupLoops": 1,
+    "loopsMax": 7,
+    "grooveStart": 80,
+    "grooveMax": 100,
+    "perfectGain": 2,
+    "goodGain": 1,
+    "missLoss": 4,
+    "wrongLoss": 5,
+    "roundHeal": 20,
+    "scorePerfect": 300,
+    "scoreGood": 150,
+    "comboCap": 16,
+    "comboMult": 0.1,
+    "assistMult": 0.5,
+    "rowLockBonus": 500,
+    "roundClearBonus": 1000,
+    "loopLeftBonus": 150,
+    "clearTime": 4,
+    "titleAuto": 3.5,
+    "aiDecideTime": 3,
+    "aiOverrideTime": 1,
+    "comboPerShot": 4,
+    "maxShots": 5,
+    "finaleTime": 11,
+    "wheelStart": 2.5,
+    "wheelSpin": 4.5,
+    "wheelBonuses": [200, 400, 300, 800, 250, 500, 1200, 600],
+    "rowNames": ["KICK", "SNARE", "HAT", "MELODY"],
+    "rowColors": ["#f472b6", "#22d3ee", "#facc15", "#4ade80"],
+    "scale": [0, 2, 4, 7, 9, 12, 14, 16],
+    "bassSemis": [0, 0, 7, 5],
+    "rounds": [
+      {
+        "name": "Warm Up Jam",
+        "bpm": 84,
+        "pat": ["1000000010000010", "0000100000001000", "0010001000100010", "1000000010000000"]
+      },
+      {
+        "name": "Funky Hoppers",
+        "bpm": 96,
+        "pat": ["1000001010000010", "0000100000001001", "1010101010101010", "0100010001000101"]
+      },
+      {
+        "name": "Bounce House",
+        "bpm": 108,
+        "pat": ["1001001010010010", "0000100100001001", "0010011000100110", "1000100010001000"]
+      },
+      {
+        "name": "Grand Finale Groove",
+        "bpm": 120,
+        "pat": ["1001001010010100", "0000100000100011", "1010101010101000", "0101000101010011"]
+      }
+    ]
+  }
+}

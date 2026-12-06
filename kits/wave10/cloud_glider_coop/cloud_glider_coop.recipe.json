@@ -1,0 +1,170 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "cloud_glider_coop",
+  "title": "Sky-Raft Wind Riders",
+  "genre": "cloud_glider_coop",
+  "tagline": "Two friends steer one twin-prop sky-raft through floating wind rings: the pilot flies, the crew trims the sail and hooks sky coins.",
+  "pantry_assets": [
+    "vehicle_airship_cozy",
+    "prop_hot_air_balloon",
+    "anim_golf_windmill_spin",
+    "plat_floating_island",
+    "plat_star_coin",
+    "anim_hero_adventurer",
+    "anim_hero_racer",
+    "party_balloon_arch"
+  ],
+  "theme": {
+    "sky": "#0ea5e9",
+    "ground": "#15803d",
+    "accent": "#facc15"
+  },
+  "params": {
+    "hoverY": 16,
+    "introTime": 1.4,
+    "clearTime": 3.4,
+    "gustFirst": 4.5,
+    "raft": {
+      "maxSpeed": 24,
+      "cruise": 7,
+      "brakeSpeed": 3,
+      "accel": 16,
+      "decel": 14,
+      "yawRate": 2,
+      "boostMult": 1.7,
+      "boostTime": 0.7,
+      "boostCooldown": 3.2,
+      "radius": 1.8
+    },
+    "ring": {
+      "radius": 6.4,
+      "score": 100,
+      "timeBonus": 1,
+      "comboWindow": 7,
+      "comboStep": 0.25,
+      "comboMax": 3,
+      "gateScore": 300,
+      "timeScore": 10
+    },
+    "coin": {
+      "score": 25,
+      "radius": 1.6,
+      "offset": 7.5,
+      "time": 0.25
+    },
+    "hook": {
+      "range": 14,
+      "cooldown": 1.6,
+      "whiffCooldown": 0.45,
+      "reelSpeed": 44,
+      "maxPull": 5,
+      "multiBonus": 50
+    },
+    "sail": {
+      "rate": 1.8,
+      "catchTol": 0.45,
+      "stormFloor": 0.22,
+      "dodgeTol": 0.3
+    },
+    "gust": {
+      "telegraph": 1.8,
+      "duration": 2.4,
+      "jetBoost": 0.4,
+      "jetAccel": 10,
+      "jetScore": 60,
+      "catchNeed": 1,
+      "stormPush": 30,
+      "driftDecay": 2.2,
+      "dodgeScore": 40,
+      "jetTime": 1.5,
+      "dodgeTime": 1
+    },
+    "windmill": {
+      "radius": 2.6,
+      "penaltyTime": 1.5,
+      "bounce": 9,
+      "cooldown": 1
+    },
+    "ai": {
+      "idleP2": 1.8,
+      "idleP1": 4,
+      "reactDelay": 0.35
+    },
+    "stages": [
+      {
+        "name": "Breezy Meadows",
+        "rings": 7,
+        "spacing": 38,
+        "amp": 16,
+        "freq": 0.9,
+        "phase": 0,
+        "time": 12,
+        "gustEvery": 7,
+        "stormEvery": 3,
+        "gustMult": 0.8,
+        "windmills": [],
+        "wmOff": 2.2,
+        "coinsPerSeg": 2
+      },
+      {
+        "name": "Gusty Gorge",
+        "rings": 8,
+        "spacing": 40,
+        "amp": 22,
+        "freq": 1.1,
+        "phase": 0.7,
+        "time": 13,
+        "gustEvery": 6,
+        "stormEvery": 3,
+        "gustMult": 1,
+        "windmills": [
+          3,
+          6
+        ],
+        "wmOff": 2,
+        "coinsPerSeg": 2
+      },
+      {
+        "name": "Turbine Alley",
+        "rings": 9,
+        "spacing": 42,
+        "amp": 26,
+        "freq": 1.25,
+        "phase": 1.4,
+        "time": 14,
+        "gustEvery": 5,
+        "stormEvery": 2,
+        "gustMult": 1.2,
+        "windmills": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "wmOff": 2,
+        "coinsPerSeg": 3
+      },
+      {
+        "name": "Thunderhead Run",
+        "rings": 10,
+        "spacing": 44,
+        "amp": 30,
+        "freq": 1.4,
+        "phase": 2.1,
+        "time": 15,
+        "gustEvery": 4.2,
+        "stormEvery": 2,
+        "gustMult": 1.45,
+        "windmills": [
+          2,
+          3,
+          5,
+          7,
+          9
+        ],
+        "wmOff": 1.8,
+        "coinsPerSeg": 3
+      }
+    ]
+  }
+}
