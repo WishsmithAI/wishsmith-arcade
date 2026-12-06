@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "prop_crate_small",
+      "file": "res://assets/prop_crate_small.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_barrel_large",
+      "file": "res://assets/prop_barrel_large.glb",
+      "pivot_y": 0
+    }
+  ]
+}

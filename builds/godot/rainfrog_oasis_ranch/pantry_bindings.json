@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_zebra",
+      "file": "res://assets/animal_zebra.glb",
+      "pivot_y": 0.0442
+    },
+    {
+      "id": "animal_horse",
+      "file": "res://assets/animal_horse.glb",
+      "pivot_y": -0.0185
+    }
+  ]
+}

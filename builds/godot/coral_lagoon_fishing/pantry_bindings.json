@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_cloud_sky",
+      "file": "res://assets/env_cloud_sky.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_crate_wood",
+      "file": "res://assets/prop_crate_wood.glb",
+      "pivot_y": 0
+    }
+  ]
+}

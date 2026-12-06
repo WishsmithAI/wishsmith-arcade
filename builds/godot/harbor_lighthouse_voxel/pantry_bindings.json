@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "medieval_tower_a_blue",
+      "file": "res://assets/medieval_tower_a_blue.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "voxel_coin_block",
+      "file": "res://assets/voxel_coin_block.glb",
+      "pivot_y": 0
+    }
+  ]
+}

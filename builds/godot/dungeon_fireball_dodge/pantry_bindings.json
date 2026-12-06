@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_skeleton_mage",
+      "file": "res://assets/char_skeleton_mage.glb",
+      "pivot_y": 0.4396
+    },
+    {
+      "id": "prop_torch_lit",
+      "file": "res://assets/prop_torch_lit.glb",
+      "pivot_y": 0
+    }
+  ]
+}

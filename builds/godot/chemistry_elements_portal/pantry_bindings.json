@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "prop_bottle_green",
+      "file": "res://assets/prop_bottle_green.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_bottle_labeled_green",
+      "file": "res://assets/prop_bottle_labeled_green.glb",
+      "pivot_y": 0
+    }
+  ]
+}

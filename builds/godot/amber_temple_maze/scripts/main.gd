@@ -15,6 +15,8 @@ func _ready() -> void:
 	var sfx_script = load("res://scripts/sfxr.gd")
 	sfx = sfx_script.new()
 	add_child(sfx)
+	var pl_script = load("res://scripts/pantry_loader.gd")
+	if pl_script: add_child(pl_script.new())
 
 func _setup_env() -> void:
 	var env := Environment.new()

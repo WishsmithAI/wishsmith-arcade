@@ -1,6 +1,6 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "total_games": 100,
   "kits": [
     "breakout_paddle",

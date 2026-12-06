@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_kart_red",
+      "file": "res://assets/vehicle_kart_red.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "medieval_watermill_blue",
+      "file": "res://assets/medieval_watermill_blue.glb",
+      "pivot_y": 0
+    }
+  ]
+}

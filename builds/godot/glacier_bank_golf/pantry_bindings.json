@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_llama",
+      "file": "res://assets/animal_llama.glb",
+      "pivot_y": 0.013
+    },
+    {
+      "id": "prop_flag_beacon",
+      "file": "res://assets/prop_flag_beacon.glb",
+      "pivot_y": 0
+    }
+  ]
+}

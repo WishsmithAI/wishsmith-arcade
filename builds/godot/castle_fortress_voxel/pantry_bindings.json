@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "voxel_brick",
+      "file": "res://assets/voxel_brick.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "arch_dungeon_pillar",
+      "file": "res://assets/arch_dungeon_pillar.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_barbarian",
+      "file": "res://assets/char_barbarian.glb",
+      "pivot_y": 1.1247
+    },
+    {
+      "id": "medieval_mine_red",
+      "file": "res://assets/medieval_mine_red.glb",
+      "pivot_y": 0
+    }
+  ]
+}

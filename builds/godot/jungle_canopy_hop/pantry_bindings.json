@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_tree_tall_grove",
+      "file": "res://assets/env_tree_tall_grove.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "char_explorer",
+      "file": "res://assets/char_explorer.glb",
+      "pivot_y": 0.0238
+    }
+  ]
+}

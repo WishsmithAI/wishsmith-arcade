@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_grass_meadow",
+      "file": "res://assets/env_grass_meadow.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "food_crate_tomatoes",
+      "file": "res://assets/food_crate_tomatoes.glb",
+      "pivot_y": 0
+    }
+  ]
+}

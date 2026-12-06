@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "prop_candle_lit",
+      "file": "res://assets/prop_candle_lit.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "env_plaza_fountain",
+      "file": "res://assets/env_plaza_fountain.glb",
+      "pivot_y": 0
+    }
+  ]
+}

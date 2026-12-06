@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "prop_torch_lit",
+      "file": "res://assets/prop_torch_lit.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_coin_gold",
+      "file": "res://assets/prop_coin_gold.glb",
+      "pivot_y": 0
+    }
+  ]
+}

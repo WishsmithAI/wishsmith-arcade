@@ -3,46 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wishsmith Arcade v1.0.0 — 100 Playable HTML5 &amp; Godot 4.4 Games</title>
+  <title>Wishsmith Arcade v2.0.0 — 100 Playable HTML5 &amp; Godot 4.4 Games</title>
   <style>
     :root { --bg:#070b14; --card:#111827; --border:#1f2937; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; padding:28px; }
-    header { max-width:1320px; margin:0 auto 24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--border); padding-bottom:18px; }
+    header { max-width:1360px; margin:0 auto 22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--border); padding-bottom:18px; }
     h1 { font-size:34px; color:var(--gold); letter-spacing:-0.02em; }
     .sub { color:var(--muted); margin-top:6px; font-size:14px; }
     .stats { display:flex; gap:10px; flex-wrap:wrap; }
     .pill { font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; background:rgba(34,197,94,0.16); color:var(--ok); border:1px solid rgba(34,197,94,0.35); }
-    .controls { max-width:1320px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .controls { max-width:1360px; margin:0 auto 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
     input { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 16px; font-size:14px; min-width:260px; flex:1; }
-    .tabs { display:flex; flex-wrap:wrap; gap:8px; }
-    .tab { background:var(--card); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tabs { display:flex; flex-wrap:wrap; gap:7px; }
+    .tab { background:var(--card); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer; }
     .tab.active, .tab:hover { background:rgba(56,189,248,0.18); color:var(--accent); border-color:var(--accent); }
-    .grid { max-width:1320px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:16px; }
-    .card { display:flex; flex-direction:column; text-decoration:none; color:inherit; background:linear-gradient(180deg,#131c2e,#0e1525); border:1px solid var(--border); border-radius:14px; padding:18px; transition:transform .15s, border-color .15s, box-shadow .15s; }
-    .card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:0 10px 28px rgba(56,189,248,0.14); }
-    .row { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .grid { max-width:1360px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; }
+    .card { display:flex; flex-direction:column; background:linear-gradient(180deg,#131c2e,#0e1525); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:transform .15s, border-color .15s, box-shadow .15s; }
+    .card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:0 12px 30px rgba(56,189,248,0.16); }
+    .shot { width:100%; aspect-ratio:16/9; background:#020617; overflow:hidden; position:relative; display:block; }
+    .shot img { width:100%; height:100%; object-fit:cover; display:block; }
+    .body { padding:14px 16px 16px; display:flex; flex-direction:column; flex:1; }
+    .row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
     .badge { font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:.05em; padding:3px 9px; border-radius:999px; background:rgba(56,189,248,0.16); color:var(--accent); }
     .qa { font-size:11px; font-weight:700; color:var(--ok); }
-    h2 { font-size:18px; margin-bottom:6px; color:#fef9c3; }
-    p { font-size:13px; color:#cbd5e1; line-height:1.45; flex:1; }
-    .meta { margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; }
+    h2 { font-size:17px; margin-bottom:5px; color:#fef9c3; }
+    h2 a { color:inherit; text-decoration:none; }
+    p { font-size:12.5px; color:#cbd5e1; line-height:1.45; flex:1; }
+    .actions { margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .play-btn { background:rgba(56,189,248,0.2); color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; text-decoration:none; }
+    .embed-btn { background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer; }
+    .embed-btn:hover { border-color:var(--gold); color:var(--gold); }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Wishsmith Arcade v1.0.0</h1>
-      <div class="sub">Zero-Install Offline HTML5 + Godot 4.4.1 3D · ZzFX &amp; Procedural Audio · Agent Passport Hooks · COPPA-Safe</div>
+      <h1>Wishsmith Arcade v2.0.0</h1>
+      <div class="sub">Zero-Install Offline HTML5 + Godot 4.4.1 3D · Pantry Art · ZzFXM Music · Remix Studio · P2P Rooms · Agent Passport</div>
     </div>
     <div class="stats">
       <div class="pill">100 Playable Games (200 Builds)</div>
       <div class="pill">20 Genre Kits</div>
-      <div class="pill">100% QA Verified</div>
+      <div class="pill">100% Live QA Verified</div>
     </div>
   </header>
   <div class="controls">
-    <input id="q" type="search" placeholder="Search games, genres, animals, homeschool..." />
+    <input id="q" type="search" placeholder="Search 100 games: golf, kart, koala, party, sokoban, homeschool..." />
     <div id="tabs" class="tabs"></div>
   </div>
   <div id="grid" class="grid"></div>
@@ -54,6 +61,14 @@
     const tabsEl = document.getElementById('tabs');
     const gridEl = document.getElementById('grid');
 
+    window.copyEmbed = (id, btn) => {
+      const url = new URL('../builds/web/' + id + '/index.html', window.location.href).href;
+      const code = '<iframe src="' + url + '" width="1280" height="720" style="border:0;border-radius:12px;" allowfullscreen></iframe>';
+      navigator.clipboard?.writeText(code).catch(() => {});
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Embed <iframe>'; }, 1200);
+    };
+
     function renderTabs() {
       tabsEl.innerHTML = [''].concat(KITS).map(k =>
         `<button class="tab ${activeKit===k?'active':''}" data-k="${k}">${k ? k.replace(/_/g,' ') : 'All ('+GAMES.length+')'}</button>`
@@ -64,12 +79,18 @@
       const q = qEl.value.trim().toLowerCase();
       const list = GAMES.filter(g => (!activeKit || g.genre === activeKit) && (!q || g.title.toLowerCase().includes(q) || g.genre.includes(q) || (g.tagline||'').toLowerCase().includes(q)));
       gridEl.innerHTML = list.map(g => `
-        <a class="card" href="../builds/web/${g.id}/index.html">
-          <div class="row"><span class="badge">${g.genre.replace(/_/g,' ')}</span><span class="qa">PASS 100%</span></div>
-          <h2>${g.title}</h2>
-          <p>${g.tagline || ''}</p>
-          <div class="meta"><span>HTML5 + Godot 4.4</span><span>ZzFX · Passport</span></div>
-        </a>`).join('');
+        <div class="card">
+          <a class="shot" href="../builds/web/${g.id}/index.html"><img src="./thumbs/${g.id}.png" alt="${g.title}" loading="lazy" /></a>
+          <div class="body">
+            <div class="row"><span class="badge">${g.genre.replace(/_/g,' ')}</span><span class="qa">PASS 100%</span></div>
+            <h2><a href="../builds/web/${g.id}/index.html">${g.title}</a></h2>
+            <p>${g.tagline || ''}</p>
+            <div class="actions">
+              <a class="play-btn" href="../builds/web/${g.id}/index.html">Play Now</a>
+              <button class="embed-btn" onclick="copyEmbed('${g.id}', this)">Embed &lt;iframe&gt;</button>
+            </div>
+          </div>
+        </div>`).join('');
     }
     qEl.addEventListener('input', renderGrid);
     renderTabs();

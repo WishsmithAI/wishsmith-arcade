@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "food_crate_carrots",
+      "file": "res://assets/food_crate_carrots.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "food_crate_cheese",
+      "file": "res://assets/food_crate_cheese.glb",
+      "pivot_y": 0
+    }
+  ]
+}

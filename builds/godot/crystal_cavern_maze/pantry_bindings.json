@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "prop_key_gold",
+      "file": "res://assets/prop_key_gold.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_candle_triple",
+      "file": "res://assets/prop_candle_triple.glb",
+      "pivot_y": 0
+    }
+  ]
+}

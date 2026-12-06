@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_cloud_sky",
+      "file": "res://assets/env_cloud_sky.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "char_mage",
+      "file": "res://assets/char_mage.glb",
+      "pivot_y": 1.1608
+    }
+  ]
+}

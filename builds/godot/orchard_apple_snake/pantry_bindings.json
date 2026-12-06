@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_tree_grove",
+      "file": "res://assets/env_tree_grove.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "food_crate_lettuce",
+      "file": "res://assets/food_crate_lettuce.glb",
+      "pivot_y": 0
+    }
+  ]
+}

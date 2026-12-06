@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_sheep",
+      "file": "res://assets/animal_sheep.glb",
+      "pivot_y": 0.0102
+    },
+    {
+      "id": "env_cloud_sky",
+      "file": "res://assets/env_cloud_sky.glb",
+      "pivot_y": 0
+    }
+  ]
+}

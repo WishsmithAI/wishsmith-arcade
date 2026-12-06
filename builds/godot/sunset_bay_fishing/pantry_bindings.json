@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "medieval_watermill_yellow",
+      "file": "res://assets/medieval_watermill_yellow.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_barrel_large",
+      "file": "res://assets/prop_barrel_large.glb",
+      "pivot_y": 0
+    }
+  ]
+}

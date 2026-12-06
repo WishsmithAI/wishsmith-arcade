@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "arch_cottage_a",
+      "file": "res://assets/arch_cottage_a.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "medieval_tavern_blue",
+      "file": "res://assets/medieval_tavern_blue.glb",
+      "pivot_y": 0
+    }
+  ]
+}

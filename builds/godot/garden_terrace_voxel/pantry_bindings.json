@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "platform_grass_round",
+      "file": "res://assets/platform_grass_round.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "env_tree_grove",
+      "file": "res://assets/env_tree_grove.glb",
+      "pivot_y": 0
+    }
+  ]
+}

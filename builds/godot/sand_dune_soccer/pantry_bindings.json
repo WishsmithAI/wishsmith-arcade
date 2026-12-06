@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_pug",
+      "file": "res://assets/animal_pug.glb",
+      "pivot_y": 0.0171
+    },
+    {
+      "id": "char_explorer",
+      "file": "res://assets/char_explorer.glb",
+      "pivot_y": 0.0238
+    }
+  ]
+}

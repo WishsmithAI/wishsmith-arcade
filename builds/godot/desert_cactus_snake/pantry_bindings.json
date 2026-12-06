@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_llama",
+      "file": "res://assets/animal_llama.glb",
+      "pivot_y": 0.013
+    },
+    {
+      "id": "arch_cottage_d",
+      "file": "res://assets/arch_cottage_d.glb",
+      "pivot_y": 0
+    }
+  ]
+}

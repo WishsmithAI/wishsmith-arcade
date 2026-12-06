@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "animal_cow",
+      "file": "res://assets/animal_cow.glb",
+      "pivot_y": 0.068
+    },
+    {
+      "id": "prop_torch_lit",
+      "file": "res://assets/prop_torch_lit.glb",
+      "pivot_y": 0
+    }
+  ]
+}

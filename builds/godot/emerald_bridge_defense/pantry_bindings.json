@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "medieval_tower_a_green",
+      "file": "res://assets/medieval_tower_a_green.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "medieval_watermill_green",
+      "file": "res://assets/medieval_watermill_green.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,10 +1,16 @@
-# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v1.0.0`)
+# Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v2.0.0`)
 
-**Dual-Target Open-Source Game Arcade (`HTML5 Canvas` + `Godot 4.4.1 3D`)** — **20 Genre Technique Kits · 100 Verified Playable Games (200 Live-Tested Builds)** with Zero-Asset Procedural Audio (`ZzFX` + Godot `AudioStreamGenerator`), Agent Passport Co-Play Hooks (`wishsmith.passport_hook/1`), and **100.0% Live Multi-Engine QA** (`wishsmith check --tier full` on real Chrome CDP + real Godot 4.4.1).
+**Dual-Target Open-Source Game Arcade (`HTML5 Canvas` + `Godot 4.4.1 3D`)** — **20 Genre Technique Kits · 100 Verified Playable Games (200 Live-Tested Builds)** with Real Pantry 3D `.glb`s & Sprites, Procedural Looping Music (`WS_MUSIC`) + `ZzFX` + Godot `AudioStreamGenerator`, URL-Shareable Remix Studio (`#r=`), Zero-Server P2P Room Links (`#room=`), Universal Agent Passport Hooks (`wishsmith.passport_hook/1`), and **100.0% Live Multi-Engine QA** (`200 / 200 PASS` on live Chrome CDP + live Godot 4.4.1).
 
 **Play All 100 Games Instantly Online (GitHub Pages):** https://wishsmithai.github.io/wishsmith-arcade/
 
-## 20 Verified Genre Technique Kits (`v1.0.0` — 200 / 200 PASS)
+## What's New in `v2.0.0`
+- **Netflix-Grade Visual Storefront (`site/index.html`):** Real headless Chrome CDP gameplay screenshots (`site/thumbs/*.png`) for all 100 games, instant genre filter pills, search, and **1-click Copy Embed `<iframe>`** for blogs/classrooms!
+- **Real Pantry 3D `.glb`s in Godot 4.4.1 (`scripts/pantry_loader.gd`):** Every Godot 4.4.1 build bundles verified CC0/MIT `.glb` models from `WishsmithAI/wishsmith-pantry` with automatic `Skeleton3D`/`BoneAttachment3D` world-AABB grounding and `StaticBody3D` plinth support.
+- **Procedural Looping Soundtracks (`WS_MUSIC`) + Real Pantry Sprites (`scripts/arcade_runtime_kit.js`):** Every HTML5 game includes a toggleable procedural chiptune/lofi Web Audio soundtrack (`M` key), real Pantry cast sprites (`./sprites/*.png`), **URL-Shareable Remix Studio** (`#r=<base64>`), **Zero-Server P2P Room Links** (`#room=XXXX`), and the **Universal `window.__WISHSMITH_PASSPORT__`** bridge.
+- **200 / 200 Live Multi-Engine QA Verified (`scripts/qa_all.mjs`):** 100/100 HTML5 Chrome CDP + 100/100 Godot 4.4.1 `wishsmith check --tier full` PASS.
+
+## 20 Verified Genre Technique Kits (`v2.0.0` — 200 / 200 PASS)
 
 | # | Genre Kit | Games | Passport Hook Mode | Live QA (Web + Godot 4.4.1) |
 |---|---|---:|---|---|
@@ -34,8 +40,11 @@
 ```bash
 # Recompile all 100 JSON recipes -> builds/web/*, builds/godot/*, passport.json & interactive site/index.html
 node ./scripts/compile_arcade.mjs
+
+# Capture 100 real headless Chrome CDP gameplay screenshots into site/thumbs/
+node ./scripts/capture_screenshots.mjs
 ```
 
 ## License & Safety
 - **MIT License** ([`LICENSE`](./LICENSE)).
-- **COPPA-Minimal Guarantee:** 100% static client-side HTML5 & offline Godot 4.4.1. Zero accounts, zero ads, zero tracking, zero external CDNs.
+- **COPPA-Minimal Guarantee:** 100% static client-side HTML5 & offline Godot 4.4.1. Zero accounts, zero ads, zero tracking, zero external runtime CDNs.

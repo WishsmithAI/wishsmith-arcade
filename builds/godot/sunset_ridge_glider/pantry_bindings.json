@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_cloud_sky",
+      "file": "res://assets/env_cloud_sky.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_flag_beacon",
+      "file": "res://assets/prop_flag_beacon.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_tree_grove",
+      "file": "res://assets/env_tree_grove.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "arch_cottage_a",
+      "file": "res://assets/arch_cottage_a.glb",
+      "pivot_y": 0
+    }
+  ]
+}

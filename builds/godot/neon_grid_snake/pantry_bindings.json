@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "prop_coin_gold",
+      "file": "res://assets/prop_coin_gold.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "char_rogue",
+      "file": "res://assets/char_rogue.glb",
+      "pivot_y": 1.1218
+    }
+  ]
+}

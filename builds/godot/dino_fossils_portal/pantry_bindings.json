@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_hex_hills_a",
+      "file": "res://assets/env_hex_hills_a.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "char_explorer",
+      "file": "res://assets/char_explorer.glb",
+      "pivot_y": 0.0238
+    }
+  ]
+}

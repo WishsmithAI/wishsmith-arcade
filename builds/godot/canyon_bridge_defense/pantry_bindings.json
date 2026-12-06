@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_barbarian",
+      "file": "res://assets/char_barbarian.glb",
+      "pivot_y": 1.1247
+    },
+    {
+      "id": "arch_cottage_d",
+      "file": "res://assets/arch_cottage_d.glb",
+      "pivot_y": 0
+    }
+  ]
+}

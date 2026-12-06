@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "medieval_castle_red",
+      "file": "res://assets/medieval_castle_red.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "medieval_tower_catapult_red",
+      "file": "res://assets/medieval_tower_catapult_red.glb",
+      "pivot_y": 0
+    }
+  ]
+}

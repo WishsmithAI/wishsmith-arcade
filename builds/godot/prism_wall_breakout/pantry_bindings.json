@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "voxel_brick",
+      "file": "res://assets/voxel_brick.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_coin_gold",
+      "file": "res://assets/prop_coin_gold.glb",
+      "pivot_y": 0
+    }
+  ]
+}

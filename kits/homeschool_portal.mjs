@@ -44,7 +44,7 @@ export function buildHomeschoolWeb(recipe) {
     #hud-tl .t { font-size:19px; font-weight:800; color:#fef08a; }
     #hud-tl .s { font-size:14px; color:#bae6fd; margin-top:2px; }
     #score-box { position:fixed; top:14px; right:18px; background:rgba(15,23,42,0.9); border:2px solid rgba(251,191,36,0.85); border-radius:12px; padding:10px 18px; font-size:18px; font-weight:800; color:#fde047; }
-    #hint-box { position:fixed; bottom:14px; left:120px; right:120px; text-align:center; background:rgba(15,23,42,0.9); border-radius:10px; padding:10px 16px; font-size:15px; color:#e2e8f0; }
+    #hint-box { position:fixed; bottom:14px; left:190px; right:190px; text-align:center; background:rgba(15,23,42,0.9); border-radius:10px; padding:10px 16px; font-size:14px; color:#e2e8f0; }
   </style>
 </head>
 <body>

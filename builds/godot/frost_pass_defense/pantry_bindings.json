@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_mage",
+      "file": "res://assets/char_mage.glb",
+      "pivot_y": 1.1608
+    },
+    {
+      "id": "arch_wall_low",
+      "file": "res://assets/arch_wall_low.glb",
+      "pivot_y": 0
+    }
+  ]
+}

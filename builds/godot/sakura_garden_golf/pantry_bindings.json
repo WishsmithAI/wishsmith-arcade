@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_plaza_fountain",
+      "file": "res://assets/env_plaza_fountain.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_flag_beacon",
+      "file": "res://assets/prop_flag_beacon.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_kart_purple",
+      "file": "res://assets/vehicle_kart_purple.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "vehicle_motorcycle",
+      "file": "res://assets/vehicle_motorcycle.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "medieval_castle_green",
+      "file": "res://assets/medieval_castle_green.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "voxel_brick",
+      "file": "res://assets/voxel_brick.glb",
+      "pivot_y": 0
+    }
+  ]
+}

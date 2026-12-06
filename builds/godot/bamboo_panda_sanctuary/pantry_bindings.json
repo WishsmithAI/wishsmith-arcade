@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_tree_grove",
+      "file": "res://assets/env_tree_grove.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "medieval_well_blue",
+      "file": "res://assets/medieval_well_blue.glb",
+      "pivot_y": 0
+    }
+  ]
+}

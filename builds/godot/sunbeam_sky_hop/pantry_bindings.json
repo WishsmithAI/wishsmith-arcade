@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_explorer",
+      "file": "res://assets/char_explorer.glb",
+      "pivot_y": 0.0238
+    },
+    {
+      "id": "platform_grass_round",
+      "file": "res://assets/platform_grass_round.glb",
+      "pivot_y": 0
+    }
+  ]
+}

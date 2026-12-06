@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "medieval_market_green",
+      "file": "res://assets/medieval_market_green.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_flag_beacon",
+      "file": "res://assets/prop_flag_beacon.glb",
+      "pivot_y": 0
+    }
+  ]
+}

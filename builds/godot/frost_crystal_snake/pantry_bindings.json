@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "env_hex_mountain_a",
+      "file": "res://assets/env_hex_mountain_a.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_coin_gold",
+      "file": "res://assets/prop_coin_gold.glb",
+      "pivot_y": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_knight",
+      "file": "res://assets/char_knight.glb",
+      "pivot_y": 1.1218
+    },
+    {
+      "id": "env_hex_mountain_b",
+      "file": "res://assets/env_hex_mountain_b.glb",
+      "pivot_y": 0
+    }
+  ]
+}

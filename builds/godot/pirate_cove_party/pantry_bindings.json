@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_rogue",
+      "file": "res://assets/char_rogue.glb",
+      "pivot_y": 1.1218
+    },
+    {
+      "id": "prop_barrel_large",
+      "file": "res://assets/prop_barrel_large.glb",
+      "pivot_y": 0
+    }
+  ]
+}

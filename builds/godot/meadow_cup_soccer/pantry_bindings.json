@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "id": "char_explorer",
+      "file": "res://assets/char_explorer.glb",
+      "pivot_y": 0.0238
+    },
+    {
+      "id": "char_knight",
+      "file": "res://assets/char_knight.glb",
+      "pivot_y": 1.1218
+    }
+  ]
+}
