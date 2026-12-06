@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="wishsmith-kid-safe" content="true" />
+<link rel="icon" href="data:," />
+<title>Parade Groove March</title>
+<style>
+html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#0b0820; font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:#ffffff; }
+#stage { position:absolute; left:50%; top:50%; width:1280px; height:720px; margin:-360px 0 0 -640px; transform-origin:center center; overflow:hidden; background:#0b0820; }
+#game-canvas { display:block; width:1280px; height:720px; }
+[data-hud] { position:absolute; box-sizing:border-box; background:rgba(22,14,58,0.82); border:2px solid rgba(255,210,63,0.85); border-radius:12px; padding:6px 14px; overflow:hidden; white-space:nowrap; pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,0.6); }
+#hud-tl { left:16px; top:14px; width:380px; height:62px; }
+#score-box { right:16px; top:14px; width:300px; height:62px; text-align:right; border-color:rgba(255,95,168,0.9); }
+#sub-box { left:410px; top:14px; width:540px; height:62px; text-align:center; border-color:rgba(77,208,225,0.9); }
+#hint-box { left:180px; bottom:14px; width:900px; height:36px; padding:7px 14px; font-size:13px; line-height:18px; text-align:center; border-color:rgba(255,255,255,0.35); }
+.big { display:block; font-size:20px; font-weight:800; line-height:24px; color:#fff3b0; }
+.sm { display:block; font-size:13px; line-height:18px; color:#d7e8ff; }
+</style>
+<script>
+(function () {
+  var w = window;
+  var meta = {"id":"critter_band_parade","genre":"critter_band_parade"};
+  w.__WISHSMITH_PASSPORT__ = {
+    schema: 'wishsmith.passport_runtime/1',
+    game_id: meta.id,
+    genre: meta.genre,
+    getState: function () { return { score: 0, loading: true }; },
+    sendKey: function (code, holdMs) {
+      var ms = (typeof holdMs === 'number' && holdMs >= 0) ? holdMs : 120;
+      try {
+        w.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: code, bubbles: true }));
+        setTimeout(function () { w.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: code, bubbles: true })); }, ms);
+      } catch (e) {}
+    }
+  };
+  function fit() {
+    var s = Math.min(w.innerWidth / 1280, w.innerHeight / 720, 1);
+    var st = document.getElementById('stage');
+    if (st) st.style.transform = 'scale(' + s + ')';
+  }
+  w.addEventListener('resize', fit);
+  w.addEventListener('DOMContentLoaded', fit);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" data-hud="true"><span class="big">Parade Groove March</span><span class="sm" id="hud-stage">Stage 1/5</span></div>
+<div id="sub-box" data-hud="true"><span class="big">Band 0/12</span><span class="sm">Get ready...</span></div>
+<div id="score-box" data-hud="true"><span class="big">Score 0</span><span class="sm">Combo x0</span></div>
+<div id="hint-box" data-hud="true">P1: A/D W/S + Space &nbsp; P2: Arrows + Enter &nbsp; H: AI partner ON &nbsp; R: restart</div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"critter_band_parade","title":"Parade Groove March","genre":"critter_band_parade","pantry_assets":["anim_red_panda","anim_penguin_waddle","anim_koala_cute","anim_rain_frog","anim_earthworm_buddy","party_balloon_arch"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

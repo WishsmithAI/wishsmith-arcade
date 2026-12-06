@@ -38,6 +38,12 @@ import { buildPassport as buildSeekScanPassport, buildWeb as buildSeekScanWeb } 
 import { buildGodot as buildSeekScanGodot } from '../kits/toybox_coop/seek_and_scan/godot/godot.mjs';
 import { buildPassport as buildFamiliarPassport, buildWeb as buildFamiliarWeb } from '../kits/toybox_coop/familiar_p2/web/web.mjs';
 import { buildGodot as buildFamiliarGodot } from '../kits/toybox_coop/familiar_p2/godot/godot.mjs';
+import { buildPassport as buildGravityFlipPassport, buildWeb as buildGravityFlipWeb, buildGodot as buildGravityFlipGodot } from '../kits/wave8/gravity_flip_relay/gravity_flip_relay.mjs';
+import { buildPassport as buildStackBalancePassport, buildWeb as buildStackBalanceWeb, buildGodot as buildStackBalanceGodot } from '../kits/wave8/stack_and_balance/stack_and_balance.mjs';
+import { buildPassport as buildRhythmCookingPassport, buildWeb as buildRhythmCookingWeb, buildGodot as buildRhythmCookingGodot } from '../kits/wave8/rhythm_cooking_chaos/rhythm_cooking_chaos.mjs';
+import { buildPassport as buildMagnetHeistPassport, buildWeb as buildMagnetHeistWeb, buildGodot as buildMagnetHeistGodot } from '../kits/wave8/magnet_heist_duo/magnet_heist_duo.mjs';
+import { buildPassport as buildCritterParadePassport, buildWeb as buildCritterParadeWeb, buildGodot as buildCritterParadeGodot } from '../kits/wave8/critter_band_parade/critter_band_parade.mjs';
+import { buildPassport as buildDominoRubePassport, buildWeb as buildDominoRubeWeb, buildGodot as buildDominoRubeGodot } from '../kits/wave8/domino_rube_sandbox/domino_rube_sandbox.mjs';
 
 const COOP_GENRES = new Set([
   'chained_players',
@@ -46,6 +52,12 @@ const COOP_GENRES = new Set([
   'physics_ball_sport',
   'seek_and_scan',
   'familiar_p2',
+  'gravity_flip_relay',
+  'stack_and_balance',
+  'rhythm_cooking_chaos',
+  'magnet_heist_duo',
+  'critter_band_parade',
+  'domino_rube_sandbox',
 ]);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -234,6 +246,30 @@ function compileOne(recipe) {
     web = buildFamiliarWeb(recipe);
     godot = buildFamiliarGodot(recipe);
     passport = buildFamiliarPassport(recipe);
+  } else if (recipe.genre === 'gravity_flip_relay') {
+    web = buildGravityFlipWeb(recipe);
+    godot = buildGravityFlipGodot(recipe);
+    passport = buildGravityFlipPassport(recipe);
+  } else if (recipe.genre === 'stack_and_balance') {
+    web = buildStackBalanceWeb(recipe);
+    godot = buildStackBalanceGodot(recipe);
+    passport = buildStackBalancePassport(recipe);
+  } else if (recipe.genre === 'rhythm_cooking_chaos') {
+    web = buildRhythmCookingWeb(recipe);
+    godot = buildRhythmCookingGodot(recipe);
+    passport = buildRhythmCookingPassport(recipe);
+  } else if (recipe.genre === 'magnet_heist_duo') {
+    web = buildMagnetHeistWeb(recipe);
+    godot = buildMagnetHeistGodot(recipe);
+    passport = buildMagnetHeistPassport(recipe);
+  } else if (recipe.genre === 'critter_band_parade') {
+    web = buildCritterParadeWeb(recipe);
+    godot = buildCritterParadeGodot(recipe);
+    passport = buildCritterParadePassport(recipe);
+  } else if (recipe.genre === 'domino_rube_sandbox') {
+    web = buildDominoRubeWeb(recipe);
+    godot = buildDominoRubeGodot(recipe);
+    passport = buildDominoRubePassport(recipe);
   } else {
     throw new Error(`Unsupported genre: ${recipe.genre}`);
   }
@@ -296,7 +332,7 @@ function compileOne(recipe) {
   }
   // Bundle Pantry .glb models into Godot res://assets/ (plus web ./assets/ for 3D Toybox Co-Op kits!)
   const bundledGlbs = [];
-  const assetSlice = isCoop ? (recipe.pantry_assets || []).slice(0, 6) : (recipe.pantry_assets || []).slice(0, 2);
+  const assetSlice = isCoop ? (recipe.pantry_assets || []) : (recipe.pantry_assets || []).slice(0, 2);
   for (const aid of assetSlice) {
     const spec = PANTRY_MAP.get(aid);
     if (spec && spec.glb_path) {
@@ -381,7 +417,7 @@ function buildArcadeHub(games) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wishsmith Arcade v2.3.0 — ${games.length} Playable HTML5 WebGL2 &amp; Godot 4.4 Games</title>
+  <title>Wishsmith Arcade v2.4.0 — ${games.length} Playable HTML5 WebGL2 &amp; Godot 4.4 Games</title>
   <style>
     :root { --bg:#070b14; --card:#111827; --border:#1f2937; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -429,8 +465,8 @@ function buildArcadeHub(games) {
 <body>
   <header>
     <div>
-      <h1>Wishsmith Arcade v2.3.0</h1>
-      <div class="sub">Zero-Install Offline WebGL2 3D + Godot 4.4.1 · Rigged Batch 7 Smart GLBs · Three.js Springs · Apache-2.0 Kokoro Voices · Agent Passport</div>
+      <h1>Wishsmith Arcade v2.4.0</h1>
+      <div class="sub">Zero-Install Offline WebGL2 3D + Godot 4.4.1 · 12 Toybox Co-Op &amp; Wave 8 Flagships · 4 Dual-Target Shaders · 3 Packs · Apache-2.0 Kokoro Voices</div>
     </div>
     <div class="stats">
       <div class="pill">${games.length} Playable Games (${games.length * 2} Builds)</div>
@@ -441,8 +477,8 @@ function buildArcadeHub(games) {
   ${coopGames.length ? `<section class="coop-hero">
     <div class="coop-top">
       <div>
-        <h2>Toybox Co-Op Flagships (WebGL2 3D + Godot 4 + Batch 7 Animated + Kokoro Voices)</h2>
-        <p>6 brand-new asymmetric &amp; couch-co-op verbs with Three.js critically damped springs, Godot Juicee/WiggleBone, and Apache-2.0 Kokoro voice barks.</p>
+        <h2>Toybox Co-Op &amp; Wave 8 Flagships (WebGL2 3D + Godot 4 + Batch 7 Animated + Kokoro Voices)</h2>
+        <p>12 asymmetric, physics, rhythm &amp; couch-co-op verbs with Three.js critically damped springs, Godot Juicee/WiggleBone, 4 dual-target shaders, 3 packs &amp; Apache-2.0 Kokoro voice barks.</p>
       </div>
       ${hasHeroGif ? `<img class="hero-gif" src="./media/hero_demo_15s.gif" alt="Wishsmith Arcade 15-second Hero Demo" />` : ''}
     </div>
@@ -504,7 +540,7 @@ function buildArcadeHub(games) {
   writeFileSync(join(ROOT, 'site', 'index.html'), html);
   writeFileSync(join(ROOT, 'arcade_catalog.json'), JSON.stringify({
     schema: 'wishsmith.arcade_catalog/1',
-    version: '2.3.0',
+    version: '2.4.0',
     total_games: games.length,
     kits,
     games,

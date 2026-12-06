@@ -1,0 +1,24 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "domino_rube_sandbox",
+  "genre": "domino_rube_sandbox",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "primary_action",
+    "p2_action",
+    "reset",
+    "p1_place_piece",
+    "p2_place_piece",
+    "cycle_piece",
+    "start_chain_run",
+    "select_level",
+    "toggle_ai_helper",
+    "toggle_blueprint",
+    "clear_pieces"
+  ],
+  "rollback_supported": false
+}

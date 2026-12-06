@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_gardener",
+      "file": "res://assets/anim_hero_gardener.glb",
+      "pivot_y": 0.0014
+    },
+    {
+      "id": "anim_hero_adventurer",
+      "file": "res://assets/anim_hero_adventurer.glb",
+      "pivot_y": 0.0011
+    },
+    {
+      "id": "anim_koala_cute",
+      "file": "res://assets/anim_koala_cute.glb",
+      "pivot_y": -0.0274
+    },
+    {
+      "id": "anim_plat_spring_bounce",
+      "file": "res://assets/anim_plat_spring_bounce.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_golf_windmill_spin",
+      "file": "res://assets/anim_golf_windmill_spin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_prize_wheel_spin",
+      "file": "res://assets/anim_party_prize_wheel_spin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

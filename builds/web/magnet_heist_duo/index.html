@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="wishsmith-kid-safe" content="true">
+<title>Polaris Magnet Vault</title>
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05060f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; margin: -360px 0 0 -640px; transform-origin: 50% 50%; }
+#game-canvas { display: block; width: 1280px; height: 720px; background: #0b1026; }
+.hud { position: absolute; box-sizing: border-box; color: #f1f5f9; background: rgba(10, 12, 32, 0.78); border: 2px solid rgba(125, 211, 252, 0.55); border-radius: 12px; padding: 4px 12px; line-height: 1.25; white-space: nowrap; overflow: hidden; pointer-events: none; }
+#hud-tl { left: 16px; top: 12px; width: 372px; height: 56px; }
+#hud-tl .t { font-size: 17px; font-weight: 800; color: #fde68a; letter-spacing: 1px; }
+#hud-tl .s { font-size: 12.5px; color: #bae6fd; }
+#hud-tl .lv { color: #fb7185; }
+#sub-box { left: 404px; top: 12px; width: 472px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #fef08a; text-align: center; }
+#score-box { left: 892px; top: 12px; width: 372px; height: 56px; display: flex; align-items: center; justify-content: flex-end; font-size: 24px; font-weight: 800; color: #fde047; border-color: rgba(251, 191, 36, 0.8); }
+#score-box .cb { color: #67e8f9; margin-left: 10px; }
+#hint-box { left: 180px; top: 672px; width: 904px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #e2e8f0; }
+</style>
+<script>
+(function () {
+  if (window.__WISHSMITH_PASSPORT__) return;
+  window.__WISHSMITH_PASSPORT__ = {
+    schema: 'wishsmith.passport_runtime/1', game_id: 'magnet_heist_duo', genre: 'magnet_heist_duo',
+    getState: function () { return { score: 0, phase: 'loading', time: 0, ai_helper: true, p1: { x: 0, y: 0, z: 0 }, p2: { x: 0, y: 0, z: 0 } }; },
+    sendKey: function (code, holdMs) {
+      var ms = holdMs === undefined ? 120 : holdMs;
+      try { window.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: code, bubbles: true })); } catch (e) { }
+      setTimeout(function () { try { window.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: code, bubbles: true })); } catch (e) { } }, ms);
+    }
+  };
+  var fit = function () {
+    var s = Math.min(1, window.innerWidth / 1280, window.innerHeight / 720);
+    var st = document.getElementById('stage');
+    if (st) st.style.transform = s < 1 ? 'scale(' + s + ')' : 'none';
+  };
+  window.addEventListener('resize', fit);
+  window.addEventListener('DOMContentLoaded', fit);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" class="hud" data-hud="true"></div>
+<div id="sub-box" class="hud" data-hud="true"></div>
+<div id="score-box" class="hud" data-hud="true"></div>
+<div id="hint-box" class="hud" data-hud="true"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"magnet_heist_duo","title":"Polaris Magnet Vault","genre":"magnet_heist_duo","pantry_assets":["anim_hero_knight","anim_hero_wizard","anim_party_treasure_chest","plat_star_coin","golf_castle_arch","party_gift_box"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

@@ -31,6 +31,17 @@ const COOP_SLUGS = [
   'familiar_p2',
 ];
 
+const WAVE8_SLUGS = [
+  'gravity_flip_relay',
+  'stack_and_balance',
+  'rhythm_cooking_chaos',
+  'magnet_heist_duo',
+  'critter_band_parade',
+  'domino_rube_sandbox',
+];
+
+const ALL_FLAGSHIP_SLUGS = [...COOP_SLUGS, ...WAVE8_SLUGS];
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -325,6 +336,7 @@ async function runChromeGpuGate(slug, chromeBin, thumbOut) {
 async function main() {
   const slugArg = getArg('--slug');
   const allCoop = process.argv.includes('--all-coop');
+  const allWave8 = process.argv.includes('--all-wave8');
   const chromeBin = getArg('--browser', DEFAULT_CHROME);
   const godot441 = getArg('--godot', DEFAULT_GODOT_441);
   const godot472 = getArg('--godot47', DEFAULT_GODOT_472);
@@ -333,9 +345,10 @@ async function main() {
 
   let slugs = [];
   if (slugArg) slugs = slugArg.split(',').map((s) => s.trim()).filter(Boolean);
-  else if (allCoop) slugs = COOP_SLUGS;
+  else if (allWave8) slugs = WAVE8_SLUGS;
+  else if (allCoop) slugs = ALL_FLAGSHIP_SLUGS;
   else {
-    console.error('Usage: node scripts/gpu_gate.mjs (--slug <id1,id2> | --all-coop) [--skip-godot] [--skip-web]');
+    console.error('Usage: node scripts/gpu_gate.mjs (--slug <id1,id2> | --all-coop | --all-wave8) [--skip-godot] [--skip-web]');
     process.exit(2);
   }
 

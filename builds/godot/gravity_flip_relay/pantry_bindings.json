@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_adventurer",
+      "file": "res://assets/anim_hero_adventurer.glb",
+      "pivot_y": 0.0011
+    },
+    {
+      "id": "anim_hero_racer",
+      "file": "res://assets/anim_hero_racer.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_plat_spring_bounce",
+      "file": "res://assets/anim_plat_spring_bounce.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_goal_flagpole",
+      "file": "res://assets/plat_goal_flagpole.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_balloon_arch",
+      "file": "res://assets/party_balloon_arch.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_treasure_chest",
+      "file": "res://assets/anim_party_treasure_chest.glb",
+      "pivot_y": 0
+    }
+  ]
+}

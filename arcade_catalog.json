@@ -1,17 +1,21 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "2.3.0",
-  "total_games": 116,
+  "version": "2.4.0",
+  "total_games": 122,
   "kits": [
     "breakout_paddle",
     "chained_players",
     "cozy_animal_farm",
+    "critter_band_parade",
     "dodge_meteor",
+    "domino_rube_sandbox",
     "familiar_p2",
     "fishing_pond",
     "glider_rings",
+    "gravity_flip_relay",
     "homeschool_portal",
     "kart_racer",
+    "magnet_heist_duo",
     "maze_adventure",
     "memory_match",
     "mini_golf",
@@ -22,11 +26,13 @@
     "platformer_3d",
     "puzzle_sokoban",
     "rhythm_beat",
+    "rhythm_cooking_chaos",
     "seek_and_scan",
     "shared_body",
     "snake_garden",
     "soccer_brawl",
     "space_shooter",
+    "stack_and_balance",
     "tower_defense",
     "voxel_builder_mini"
   ],
@@ -872,6 +878,44 @@
       }
     },
     {
+      "id": "critter_band_parade",
+      "title": "Parade Groove March",
+      "genre": "critter_band_parade",
+      "tagline": "Lead the twin parade, recruit sleepy critters into a wiggling conga line, and hit every beat gate together!",
+      "pantry_assets": [
+        "anim_red_panda",
+        "anim_penguin_waddle",
+        "anim_koala_cute",
+        "anim_rain_frog",
+        "anim_earthworm_buddy",
+        "party_balloon_arch",
+        "party_podium_winners",
+        "plat_star_coin",
+        "party_trophy_cup",
+        "party_cannon_confetti"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "critter_band_parade",
+        "genre": "critter_band_parade",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_jump",
+          "p2_jump",
+          "toggle_ai_partner",
+          "hop_on_beat"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "critter_pairs_memory",
       "title": "Critter Pairs Memory Match",
       "genre": "memory_match",
@@ -1025,6 +1069,44 @@
           "upgrade_tower",
           "select_pad",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "domino_rube_sandbox",
+      "title": "Toybox Domino Chain Lab",
+      "genre": "domino_rube_sandbox",
+      "tagline": "Build a wild domino-and-windmill chain reaction together, then watch it spin the prize wheel!",
+      "pantry_assets": [
+        "anim_hero_gardener",
+        "anim_hero_adventurer",
+        "anim_koala_cute",
+        "anim_plat_spring_bounce",
+        "anim_golf_windmill_spin",
+        "anim_party_prize_wheel_spin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "domino_rube_sandbox",
+        "genre": "domino_rube_sandbox",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_place_piece",
+          "p2_place_piece",
+          "cycle_piece",
+          "start_chain_run",
+          "select_level",
+          "toggle_ai_helper",
+          "toggle_blueprint",
+          "clear_pieces"
         ],
         "rollback_supported": false
       }
@@ -1435,6 +1517,40 @@
       }
     },
     {
+      "id": "gravity_flip_relay",
+      "title": "Upside-Down Barn Relay",
+      "genre": "gravity_flip_relay",
+      "tagline": "Two critters, two gravities: flip floor-to-ceiling, hold the paired pads, and relay each other across the barn!",
+      "pantry_assets": [
+        "anim_hero_adventurer",
+        "anim_hero_racer",
+        "anim_plat_spring_bounce",
+        "plat_star_coin",
+        "plat_goal_flagpole",
+        "party_balloon_arch",
+        "anim_party_treasure_chest"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "gravity_flip_relay",
+        "genre": "gravity_flip_relay",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_flip_gravity",
+          "p2_flip_gravity",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "griffin_dungeon_maze",
       "title": "Griffin Portal Labyrinth",
       "genre": "maze_adventure",
@@ -1728,6 +1844,40 @@
           "hit_lane_1",
           "hit_lane_2",
           "hit_lane_3"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "magnet_heist_duo",
+      "title": "Polaris Magnet Vault",
+      "genre": "magnet_heist_duo",
+      "tagline": "North and South magnets, one heist: fling your buddy across the chasm, pull the key, crack the vault!",
+      "pantry_assets": [
+        "anim_hero_knight",
+        "anim_hero_wizard",
+        "anim_party_treasure_chest",
+        "plat_star_coin",
+        "golf_castle_arch",
+        "party_gift_box"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "magnet_heist_duo",
+        "genre": "magnet_heist_duo",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_magnet_toggle",
+          "p2_magnet_toggle",
+          "jump",
+          "toggle_ai_partner"
         ],
         "rollback_supported": false
       }
@@ -2304,6 +2454,40 @@
       }
     },
     {
+      "id": "rhythm_cooking_chaos",
+      "title": "Chef Cow Beat Kitchen",
+      "genre": "rhythm_cooking_chaos",
+      "tagline": "Chop on the beat, toss the dish, and let the sous-chef cow catch it before the order expires!",
+      "pantry_assets": [
+        "anim_hero_chef",
+        "anim_dairy_cow",
+        "anim_cozy_lantern_sway",
+        "anim_party_prize_wheel_spin",
+        "party_gift_box",
+        "party_trophy_cup",
+        "prop_campfire_cozy"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "rhythm_cooking_chaos",
+        "genre": "rhythm_cooking_chaos",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_chop",
+          "p2_catch",
+          "toggle_ai_helper"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "rooftop_city_soccer",
       "title": "Rooftop City 2v2 Soccer",
       "genre": "soccer_brawl",
@@ -2545,6 +2729,40 @@
           "submit_choice",
           "celebrate",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "stack_and_balance",
+      "title": "Critter Totem Wobble",
+      "genre": "stack_and_balance",
+      "tagline": "Two carriers toss wobbly critters onto a spring seesaw and stack the tallest totem before the gusts hit!",
+      "pantry_assets": [
+        "anim_koala_cute",
+        "anim_penguin_waddle",
+        "anim_rain_frog",
+        "anim_red_panda",
+        "anim_hero_gardener",
+        "anim_hero_adventurer",
+        "anim_plat_spring_bounce"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "stack_and_balance",
+        "genre": "stack_and_balance",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_toss_or_prop",
+          "p2_toss_or_prop",
+          "toggle_ai_helper"
         ],
         "rollback_supported": false
       }

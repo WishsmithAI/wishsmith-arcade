@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_chef",
+      "file": "res://assets/anim_hero_chef.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_dairy_cow",
+      "file": "res://assets/anim_dairy_cow.glb",
+      "pivot_y": -0.0306
+    },
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_party_prize_wheel_spin",
+      "file": "res://assets/anim_party_prize_wheel_spin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_gift_box",
+      "file": "res://assets/party_gift_box.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_trophy_cup",
+      "file": "res://assets/party_trophy_cup.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_campfire_cozy",
+      "file": "res://assets/prop_campfire_cozy.glb",
+      "pivot_y": 0
+    }
+  ]
+}

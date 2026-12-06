@@ -1,0 +1,19 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "rhythm_cooking_chaos",
+  "genre": "rhythm_cooking_chaos",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "primary_action",
+    "p2_action",
+    "reset",
+    "p1_chop",
+    "p2_catch",
+    "toggle_ai_helper"
+  ],
+  "rollback_supported": false
+}

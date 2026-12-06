@@ -1,0 +1,700 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "gravity_flip_relay",
+  "title": "Upside-Down Barn Relay",
+  "genre": "gravity_flip_relay",
+  "tagline": "Two critters, two gravities: flip floor-to-ceiling, hold the paired pads, and relay each other across the barn!",
+  "pantry_assets": [
+    "anim_hero_adventurer",
+    "anim_hero_racer",
+    "anim_plat_spring_bounce",
+    "plat_star_coin",
+    "plat_goal_flagpole",
+    "party_balloon_arch",
+    "anim_party_treasure_chest"
+  ],
+  "theme": {
+    "sky": "#fcd34d",
+    "ground": "#9a5b2b",
+    "accent": "#f43f5e"
+  },
+  "params": {
+    "corridor_w": 26,
+    "corridor_h": 8,
+    "player_h": 1.5,
+    "player_hw": 0.3,
+    "speed": 6,
+    "accel": 48,
+    "air_accel": 26,
+    "gravity": 38,
+    "flip_kick": 3,
+    "spring_v": 14,
+    "spring_land": 4.2,
+    "coyote": 0.1,
+    "flip_buffer": 0.14,
+    "pad_radius": 0.7,
+    "pad_grace": 0.35,
+    "respawn_delay": 0.9,
+    "invuln": 1.2,
+    "lives": 4,
+    "coin_value": 100,
+    "chest_value": 500,
+    "relay_value": 400,
+    "combo_window": 3,
+    "combo_max": 8,
+    "clear_value": 1000,
+    "time_bonus_per_s": 10,
+    "life_bonus": 100,
+    "exit_hold": 0.5,
+    "stages": [
+      {
+        "name": "Hay Loft Hello",
+        "tip": "Flip gravity to dodge the beams!",
+        "par": 35,
+        "spawn": [
+          [
+            1.2,
+            1
+          ],
+          [
+            2.2,
+            -1
+          ]
+        ],
+        "exit": 23.2,
+        "lasers": [
+          {
+            "x": 6.5,
+            "lane": "F",
+            "h": 3.6
+          },
+          {
+            "x": 10.5,
+            "lane": "C",
+            "h": 3.6
+          },
+          {
+            "x": 14.5,
+            "lane": "F",
+            "h": 3.6
+          },
+          {
+            "x": 19.5,
+            "lane": "C",
+            "h": 3.6
+          }
+        ],
+        "floor": [
+          [
+            0,
+            15.5
+          ],
+          [
+            17.2,
+            26
+          ]
+        ],
+        "ceil": [
+          [
+            0,
+            26
+          ]
+        ],
+        "coins": [
+          [
+            3.4,
+            "F"
+          ],
+          [
+            4.2,
+            "C"
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            8.5,
+            "F"
+          ],
+          [
+            9.5,
+            "F"
+          ],
+          [
+            8.4,
+            "C"
+          ],
+          [
+            12.5,
+            "C"
+          ],
+          [
+            12.2,
+            "F"
+          ],
+          [
+            16.2,
+            "C"
+          ],
+          [
+            17.8,
+            4
+          ],
+          [
+            21.8,
+            "F"
+          ],
+          [
+            22.6,
+            "F"
+          ],
+          [
+            21.5,
+            "C"
+          ]
+        ],
+        "chest": [
+          12,
+          "F"
+        ],
+        "links": []
+      },
+      {
+        "name": "First Relay",
+        "tip": "One holds the pad - one crosses the gate!",
+        "par": 45,
+        "spawn": [
+          [
+            1.2,
+            1
+          ],
+          [
+            2.2,
+            -1
+          ]
+        ],
+        "exit": 23.2,
+        "lasers": [
+          {
+            "x": 5.5,
+            "lane": "F",
+            "h": 3.6
+          },
+          {
+            "x": 20,
+            "lane": "C",
+            "h": 3.6
+          }
+        ],
+        "coins": [
+          [
+            3.2,
+            "F"
+          ],
+          [
+            3.4,
+            "C"
+          ],
+          [
+            4.4,
+            4
+          ],
+          [
+            7,
+            "C"
+          ],
+          [
+            7.8,
+            "F"
+          ],
+          [
+            10.6,
+            "F"
+          ],
+          [
+            10.8,
+            "C"
+          ],
+          [
+            14.8,
+            "C"
+          ],
+          [
+            15.4,
+            "F"
+          ],
+          [
+            18.2,
+            "C"
+          ],
+          [
+            18.9,
+            4
+          ],
+          [
+            21.8,
+            "F"
+          ],
+          [
+            22.6,
+            "F"
+          ]
+        ],
+        "chest": [
+          7,
+          "F"
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "kind": "gate",
+            "x": 13,
+            "starter": 1,
+            "a": {
+              "x": 9,
+              "lane": "F"
+            },
+            "b": {
+              "x": 16.5,
+              "lane": "C"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Spring Chicken",
+        "tip": "Spring pads launch you over pits and beams!",
+        "par": 55,
+        "spawn": [
+          [
+            1.2,
+            1
+          ],
+          [
+            2.2,
+            -1
+          ]
+        ],
+        "exit": 23.2,
+        "lasers": [
+          {
+            "x": 9.2,
+            "lane": "C",
+            "h": 3.6
+          },
+          {
+            "x": 22,
+            "lane": "F",
+            "h": 3.6
+          }
+        ],
+        "floor": [
+          [
+            0,
+            8
+          ],
+          [
+            10.4,
+            26
+          ]
+        ],
+        "ceil": [
+          [
+            0,
+            26
+          ]
+        ],
+        "springs": [
+          {
+            "x": 6.4,
+            "lane": "F"
+          }
+        ],
+        "coins": [
+          [
+            3.4,
+            "F"
+          ],
+          [
+            3.6,
+            "C"
+          ],
+          [
+            8.6,
+            2.6
+          ],
+          [
+            9.2,
+            3.2
+          ],
+          [
+            10,
+            2.6
+          ],
+          [
+            12,
+            "F"
+          ],
+          [
+            12.6,
+            "C"
+          ],
+          [
+            14.4,
+            "C"
+          ],
+          [
+            14.8,
+            "F"
+          ],
+          [
+            17.6,
+            "F"
+          ],
+          [
+            17.8,
+            "C"
+          ],
+          [
+            21,
+            "C"
+          ],
+          [
+            23.8,
+            "C"
+          ]
+        ],
+        "chest": [
+          8.8,
+          4
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "kind": "gate",
+            "x": 16,
+            "starter": 2,
+            "a": {
+              "x": 13,
+              "lane": "C"
+            },
+            "b": {
+              "x": 19.5,
+              "lane": "F"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Bridge Builders",
+        "tip": "Hold the pad to grow a bridge over the void!",
+        "par": 70,
+        "spawn": [
+          [
+            1,
+            1
+          ],
+          [
+            1.4,
+            -1
+          ]
+        ],
+        "exit": 23.2,
+        "lasers": [
+          {
+            "x": 5,
+            "lane": "F",
+            "h": 1.3
+          },
+          {
+            "x": 5,
+            "lane": "C",
+            "h": 3.6
+          }
+        ],
+        "floor": [
+          [
+            0,
+            10
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "ceil": [
+          [
+            0,
+            10
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "springs": [
+          {
+            "x": 3,
+            "lane": "F"
+          }
+        ],
+        "coins": [
+          [
+            2,
+            "F"
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            7.6,
+            "F"
+          ],
+          [
+            8,
+            "C"
+          ],
+          [
+            11,
+            "F"
+          ],
+          [
+            12,
+            "F"
+          ],
+          [
+            13,
+            "F"
+          ],
+          [
+            15.2,
+            "C"
+          ],
+          [
+            16.2,
+            "F"
+          ],
+          [
+            17,
+            "C"
+          ],
+          [
+            20.4,
+            "F"
+          ],
+          [
+            20.8,
+            "C"
+          ],
+          [
+            23.6,
+            "F"
+          ]
+        ],
+        "chest": [
+          7.6,
+          "C"
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "kind": "bridge",
+            "lane": "F",
+            "x0": 10,
+            "x1": 14,
+            "starter": 2,
+            "a": {
+              "x": 8.4,
+              "lane": "F"
+            },
+            "b": {
+              "x": 15.6,
+              "lane": "C"
+            }
+          },
+          {
+            "id": "L2",
+            "kind": "gate",
+            "x": 19,
+            "starter": 1,
+            "a": {
+              "x": 16.4,
+              "lane": "F"
+            },
+            "b": {
+              "x": 21.8,
+              "lane": "C"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Grand Barn Finale",
+        "tip": "Everything at once - relay like champions!",
+        "par": 90,
+        "spawn": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "exit": 23.2,
+        "lasers": [
+          {
+            "x": 4.6,
+            "lane": "F",
+            "h": 1.3
+          },
+          {
+            "x": 4.6,
+            "lane": "C",
+            "h": 1.3
+          },
+          {
+            "x": 15.6,
+            "lane": "C",
+            "h": 3.6
+          }
+        ],
+        "floor": [
+          [
+            0,
+            14.3
+          ],
+          [
+            16.8,
+            18.5
+          ],
+          [
+            21.5,
+            26
+          ]
+        ],
+        "ceil": [
+          [
+            0,
+            18.5
+          ],
+          [
+            21.5,
+            26
+          ]
+        ],
+        "springs": [
+          {
+            "x": 2.7,
+            "lane": "F"
+          },
+          {
+            "x": 2.7,
+            "lane": "C"
+          },
+          {
+            "x": 12.9,
+            "lane": "F"
+          }
+        ],
+        "coins": [
+          [
+            1.8,
+            "F"
+          ],
+          [
+            1.8,
+            "C"
+          ],
+          [
+            5,
+            2.8
+          ],
+          [
+            4.4,
+            5.2
+          ],
+          [
+            7,
+            "F"
+          ],
+          [
+            7,
+            "C"
+          ],
+          [
+            11,
+            "F"
+          ],
+          [
+            11,
+            "C"
+          ],
+          [
+            15.5,
+            2.4
+          ],
+          [
+            17.4,
+            "F"
+          ],
+          [
+            17.6,
+            "C"
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            22.5,
+            "F"
+          ],
+          [
+            24.2,
+            "C"
+          ]
+        ],
+        "chest": [
+          15,
+          3.3
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "kind": "gate",
+            "x": 9.5,
+            "starter": 1,
+            "a": {
+              "x": 7,
+              "lane": "C"
+            },
+            "b": {
+              "x": 11,
+              "lane": "F"
+            }
+          },
+          {
+            "id": "L2",
+            "kind": "bridge",
+            "lane": "F",
+            "x0": 18.5,
+            "x1": 21.5,
+            "starter": 2,
+            "a": {
+              "x": 17.4,
+              "lane": "C"
+            },
+            "b": {
+              "x": 22.4,
+              "lane": "C"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

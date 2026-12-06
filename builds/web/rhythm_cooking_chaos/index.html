@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="wishsmith-kid-safe" content="true">
+<link rel="icon" href="data:,">
+<title>Chef Cow Beat Kitchen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #12070a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff7ed; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 1280px; height: 720px; flex: none; overflow: hidden; background: #12070a; }
+  #game-canvas { display: block; width: 1280px; height: 720px; }
+  [data-hud] { position: absolute; height: 60px; padding: 6px 14px; border-radius: 12px; background: rgba(40, 14, 4, 0.84); border: 2px solid rgba(253, 224, 71, 0.75); overflow: hidden; white-space: nowrap; pointer-events: none; }
+  [data-hud] .t { font-size: 18px; line-height: 24px; font-weight: 800; color: #fde68a; }
+  [data-hud] .s { font-size: 13px; line-height: 20px; color: #fed7aa; }
+  #hud-tl { left: 16px; top: 12px; width: 330px; }
+  #score-box { right: 16px; top: 12px; width: 330px; text-align: right; border-color: rgba(251, 146, 60, 0.9); }
+  #sub-box { left: 360px; right: 360px; top: 12px; width: auto; text-align: center; border-color: rgba(103, 232, 249, 0.8); }
+  #sub-box .t { font-size: 15px; }
+  #hint-box { left: 180px; right: 192px; bottom: 12px; width: auto; text-align: center; border-color: rgba(244, 114, 182, 0.7); }
+  #hint-box .s { font-size: 13px; }
+</style>
+<script>
+window.__WISHSMITH_PASSPORT__ = {
+  schema: 'wishsmith.passport_runtime/1',
+  game_id: "rhythm_cooking_chaos",
+  genre: "rhythm_cooking_chaos",
+  getState: function () { return { phase: 'loading', score: 0, time: 0 }; },
+  sendKey: function (code, holdMs) {
+    try {
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: code, bubbles: true }));
+      setTimeout(function () { window.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: code, bubbles: true })); }, Math.max(0, holdMs || 80));
+    } catch (e) {}
+  }
+};
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="hud-tl" data-hud="true"><div class="t">Chef Cow Beat Kitchen</div><div class="s" id="hud-round">Round 1/5</div></div>
+  <div id="score-box" data-hud="true"><div class="t" id="score-main">Score 0</div><div class="s" id="score-sub">Combo 0</div></div>
+  <div id="sub-box" data-hud="true"><div class="t" id="sub-main">Press SPACE to open the kitchen</div><div class="s" id="sub-line">Ready</div></div>
+  <div id="hint-box" data-hud="true"><div class="s" id="hint-main">P1 Chef: WASD + SPACE | P2 Cow: Arrows + ENTER</div><div class="s" id="hint-ai">AI partner (cow): ON</div></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"rhythm_cooking_chaos","title":"Chef Cow Beat Kitchen","genre":"rhythm_cooking_chaos","pantry_assets":["anim_hero_chef","anim_dairy_cow","anim_cozy_lantern_sway","anim_party_prize_wheel_spin","party_gift_box","party_trophy_cup"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

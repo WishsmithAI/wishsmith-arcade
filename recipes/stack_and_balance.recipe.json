@@ -1,0 +1,141 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "stack_and_balance",
+  "title": "Critter Totem Wobble",
+  "genre": "stack_and_balance",
+  "tagline": "Two carriers toss wobbly critters onto a spring seesaw and stack the tallest totem before the gusts hit!",
+  "pantry_assets": [
+    "anim_koala_cute",
+    "anim_penguin_waddle",
+    "anim_rain_frog",
+    "anim_red_panda",
+    "anim_hero_gardener",
+    "anim_hero_adventurer",
+    "anim_plat_spring_bounce"
+  ],
+  "theme": {
+    "sky": "#7dd3fc",
+    "ground": "#4ade80",
+    "accent": "#facc15"
+  },
+  "params": {
+    "gravity": 9.8,
+    "plankHalf": 3.8,
+    "slotStep": 0.8,
+    "slotMax": 4,
+    "pivotY": 2.2,
+    "surfaceV": 0.4,
+    "bottomV": 0.2,
+    "springK": 330,
+    "dampingRatio": 0.2,
+    "plankInertia": 8,
+    "inertiaScale": 0.55,
+    "maxTilt": 0.55,
+    "slideAngle": 0.42,
+    "shedInterval": 0.55,
+    "maxDrops": 3,
+    "maxColumn": 5,
+    "leanK": 60,
+    "leanDamp": 5.5,
+    "leanDrive": 0.9,
+    "leanLimit": 0.5,
+    "carrierSpeed": 5.4,
+    "carrierAccel": 14,
+    "arenaHalf": 7.7,
+    "padX": 6.5,
+    "tossTime": 0.7,
+    "tossArc": 1.9,
+    "landImpulse": 3.2,
+    "propForce": 24,
+    "reachY": 2.3,
+    "steadyAngle": 0.12,
+    "steadyOmega": 0.7,
+    "steadyHold": 2.2,
+    "windTorque": 5,
+    "windPush": 1.8,
+    "breeze": 1.6,
+    "padDelay": 0.9,
+    "clearTime": 3.4,
+    "lostTime": 3,
+    "types": [
+      {
+        "key": "koala",
+        "id": "anim_koala_cute",
+        "mass": 1.3,
+        "h": 1,
+        "color": "#94a3b8",
+        "accent": "#e2e8f0"
+      },
+      {
+        "key": "penguin",
+        "id": "anim_penguin_waddle",
+        "mass": 1,
+        "h": 1.1,
+        "color": "#1e293b",
+        "accent": "#f8fafc"
+      },
+      {
+        "key": "frog",
+        "id": "anim_rain_frog",
+        "mass": 0.5,
+        "h": 0.6,
+        "color": "#22c55e",
+        "accent": "#bbf7d0"
+      },
+      {
+        "key": "panda",
+        "id": "anim_red_panda",
+        "mass": 0.9,
+        "h": 1,
+        "color": "#ea580c",
+        "accent": "#fed7aa"
+      }
+    ],
+    "stages": [
+      {
+        "name": "Warm Up Wobble",
+        "count": 4,
+        "height": 2,
+        "queue": 7,
+        "gustFirst": 9,
+        "gustEvery": 11,
+        "gustStrength": 1.1,
+        "gustWarn": 2,
+        "gustLen": 1.6
+      },
+      {
+        "name": "Breezy Meadow",
+        "count": 6,
+        "height": 3,
+        "queue": 10,
+        "gustFirst": 7,
+        "gustEvery": 8,
+        "gustStrength": 1.8,
+        "gustWarn": 1.9,
+        "gustLen": 1.7
+      },
+      {
+        "name": "Gale Garden",
+        "count": 7,
+        "height": 3,
+        "queue": 11,
+        "gustFirst": 6,
+        "gustEvery": 6.5,
+        "gustStrength": 2.4,
+        "gustWarn": 1.8,
+        "gustLen": 1.8
+      },
+      {
+        "name": "Typhoon Totem",
+        "count": 8,
+        "height": 4,
+        "queue": 13,
+        "gustFirst": 5,
+        "gustEvery": 5.5,
+        "gustStrength": 3,
+        "gustWarn": 1.7,
+        "gustLen": 1.9
+      }
+    ]
+  }
+}

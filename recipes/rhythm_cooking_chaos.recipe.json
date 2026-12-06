@@ -1,0 +1,63 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "rhythm_cooking_chaos",
+  "title": "Chef Cow Beat Kitchen",
+  "genre": "rhythm_cooking_chaos",
+  "tagline": "Chop on the beat, toss the dish, and let the sous-chef cow catch it before the order expires!",
+  "pantry_assets": [
+    "anim_hero_chef",
+    "anim_dairy_cow",
+    "anim_cozy_lantern_sway",
+    "anim_party_prize_wheel_spin",
+    "party_gift_box",
+    "party_trophy_cup",
+    "prop_campfire_cozy"
+  ],
+  "theme": {
+    "sky": "#fb923c",
+    "ground": "#7c2d12",
+    "accent": "#fde047"
+  },
+  "params": {
+    "bpms": [92, 104, 116, 130, 146],
+    "quota": [4, 5, 6, 7, 8],
+    "chopsMin": [1, 1, 2, 2, 2],
+    "chopsMax": [1, 2, 2, 3, 3],
+    "maxActive": [2, 2, 3, 3, 3],
+    "patienceBeats": [46, 42, 38, 35, 33],
+    "countInBeats": 4,
+    "spawnGapBeats": 3,
+    "flightBeats": 2,
+    "perfectMs": 70,
+    "goodMs": 140,
+    "latencyMs": 0,
+    "lives": 5,
+    "comboStep": 4,
+    "maxMult": 5,
+    "score": {
+      "chopPerfect": 50,
+      "chopGood": 20,
+      "platePerfect": 200,
+      "plateGood": 100,
+      "roundBonus": 500,
+      "timeBonusMax": 150
+    },
+    "speeds": { "p1": 7.5, "p2": 8.0 },
+    "lanes": [-2.8, 0, 2.8],
+    "chefZone": { "x0": -7.8, "x1": -6.0 },
+    "cowZone": { "x0": 3.6, "x1": 5.6 },
+    "boardX": -4.6,
+    "landX": 4.9,
+    "padX": 7.6,
+    "catchLaneRadius": 1.35,
+    "dishKinds": [
+      { "id": "salad", "name": "Garden Salad", "color": "#4ade80" },
+      { "id": "soup", "name": "Tomato Soup", "color": "#f87171" },
+      { "id": "burger", "name": "Cow Burger", "color": "#fbbf24" },
+      { "id": "cake", "name": "Pink Cake", "color": "#f9a8d4" }
+    ],
+    "laneColors": ["#ef4444", "#facc15", "#22c55e"],
+    "ai": { "perfectRate": 0.72, "jitterMs": 28, "wobbleMs": 105, "speedScale": 0.95 },
+    "seed": 20260607
+  }
+}

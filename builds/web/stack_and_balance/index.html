@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="wishsmith-kid-safe" content="true">
+<title>Critter Totem Wobble</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1220; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f8fafc; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%); overflow: hidden; background: #0b1220; }
+#game-canvas { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; display: block; }
+[data-hud] { position: absolute; background: rgba(15, 23, 42, 0.86); border-radius: 12px; white-space: nowrap; pointer-events: none; }
+#hud-tl { left: 16px; top: 12px; width: 380px; height: 62px; padding: 8px 14px; border: 2px solid rgba(56, 189, 248, 0.75); }
+#sub-box { left: 410px; top: 12px; width: 460px; height: 62px; padding: 8px 14px; border: 2px solid rgba(74, 222, 128, 0.7); }
+#score-box { left: 964px; top: 12px; width: 300px; height: 62px; padding: 8px 14px; border: 2px solid rgba(251, 191, 36, 0.85); text-align: right; }
+#hint-box { left: 180px; top: 668px; width: 904px; height: 40px; padding: 9px 14px; border-radius: 10px; font-size: 13px; line-height: 22px; text-align: center; color: #e2e8f0; }
+[data-hud] .t { font-size: 18px; line-height: 24px; font-weight: 800; color: #fef08a; }
+[data-hud] .s { font-size: 13px; line-height: 18px; color: #bae6fd; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" data-hud="true"><div class="t">Critter Totem Wobble</div><div class="s">Stage 1/4</div></div>
+<div id="sub-box" data-hud="true"><div class="t">Standing 0/4</div><div class="s">Get ready!</div></div>
+<div id="score-box" data-hud="true"><div class="t">Score 0</div><div class="s">Combo x0</div></div>
+<div id="hint-box" data-hud="true">P1 A/D + Space | P2 Arrows + Enter | H: AI partner | R: reset</div>
+</div>
+<script>
+(function () {
+  var s = Math.min(1, window.innerWidth / 1280, window.innerHeight / 720);
+  if (s < 1) document.getElementById("stage").style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  window.__WISHSMITH_PASSPORT__ = {
+    schema: "wishsmith.passport_runtime/1", game_id: "stack_and_balance", genre: "stack_and_balance",
+    getState: function () { return { score: 0, time: 0, booting: true, ai_helper: true, p1: { x: 0, y: 0, z: 0 }, p2: { x: 0, y: 0, z: 0 } }; },
+    sendKey: function (code, holdMs) {
+      try {
+        window.dispatchEvent(new KeyboardEvent("keydown", { code: code, key: code, bubbles: true }));
+        setTimeout(function () { window.dispatchEvent(new KeyboardEvent("keyup", { code: code, key: code, bubbles: true })); }, holdMs > 0 ? holdMs : 90);
+      } catch (e) {}
+    }
+  };
+})();
+</script>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"stack_and_balance","title":"Critter Totem Wobble","genre":"stack_and_balance","pantry_assets":["anim_koala_cute","anim_penguin_waddle","anim_rain_frog","anim_red_panda","anim_hero_gardener","anim_hero_adventurer"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

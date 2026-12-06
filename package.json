@@ -1,7 +1,7 @@
 {
   "name": "@wishsmith/arcade",
-  "version": "2.3.0",
-  "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 26 Genre Technique Kits, 116 playable games (232 builds), 6 Toybox Co-Op Flagships, Batch 7 rigged animations, Three.js springs, Godot Juicee/WiggleBone, Apache-2.0 Kokoro voices & Agent Passport hooks.",
+  "version": "2.4.0",
+  "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 32 Genre Technique Kits, 122 playable games (244 builds), 12 Toybox Co-Op & Wave 8 Flagships, 4 Dual-Target Shaders, 3 Studio Packs, Batch 7 rigged animations, Three.js springs, Godot Juicee/WiggleBone, Apache-2.0 Kokoro voices & Agent Passport hooks.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -9,8 +9,9 @@
     "provenance": "node scripts/provenance_check.mjs",
     "qa": "node scripts/qa_all.mjs",
     "gpu-gate": "node scripts/gpu_gate.mjs --all-coop",
+    "verify-extras": "node scripts/verify_wave8_extras.mjs",
     "screenshots": "node scripts/capture_screenshots.mjs",
-    "verify": "node scripts/compile_arcade.mjs && node scripts/provenance_check.mjs"
+    "verify": "node scripts/compile_arcade.mjs && node scripts/provenance_check.mjs && node scripts/verify_wave8_extras.mjs --skip-godot"
   },
   "keywords": [
     "wishsmith",

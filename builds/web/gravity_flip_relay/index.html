@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="wishsmith-kid-safe" content="true">
+<link rel="icon" href="data:,">
+<title>Upside-Down Barn Relay</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #120a05; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff7ed; }
+body { display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; flex: none; width: 1280px; height: 720px; overflow: hidden; background: #120a05; }
+#game-canvas { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; display: block; }
+[data-hud] { position: absolute; z-index: 5; background: rgba(28,14,6,0.84); border: 2px solid rgba(251,191,36,0.75); border-radius: 12px; overflow: hidden; white-space: nowrap; pointer-events: none; text-overflow: clip; }
+#hud-tl { left: 16px; top: 12px; width: 360px; height: 64px; padding: 6px 14px; }
+#sub-box { left: 392px; top: 12px; width: 496px; height: 64px; padding: 0 14px; display: flex; align-items: center; justify-content: center; font-size: 19px; color: #fde68a; border-color: rgba(125,211,252,0.8); text-align: center; }
+#score-box { right: 16px; top: 12px; width: 376px; height: 64px; padding: 6px 14px; text-align: right; border-color: rgba(250,204,21,0.9); }
+#hint-box { left: 180px; right: 196px; bottom: 10px; height: 34px; padding: 0 14px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fed7aa; background: rgba(28,14,6,0.8); border-radius: 10px; border-width: 1px; }
+.t { display: block; font-size: 19px; font-weight: 800; color: #fde047; line-height: 22px; }
+.s { display: block; font-size: 14px; color: #fed7aa; line-height: 18px; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" data-hud="true"><b class="t">Upside-Down Barn Relay</b><span class="s">Stage 1</span></div>
+<div id="sub-box" data-hud="true"><b>Flip gravity!</b></div>
+<div id="score-box" data-hud="true"><b class="t">SCORE 0</b><span class="s">Combo x1 | Lives 4</span></div>
+<div id="hint-box" data-hud="true">AI partner: ON (H) | P1: A/D + SPACE flips | P2: Left/Right + ENTER flips | R: restart</div>
+</div>
+<script>
+window.__WISHSMITH_PASSPORT__ = window.__WISHSMITH_PASSPORT__ || { schema: "wishsmith.passport_runtime/1", game_id: "gravity_flip_relay", genre: "gravity_flip_relay",
+  getState: function () { return { score: 0, time: 0, phase: "boot", ai_helper: true }; },
+  sendKey: function (code, holdMs) { try { window.dispatchEvent(new KeyboardEvent("keydown", { code: code, key: code })); setTimeout(function () { window.dispatchEvent(new KeyboardEvent("keyup", { code: code, key: code })); }, holdMs || 80); } catch (e) {} } };
+</script>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"gravity_flip_relay","title":"Upside-Down Barn Relay","genre":"gravity_flip_relay","pantry_assets":["anim_hero_adventurer","anim_hero_racer","anim_plat_spring_bounce","plat_star_coin","plat_goal_flagpole","party_balloon_arch"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

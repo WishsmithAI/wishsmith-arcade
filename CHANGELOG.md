@@ -1,5 +1,10 @@
 # Changelog — Wishsmith Arcade
 
+## v2.4.0 (2026-12-06)
+- **Wave 8 Co-Op Expansion (`116 -> 122` Games / `244` Builds / `32` Kits):** Integrated 6 new dual-target co-op flagships (`gravity_flip_relay`, `stack_and_balance`, `rhythm_cooking_chaos`, `magnet_heist_duo`, `critter_band_parade`, `domino_rube_sandbox`) with full real Pantry GLB bundling (`<= 10` assets/game), Kokoro voices, Web HUD clearance, and Godot 4.4.1 / 4.7.2 verification.
+- **4 Dual-Target Shaders (`shaders/`):** Added `toon_cel_outline`, `cozy_water_caustics`, `stylized_wind_foliage`, and `toybox_vfx_bursts` (Three.js `.web.mjs` + Godot 4 `.gdshader`).
+- **3 Reusable Studio Packs (`packs/`):** Added `music_themes` (6 procedural looping themes, Web + Godot), `gamepad_couch_kit` (1–4P couch co-op lobby, Web + Godot), and `arcade_remix_presets` (24 pure `#r=` remix mutators), all verified via `scripts/verify_wave8_extras.mjs` and `scripts/gpu_gate.mjs --all-coop` (`12/12` RTX 5050 + Godot 4 PASS).
+
 ## v2.3.0 (2026-12-06)
 - **Toybox Life Blitz (`110 -> 116` Games / `232` Builds):** Shipped all 6 Couch-Co-Op Verb Flagships (`chained_players`, `shared_body`, `one_input_many_players`, `physics_ball_sport`, `seek_and_scan`, `familiar_p2`) dual-target WebGL2 Three.js + Godot 4.4.1 (and opt-in Godot 4.7.2) with toggleable AI co-op helpers.
 - **Toybox Juice & Live Rigged Batch 7 + Kokoro Voices (`tools/toybox_juice/`):** Wired offline MIT Three.js critically damped springs (`SpringScalar`, `SpringVec3`, `SpringSquashStretch`, `CameraShake`, `HitStop`, `SpringRigController`), Godot `JuiceeBridge` / `WiggleBoneBridge` / `Batch7Animator`, and 36 Apache-2.0 Kokoro Opus/Vorbis character voice clips (`assets/voices/`).
