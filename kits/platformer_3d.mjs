@@ -80,7 +80,33 @@ export function buildPlatformerWeb(recipe) {
   const STOMP_BOUNCE = -520;
 
   let player, platforms, coins, critters, particles, camX, scoreCoins, stomps, combo, won, time;
+  let flashAlpha = 0;
+  let flashColor = '#fde047';
+  let prevPadJump = false;
   const keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, left: false, right: false, action: false, justPressed: false, justReleased: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    const jumpHeld = out.action || out.up;
+    out.justPressed = jumpHeld && !prevPadJump;
+    out.justReleased = !jumpHeld && prevPadJump;
+    prevPadJump = jumpHeld;
+    return out;
+  }
 
   function reset() {
     player = { x: 110, y: 460, vx: 0, vy: 0, w: 36, h: 48, onGround: false, coyote: 0, jumpBuf: 0, scaleX: 1, scaleY: 1, facing: 1 };
@@ -94,6 +120,7 @@ export function buildPlatformerWeb(recipe) {
     combo = 0;
     won = false;
     time = 0;
+    flashAlpha = 0;
     updateHud();
   }
 
@@ -126,6 +153,15 @@ export function buildPlatformerWeb(recipe) {
   });
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) {
+      WS_SFX.unlock();
+      player.jumpBuf = JUMP_BUFFER;
+    }
+    if (gp.justReleased && player.vy < -180) {
+      player.vy *= JUMP_CUT;
+    }
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.1);
     time += dt;
     // Update moving platforms
     for (const p of platforms) {
@@ -139,8 +175,8 @@ export function buildPlatformerWeb(recipe) {
     }
 
     if (!won) {
-      const moveL = keys.has('ArrowLeft') || keys.has('KeyA');
-      const moveR = keys.has('ArrowRight') || keys.has('KeyD');
+      const moveL = keys.has('ArrowLeft') || keys.has('KeyA') || gp.left || gp.ax < -0.22;
+      const moveR = keys.has('ArrowRight') || keys.has('KeyD') || gp.right || gp.ax > 0.22;
       if (moveL && !moveR) { player.vx = Math.max(-MAX_SPEED, player.vx - MOVE_ACCEL * dt); player.facing = -1; }
       else if (moveR && !moveL) { player.vx = Math.min(MAX_SPEED, player.vx + MOVE_ACCEL * dt); player.facing = 1; }
       else { player.vx *= Math.pow(0.78, dt * 60); if (Math.abs(player.vx) < 6) player.vx = 0; }
@@ -201,7 +237,8 @@ export function buildPlatformerWeb(recipe) {
           combo = Math.min(8, combo + 1);
           WS_SFX.play('coin', 1 + combo * 0.06);
           burst(c.x, c.y, '#fde047', 10);
-          window.WS_JUICE?.popup(c.x - camX, c.y - 14, '+' + (100 * combo), '#fde047');
+          if (combo >= 2) { flashAlpha = 0.14; flashColor = '#fde047'; }
+          if (window.WS_JUICE) window.WS_JUICE.popup(c.x - camX, c.y - 14, '+' + (100 * combo), '#fde047');
           updateHud();
         }
       }
@@ -220,8 +257,12 @@ export function buildPlatformerWeb(recipe) {
             stomps++;
             WS_SFX.play('stomp');
             burst(cr.x + cr.w*0.5, cr.y + cr.h*0.5, '#fb7185', 14);
-            window.WS_JUICE?.shake(6, 0.14);
-            window.WS_JUICE?.popup(cr.x - camX + 20, cr.y - 10, 'STOMP!', '#fb7185');
+            flashAlpha = 0.18;
+            flashColor = '#fb7185';
+            if (window.WS_JUICE) {
+              window.WS_JUICE.shake(6, 0.14);
+              window.WS_JUICE.popup(cr.x - camX + 20, cr.y - 10, 'STOMP!', '#fb7185');
+            }
             updateHud();
           } else {
             player.vx = -player.facing * 260;
@@ -237,6 +278,13 @@ export function buildPlatformerWeb(recipe) {
         won = true;
         WS_SFX.play('victory');
         burst(gx, gy - 50, '#fde047', 30);
+        flashAlpha = 0.26;
+        flashColor = '#fde047';
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(7, 0.2);
+          window.WS_JUICE.popup(gx - camX, gy - 80, 'COURSE CLEAR!', '#fde047');
+          window.WS_JUICE.saveBest(scoreCoins * 100 + stomps * 150);
+        }
         updateHud();
       }
     }
@@ -253,7 +301,7 @@ export function buildPlatformerWeb(recipe) {
   }
 
   function draw(dt) {
-    const shook = window.WS_JUICE?.beginFrame(ctx, dt || 0.016);
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     const t = CFG.theme;
     const grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, t.sky_top || '#38bdf8');
@@ -276,10 +324,15 @@ export function buildPlatformerWeb(recipe) {
     ctx.save();
     ctx.translate(-camX, 0);
 
-    // Platforms
+    // Platforms with soft drop-shadow
     for (const p of platforms) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(15,23,42,0.32)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 6;
       ctx.fillStyle = t.dirt || '#92400e';
       ctx.fillRect(p.x, p.y + 10, p.w, p.h - 10);
+      ctx.restore();
       ctx.fillStyle = p.moveX ? '#f59e0b' : (t.grass || '#22c55e');
       ctx.fillRect(p.x, p.y, p.w, 14);
     }
@@ -288,22 +341,32 @@ export function buildPlatformerWeb(recipe) {
     for (const c of coins) {
       if (c.taken) continue;
       const bob = Math.sin(time * 4 + c.x * 0.02) * 5;
+      ctx.save();
+      ctx.shadowColor = 'rgba(250,204,21,0.55)';
+      ctx.shadowBlur = 10;
       ctx.fillStyle = '#facc15';
       ctx.beginPath(); ctx.arc(c.x, c.y + bob, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
       ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3; ctx.stroke();
     }
 
     // Critters (Real Pantry Sprite or stylized fallback)
     for (const cr of critters) {
       if (!cr.alive) continue;
+      ctx.save();
+      ctx.shadowColor = 'rgba(15,23,42,0.28)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
       const drewCr = window.WS_SPRITES?.draw(ctx, 1, cr.x + cr.w * 0.5, cr.y + cr.h * 0.45, 58, cr.vx < 0, Math.sin(time * 8 + cr.x) * 2);
       if (!drewCr) {
         ctx.fillStyle = t.critter || '#e11d48';
         ctx.beginPath(); ctx.roundRect(cr.x, cr.y, cr.w, cr.h, 10); ctx.fill();
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(cr.x + 8, cr.y + 8, 7, 7);
         ctx.fillRect(cr.x + 23, cr.y + 8, 7, 7);
       }
+      ctx.restore();
     }
 
     // Goal Flag
@@ -317,10 +380,14 @@ export function buildPlatformerWeb(recipe) {
     ctx.save();
     ctx.translate(player.x + player.w * 0.5, player.y + player.h);
     ctx.scale(player.scaleX, player.scaleY);
+    ctx.shadowColor = 'rgba(15,23,42,0.32)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
     const drewHero = window.WS_SPRITES?.draw(ctx, 0, 0, -player.h * 0.55, 68, player.facing < 0, 0);
     if (!drewHero) {
       ctx.fillStyle = t.hero || '#2563eb';
       ctx.beginPath(); ctx.roundRect(-player.w*0.5, -player.h, player.w, player.h, 8); ctx.fill();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       ctx.fillStyle = '#fef08a';
       ctx.fillRect(-player.w*0.5, -player.h, player.w, 12);
       ctx.fillStyle = '#ffffff';
@@ -336,7 +403,21 @@ export function buildPlatformerWeb(recipe) {
     }
     ctx.globalAlpha = 1;
     ctx.restore();
-    window.WS_JUICE?.endFrame(ctx, dt || 0.016, shook);
+
+    // Subtle vignette + combo/goal flash feedback
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.65);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(15,23,42,0.28)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();

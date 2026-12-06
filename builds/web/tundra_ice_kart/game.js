@@ -73,11 +73,38 @@ const WS_SFX = (() => {
   let particles = [];
   let raceTime = 0;
   let finished = false;
+  let flashAlpha = 0;
+  let flashColor = '#fde047';
+  let prevPadBtn = false;
   const keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, down: false, left: false, right: false, action: false, justPressed: false, justReleased: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.down = Boolean(gp.buttons?.[13]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    out.justReleased = !out.action && prevPadBtn;
+    prevPadBtn = out.action;
+    return out;
+  }
 
   function initRace() {
     raceTime = 0;
     finished = false;
+    flashAlpha = 0;
     particles = [];
     const cols = ['#38bdf8', '#ef4444', '#facc15', '#4ade80'];
     const names = ['You', 'Turbo', 'Blaze', 'Sprout'];
@@ -118,22 +145,38 @@ const WS_SFX = (() => {
     }
   }
 
+  function releaseDriftBoost() {
+    if (karts[0] && karts[0].driftCharge > 0.45) {
+      karts[0].boostTimer = 0.9;
+      karts[0].driftCharge = 0;
+      flashAlpha = 0.24;
+      flashColor = '#fde047';
+      WS_SFX.play('boost');
+      spark(karts[0].x, karts[0].y, '#fde047', 16);
+      if (window.WS_JUICE) {
+        window.WS_JUICE.shake(5, 0.14);
+        window.WS_JUICE.popup(karts[0].x, karts[0].y - 26, 'DRIFT BOOST!', '#fde047');
+      }
+    }
+  }
+
   window.addEventListener('keydown', (e) => {
     WS_SFX.unlock();
     keys.add(e.code);
     if (e.code === 'KeyR') initRace();
   });
   window.addEventListener('keyup', (e) => {
-    if ((e.code === 'Space' || e.code === 'ShiftLeft') && karts[0] && karts[0].driftCharge > 0.45) {
-      karts[0].boostTimer = 0.9;
-      karts[0].driftCharge = 0;
-      WS_SFX.play('boost');
-      spark(karts[0].x, karts[0].y, '#fde047', 16);
+    if (e.code === 'Space' || e.code === 'ShiftLeft') {
+      releaseDriftBoost();
     }
     keys.delete(e.code);
   });
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) WS_SFX.unlock();
+    if (gp.justReleased) releaseDriftBoost();
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.1);
     if (!finished) raceTime += dt;
     for (const k of karts) {
       if (k.boostTimer > 0) k.boostTimer -= dt;
@@ -145,17 +188,30 @@ const WS_SFX = (() => {
           k.lap++;
           if (k.isHuman) {
             WS_SFX.play('coin', 1.2);
-            if (k.lap > CFG.laps) { finished = true; WS_SFX.play('victory'); }
+            flashAlpha = 0.22;
+            flashColor = '#38bdf8';
+            if (k.lap > CFG.laps) {
+              finished = true;
+              WS_SFX.play('victory');
+              if (window.WS_JUICE) {
+                window.WS_JUICE.shake(7, 0.2);
+                window.WS_JUICE.popup(k.x, k.y - 34, 'FINISH!!', '#fde047');
+                window.WS_JUICE.saveBest(Math.max(1, Math.round(10000 / Math.max(1, raceTime))));
+              }
+            } else if (window.WS_JUICE) {
+              window.WS_JUICE.shake(4, 0.12);
+              window.WS_JUICE.popup(k.x, k.y - 30, 'LAP ' + k.lap + '!', '#38bdf8');
+            }
           }
         }
       }
 
       if (k.isHuman && !finished) {
-        const accel = keys.has('ArrowUp') || keys.has('KeyW');
-        const brake = keys.has('ArrowDown') || keys.has('KeyS');
-        const left = keys.has('ArrowLeft') || keys.has('KeyA');
-        const right = keys.has('ArrowRight') || keys.has('KeyD');
-        const drift = keys.has('Space') || keys.has('ShiftLeft');
+        const accel = keys.has('ArrowUp') || keys.has('KeyW') || gp.up || gp.ay < -0.22;
+        const brake = keys.has('ArrowDown') || keys.has('KeyS') || gp.down || gp.ay > 0.22;
+        const left = keys.has('ArrowLeft') || keys.has('KeyA') || gp.left || gp.ax < -0.22;
+        const right = keys.has('ArrowRight') || keys.has('KeyD') || gp.right || gp.ax > 0.22;
+        const drift = keys.has('Space') || keys.has('ShiftLeft') || gp.action;
         const maxSp = k.boostTimer > 0 ? 445 : 315;
         if (accel) k.speed = Math.min(maxSp, k.speed + 360 * dt);
         else if (brake) k.speed = Math.max(-90, k.speed - 380 * dt);
@@ -190,8 +246,12 @@ const WS_SFX = (() => {
           k.boostTimer = 0.75;
           if (k.isHuman) {
             WS_SFX.play('boost');
-            window.WS_JUICE?.shake(6, 0.18);
-            window.WS_JUICE?.popup(k.x, k.y - 28, 'TURBO BOOST!', '#fde047');
+            flashAlpha = 0.2;
+            flashColor = '#fb923c';
+            if (window.WS_JUICE) {
+              window.WS_JUICE.shake(6, 0.18);
+              window.WS_JUICE.popup(k.x, k.y - 28, 'TURBO BOOST!', '#fde047');
+            }
           }
           spark(k.x, k.y, '#fb923c', 12);
         }
@@ -210,7 +270,7 @@ const WS_SFX = (() => {
   }
 
   function draw(dt) {
-    const shook = window.WS_JUICE?.beginFrame(ctx, dt || 0.016);
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     const t = CFG.theme;
     ctx.fillStyle = t.grass || '#15803d';
     ctx.fillRect(0, 0, W, H);
@@ -224,9 +284,14 @@ const WS_SFX = (() => {
     ctx.beginPath();
     WPS.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
     ctx.closePath();
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.4)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
     ctx.strokeStyle = t.curb || '#ef4444';
     ctx.lineWidth = 114;
     ctx.stroke();
+    ctx.restore();
     ctx.strokeStyle = t.road || '#334155';
     ctx.lineWidth = 96;
     ctx.stroke();
@@ -245,8 +310,12 @@ const WS_SFX = (() => {
 
     // Turbo boost pads
     for (const bp of CFG.boosts) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(249,115,22,0.55)';
+      ctx.shadowBlur = 12;
       ctx.fillStyle = '#f97316';
       ctx.beginPath(); ctx.roundRect(bp[0] - 24, bp[1] - 18, 48, 36, 8); ctx.fill();
+      ctx.restore();
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 18px system-ui';
       ctx.textAlign = 'center';
@@ -258,11 +327,21 @@ const WS_SFX = (() => {
       ctx.save();
       ctx.translate(k.x, k.y);
       ctx.rotate(k.angle);
+      if (k.boostTimer > 0) {
+        ctx.strokeStyle = 'rgba(253,224,71,0.75)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(-2, 0, 25, 18, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.shadowColor = 'rgba(15,23,42,0.45)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(-16, -15, 10, 5); ctx.fillRect(6, -15, 10, 5);
       ctx.fillRect(-16, 10, 10, 5); ctx.fillRect(6, 10, 10, 5);
       ctx.fillStyle = k.color;
       ctx.beginPath(); ctx.roundRect(-18, -12, 36, 24, 6); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
@@ -274,7 +353,21 @@ const WS_SFX = (() => {
       ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
-    window.WS_JUICE?.endFrame(ctx, dt || 0.016, shook);
+
+    // Subtle vignette + boost/lap flash feedback
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.35, W * 0.5, H * 0.5, W * 0.65);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(15,23,42,0.32)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();

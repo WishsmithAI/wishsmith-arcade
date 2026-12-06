@@ -85,11 +85,55 @@ export function buildPartyWeb(recipe) {
   let items = [];
   let tiles = [];
   let particles = [];
+  let flashAlpha = 0;
+  let flashColor = '#fde047';
+  let prevPadBtn = false;
   const keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, down: false, left: false, right: false, action: false, justPressed: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.down = Boolean(gp.buttons?.[13]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    prevPadBtn = out.action;
+    return out;
+  }
+
+  function triggerDash() {
+    if (phase !== 'play') return;
+    const h = players[0];
+    if (h && h.alive && h.dashCd <= 0) {
+      const sp = Math.hypot(h.vx, h.vy);
+      const dx = sp > 10 ? h.vx / sp : 1;
+      const dy = sp > 10 ? h.vy / sp : 0;
+      h.vx = dx * 560;
+      h.vy = dy * 560;
+      h.dashCd = 0.85;
+      flashAlpha = 0.14;
+      flashColor = '#38bdf8';
+      WS_SFX.play('boost');
+      burst(h.x, h.y, '#38bdf8', 8);
+      if (window.WS_JUICE) window.WS_JUICE.shake(4, 0.1);
+    }
+  }
 
   function initMedley() {
     roundIdx = 0;
     phase = 'play';
+    flashAlpha = 0;
     players = CFG.contestants.map((c, i) => ({
       id: i,
       name: c.name,
@@ -161,28 +205,24 @@ export function buildPartyWeb(recipe) {
     WS_SFX.unlock();
     keys.add(e.code);
     if (e.code === 'KeyR') initMedley();
-    if ((e.code === 'Space' || e.code === 'KeyE') && phase === 'play') {
-      const h = players[0];
-      if (h.alive && h.dashCd <= 0) {
-        const sp = Math.hypot(h.vx, h.vy);
-        const dx = sp > 10 ? h.vx / sp : 1;
-        const dy = sp > 10 ? h.vy / sp : 0;
-        h.vx = dx * 560;
-        h.vy = dy * 560;
-        h.dashCd = 0.85;
-        WS_SFX.play('boost');
-        burst(h.x, h.y, '#38bdf8', 8);
-      }
-    }
+    if (e.code === 'Space' || e.code === 'KeyE') triggerDash();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (gp.justPressed) { WS_SFX.unlock(); triggerDash(); }
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.1);
     if (phase !== 'play') return;
     roundTimer -= dt;
     if (roundTimer <= 0) {
       if (roundIdx + 1 < ROUNDS.length) startRound(roundIdx + 1);
-      else { phase = 'podium'; WS_SFX.play('victory'); updateHud(); }
+      else {
+        phase = 'podium';
+        WS_SFX.play('victory');
+        if (window.WS_JUICE && players[0]) window.WS_JUICE.saveBest(players[0].score);
+        updateHud();
+      }
       return;
     }
 
@@ -201,10 +241,12 @@ export function buildPartyWeb(recipe) {
       p.dashCd = Math.max(0, p.dashCd - dt);
       let ax = 0, ay = 0;
       if (p.isHuman) {
-        if (keys.has('ArrowLeft') || keys.has('KeyA')) ax -= 1;
-        if (keys.has('ArrowRight') || keys.has('KeyD')) ax += 1;
-        if (keys.has('ArrowUp') || keys.has('KeyW')) ay -= 1;
-        if (keys.has('ArrowDown') || keys.has('KeyS')) ay += 1;
+        if (keys.has('ArrowLeft') || keys.has('KeyA') || gp.left) ax -= 1;
+        if (keys.has('ArrowRight') || keys.has('KeyD') || gp.right) ax += 1;
+        if (keys.has('ArrowUp') || keys.has('KeyW') || gp.up) ay -= 1;
+        if (keys.has('ArrowDown') || keys.has('KeyS') || gp.down) ay += 1;
+        if (gp.ax !== 0) ax += gp.ax;
+        if (gp.ay !== 0) ay += gp.ay;
       } else {
         // Smart rival AI per round
         if ((roundIdx === 0 || roundIdx === 3) && items.length > 0) {
@@ -240,6 +282,10 @@ export function buildPartyWeb(recipe) {
           p.alive = false;
           WS_SFX.play('fail');
           burst(p.x, p.y, p.color, 18);
+          if (window.WS_JUICE) {
+            window.WS_JUICE.shake(7, 0.16);
+            window.WS_JUICE.popup(p.x, p.y - 24, 'OUT!', '#fb7185');
+          }
           players.filter((o) => o.alive).forEach((o) => { o.score += 2; });
         }
       } else {
@@ -252,6 +298,10 @@ export function buildPartyWeb(recipe) {
         if (!onSafe) {
           p.alive = false;
           WS_SFX.play('fail');
+          if (window.WS_JUICE) {
+            window.WS_JUICE.shake(6, 0.14);
+            window.WS_JUICE.popup(p.x, p.y - 24, 'FELL!', '#fb7185');
+          }
           players.filter((o) => o.alive).forEach((o) => { o.score += 2; });
         }
       }
@@ -270,6 +320,7 @@ export function buildPartyWeb(recipe) {
           a.vx -= nx * force; a.vy -= ny * force;
           b.vx += nx * force; b.vy += ny * force;
           WS_SFX.play('bump');
+          if (window.WS_JUICE) window.WS_JUICE.shake(roundIdx === 2 ? 6 : 3, 0.12);
         }
       }
     }
@@ -283,6 +334,11 @@ export function buildPartyWeb(recipe) {
             p.score += it.value;
             WS_SFX.play('coin', it.star ? 1.35 : 1.0);
             burst(it.x, it.y, '#fde047', 10);
+            if (p.isHuman) {
+              flashAlpha = 0.16;
+              flashColor = it.star ? '#fde047' : '#38bdf8';
+              if (window.WS_JUICE) window.WS_JUICE.popup(it.x, it.y - 16, '+' + it.value, it.star ? '#fde047' : '#fbbf24');
+            }
             items.splice(i, 1);
             spawnItem(roundIdx === 3);
             break;
@@ -295,7 +351,8 @@ export function buildPartyWeb(recipe) {
     updateHud();
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     const t = CFG.theme;
     const grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, t.bg_top || '#312e81');
@@ -303,35 +360,59 @@ export function buildPartyWeb(recipe) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Arena floor
+    // Arena floor with crisp drop-shadow
     if (roundIdx === 2) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 8;
       ctx.fillStyle = t.arena || '#334155';
       ctx.beginPath(); ctx.arc(CX, CY, 250, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
       ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6; ctx.stroke();
     } else if (roundIdx === 1) {
       for (const tl of tiles) {
         if (tl.state === 'gone') continue;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.35)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
         ctx.fillStyle = tl.state === 'shake' ? '#f97316' : (t.arena || '#10b981');
         const jx = tl.state === 'shake' ? (Math.random() - 0.5) * 5 : 0;
         ctx.fillRect(tl.x + jx, tl.y, tl.w, tl.h);
+        ctx.restore();
       }
     } else {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 8;
       ctx.fillStyle = t.arena || '#1e293b';
       ctx.beginPath(); ctx.roundRect(CX - 350, CY - 215, 700, 430, 24); ctx.fill();
+      ctx.restore();
       ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.stroke();
     }
 
     // Items
     for (const it of items) {
+      ctx.save();
+      ctx.shadowColor = it.star ? 'rgba(253,224,71,0.65)' : 'rgba(245,158,11,0.45)';
+      ctx.shadowBlur = 10;
       ctx.fillStyle = it.star ? '#fde047' : '#f59e0b';
       ctx.beginPath(); ctx.arc(it.x, it.y, it.star ? 16 : 11, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
 
     // Contestants
     for (const p of players) {
       if (!p.alive) continue;
+      ctx.save();
+      ctx.shadowColor = 'rgba(15,23,42,0.45)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
       ctx.fillStyle = p.color;
       ctx.beginPath(); ctx.arc(p.x, p.y, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
       ctx.strokeStyle = p.isHuman ? '#ffffff' : '#0f172a';
       ctx.lineWidth = p.isHuman ? 4 : 2;
       ctx.stroke();
@@ -347,6 +428,21 @@ export function buildPartyWeb(recipe) {
       ctx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
+
+    // Subtle vignette + score/dash flash
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.65);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(15,23,42,0.34)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
@@ -354,7 +450,7 @@ export function buildPartyWeb(recipe) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     step(dt);
-    draw();
+    draw(dt);
     requestAnimationFrame(loop);
   }
   initMedley();

@@ -10,8 +10,12 @@
     "qa": "node scripts/qa_all.mjs",
     "gpu-gate": "node scripts/gpu_gate.mjs --all-coop",
     "verify-extras": "node scripts/verify_wave8_extras.mjs",
+    "verify-wave10": "node scripts/verify_wave10_extras.mjs",
+    "integrate-drop-v2": "node scripts/integrate_drop_v2.mjs",
     "verify-range": "node tools/toybox_juice/tests/test_range_206_stream.mjs",
     "bench-4b": "node tools/rtx5050_bench/bench_gamecoder_v04.mjs",
+    "studio-4b": "node tools/rtx5050_bench/local_gamecoder_studio.mjs",
+    "perf-audit": "node tools/perf_suite/arcade_perf_audit.mjs",
     "screenshots": "node scripts/capture_screenshots.mjs",
     "verify": "node scripts/compile_arcade.mjs && node scripts/provenance_check.mjs && node scripts/verify_wave8_extras.mjs --skip-godot && node tools/toybox_juice/tests/test_range_206_stream.mjs --manifest-only"
   },

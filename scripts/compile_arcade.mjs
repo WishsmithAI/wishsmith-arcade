@@ -695,6 +695,8 @@ function buildArcadeHub(games) {
     renderTabs();
     renderGrid();
   </script>
+  <script src="./remix_studio.js"></script>
+  <script src="./party_hub.js"></script>
 </body>
 </html>`;
   mkdirSync(join(ROOT, 'site'), { recursive: true });

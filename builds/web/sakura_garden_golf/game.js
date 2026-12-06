@@ -86,8 +86,36 @@ const WS_SFX = (() => {
   let chargeDir = 1;
   let windmillPhase = 0;
   let celebrateTimer = 0;
+  let flashAlpha = 0;
+  let flashColor = '#fde047';
+  let prevPadBtn = false;
+  let prevPadUp = false;
   let particles = [];
   const keys = new Set();
+
+  function pollGamepad() {
+    const out = { ax: 0, ay: 0, up: false, left: false, right: false, action: false, justPressed: false, justReleased: false, upJustPressed: false };
+    try {
+      const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : null;
+      const gp = pads ? Array.from(pads).find((p) => p && p.connected) : null;
+      if (gp) {
+        const rawX = gp.axes && gp.axes.length > 0 ? gp.axes[0] : 0;
+        const rawY = gp.axes && gp.axes.length > 1 ? gp.axes[1] : 0;
+        out.ax = Math.abs(rawX) > 0.22 ? rawX : 0;
+        out.ay = Math.abs(rawY) > 0.22 ? rawY : 0;
+        out.up = Boolean(gp.buttons?.[12]?.pressed);
+        out.left = Boolean(gp.buttons?.[14]?.pressed);
+        out.right = Boolean(gp.buttons?.[15]?.pressed);
+        out.action = Boolean(gp.buttons?.[0]?.pressed || gp.buttons?.[1]?.pressed);
+      }
+    } catch {}
+    out.justPressed = out.action && !prevPadBtn;
+    out.justReleased = !out.action && prevPadBtn;
+    out.upJustPressed = out.up && !prevPadUp;
+    prevPadBtn = out.action;
+    prevPadUp = out.up;
+    return out;
+  }
 
   function currentHole() { return CFG.holes[holeIdx] || CFG.holes[0]; }
 
@@ -196,11 +224,23 @@ const WS_SFX = (() => {
   }
 
   function step(dt) {
+    const gp = pollGamepad();
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.1);
     windmillPhase += dt * 1.65;
-    if (keys.has('ArrowLeft') || keys.has('KeyA')) aimAngle -= dt * 2.1;
-    if (keys.has('ArrowRight') || keys.has('KeyD')) aimAngle += dt * 2.1;
-    if (keys.has('ArrowUp') || keys.has('KeyW')) {
+    if (keys.has('ArrowLeft') || keys.has('KeyA') || gp.left || gp.ax < -0.22) aimAngle -= dt * 2.1;
+    if (keys.has('ArrowRight') || keys.has('KeyD') || gp.right || gp.ax > 0.22) aimAngle += dt * 2.1;
+    if (keys.has('ArrowUp') || keys.has('KeyW') || gp.upJustPressed) {
       if (!ballMoving() && !charging) shoot(0.68);
+    }
+    if (gp.justPressed && !ballMoving() && !charging && !courseDone) {
+      WS_SFX.unlock();
+      charging = true;
+      power = 0.25;
+      chargeDir = 1;
+    }
+    if (gp.justReleased && charging) {
+      charging = false;
+      shoot(power);
     }
     if (charging) {
       power += chargeDir * dt * 1.15;
@@ -214,7 +254,15 @@ const WS_SFX = (() => {
       if (celebrateTimer <= 0) {
         totalPar += h.par;
         if (holeIdx + 1 < CFG.holes.length) loadHole(holeIdx + 1);
-        else { courseDone = true; WS_SFX.play('victory'); updateHud(); }
+        else {
+          courseDone = true;
+          WS_SFX.play('victory');
+          if (window.WS_JUICE) {
+            window.WS_JUICE.popup(W * 0.5, H * 0.42, 'COURSE COMPLETE!', '#fde047');
+            window.WS_JUICE.saveBest(Math.max(1, 50 - totalStrokes));
+          }
+          updateHud();
+        }
       }
     }
 
@@ -244,10 +292,15 @@ const WS_SFX = (() => {
 
       // Course bounds
       const b = h.bounds;
-      if (ball.x - ball.r < b.x) { ball.x = b.x + ball.r; ball.vx = Math.abs(ball.vx) * RESTITUTION; WS_SFX.play('bank'); }
-      if (ball.x + ball.r > b.x + b.w) { ball.x = b.x + b.w - ball.r; ball.vx = -Math.abs(ball.vx) * RESTITUTION; WS_SFX.play('bank'); }
-      if (ball.y - ball.r < b.y) { ball.y = b.y + ball.r; ball.vy = Math.abs(ball.vy) * RESTITUTION; WS_SFX.play('bank'); }
-      if (ball.y + ball.r > b.y + b.h) { ball.y = b.y + b.h - ball.r; ball.vy = -Math.abs(ball.vy) * RESTITUTION; WS_SFX.play('bank'); }
+      let banked = false;
+      if (ball.x - ball.r < b.x) { ball.x = b.x + ball.r; ball.vx = Math.abs(ball.vx) * RESTITUTION; banked = true; }
+      if (ball.x + ball.r > b.x + b.w) { ball.x = b.x + b.w - ball.r; ball.vx = -Math.abs(ball.vx) * RESTITUTION; banked = true; }
+      if (ball.y - ball.r < b.y) { ball.y = b.y + ball.r; ball.vy = Math.abs(ball.vy) * RESTITUTION; banked = true; }
+      if (ball.y + ball.r > b.y + b.h) { ball.y = b.y + b.h - ball.r; ball.vy = -Math.abs(ball.vy) * RESTITUTION; banked = true; }
+      if (banked) {
+        WS_SFX.play('bank');
+        if (window.WS_JUICE) window.WS_JUICE.shake(3, 0.08);
+      }
 
       for (const w of h.walls || []) resolveRect(w.x, w.y, w.w, w.h);
 
@@ -264,10 +317,14 @@ const WS_SFX = (() => {
         ball.x = h.cup[0]; ball.y = h.cup[1];
         ball.vx = 0; ball.vy = 0;
         celebrateTimer = 1.25;
+        flashAlpha = 0.24;
+        flashColor = '#fde047';
         WS_SFX.play('hole');
         spawnParticles(h.cup[0], h.cup[1], '#fde047', 26);
-        window.WS_JUICE?.shake(6, 0.18);
-        window.WS_JUICE?.popup(h.cup[0], h.cup[1] - 32, strokes === 1 ? 'HOLE IN ONE!!' : (strokes <= h.par ? 'BIRDIE / PAR!' : 'IN THE CUP!'), '#fde047');
+        if (window.WS_JUICE) {
+          window.WS_JUICE.shake(6, 0.18);
+          window.WS_JUICE.popup(h.cup[0], h.cup[1] - 32, strokes === 1 ? 'HOLE IN ONE!!' : (strokes <= h.par ? 'BIRDIE / PAR!' : 'IN THE CUP!'), '#fde047');
+        }
         hintBox.textContent = strokes === 1 ? 'HOLE IN ONE!!' : (strokes <= h.par ? 'Great Putt! Under/On Par!' : 'In the Cup!');
       } else if (Math.hypot(ball.vx, ball.vy) <= STOP_SPEED) {
         ball.vx = 0; ball.vy = 0;
@@ -281,7 +338,7 @@ const WS_SFX = (() => {
   }
 
   function draw(dt) {
-    const shook = window.WS_JUICE?.beginFrame(ctx, dt || 0.016);
+    const shook = window.WS_JUICE ? window.WS_JUICE.beginFrame(ctx, dt || 0.016) : false;
     const t = CFG.theme;
     const h = currentHole();
     const grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -300,10 +357,15 @@ const WS_SFX = (() => {
     window.WS_SPRITES?.draw(ctx, 0, 90, 560, 108, false, 0);
     window.WS_SPRITES?.draw(ctx, 1, 1185, 560, 108, true, Math.sin(windmillPhase * 2) * 3);
 
-    // Course wood border & green fairway
+    // Course wood border & green fairway with clean drop-shadow
     const b = h.bounds;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 8;
     ctx.fillStyle = t.border || '#7c4a21';
     ctx.fillRect(b.x - 14, b.y - 14, b.w + 28, b.h + 28);
+    ctx.restore();
     ctx.fillStyle = t.green || '#2f9e44';
     ctx.fillRect(b.x, b.y, b.w, b.h);
 
@@ -330,7 +392,12 @@ const WS_SFX = (() => {
     // Bumper walls
     ctx.fillStyle = t.wall || '#b45309';
     for (const w of h.walls || []) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
       ctx.fillRect(w.x, w.y, w.w, w.h);
+      ctx.restore();
       ctx.strokeStyle = '#fde68a';
       ctx.lineWidth = 2;
       ctx.strokeRect(w.x, w.y, w.w, w.h);
@@ -386,6 +453,12 @@ const WS_SFX = (() => {
       ctx.lineTo(ball.x + Math.cos(aimAngle) * len, ball.y + Math.sin(aimAngle) * len);
       ctx.stroke();
       ctx.setLineDash([]);
+      if (charging) {
+        ctx.fillStyle = 'rgba(15,23,42,0.75)';
+        ctx.fillRect(ball.x - 32, ball.y + 20, 64, 8);
+        ctx.fillStyle = power > 0.75 ? '#ef4444' : '#fde047';
+        ctx.fillRect(ball.x - 30, ball.y + 22, 60 * power, 4);
+      }
     }
 
     // Ball with soft drop shadow
@@ -405,7 +478,21 @@ const WS_SFX = (() => {
       ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
-    window.WS_JUICE?.endFrame(ctx, dt || 0.016, shook);
+
+    // Subtle vignette + cup flash
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.36, W * 0.5, H * 0.5, W * 0.65);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(15,23,42,0.3)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    if (flashAlpha > 0) {
+      ctx.fillStyle = flashColor;
+      ctx.globalAlpha = flashAlpha;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    if (window.WS_JUICE) window.WS_JUICE.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();

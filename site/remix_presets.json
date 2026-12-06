@@ -1,0 +1,1069 @@
+{
+  "schema": "wishsmith.remix_presets/1",
+  "version": 1,
+  "notes": "All numeric params are multipliers relative to the kit native value (default 1) unless a unit says otherwise. Ops apply in listed order and are clamped to the vocabulary min/max after every op. visual holds optional render hints; keys ending in _mult multiply together across presets, other keys are last-wins.",
+  "vocabulary": [
+    {
+      "name": "gravity",
+      "type": "number",
+      "default": 1,
+      "min": 0.1,
+      "max": 3,
+      "unit": "x",
+      "doc": "Gravity multiplier relative to the kit native gravity."
+    },
+    {
+      "name": "move_speed",
+      "type": "number",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "unit": "x",
+      "doc": "Run / drive / swim speed multiplier."
+    },
+    {
+      "name": "jump_power",
+      "type": "number",
+      "default": 1,
+      "min": 0.3,
+      "max": 2.5,
+      "unit": "x",
+      "doc": "Jump impulse multiplier."
+    },
+    {
+      "name": "player_scale",
+      "type": "number",
+      "default": 1,
+      "min": 0.3,
+      "max": 3,
+      "unit": "x",
+      "doc": "Player model scale (hitbox follows)."
+    },
+    {
+      "name": "critter_scale",
+      "type": "number",
+      "default": 1,
+      "min": 0.3,
+      "max": 4,
+      "unit": "x",
+      "doc": "Critter / NPC / enemy model scale."
+    },
+    {
+      "name": "head_scale",
+      "type": "number",
+      "default": 1,
+      "min": 0.5,
+      "max": 4,
+      "unit": "x",
+      "doc": "Head bone / head mesh scale only."
+    },
+    {
+      "name": "world_scale",
+      "type": "number",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "x",
+      "doc": "Whole scene scale (props and decor)."
+    },
+    {
+      "name": "bounce",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "unit": "x",
+      "doc": "Restitution of floors, pads and balls."
+    },
+    {
+      "name": "wall_bounce",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "unit": "x",
+      "doc": "Restitution of walls and bumpers."
+    },
+    {
+      "name": "friction",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "unit": "x",
+      "doc": "Ground friction multiplier (0 is icy)."
+    },
+    {
+      "name": "coin_value",
+      "type": "number",
+      "default": 1,
+      "min": 0.5,
+      "max": 10,
+      "unit": "x",
+      "doc": "Score multiplier for coins and pickups."
+    },
+    {
+      "name": "damage_mult",
+      "type": "number",
+      "default": 1,
+      "min": 0.25,
+      "max": 4,
+      "unit": "x",
+      "doc": "Damage dealt by the player (stomps, shots, bonks)."
+    },
+    {
+      "name": "time_scale",
+      "type": "number",
+      "default": 1,
+      "min": 0.25,
+      "max": 2,
+      "unit": "x",
+      "doc": "Global simulation speed (dt multiplier)."
+    },
+    {
+      "name": "round_time_mult",
+      "type": "number",
+      "default": 1,
+      "min": 0.25,
+      "max": 2,
+      "unit": "x",
+      "doc": "Round / level timer length multiplier."
+    },
+    {
+      "name": "arena_scale",
+      "type": "number",
+      "default": 1,
+      "min": 0.4,
+      "max": 2.5,
+      "unit": "x",
+      "doc": "Playfield size multiplier (walls move, characters do not)."
+    },
+    {
+      "name": "mirror_x",
+      "type": "bool",
+      "default": false,
+      "doc": "Mirror the world left to right (camera flip)."
+    },
+    {
+      "name": "control_flip_pulse_ms",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 1200,
+      "unit": "ms",
+      "doc": "Length of each short reversed-controls pulse. 0 means off. Kid-safe cap 1200."
+    },
+    {
+      "name": "control_flip_gap_s",
+      "type": "number",
+      "default": 12,
+      "min": 4,
+      "max": 60,
+      "unit": "s",
+      "doc": "Seconds between reversed-controls pulses."
+    },
+    {
+      "name": "light_mode",
+      "type": "enum",
+      "default": "normal",
+      "values": [
+        "normal",
+        "disco",
+        "night",
+        "sunset",
+        "neon"
+      ],
+      "doc": "Lighting rig preset."
+    },
+    {
+      "name": "sky_tint",
+      "type": "color",
+      "default": "",
+      "doc": "Sky tint as #rrggbb, or empty string for the kit sky."
+    },
+    {
+      "name": "trail",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "ghost",
+        "sparkle",
+        "rainbow"
+      ],
+      "doc": "Motion trail style behind characters."
+    },
+    {
+      "name": "confetti",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "unit": "density",
+      "doc": "Ambient confetti density, 0 off to 1 everywhere."
+    },
+    {
+      "name": "music_tempo_mult",
+      "type": "number",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "x",
+      "doc": "Music tempo multiplier."
+    }
+  ],
+  "ops": [
+    "mul",
+    "add",
+    "set",
+    "min",
+    "max",
+    "toggle"
+  ],
+  "categories": [
+    "physics",
+    "visual",
+    "scale",
+    "rules",
+    "audio"
+  ],
+  "visual_vocabulary": [
+    {
+      "name": "sky_tint_hint",
+      "type": "color",
+      "doc": "Suggested sky color (kits may blend it with sky_tint)."
+    },
+    {
+      "name": "light_color",
+      "type": "color",
+      "doc": "Main light color, #rrggbb."
+    },
+    {
+      "name": "light_cycle_hz",
+      "type": "number",
+      "doc": "Hue cycling rate of party lights, cycles per second."
+    },
+    {
+      "name": "fov_mult",
+      "type": "number",
+      "doc": "Camera field of view multiplier (multiplied across presets)."
+    },
+    {
+      "name": "camera_dist_mult",
+      "type": "number",
+      "doc": "Camera distance multiplier (multiplied across presets)."
+    },
+    {
+      "name": "fog_density",
+      "type": "number",
+      "doc": "0 to 1 fog amount."
+    },
+    {
+      "name": "saturation_mult",
+      "type": "number",
+      "doc": "Color saturation multiplier (multiplied across presets)."
+    },
+    {
+      "name": "bloom",
+      "type": "number",
+      "doc": "0 to 1 bloom strength."
+    },
+    {
+      "name": "squash_stretch_mult",
+      "type": "number",
+      "doc": "Squash and stretch amount multiplier."
+    },
+    {
+      "name": "trail_alpha",
+      "type": "number",
+      "doc": "Trail opacity 0 to 1."
+    },
+    {
+      "name": "trail_length",
+      "type": "number",
+      "doc": "Trail length in samples."
+    },
+    {
+      "name": "speed_lines",
+      "type": "number",
+      "doc": "0 to 1 speed-line overlay."
+    },
+    {
+      "name": "shake_on_land",
+      "type": "number",
+      "doc": "0 to 1 screen shake on landings."
+    },
+    {
+      "name": "hue_cycle_speed",
+      "type": "number",
+      "doc": "Sky hue cycling speed."
+    },
+    {
+      "name": "warn_flash",
+      "type": "bool",
+      "doc": "Show a warning flash before a reversed-controls pulse."
+    },
+    {
+      "name": "warn_ms",
+      "type": "number",
+      "doc": "Warning flash lead time in milliseconds."
+    },
+    {
+      "name": "mirror_camera",
+      "type": "bool",
+      "doc": "Flip the camera horizontally."
+    }
+  ],
+  "presets": [
+    {
+      "id": "low_gravity",
+      "name": "Low Gravity",
+      "icon": "feather",
+      "description": "Everything floats a little. Jump high and drift down like a dandelion seed!",
+      "category": "physics",
+      "tags": [
+        "floaty",
+        "jump",
+        "easy",
+        "classic"
+      ],
+      "ops": [
+        {
+          "path": "gravity",
+          "op": "mul",
+          "value": 0.4
+        },
+        {
+          "path": "jump_power",
+          "op": "mul",
+          "value": 1.1
+        }
+      ],
+      "visual": {
+        "dust_float": true
+      },
+      "conflicts": [
+        "heavy_boots",
+        "moon_boots"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "tiny_giants",
+      "name": "Tiny Giants",
+      "icon": "mini_giant",
+      "description": "You shrink to mouse size while the critters grow huge. Sneak around the big folks!",
+      "category": "scale",
+      "tags": [
+        "scale",
+        "funny",
+        "critters"
+      ],
+      "ops": [
+        {
+          "path": "player_scale",
+          "op": "mul",
+          "value": 0.5
+        },
+        {
+          "path": "critter_scale",
+          "op": "mul",
+          "value": 2.2
+        }
+      ],
+      "visual": {
+        "camera_dist_mult": 0.8
+      },
+      "conflicts": [
+        "giant_critters"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "hyper_bounce",
+      "name": "Hyper Bounce",
+      "icon": "spring",
+      "description": "Boing! Everything is extra springy, and jumps pop a little higher.",
+      "category": "physics",
+      "tags": [
+        "bouncy",
+        "chaos",
+        "jump"
+      ],
+      "ops": [
+        {
+          "path": "bounce",
+          "op": "mul",
+          "value": 2.2
+        },
+        {
+          "path": "jump_power",
+          "op": "mul",
+          "value": 1.15
+        }
+      ],
+      "visual": {
+        "squash_stretch_mult": 1.6
+      },
+      "conflicts": [
+        "bouncy_floor"
+      ],
+      "weight": 5
+    },
+    {
+      "id": "disco_lighting",
+      "name": "Disco Lighting",
+      "icon": "disco_ball",
+      "description": "Colorful party lights spin around the arena and the music picks up the beat.",
+      "category": "visual",
+      "tags": [
+        "party",
+        "lights",
+        "music"
+      ],
+      "ops": [
+        {
+          "path": "light_mode",
+          "op": "set",
+          "value": "disco"
+        },
+        {
+          "path": "music_tempo_mult",
+          "op": "mul",
+          "value": 1.1
+        },
+        {
+          "path": "confetti",
+          "op": "max",
+          "value": 0.2
+        }
+      ],
+      "visual": {
+        "light_color": "#ff4fd8",
+        "light_cycle_hz": 0.6,
+        "saturation_mult": 1.25,
+        "bloom": 0.35
+      },
+      "conflicts": [
+        "night_mode"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "mirror_arena",
+      "name": "Mirror Arena",
+      "icon": "mirror",
+      "description": "The whole world is flipped left to right. Left is right and right is left, but only on screen!",
+      "category": "rules",
+      "tags": [
+        "mirror",
+        "puzzle",
+        "brain"
+      ],
+      "ops": [
+        {
+          "path": "mirror_x",
+          "op": "toggle",
+          "value": true
+        }
+      ],
+      "visual": {
+        "mirror_camera": true
+      },
+      "conflicts": [
+        "reverse_controls_lite"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "big_head_mode",
+      "name": "Big Head Mode",
+      "icon": "big_head",
+      "description": "Heads get gigantic and silly. Everyone looks like a bobblehead!",
+      "category": "scale",
+      "tags": [
+        "head",
+        "funny",
+        "scale"
+      ],
+      "ops": [
+        {
+          "path": "head_scale",
+          "op": "mul",
+          "value": 2.5
+        },
+        {
+          "path": "move_speed",
+          "op": "mul",
+          "value": 0.95
+        }
+      ],
+      "visual": {
+        "head_bobble": 0.5
+      },
+      "conflicts": [],
+      "weight": 5
+    },
+    {
+      "id": "moon_boots",
+      "name": "Moon Boots",
+      "icon": "moon",
+      "description": "Springy space boots! Light gravity and super jumps, like walking on the moon.",
+      "category": "physics",
+      "tags": [
+        "space",
+        "jump",
+        "floaty"
+      ],
+      "ops": [
+        {
+          "path": "gravity",
+          "op": "mul",
+          "value": 0.75
+        },
+        {
+          "path": "jump_power",
+          "op": "mul",
+          "value": 1.5
+        }
+      ],
+      "visual": {
+        "dust_float": true,
+        "sky_tint_hint": "#0f172a"
+      },
+      "conflicts": [
+        "heavy_boots",
+        "low_gravity"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "turbo_time",
+      "name": "Turbo Time",
+      "icon": "rocket",
+      "description": "The whole game runs faster, and the music zooms along with it!",
+      "category": "physics",
+      "tags": [
+        "fast",
+        "speed",
+        "music"
+      ],
+      "ops": [
+        {
+          "path": "time_scale",
+          "op": "mul",
+          "value": 1.4
+        },
+        {
+          "path": "music_tempo_mult",
+          "op": "mul",
+          "value": 1.3
+        },
+        {
+          "path": "move_speed",
+          "op": "mul",
+          "value": 1.15
+        }
+      ],
+      "visual": {
+        "speed_lines": 0.6
+      },
+      "conflicts": [
+        "slow_mo_party",
+        "speedrun_clock"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "slow_mo_party",
+      "name": "Slow-Mo Party",
+      "icon": "snail",
+      "description": "Time goes slow and dreamy with sparkly confetti. Perfect for tricky jumps.",
+      "category": "physics",
+      "tags": [
+        "slow",
+        "chill",
+        "easy"
+      ],
+      "ops": [
+        {
+          "path": "time_scale",
+          "op": "mul",
+          "value": 0.6
+        },
+        {
+          "path": "music_tempo_mult",
+          "op": "mul",
+          "value": 0.8
+        },
+        {
+          "path": "confetti",
+          "op": "max",
+          "value": 0.4
+        }
+      ],
+      "visual": {
+        "saturation_mult": 1.1,
+        "bloom": 0.2
+      },
+      "conflicts": [
+        "chipmunk_tempo",
+        "speedrun_clock",
+        "turbo_time"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "giant_critters",
+      "name": "Giant Critters",
+      "icon": "big_critter",
+      "description": "Every critter is enormous! Friendly giants are everywhere.",
+      "category": "scale",
+      "tags": [
+        "critters",
+        "scale",
+        "funny"
+      ],
+      "ops": [
+        {
+          "path": "critter_scale",
+          "op": "mul",
+          "value": 2.5
+        }
+      ],
+      "visual": {
+        "camera_dist_mult": 1.15
+      },
+      "conflicts": [
+        "tiny_giants"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "bouncy_floor",
+      "name": "Bouncy Floor",
+      "icon": "trampoline",
+      "description": "The ground is a trampoline and a bit slippery. Every landing launches you again.",
+      "category": "physics",
+      "tags": [
+        "bouncy",
+        "floor",
+        "slippery"
+      ],
+      "ops": [
+        {
+          "path": "bounce",
+          "op": "mul",
+          "value": 1.8
+        },
+        {
+          "path": "friction",
+          "op": "mul",
+          "value": 0.8
+        }
+      ],
+      "visual": {
+        "floor_wobble": 0.3
+      },
+      "conflicts": [
+        "hyper_bounce"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "rubber_walls",
+      "name": "Rubber Walls",
+      "icon": "rubber_wall",
+      "description": "Walls and bumpers are super bouncy. Ricochets for everyone!",
+      "category": "physics",
+      "tags": [
+        "walls",
+        "ricochet",
+        "chaos"
+      ],
+      "ops": [
+        {
+          "path": "wall_bounce",
+          "op": "max",
+          "value": 1.5
+        },
+        {
+          "path": "wall_bounce",
+          "op": "mul",
+          "value": 1.3
+        }
+      ],
+      "visual": {
+        "wall_jiggle": 0.5
+      },
+      "conflicts": [],
+      "weight": 3
+    },
+    {
+      "id": "double_coins",
+      "name": "Double Coins",
+      "icon": "coin",
+      "description": "Every coin is worth twice as much. Time to get rich!",
+      "category": "rules",
+      "tags": [
+        "score",
+        "coins",
+        "reward"
+      ],
+      "ops": [
+        {
+          "path": "coin_value",
+          "op": "mul",
+          "value": 2
+        },
+        {
+          "path": "confetti",
+          "op": "max",
+          "value": 0.15
+        }
+      ],
+      "visual": {
+        "coin_glow": 0.6
+      },
+      "conflicts": [],
+      "weight": 5
+    },
+    {
+      "id": "ghost_trails",
+      "name": "Ghost Trails",
+      "icon": "ghost",
+      "description": "Friendly ghost copies follow everyone, fading out behind them.",
+      "category": "visual",
+      "tags": [
+        "trail",
+        "spooky",
+        "cute"
+      ],
+      "ops": [
+        {
+          "path": "trail",
+          "op": "set",
+          "value": "ghost"
+        }
+      ],
+      "visual": {
+        "trail_alpha": 0.5,
+        "trail_length": 12
+      },
+      "conflicts": [],
+      "weight": 3
+    },
+    {
+      "id": "rainbow_sky",
+      "name": "Rainbow Sky",
+      "icon": "rainbow",
+      "description": "The sky blushes pink and slowly cycles through every color of the rainbow.",
+      "category": "visual",
+      "tags": [
+        "sky",
+        "colorful",
+        "calm"
+      ],
+      "ops": [
+        {
+          "path": "sky_tint",
+          "op": "set",
+          "value": "#ff7ad9"
+        }
+      ],
+      "visual": {
+        "sky_gradient": "rainbow",
+        "hue_cycle_speed": 0.15,
+        "saturation_mult": 1.2
+      },
+      "conflicts": [
+        "night_mode"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "chipmunk_tempo",
+      "name": "Chipmunk Tempo",
+      "icon": "chipmunk",
+      "description": "The music goes squeaky fast! Dance as quickly as the beat.",
+      "category": "audio",
+      "tags": [
+        "music",
+        "fast",
+        "silly"
+      ],
+      "ops": [
+        {
+          "path": "music_tempo_mult",
+          "op": "mul",
+          "value": 1.5
+        }
+      ],
+      "visual": {
+        "music_pitch_mult": 1.3
+      },
+      "conflicts": [
+        "slow_mo_party"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "speedrun_clock",
+      "name": "Speedrun Clock",
+      "icon": "stopwatch",
+      "description": "Less time on the clock, more speed in your feet, and bigger score for coins!",
+      "category": "rules",
+      "tags": [
+        "timer",
+        "fast",
+        "challenge"
+      ],
+      "ops": [
+        {
+          "path": "round_time_mult",
+          "op": "mul",
+          "value": 0.6
+        },
+        {
+          "path": "move_speed",
+          "op": "mul",
+          "value": 1.2
+        },
+        {
+          "path": "coin_value",
+          "op": "mul",
+          "value": 1.5
+        }
+      ],
+      "visual": {
+        "show_big_timer": true
+      },
+      "conflicts": [
+        "slow_mo_party",
+        "turbo_time"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "icon": "cannon",
+      "description": "You are small and zippy but hit extra hard. Make every bonk count!",
+      "category": "rules",
+      "tags": [
+        "power",
+        "small",
+        "challenge"
+      ],
+      "ops": [
+        {
+          "path": "damage_mult",
+          "op": "mul",
+          "value": 2.5
+        },
+        {
+          "path": "move_speed",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "path": "player_scale",
+          "op": "mul",
+          "value": 0.85
+        }
+      ],
+      "visual": {
+        "hit_flash_mult": 1.5
+      },
+      "conflicts": [],
+      "weight": 3
+    },
+    {
+      "id": "tiny_arena",
+      "name": "Tiny Arena",
+      "icon": "small_box",
+      "description": "The playfield shrinks so everyone is squished together. Bumper-car energy!",
+      "category": "scale",
+      "tags": [
+        "arena",
+        "close",
+        "chaos"
+      ],
+      "ops": [
+        {
+          "path": "arena_scale",
+          "op": "mul",
+          "value": 0.6
+        }
+      ],
+      "visual": {
+        "camera_dist_mult": 0.85
+      },
+      "conflicts": [
+        "big_arena"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "big_arena",
+      "name": "Big Arena",
+      "icon": "big_box",
+      "description": "The playfield grows wide with lots of room to run, roam and explore.",
+      "category": "scale",
+      "tags": [
+        "arena",
+        "roomy",
+        "explore"
+      ],
+      "ops": [
+        {
+          "path": "arena_scale",
+          "op": "mul",
+          "value": 1.6
+        }
+      ],
+      "visual": {
+        "camera_dist_mult": 1.25
+      },
+      "conflicts": [
+        "tiny_arena"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "reverse_controls_lite",
+      "name": "Reverse Lite",
+      "icon": "swap_arrows",
+      "description": "Every so often the controls swap for a short moment. A little flash warns you first!",
+      "category": "rules",
+      "tags": [
+        "controls",
+        "silly",
+        "brain"
+      ],
+      "ops": [
+        {
+          "path": "control_flip_pulse_ms",
+          "op": "max",
+          "value": 700
+        },
+        {
+          "path": "control_flip_gap_s",
+          "op": "set",
+          "value": 10
+        }
+      ],
+      "visual": {
+        "warn_flash": true,
+        "warn_ms": 600
+      },
+      "conflicts": [
+        "mirror_arena"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "confetti_everything",
+      "name": "Confetti Everything",
+      "icon": "confetti",
+      "description": "Confetti pops on every jump, coin and landing. Every moment is a party!",
+      "category": "visual",
+      "tags": [
+        "party",
+        "particles",
+        "celebrate"
+      ],
+      "ops": [
+        {
+          "path": "confetti",
+          "op": "set",
+          "value": 1
+        }
+      ],
+      "visual": {
+        "confetti_on_jump": true,
+        "confetti_on_coin": true,
+        "confetti_on_land": true
+      },
+      "conflicts": [],
+      "weight": 4
+    },
+    {
+      "id": "night_mode",
+      "name": "Night Mode",
+      "icon": "crescent",
+      "description": "Lights out! A cozy dark world lit by glowing stars and lantern light.",
+      "category": "visual",
+      "tags": [
+        "dark",
+        "cozy",
+        "lights"
+      ],
+      "ops": [
+        {
+          "path": "light_mode",
+          "op": "set",
+          "value": "night"
+        },
+        {
+          "path": "sky_tint",
+          "op": "set",
+          "value": "#1e1b4b"
+        }
+      ],
+      "visual": {
+        "light_color": "#a5b4fc",
+        "fog_density": 0.35,
+        "lantern_glow": true,
+        "fov_mult": 0.95
+      },
+      "conflicts": [
+        "disco_lighting",
+        "rainbow_sky"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "heavy_boots",
+      "name": "Heavy Boots",
+      "icon": "anvil",
+      "description": "Stompy iron boots! Gravity pulls hard and every landing shakes the ground.",
+      "category": "physics",
+      "tags": [
+        "heavy",
+        "stomp",
+        "challenge"
+      ],
+      "ops": [
+        {
+          "path": "gravity",
+          "op": "mul",
+          "value": 1.6
+        },
+        {
+          "path": "jump_power",
+          "op": "mul",
+          "value": 0.9
+        },
+        {
+          "path": "move_speed",
+          "op": "mul",
+          "value": 0.9
+        },
+        {
+          "path": "friction",
+          "op": "mul",
+          "value": 1.1
+        }
+      ],
+      "visual": {
+        "shake_on_land": 0.4
+      },
+      "conflicts": [
+        "low_gravity",
+        "moon_boots"
+      ],
+      "weight": 3
+    }
+  ]
+}

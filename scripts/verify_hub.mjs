@@ -97,7 +97,7 @@ async function main() {
     const deadline = Date.now() + 8000;
     while (Date.now() < deadline) {
       const rdy = await send('Runtime.evaluate', {
-        expression: `Boolean(document.readyState === 'complete' && typeof window.openGame === 'function')`,
+        expression: `Boolean(document.readyState === 'complete' && typeof window.openGame === 'function' && window.WS_REMIX_DRAWER && window.WS_PARTY_HUB)`,
         returnByValue: true,
       });
       if (rdy?.result?.value === true) break;
@@ -112,6 +112,8 @@ async function main() {
           cardCount: document.querySelectorAll('.card').length,
           heroGifLoaded: Boolean(document.querySelector('.hero-gif')?.complete && document.querySelector('.hero-gif')?.naturalWidth > 0),
           modalOpen: document.getElementById('ws-player-modal')?.classList.contains('open'),
+          hasRemixDrawer: Boolean(window.WS_REMIX_DRAWER && document.getElementById('ws-remix-toggle')),
+          hasPartyHub: Boolean(window.WS_PARTY_HUB && document.getElementById('ws-party-bar')),
           iframeSrc: document.getElementById('pm-iframe')?.src || '',
         };
       })()`,
@@ -121,7 +123,7 @@ async function main() {
       throw new Error(`Hub JS exception: ${ev1.exceptionDetails.exception?.description || ev1.exceptionDetails.text}`);
     }
     const info1 = ev1?.result?.value || {};
-    if (info1.coopCount !== 12 || info1.cardCount !== 122 || !info1.modalOpen || !info1.heroGifLoaded) {
+    if (info1.coopCount !== 12 || info1.cardCount !== 122 || !info1.modalOpen || !info1.heroGifLoaded || !info1.hasRemixDrawer || !info1.hasPartyHub) {
       throw new Error(`Hub DOM/modal check failed: ${JSON.stringify(info1)}`);
     }
 
