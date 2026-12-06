@@ -29,19 +29,21 @@ let games = catalog.games || [];
 if (mode === 'sample') {
   const seen = new Set();
   games = games.filter((g) => {
-    if (seen.has(g.kit)) return false;
-    seen.add(g.kit);
+    const key = g.genre || g.kit || g.id;
+    if (seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
 }
 
 const jobs = [];
 for (const g of games) {
+  const genre = g.genre || g.kit || 'unknown';
   if (mode === 'both' || mode === 'web' || mode === 'sample') {
-    jobs.push({ id: g.id, kit: g.kit, engine: 'web', dir: path.join(root, 'builds', 'web', g.id) });
+    jobs.push({ id: g.id, kit: genre, engine: 'web', dir: path.join(root, 'builds', 'web', g.id) });
   }
   if ((mode === 'both' || mode === 'godot' || mode === 'sample') && godotBin) {
-    jobs.push({ id: g.id, kit: g.kit, engine: 'godot', dir: path.join(root, 'builds', 'godot', g.id) });
+    jobs.push({ id: g.id, kit: genre, engine: 'godot', dir: path.join(root, 'builds', 'godot', g.id) });
   }
 }
 

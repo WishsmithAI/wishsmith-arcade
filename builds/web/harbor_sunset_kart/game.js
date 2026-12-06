@@ -188,8 +188,12 @@ const WS_SFX = (() => {
       for (const bp of CFG.boosts) {
         if (Math.hypot(k.x - bp[0], k.y - bp[1]) < 34 && k.boostTimer <= 0.1) {
           k.boostTimer = 0.75;
-          if (k.isHuman) WS_SFX.play('boost');
-          spark(k.x, k.y, '#fb923c', 10);
+          if (k.isHuman) {
+            WS_SFX.play('boost');
+            window.WS_JUICE?.shake(6, 0.18);
+            window.WS_JUICE?.popup(k.x, k.y - 28, 'TURBO BOOST!', '#fde047');
+          }
+          spark(k.x, k.y, '#fb923c', 12);
         }
       }
       k.progress = k.lap * 1000 + k.wp * 100 - Math.hypot(dx, dy) * 0.1;
@@ -205,10 +209,14 @@ const WS_SFX = (() => {
       : 'Lap ' + Math.min(CFG.laps, karts[0].lap) + ' / ' + CFG.laps + (karts[0].boostTimer > 0 ? ' · TURBO BOOST!!' : '');
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE?.beginFrame(ctx, dt || 0.016);
     const t = CFG.theme;
     ctx.fillStyle = t.grass || '#15803d';
     ctx.fillRect(0, 0, W, H);
+    // Center infield Pantry mascot spectators!
+    window.WS_SPRITES?.draw(ctx, 0, 560, 360, 84, false, Math.sin(raceTime * 4) * 3);
+    window.WS_SPRITES?.draw(ctx, 1, 720, 360, 84, true, Math.cos(raceTime * 4) * 3);
 
     // Draw closed circuit asphalt + curbs
     ctx.lineCap = 'round';
@@ -266,6 +274,7 @@ const WS_SFX = (() => {
       ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
+    window.WS_JUICE?.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
@@ -273,7 +282,7 @@ const WS_SFX = (() => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     step(dt);
-    draw();
+    draw(dt);
     requestAnimationFrame(loop);
   }
   initRace();

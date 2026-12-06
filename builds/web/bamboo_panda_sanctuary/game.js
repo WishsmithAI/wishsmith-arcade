@@ -103,7 +103,10 @@ const WS_SFX = (() => {
         a.happy = 2.0;
         hearts++;
         WS_SFX.play('coin', 1.15);
-        burst(a.x, a.y - 18, '#f472b6', 10);
+        burst(a.x, a.y - 18, '#f472b6', 12);
+        window.WS_JUICE?.popup(a.x, a.y - 42, '+1 Heart!', '#f472b6');
+        window.WS_JUICE?.shake(3, 0.1);
+        window.WS_JUICE?.saveBest(hearts + harvest * 3);
         subBox.textContent = a.name + ' loves you! (+1 Heart)';
         updateHud();
         return;
@@ -117,6 +120,9 @@ const WS_SFX = (() => {
           harvest++;
           WS_SFX.play('victory');
           burst(p.x + 42, p.y + 20, '#facc15', 14);
+          window.WS_JUICE?.popup(p.x + 42, p.y - 8, '+1 Harvest!', '#fde047');
+          window.WS_JUICE?.shake(4, 0.12);
+          window.WS_JUICE?.saveBest(hearts + harvest * 3);
           subBox.textContent = 'Fresh Harvest Collected! (+1 Basket)';
         } else {
           WS_SFX.play('jump');
@@ -167,7 +173,10 @@ const WS_SFX = (() => {
     particles = particles.filter((pt) => { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; return pt.life > 0; });
   }
 
-  function draw() {
+  let animTime = 0;
+  function draw(dt) {
+    animTime += dt || 0.016;
+    const shook = window.WS_JUICE?.beginFrame(ctx, dt || 0.016);
     const t = CFG.theme;
     ctx.fillStyle = t.meadow || '#4ade80';
     ctx.fillRect(0, 0, W, H);
@@ -196,24 +205,34 @@ const WS_SFX = (() => {
       }
     }
 
-    // Living Animals
-    for (const a of animals) {
-      ctx.fillStyle = 'rgba(0,0,0,0.18)';
-      ctx.beginPath(); ctx.ellipse(a.x, a.y + 18, 24, 10, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = a.color;
-      ctx.beginPath(); ctx.arc(a.x, a.y, 22, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = a.spot;
-      ctx.beginPath(); ctx.arc(a.x - 8, a.y - 6, 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(a.x + 4, a.y - 5, 4, 4);
-      ctx.fillRect(a.x + 12, a.y - 5, 4, 4);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 12px system-ui';
+    // Living Animals (Real Pantry Transparent PNG Sprites + bouncy animation!)
+    for (let idx = 0; idx < animals.length; idx++) {
+      const a = animals[idx];
+      const bob = Math.sin(animTime * (a.happy > 0 ? 11 : 4.5) + idx * 1.7) * (a.happy > 0 ? 7 : 3);
+      const flip = a.tx < a.x;
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath(); ctx.ellipse(a.x, a.y + 24, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
+      const drewSprite = window.WS_SPRITES?.draw(ctx, a.species || idx, a.x, a.y - 4, 78, flip, bob);
+      if (!drewSprite) {
+        ctx.fillStyle = a.color;
+        ctx.beginPath(); ctx.arc(a.x, a.y + bob, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = a.spot;
+        ctx.beginPath(); ctx.arc(a.x - 8, a.y - 6 + bob, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(a.x + 4, a.y - 5 + bob, 4, 4);
+        ctx.fillRect(a.x + 12, a.y - 5 + bob, 4, 4);
+      }
+      ctx.fillStyle = 'rgba(15,23,42,0.72)';
+      ctx.beginPath(); ctx.roundRect(a.x - 52, a.y - 56, 104, 18, 9); ctx.fill();
+      ctx.fillStyle = a.happy > 0 ? '#fbcfe8' : '#f8fafc';
+      ctx.font = 'bold 11px system-ui';
       ctx.textAlign = 'center';
-      ctx.fillText(a.happy > 0 ? '<3 ' + a.name : a.name, a.x, a.y - 28);
+      ctx.fillText(a.happy > 0 ? '♥ ' + a.name : a.name, a.x, a.y - 43);
     }
 
     // Farmer Player
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.beginPath(); ctx.ellipse(player.x, player.y + 20, 20, 8, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#2563eb';
     ctx.beginPath(); ctx.arc(player.x, player.y, 20, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fde047';
@@ -225,6 +244,7 @@ const WS_SFX = (() => {
       ctx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
+    window.WS_JUICE?.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
@@ -232,7 +252,7 @@ const WS_SFX = (() => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     step(dt);
-    draw();
+    draw(dt);
     requestAnimationFrame(loop);
   }
   reset();

@@ -197,7 +197,7 @@ function compileOne(recipe) {
   const spriteDir = join(webDir, 'sprites');
   mkdirSync(spriteDir, { recursive: true });
   const stagedSprites = [];
-  for (const aid of (recipe.pantry_assets || []).slice(0, 3)) {
+  for (const aid of (recipe.pantry_assets || []).slice(0, 6)) {
     const spec = PANTRY_MAP.get(aid);
     if (spec && spec.thumbnail_path) {
       const srcPng = join(PANTRY_ROOT, spec.thumbnail_path);

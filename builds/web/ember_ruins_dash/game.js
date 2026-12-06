@@ -201,6 +201,7 @@ const WS_SFX = (() => {
           combo = Math.min(8, combo + 1);
           WS_SFX.play('coin', 1 + combo * 0.06);
           burst(c.x, c.y, '#fde047', 10);
+          window.WS_JUICE?.popup(c.x - camX, c.y - 14, '+' + (100 * combo), '#fde047');
           updateHud();
         }
       }
@@ -219,6 +220,8 @@ const WS_SFX = (() => {
             stomps++;
             WS_SFX.play('stomp');
             burst(cr.x + cr.w*0.5, cr.y + cr.h*0.5, '#fb7185', 14);
+            window.WS_JUICE?.shake(6, 0.14);
+            window.WS_JUICE?.popup(cr.x - camX + 20, cr.y - 10, 'STOMP!', '#fb7185');
             updateHud();
           } else {
             player.vx = -player.facing * 260;
@@ -249,7 +252,8 @@ const WS_SFX = (() => {
     particles = particles.filter((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 400 * dt; p.life -= dt; return p.life > 0; });
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE?.beginFrame(ctx, dt || 0.016);
     const t = CFG.theme;
     const grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, t.sky_top || '#38bdf8');
@@ -289,14 +293,17 @@ const WS_SFX = (() => {
       ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3; ctx.stroke();
     }
 
-    // Critters
+    // Critters (Real Pantry Sprite or stylized fallback)
     for (const cr of critters) {
       if (!cr.alive) continue;
-      ctx.fillStyle = t.critter || '#e11d48';
-      ctx.beginPath(); ctx.roundRect(cr.x, cr.y, cr.w, cr.h, 10); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(cr.x + 8, cr.y + 8, 7, 7);
-      ctx.fillRect(cr.x + 23, cr.y + 8, 7, 7);
+      const drewCr = window.WS_SPRITES?.draw(ctx, 1, cr.x + cr.w * 0.5, cr.y + cr.h * 0.45, 58, cr.vx < 0, Math.sin(time * 8 + cr.x) * 2);
+      if (!drewCr) {
+        ctx.fillStyle = t.critter || '#e11d48';
+        ctx.beginPath(); ctx.roundRect(cr.x, cr.y, cr.w, cr.h, 10); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(cr.x + 8, cr.y + 8, 7, 7);
+        ctx.fillRect(cr.x + 23, cr.y + 8, 7, 7);
+      }
     }
 
     // Goal Flag
@@ -306,17 +313,20 @@ const WS_SFX = (() => {
     ctx.fillStyle = '#facc15';
     ctx.beginPath(); ctx.moveTo(gx, gy - 110); ctx.lineTo(gx + 54, gy - 88); ctx.lineTo(gx, gy - 66); ctx.closePath(); ctx.fill();
 
-    // Player (with squash & stretch around feet)
+    // Player (Real Pantry Hero Sprite with squash & stretch around feet!)
     ctx.save();
     ctx.translate(player.x + player.w * 0.5, player.y + player.h);
     ctx.scale(player.scaleX, player.scaleY);
-    ctx.fillStyle = t.hero || '#2563eb';
-    ctx.beginPath(); ctx.roundRect(-player.w*0.5, -player.h, player.w, player.h, 8); ctx.fill();
-    ctx.fillStyle = '#fef08a';
-    ctx.fillRect(-player.w*0.5, -player.h, player.w, 12);
-    ctx.fillStyle = '#ffffff';
-    const ex = player.facing > 0 ? 4 : -10;
-    ctx.fillRect(ex, -player.h + 18, 7, 7);
+    const drewHero = window.WS_SPRITES?.draw(ctx, 0, 0, -player.h * 0.55, 68, player.facing < 0, 0);
+    if (!drewHero) {
+      ctx.fillStyle = t.hero || '#2563eb';
+      ctx.beginPath(); ctx.roundRect(-player.w*0.5, -player.h, player.w, player.h, 8); ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(-player.w*0.5, -player.h, player.w, 12);
+      ctx.fillStyle = '#ffffff';
+      const ex = player.facing > 0 ? 4 : -10;
+      ctx.fillRect(ex, -player.h + 18, 7, 7);
+    }
     ctx.restore();
 
     for (const pt of particles) {
@@ -326,6 +336,7 @@ const WS_SFX = (() => {
     }
     ctx.globalAlpha = 1;
     ctx.restore();
+    window.WS_JUICE?.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
@@ -333,7 +344,7 @@ const WS_SFX = (() => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     step(dt);
-    draw();
+    draw(dt);
     requestAnimationFrame(loop);
   }
   reset();

@@ -182,6 +182,7 @@ export function buildMiniGolfWeb(recipe) {
         ball.vy = (ball.vy - 2 * dot * ny) * RESTITUTION;
         WS_SFX.play('bank');
         spawnParticles(cx, cy, '#ffffff', 5);
+        window.WS_JUICE?.shake(4, 0.1);
       }
     }
   }
@@ -257,6 +258,8 @@ export function buildMiniGolfWeb(recipe) {
         celebrateTimer = 1.25;
         WS_SFX.play('hole');
         spawnParticles(h.cup[0], h.cup[1], '#fde047', 26);
+        window.WS_JUICE?.shake(6, 0.18);
+        window.WS_JUICE?.popup(h.cup[0], h.cup[1] - 32, strokes === 1 ? 'HOLE IN ONE!!' : (strokes <= h.par ? 'BIRDIE / PAR!' : 'IN THE CUP!'), '#fde047');
         hintBox.textContent = strokes === 1 ? 'HOLE IN ONE!!' : (strokes <= h.par ? 'Great Putt! Under/On Par!' : 'In the Cup!');
       } else if (Math.hypot(ball.vx, ball.vy) <= STOP_SPEED) {
         ball.vx = 0; ball.vy = 0;
@@ -269,7 +272,8 @@ export function buildMiniGolfWeb(recipe) {
     });
   }
 
-  function draw() {
+  function draw(dt) {
+    const shook = window.WS_JUICE?.beginFrame(ctx, dt || 0.016);
     const t = CFG.theme;
     const h = currentHole();
     const grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -278,13 +282,15 @@ export function buildMiniGolfWeb(recipe) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Decorative surrounding hills / scenery
+    // Decorative surrounding hills / scenery + Pantry course-side props!
     ctx.fillStyle = t.scenery || '#1e4620';
     for (let i = 0; i < 6; i++) {
       ctx.beginPath();
       ctx.arc(140 + i * 220, 690, 140, Math.PI, 0);
       ctx.fill();
     }
+    window.WS_SPRITES?.draw(ctx, 0, 90, 560, 108, false, 0);
+    window.WS_SPRITES?.draw(ctx, 1, 1185, 560, 108, true, Math.sin(windmillPhase * 2) * 3);
 
     // Course wood border & green fairway
     const b = h.bounds;
@@ -391,6 +397,7 @@ export function buildMiniGolfWeb(recipe) {
       ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
+    window.WS_JUICE?.endFrame(ctx, dt || 0.016, shook);
   }
 
   let last = performance.now();
@@ -398,7 +405,7 @@ export function buildMiniGolfWeb(recipe) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     step(dt);
-    draw();
+    draw(dt);
     requestAnimationFrame(loop);
   }
   loadHole(0);

@@ -91,13 +91,88 @@
     }
   }
 
-  // 3. Real Pantry Transparent Sprite Mascot Badge (100% offline local PNGs)
-  const sprites = (META.pantry_assets || []).slice(0, 3);
+  // 3. Real Pantry Transparent Sprite Loader + Canvas Helper (100% offline local PNGs)
+  const sprites = (META.pantry_assets || []).slice(0, 6);
+  const spriteMap = {};
+  const spriteList = [];
+  for (const id of sprites) {
+    const im = new Image();
+    im.src = './sprites/' + id + '.png';
+    spriteMap[id] = im;
+    spriteList.push({ id, img: im });
+  }
+  window.WS_SPRITES = {
+    list: spriteList,
+    get(keyOrIdx) {
+      if (typeof keyOrIdx === 'number') return spriteList[keyOrIdx % Math.max(1, spriteList.length)]?.img || null;
+      if (spriteMap[keyOrIdx]) return spriteMap[keyOrIdx];
+      const q = String(keyOrIdx || '').toLowerCase();
+      const found = spriteList.find((s) => s.id.toLowerCase().includes(q));
+      return found ? found.img : (spriteList[0]?.img || null);
+    },
+    draw(ctx, keyOrIdx, x, y, size = 64, flipX = false, bobY = 0) {
+      const im = this.get(keyOrIdx);
+      if (!im || !im.complete || im.naturalWidth === 0) return false;
+      ctx.save();
+      ctx.translate(x, y + bobY);
+      if (flipX) ctx.scale(-1, 1);
+      ctx.drawImage(im, -size / 2, -size / 2, size, size);
+      ctx.restore();
+      return true;
+    },
+  };
+
+  // 3b. Shared Game-Feel Juice (Screen Shake + Floating Popups + LocalStorage Personal Best)
+  let shakeTime = 0;
+  let shakeMag = 0;
+  const popups = [];
+  window.WS_JUICE = {
+    shake(mag = 6, dur = 0.16) { shakeMag = Math.max(shakeMag, mag); shakeTime = Math.max(shakeTime, dur); },
+    popup(x, y, text, color = '#fef08a') { popups.push({ x, y, text, color, life: 0.95, maxLife: 0.95 }); },
+    beginFrame(ctx, dt) {
+      if (shakeTime > 0) {
+        shakeTime = Math.max(0, shakeTime - dt);
+        const s = shakeMag * (shakeTime / 0.16);
+        ctx.save();
+        ctx.translate((Math.random() - 0.5) * s * 2, (Math.random() - 0.5) * s * 2);
+        return true;
+      }
+      shakeMag = 0;
+      return false;
+    },
+    endFrame(ctx, dt, shook) {
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const p = popups[i];
+        p.y -= 42 * dt;
+        p.life -= dt;
+        if (p.life <= 0) { popups.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, p.life / p.maxLife * 1.3);
+        ctx.font = '800 18px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(p.text, p.x + 1.5, p.y + 1.5);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      }
+      if (shook) ctx.restore();
+    },
+    saveBest(score) {
+      try {
+        const k = 'ws_best_' + META.id;
+        const prev = Number(localStorage.getItem(k) || '0');
+        if (score > prev) localStorage.setItem(k, String(score));
+        return Math.max(prev, score);
+      } catch { return score; }
+    },
+  };
+
   if (sprites.length > 0) {
     const tray = document.createElement('div');
     tray.id = 'ws-pantry-cast';
     tray.style.cssText = 'position:fixed;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;background:rgba(15,23,42,0.82);border:1px solid rgba(56,189,248,0.45);border-radius:10px;padding:4px 8px;z-index:50;pointer-events:none;';
-    for (const id of sprites) {
+    for (const id of sprites.slice(0, 3)) {
       const img = document.createElement('img');
       img.src = './sprites/' + id + '.png';
       img.alt = id;
@@ -176,9 +251,34 @@
     modal.style.display = 'none';
   };
 
-  // 5. Zero-Server P2P Room Sync (BroadcastChannel across tabs + shareable #room= code)
+  // 5. Zero-Server P2P Room Sync (BroadcastChannel across tabs + shareable #room= Invite Modal)
   let p2pChan = null;
   let peers = new Set();
+  const p2pModal = document.createElement('div');
+  p2pModal.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.82);display:none;align-items:center;justify-content:center;z-index:200;';
+  p2pModal.innerHTML = `<div style="background:#0f172a;border:1px solid #38bdf8;border-radius:14px;padding:20px;width:380px;color:#f8fafc;font-family:system-ui,sans-serif;">
+    <h3 style="color:#fef08a;margin-bottom:8px;">P2P Co-Play Room</h3>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">Zero-server, COPPA-safe room sync. Open the invite link in another tab/window or share with a co-play agent!</p>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
+      <span style="font-size:13px;color:#94a3b8;">Room Code:</span>
+      <strong id="ws-p2p-code" style="font-size:20px;letter-spacing:2px;color:#38bdf8;">----</strong>
+      <span id="ws-p2p-peers" style="margin-left:auto;font-size:12px;color:#4ade80;">1 online</span>
+    </div>
+    <input id="ws-p2p-url" readonly style="width:100%;padding:8px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:12px;margin-bottom:14px;" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button id="ws-p2p-close" style="${btnStyle}">Close</button>
+      <button id="ws-p2p-copy" style="${btnStyle}background:rgba(56,189,248,0.22);color:#38bdf8;">Copy Invite Link</button>
+    </div>
+  </div>`;
+  document.body.appendChild(p2pModal);
+  p2pModal.querySelector('#ws-p2p-close').onclick = () => { p2pModal.style.display = 'none'; };
+  p2pModal.querySelector('#ws-p2p-copy').onclick = () => {
+    const u = p2pModal.querySelector('#ws-p2p-url').value;
+    navigator.clipboard?.writeText(u).catch(() => {});
+    p2pModal.querySelector('#ws-p2p-copy').textContent = 'Copied!';
+    setTimeout(() => { p2pModal.querySelector('#ws-p2p-copy').textContent = 'Copy Invite Link'; }, 1200);
+  };
+
   function openP2P() {
     const hash = window.location.hash || '';
     let room = (hash.match(/room=([A-Z0-9]+)/i) || [])[1];
@@ -194,13 +294,17 @@
           peers.add(ev.data.from);
           const pb = document.getElementById('ws-p2p-btn');
           if (pb) pb.textContent = 'P2P:' + room + '(' + (peers.size + 1) + ')';
+          const pp = document.getElementById('ws-p2p-peers');
+          if (pp) pp.textContent = (peers.size + 1) + ' online';
         }
       };
       setInterval(() => {
         p2pChan.postMessage({ from: myId, score: document.getElementById('score-box')?.textContent || '' });
       }, 600);
     }
-    navigator.clipboard?.writeText(window.location.href).catch(() => {});
+    p2pModal.querySelector('#ws-p2p-code').textContent = room;
+    p2pModal.querySelector('#ws-p2p-url').value = window.location.href;
+    p2pModal.style.display = 'flex';
     const pb = document.getElementById('ws-p2p-btn');
     if (pb) pb.textContent = 'P2P:' + room;
   }
