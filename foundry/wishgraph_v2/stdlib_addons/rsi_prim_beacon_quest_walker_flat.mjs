@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: Apache-2.0
+// AutoDoc: Crystallized WishGraph v2 parameterized primitive for beacon_quest (walker_flat, tier=solo_basic).
+export const PRIMITIVE_META = {
+  id: 'rsi_prim_beacon_quest_walker_flat',
+  genre: 'beacon_quest',
+  topology: 'walker_flat',
+  autodoc: 'Verified crystallized blueprint template for beacon_quest using walker_flat control & grounded y=0 collider.',
+  crystallized_gen: 80,
+};
+export function instantiatePrimitive(idOverride = 'rsi_prim_beacon_quest_walker_flat_arena') {
+  const bp = {
+  "schema": "wishsmith.wishgraph/2",
+  "id": "rsi_beacon_quest_56",
+  "title": "Rise Into The Beacon Quest 56",
+  "genre": "beacon_quest",
+  "entities": [
+    {
+      "id": "Floor",
+      "kind": "arena_floor",
+      "pos": [
+        0,
+        -0.25,
+        0
+      ],
+      "size": [
+        26,
+        0.5,
+        26
+      ],
+      "color": "#333333"
+    },
+    {
+      "id": "Player",
+      "kind": "player_walker",
+      "pos": [
+        0.2,
+        0.8,
+        0
+      ],
+      "color": "#00ff00"
+    },
+    {
+      "id": "collectible_1",
+      "kind": "collectible_orb",
+      "pos": [
+        0.5,
+        0.5,
+        0
+      ],
+      "color": "#ffff00"
+    },
+    {
+      "id": "hazard_1",
+      "kind": "bounce_pad",
+      "pos": [
+        0.8,
+        0.8,
+        0
+      ],
+      "color": "#ff0000"
+    },
+    {
+      "id": "goal_1",
+      "kind": "goal_pedestal",
+      "pos": [
+        1,
+        0.5,
+        0
+      ],
+      "color": "#00ff00"
+    }
+  ],
+  "objectives": [
+    "collect_all_orbs",
+    "collect_all_orbs"
+  ]
+};
+  bp.id = idOverride;
+  return bp;
+}
