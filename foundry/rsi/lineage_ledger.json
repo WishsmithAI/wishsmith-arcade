@@ -1,8 +1,8 @@
 {
   "schema": "wishsmith.lineage_ledger/1",
   "created_ts": "2026-12-07T15:30:53.946Z",
-  "updated_ts": "2026-12-07T17:38:09.998Z",
-  "generation": 33,
+  "updated_ts": "2026-12-07T17:54:34.747Z",
+  "generation": 43,
   "active_engine_tag": "wishsmith-engine-v1.3-flywheel",
   "active_engine_file": "wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
   "completed_phases": [
@@ -27,7 +27,17 @@
     "fix_rsi_009_three_geometry",
     "fix_rsi_010_output_colorspace",
     "fix_rsi_011_kinematic_collision3d",
-    "fix_rsi_012_empty_method_check"
+    "fix_rsi_012_empty_method_check",
+    "fix_rsi_013_instantiate",
+    "fix_rsi_014_packed_vec3",
+    "fix_rsi_015_packed_str",
+    "fix_rsi_016_fast_noise",
+    "fix_rsi_017_box_mesh",
+    "fix_rsi_018_export_annotation",
+    "fix_rsi_019_onready_annotation",
+    "fix_rsi_020_three_srgb",
+    "fix_rsi_021_three_box_geo",
+    "fix_rsi_022_three_plane_geo"
   ],
   "crystallized_primitives": [
     "rsi_prim_platformer_3d_orbit_hazard",
@@ -44,17 +54,24 @@
     "rsi_prim_cozy_collect_walker_flat",
     "rsi_prim_cozy_collect_hopper_bounce",
     "rsi_prim_cozy_collect_kart_drift",
-    "rsi_prim_cozy_collect_orbit_hazard"
+    "rsi_prim_cozy_collect_orbit_hazard",
+    "rsi_prim_cozy_collect_portal_relay",
+    "rsi_prim_tower_defense_walker_flat",
+    "rsi_prim_tower_defense_hopper_bounce",
+    "rsi_prim_tower_defense_orbit_hazard",
+    "rsi_prim_tower_defense_portal_relay",
+    "rsi_prim_maze_explorer_walker_flat",
+    "rsi_prim_platformer_3d_walker_flat"
   ],
-  "map_elites_coverage_pct": 21.25,
-  "total_dpo_pairs_mined": 99,
+  "map_elites_coverage_pct": 45.63,
+  "total_dpo_pairs_mined": 129,
   "total_diff_fuzz_runs": 75,
   "total_visual_counterfactuals": 1000,
   "speculative_tok_per_sec": 166.79,
-  "avg_game_fps": 144.1,
-  "last_bus_sync_ts": "2026-12-07T17:37:02.634Z",
+  "avg_game_fps": 144,
+  "last_bus_sync_ts": "2026-12-07T17:54:17.164Z",
   "unconstrained_pass_at_1": 0,
-  "constrained_pass_at_1": 0.8148,
+  "constrained_pass_at_1": 0.8649,
   "prompt_token_cap_ok": true,
   "studio_v4_e2e_tok_per_sec": 29.5
 }

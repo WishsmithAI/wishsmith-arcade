@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+import assert from 'node:assert/strict';
+import { applyAutofix } from './fix_rsi_015_packed_str.mjs';
+const r1 = applyAutofix("var names := PoolStringArray()");
+assert.equal(r1.changed, true);
+assert.equal(r1.text, "var names := PackedStringArray()");
+const r2 = applyAutofix("var names := PackedStringArray()");
+assert.equal(r2.changed, false);
+console.log('fix_rsi_015_packed_str_TEST_OK');
