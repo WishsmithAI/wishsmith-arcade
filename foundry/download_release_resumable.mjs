@@ -38,6 +38,16 @@ function sha256Streaming(filePath) {
 }
 
 async function resolveSignedAssetUrl(apiAssetUrl, token) {
+  if (!token) {
+    const res = await fetch(apiAssetUrl, {
+      method: 'HEAD',
+      headers: { 'User-Agent': 'wishsmith-resumable-downloader/1.0' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(30000),
+    });
+    if (res.url) return res.url;
+    return apiAssetUrl;
+  }
   const res = await fetch(apiAssetUrl, {
     headers: {
       Accept: 'application/octet-stream',
@@ -53,14 +63,37 @@ async function resolveSignedAssetUrl(apiAssetUrl, token) {
   throw new Error(`Failed to resolve redirect URL for asset (status=${res.status})`);
 }
 
-async function downloadResumable({ repo, tag, assetName, destPath, expectedSha256 }) {
-  const relRaw = execFileSync('gh', ['api', `repos/${repo}/releases/tags/${tag}`], { encoding: 'utf8', timeout: 30000 });
-  const rel = JSON.parse(relRaw);
-  const asset = (rel.assets || []).find((a) => a.name === assetName);
-  if (!asset) throw new Error(`Asset "${assetName}" not found in ${repo}@${tag}`);
+async function probeDirectUrlSize(url) {
+  const res = await fetch(url, {
+    headers: { Range: 'bytes=0-0', 'User-Agent': 'wishsmith-resumable-downloader/1.0' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(30000),
+  });
+  const cr = res.headers.get('content-range');
+  const m = cr && cr.match(/\/(\d+)$/);
+  if (m) return { size: Number(m[1]), assetUrl: url };
+  const cl = res.headers.get('content-length');
+  if (cl && Number(cl) > 1) return { size: Number(cl), assetUrl: url };
+  throw new Error(`Could not probe Content-Range / Content-Length from ${url} (status=${res.status})`);
+}
 
-  const expectedSize = Number(asset.size);
-  const token = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', timeout: 10000 }).trim();
+async function downloadResumable({ repo, tag, assetName, directUrl, destPath, expectedSha256 }) {
+  let expectedSize = 0;
+  let assetApiUrl = null;
+  let token = null;
+  if (directUrl) {
+    const probed = await probeDirectUrlSize(directUrl);
+    expectedSize = probed.size;
+    assetApiUrl = probed.assetUrl;
+  } else {
+    const relRaw = execFileSync('gh', ['api', `repos/${repo}/releases/tags/${tag}`], { encoding: 'utf8', timeout: 30000 });
+    const rel = JSON.parse(relRaw);
+    const asset = (rel.assets || []).find((a) => a.name === assetName);
+    if (!asset) throw new Error(`Asset "${assetName}" not found in ${repo}@${tag}`);
+    expectedSize = Number(asset.size);
+    assetApiUrl = asset.url;
+    token = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', timeout: 10000 }).trim();
+  }
   const absDest = resolve(destPath);
   mkdirSync(dirname(absDest), { recursive: true });
 
@@ -86,7 +119,7 @@ async function downloadResumable({ repo, tag, assetName, destPath, expectedSha25
     }
   }
 
-  let signedUrl = await resolveSignedAssetUrl(asset.url, token);
+  let signedUrl = await resolveSignedAssetUrl(assetApiUrl, token);
   let chunksSinceRefresh = 0;
   let lastReportByte = offset;
   const startByte = offset;
@@ -100,7 +133,7 @@ async function downloadResumable({ repo, tag, assetName, destPath, expectedSha25
     for (let attempt = 1; attempt <= 10; attempt++) {
       try {
         if (chunksSinceRefresh >= 3 || attempt > 1) {
-          signedUrl = await resolveSignedAssetUrl(asset.url, token);
+          signedUrl = await resolveSignedAssetUrl(assetApiUrl, token);
           chunksSinceRefresh = 0;
         }
         const res = await fetch(signedUrl, {
@@ -153,15 +186,16 @@ async function downloadResumable({ repo, tag, assetName, destPath, expectedSha25
 }
 
 const args = parseArgs(process.argv);
-if (!args.repo || !args.tag || !args.asset || !args.dest) {
-  console.error('Usage: node foundry/download_release_resumable.mjs --repo <owner/repo> --tag <tag> --asset <name> --dest <file> [--sha256 <hex>]');
+if (!args.dest || (!args.url && (!args.repo || !args.tag || !args.asset))) {
+  console.error('Usage: node foundry/download_release_resumable.mjs (--url <https://...> | --repo <owner/repo> --tag <tag> --asset <name>) --dest <file> [--sha256 <hex>]');
   process.exit(2);
 }
 
 await downloadResumable({
-  repo: args.repo,
-  tag: args.tag,
-  assetName: args.asset,
+  repo: args.repo || null,
+  tag: args.tag || null,
+  assetName: args.asset || null,
+  directUrl: args.url || null,
   destPath: args.dest,
   expectedSha256: args.sha256 || null,
 });

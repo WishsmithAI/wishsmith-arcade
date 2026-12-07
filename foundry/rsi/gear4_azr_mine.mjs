@@ -514,8 +514,10 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
   let releaseUrl = null;
   if (uploadBus && zstFiles.length > 0) {
     const tag = 'foundry-rlvr-v1.5-rolling';
+    let existingAssets = [];
     try {
-      execFileSync('gh', ['release', 'view', tag, '-R', 'WishsmithAI/wishsmith-bus'], { stdio: 'ignore', timeout: 10000 });
+      const relJson = execFileSync('gh', ['release', 'view', tag, '-R', 'WishsmithAI/wishsmith-bus', '--json', 'assets'], { encoding: 'utf8', timeout: 15000 });
+      existingAssets = JSON.parse(relJson).assets || [];
     } catch {
       execFileSync('gh', [
         'release', 'create', tag, '-R', 'WishsmithAI/wishsmith-bus',
@@ -523,11 +525,25 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
         '--notes', 'Lineage-tagged offpolicy_v13 / onpolicy_v14 RLVR shards with policy_base_sha256, adapter_lineage, unconstrained P@1 tracking, and 512x512 Visual Counterfactuals.',
       ], { stdio: 'pipe', timeout: 20000 });
     }
+    const uploadFiles = zstFiles
+      .filter((z) => {
+        if (!z.file.endsWith('.tar.zst')) return true;
+        // Static multi-MB visual archives live in `foundry-visual-v1` (`visual_counterfactuals_mmproj_1000.tar.zst`);
+        // only upload to rolling release if missing from both `foundry-rlvr-v1.5-rolling` and `foundry-visual-v1`.
+        if (existingAssets.some((a) => a.name === basename(z.file) && Number(a.size) === Number(z.bytes))) return false;
+        try {
+          const visJson = execFileSync('gh', ['release', 'view', 'foundry-visual-v1', '-R', 'WishsmithAI/wishsmith-bus', '--json', 'assets'], { encoding: 'utf8', timeout: 10000 });
+          const visAssets = JSON.parse(visJson).assets || [];
+          if (visAssets.some((a) => /visual_counterfactuals/i.test(a.name) && Number(a.size) === Number(z.bytes))) return false;
+        } catch {}
+        return true;
+      })
+      .map((z) => z.file);
     execFileSync('gh', [
       'release', 'upload', tag, '-R', 'WishsmithAI/wishsmith-bus', '--clobber',
-      ...zstFiles.map((z) => z.file),
+      ...(uploadFiles.length ? uploadFiles : zstFiles.filter((z) => !z.file.endsWith('.tar.zst')).map((z) => z.file)),
       sumsPath,
-    ], { stdio: 'pipe', timeout: 60000 });
+    ], { stdio: 'pipe', timeout: 300000 });
     releaseUrl = `https://github.com/WishsmithAI/wishsmith-bus/releases/tag/${tag}`;
   }
 

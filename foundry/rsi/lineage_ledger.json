@@ -1,10 +1,10 @@
 {
   "schema": "wishsmith.lineage_ledger/1",
   "created_ts": "2026-12-07T15:30:53.946Z",
-  "updated_ts": "2026-12-07T19:08:40.519Z",
-  "generation": 85,
-  "active_engine_tag": "wishsmith-engine-v1.3-flywheel",
-  "active_engine_file": "wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
+  "updated_ts": "2026-12-07T23:35:57.968Z",
+  "generation": 86,
+  "active_engine_tag": "wishsmith-engine-v1.4-gold",
+  "active_engine_file": "wishsmith-qwen35-2b-v1.4-Q8_0.gguf",
   "completed_phases": [
     "P0",
     "P1",
@@ -75,14 +75,18 @@
     "rsi_prim_maze_explorer_portal_relay"
   ],
   "map_elites_coverage_pct": 99.38,
-  "total_dpo_pairs_mined": 255,
+  "total_dpo_pairs_mined": 258,
   "total_diff_fuzz_runs": 125,
   "total_visual_counterfactuals": 1000,
   "speculative_tok_per_sec": 166.79,
-  "avg_game_fps": 144.1,
-  "last_bus_sync_ts": "2026-12-07T19:06:18.479Z",
+  "avg_game_fps": 144,
+  "last_bus_sync_ts": "2026-12-07T23:35:35.671Z",
   "unconstrained_pass_at_1": 0,
-  "constrained_pass_at_1": 0.937,
+  "constrained_pass_at_1": 0.9393,
   "prompt_token_cap_ok": true,
-  "studio_v4_e2e_tok_per_sec": 29.5
+  "studio_v4_e2e_tok_per_sec": 29.5,
+  "active_engine_sha256": "7276e041e44fbb8696a5f0335eb0aaa24ddc63ffcfece8050a884f32a268a1c2",
+  "active_adapter_lineage": "v1.4-rslora-stepdown",
+  "active_shard_bucket": "onpolicy_v14_q8_0",
+  "on_policy_v14": true
 }
