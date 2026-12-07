@@ -1,0 +1,185 @@
+{
+  "schema": "wishsmith.claude_ingest/1",
+  "ingested": {
+    "01_wishgraph_v2_stdlib_20/01_coin_collector_ring": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:27.416Z",
+      "files": [
+        "coin_collector_ring.mjs",
+        "test_coin_collector_ring.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/02_moving_platform_patrol": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:27.504Z",
+      "files": [
+        "moving_platform_patrol.mjs",
+        "test_moving_platform_patrol.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/03_bounce_pad_launcher": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:27.582Z",
+      "files": [
+        "bounce_pad_launcher.mjs",
+        "test_bounce_pad_launcher.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/04_teleporter_pair_portal": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:27.663Z",
+      "files": [
+        "teleporter_pair_portal.mjs",
+        "test_teleporter_pair_portal.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/05_timed_gate_pressure_plate": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:27.750Z",
+      "files": [
+        "timed_gate_pressure_plate.mjs",
+        "test_timed_gate_pressure_plate.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/06_turret_aim_projectile": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:27.828Z",
+      "files": [
+        "turret_aim_projectile.mjs",
+        "test_turret_aim_projectile.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/07_collectible_magnet_aura": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:27.911Z",
+      "files": [
+        "collectible_magnet_aura.mjs",
+        "test_collectible_magnet_aura.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/08_orbit_hazard_spinner": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.006Z",
+      "files": [
+        "orbit_hazard_spinner.mjs",
+        "test_orbit_hazard_spinner.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/09_destructible_crate_burst": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.087Z",
+      "files": [
+        "destructible_crate_burst.mjs",
+        "test_destructible_crate_burst.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/10_checkpoint_respawn_beacon": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.167Z",
+      "files": [
+        "checkpoint_respawn_beacon.mjs",
+        "test_checkpoint_respawn_beacon.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/11_pushable_sokoban_block": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.240Z",
+      "files": [
+        "pushable_sokoban_block.mjs",
+        "test_pushable_sokoban_block.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/12_wind_tunnel_updraft": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.315Z",
+      "files": [
+        "wind_tunnel_updraft.mjs",
+        "test_wind_tunnel_updraft.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/13_conveyor_belt_carrier": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.389Z",
+      "files": [
+        "conveyor_belt_carrier.mjs",
+        "test_conveyor_belt_carrier.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/14_countdown_race_ring": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.461Z",
+      "files": [
+        "countdown_race_ring.mjs",
+        "test_countdown_race_ring.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/15_companion_follow_pet": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.535Z",
+      "files": [
+        "companion_follow_pet.mjs",
+        "test_companion_follow_pet.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/16_breakable_ice_bridge": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.615Z",
+      "files": [
+        "breakable_ice_bridge.mjs",
+        "test_breakable_ice_bridge.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/17_laser_beam_reflector": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.693Z",
+      "files": [
+        "laser_beam_reflector.mjs",
+        "test_laser_beam_reflector.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/18_water_buoyancy_zone": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.772Z",
+      "files": [
+        "water_buoyancy_zone.mjs",
+        "test_water_buoyancy_zone.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/19_confetti_victory_pedestal": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.854Z",
+      "files": [
+        "confetti_victory_pedestal.mjs",
+        "test_confetti_victory_pedestal.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    },
+    "01_wishgraph_v2_stdlib_20/20_day_night_sky_rig": {
+      "status": "integrated",
+      "ts": "2026-12-07T16:08:28.935Z",
+      "files": [
+        "day_night_sky_rig.mjs",
+        "test_day_night_sky_rig.mjs"
+      ],
+      "target_repo_dir": "foundry/wishgraph_v2/stdlib_addons"
+    }
+  }
+}

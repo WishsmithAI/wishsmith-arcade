@@ -135,8 +135,9 @@ export async function startLlamaBackend({
   const rawArgs = buildLlamaServerArgs({ modelPath, port, ctxSize, draftModelPath, specType, cartridges });
   const runtimeMnt = '/mnt/' + RUNTIME_ROOT[0].toLowerCase() + RUNTIME_ROOT.slice(2).replace(/\\/g, '/');
   const spawnCmd = useWsl2 ? 'wsl' : exe;
+  const wslCmd = `export LD_LIBRARY_PATH="/opt/wishsmith/llama.cpp/build/bin:/usr/local/cuda-12.8/lib64:/usr/lib/wsl/lib:\${LD_LIBRARY_PATH:-}"; cd '${runtimeMnt}' && exec ${WSL2_LLAMA_BIN} ${rawArgs.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(' ')}`;
   const spawnArgs = useWsl2
-    ? ['-d', 'Ubuntu-24.04', '--', 'bash', '-lc', `cd '${runtimeMnt}' && exec ${WSL2_LLAMA_BIN} ${rawArgs.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(' ')}`]
+    ? ['-d', 'Ubuntu-24.04', '--', 'bash', '-lc', wslCmd]
     : rawArgs;
   const args = rawArgs;
   const serverUrl = `http://127.0.0.1:${port}`;

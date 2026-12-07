@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+import assert from 'node:assert/strict';
+import { applyAutofix } from './fix_rsi_006_file_open.mjs';
+const r1 = applyAutofix("var f = File.new()");
+assert.equal(r1.changed, true);
+assert.equal(r1.text, "var f = FileAccess");
+const r2 = applyAutofix("var f = FileAccess");
+assert.equal(r2.changed, false);
+console.log('fix_rsi_006_file_open_TEST_OK');

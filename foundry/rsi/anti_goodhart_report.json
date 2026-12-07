@@ -1,0 +1,22 @@
+{
+  "schema": "wishsmith.anti_goodhart/1",
+  "ts": "2026-12-07T16:17:56.210Z",
+  "ok": true,
+  "prompt_cap": {
+    "ok": true,
+    "cap": 600,
+    "counts": {
+      "gear1_wake.mjs": 26,
+      "gear2_crystallize.mjs": 0,
+      "gear4_azr_mine.mjs": 18
+    },
+    "violations": []
+  },
+  "map_elites_and_rlvr_audit": {
+    "non_trivial_covered_cells": 15,
+    "unconstrained_samples": 3,
+    "unconstrained_pass_at_1": 0,
+    "constrained_samples": 3,
+    "constrained_pass_at_1": 1
+  }
+}

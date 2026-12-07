@@ -54,7 +54,7 @@ export async function runOneRsiGeneration({ uploadBus = true } = {}) {
   }
 
   // Gear 5: Ingest any ready Claude Swarm shards + stage next targeted 20-shard drop
-  const g5Ingest = integrateClaudeSwarms({ allowPartial: true });
+  const g5Ingest = await integrateClaudeSwarms({ allowPartial: true });
   const grid = JSON.parse(readFileSync(join(import.meta.dirname, 'map_elites_grid.json'), 'utf8'));
   const worstCell = Object.values(grid.cells || {})
     .sort((a, b) => (a.pass_rate || 0) - (b.pass_rate || 0))[0];

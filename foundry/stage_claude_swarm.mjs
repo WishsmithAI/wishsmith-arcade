@@ -81,6 +81,13 @@ function checkFileText(file, text) {
       errs.push('Syntax check failed: ' + (e.stderr?.toString() || e.message));
     }
   }
+  if (/^test_.*\\.mjs$/i.test(file.split(/[\\\\/]/).pop() || '')) {
+    try {
+      execFileSync(process.execPath, [file], { cwd: dirname(file), stdio: 'pipe', timeout: 15000 });
+    } catch (e) {
+      errs.push('Unit test execution failed: ' + (e.stderr?.toString() || e.message));
+    }
+  }
   return errs;
 }
 
@@ -211,7 +218,7 @@ export function stageInitialThreeSwarms() {
     id,
     target_repo_dir: 'foundry/doubt_v2/autofixers',
     deliverables: [`${id}.mjs`, `test_${id}.mjs`],
-    description: `Deterministic <0.5ms Tier-0 AST autofixer '${id}' returning { fixed, changed, text, notes } + positive and negative unit tests.`,
+    description: `Deterministic <0.5ms Tier-0 AST autofixer '${id}' returning { fixed, changed, text, notes } + positive and negative unit tests + (broken.gd, healed.gd) Godot 4.4.1 fixture pair.`,
   }));
 
   const drop3Specs = [
