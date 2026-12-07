@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<link rel="icon" href="data:,">
+<title>Corgi Cloud Bakery</title>
+<style>
+html, body { margin: 0; padding: 0; background: #fff1d6; overflow: hidden; font-family: Verdana, Geneva, sans-serif; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; }
+#game-canvas { display: block; width: 1280px; height: 720px; }
+[data-hud="true"] { position: absolute; box-sizing: border-box; background: rgba(255, 246, 230, 0.88); border: 2px solid #ff8fb8; border-radius: 12px; color: #5b3a29; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; }
+#hud-tl { left: 10px; top: 10px; width: 164px; }
+#score-box { right: 10px; top: 10px; width: 180px; }
+#hint-box { top: 8px; left: 180px; right: 196px; text-align: center; font-size: 15px; min-height: 40px; }
+#sub-box { left: 180px; right: 240px; bottom: 8px; text-align: center; font-size: 14px; min-height: 34px; }
+#ctl-box { left: 10px; bottom: 8px; width: 164px; font-size: 11px; padding: 5px 8px; }
+.tk { display: inline-block; margin: 0 8px; padding: 2px 8px; border-radius: 10px; background: #fff; border: 2px solid #f6c9a8; white-space: nowrap; }
+.dot { display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 9px; margin: 0 1px; font-size: 11px; font-weight: bold; color: #fff; text-align: center; font-style: normal; vertical-align: middle; }
+.dot.off { background: #fff !important; box-shadow: inset 0 0 0 2px #d9b99f; color: #b08a70; }
+#pops { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; overflow: hidden; }
+.pop { position: absolute; transform: translate(-50%, -50%); font-weight: bold; font-size: 20px; text-shadow: 0 2px 3px #fff; white-space: nowrap; }
+#end-box { display: none; position: absolute; left: 380px; top: 200px; width: 520px; text-align: center; background: rgba(255, 246, 230, 0.95); border: 3px solid #ff8fb8; border-radius: 18px; color: #5b3a29; padding: 18px; pointer-events: none; }
+#end-box h2 { margin: 0 0 8px; font-size: 32px; color: #e5588f; }
+#end-box p { margin: 6px 0; font-size: 17px; }
+#end-box .sm { font-size: 13px; color: #8a6a55; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="pops"></div>
+<div id="hud-tl" data-hud="true">CORGI CLOUD BAKERY</div>
+<div id="hint-box" data-hud="true">Warming up the ovens...</div>
+<div id="score-box" data-hud="true">SCORE 0</div>
+<div id="sub-box" data-hud="true">ORDERS</div>
+<div id="ctl-box" data-hud="true">P1 Corgi: WASD + Space flip<br>P2 Chef: Arrows + Enter box<br>Tab AI buddy | R reset</div>
+<div id="end-box"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"bakery_conveyor_rush","title":"Corgi Cloud Bakery","genre":"bakery_conveyor_rush","pantry_assets":["anim_hero_chef","animal_corgi","landmark_bakery_cottage","anim_plat_spring_bounce","party_gift_box","plat_star_coin"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+%llguidance {}
+
+start: block+
+block: "FILE:" ws filepath "\n" "<<<<<<< SEARCH\n" text "\n=======\n" text "\n>>>>>>> REPLACE\n"+
+filepath: /[A-Za-z0-9_.\-\/]+/
+text: /([^\n]|\n(?!=======|>>>>>>> REPLACE))+/
+ws: /[ \t]*/

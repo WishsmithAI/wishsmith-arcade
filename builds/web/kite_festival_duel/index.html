@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meadow Kite Festival</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b2a4a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; margin: -360px 0 0 -640px; transform-origin: 50% 50%; }
+#game-canvas { display: block; width: 1280px; height: 720px; background: #5cc8ff; }
+.hud { position: absolute; box-sizing: border-box; color: #0b2a4a; background: rgba(255, 255, 255, 0.72); border: 2px solid rgba(255, 193, 7, 0.85); border-radius: 12px; padding: 6px 10px; line-height: 1.3; pointer-events: none; overflow: hidden; }
+#hud-tl { left: 12px; top: 12px; width: 160px; height: 80px; line-height: 1.25; font-size: 12px; }
+#hud-tl b { color: #c2410c; letter-spacing: 0.5px; }
+#score-box { right: 12px; top: 12px; width: 172px; height: 80px; font-size: 14px; text-align: right; color: #0f4c81; }
+#score-box b { color: #c2410c; font-size: 20px; }
+#sub-box { left: 180px; right: 240px; bottom: 8px; height: 70px; font-size: 13px; font-family: Consolas, "Courier New", monospace; }
+#hint-box { left: 180px; right: 196px; top: 8px; height: 80px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 17px; font-weight: 700; color: #0b3a66; }
+#banner { position: absolute; left: 240px; right: 240px; top: 150px; text-align: center; font-size: 46px; font-weight: 900; color: #fff3b0; text-shadow: 0 3px 0 #b45309, 0 0 24px rgba(0, 0, 0, 0.45); pointer-events: none; display: none; line-height: 1.15; }
+#banner small { display: inline-block; margin-top: 8px; padding: 3px 14px; border-radius: 10px; background: rgba(11, 42, 74, 0.7); font-size: 20px; font-weight: 700; color: #fff; text-shadow: none; }
+</style>
+<script>
+(function () {
+  if (window.__WISHSMITH_PASSPORT__) return;
+  const fire = function (type, code) { try { window.dispatchEvent(new KeyboardEvent(type, { code: code, key: code, bubbles: true })); } catch (e) { } };
+  window.__WISHSMITH_PASSPORT__ = { schema: 'wishsmith.passport_runtime/1', game_id: 'kite_festival_duel', genre: 'kite_festival_duel',
+    getState: function () { return { score: 0, phase: 'loading', ai: { enabled: true } }; },
+    sendKey: function (code, holdMs) { fire('keydown', code); setTimeout(function () { fire('keyup', code); }, holdMs === undefined ? 120 : holdMs); } };
+  const fit = function () { const s = Math.min(1, window.innerWidth / 1280, window.innerHeight / 720), st = document.getElementById('stage'); if (st) st.style.transform = s < 1 ? 'scale(' + s + ')' : 'none'; };
+  window.addEventListener('resize', fit); window.addEventListener('DOMContentLoaded', fit);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="hud-tl" class="hud" data-hud="true"></div>
+<div id="score-box" class="hud" data-hud="true"></div>
+<div id="sub-box" class="hud" data-hud="true"></div>
+<div id="hint-box" class="hud" data-hud="true"></div>
+<div id="banner"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"kite_festival_duel","title":"Meadow Kite Festival","genre":"kite_festival_duel","pantry_assets":["anim_hero_adventurer","anim_hero_gardener","anim_golf_windmill_spin","party_balloon_arch","animal_butterfly","animal_bunny"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

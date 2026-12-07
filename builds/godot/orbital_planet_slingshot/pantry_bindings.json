@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_rocket_retro",
+      "file": "res://assets/vehicle_rocket_retro.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "human_astronaut_kid",
+      "file": "res://assets/human_astronaut_kid.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_magic_portal",
+      "file": "res://assets/landmark_magic_portal.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_floating_island",
+      "file": "res://assets/plat_floating_island.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_cannon_confetti",
+      "file": "res://assets/party_cannon_confetti.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_hero_racer",
+      "file": "res://assets/anim_hero_racer.glb",
+      "pivot_y": 0
+    }
+  ]
+}

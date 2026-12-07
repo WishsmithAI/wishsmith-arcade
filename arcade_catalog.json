@@ -1,30 +1,38 @@
 {
   "schema": "wishsmith.arcade_catalog/1",
-  "version": "3.0.0",
-  "total_games": 142,
+  "version": "3.5.0",
+  "total_games": 150,
   "kits": [
+    "bakery_conveyor_rush",
+    "barn_harvest_tractor",
     "breakout_paddle",
     "bungee_rescue_crew",
+    "castle_catapult_coop",
     "chained_players",
     "cloud_glider_coop",
+    "coral_garden_ecosystem",
     "cozy_animal_farm",
     "critter_band_parade",
     "dodge_meteor",
     "domino_rube_sandbox",
     "familiar_p2",
+    "firefly_lantern_maze",
     "fishing_pond",
     "fossil_dig_expedition",
     "glider_rings",
     "gravity_flip_relay",
     "homeschool_portal",
     "kart_racer",
+    "kite_festival_duel",
     "laser_mirror_vault",
+    "lighthouse_harbor_guide",
     "magnet_heist_duo",
     "maze_adventure",
     "memory_match",
     "mini_golf",
     "music_loop_factory",
     "one_input_many_players",
+    "orbital_planet_slingshot",
     "party_minigame",
     "physics_ball_sport",
     "physics_bowling",
@@ -293,6 +301,39 @@
       }
     },
     {
+      "id": "bakery_conveyor_rush",
+      "title": "Corgi Cloud Bakery",
+      "genre": "bakery_conveyor_rush",
+      "tagline": "Flip warm pastries onto the right conveyor belt, catch them frosted and box every gift order before the rush-hour bell rings!",
+      "pantry_assets": [
+        "anim_hero_chef",
+        "animal_corgi",
+        "landmark_bakery_cottage",
+        "anim_plat_spring_bounce",
+        "party_gift_box",
+        "plat_star_coin",
+        "party_balloon_arch",
+        "anim_koala_cute"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "bakery_conveyor_rush",
+        "genre": "bakery_conveyor_rush",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "bakery_pantry_sokoban",
       "title": "Cozy Bakery Crate Sokoban",
       "genre": "puzzle_sokoban",
@@ -375,6 +416,44 @@
         ],
         "rollback_supported": true,
         "atomic_backup_required": false
+      }
+    },
+    {
+      "id": "barn_harvest_tractor",
+      "title": "Golden Harvest Convoy",
+      "genre": "barn_harvest_tractor",
+      "tagline": "Haul golden wagons over wooden bridges while your farmhand rings the bells, tosses the hay and sells the crates at the market stall!",
+      "pantry_assets": [
+        "vehicle_tractor_farm",
+        "human_farmer_sunny",
+        "anim_dairy_cow",
+        "animal_sheep_pbr",
+        "animal_chicken",
+        "landmark_market_stall",
+        "landmark_wooden_bridge",
+        "plat_star_coin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "barn_harvest_tractor",
+        "genre": "barn_harvest_tractor",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_drive_tractor",
+          "p1_toggle_gear",
+          "p2_ring_bell",
+          "p2_toss_bale",
+          "p2_deliver_crate",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
       }
     },
     {
@@ -677,6 +756,38 @@
           "dash_bump",
           "target_coin",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "castle_catapult_coop",
+      "title": "Bouncy Castle Siege",
+      "genre": "castle_catapult_coop",
+      "tagline": "P1 aims and charges the toy plush catapult while P2 slides a spring shield to bank dice-blocks and bumper shots into the castle targets.",
+      "pantry_assets": [
+        "anim_hero_knight",
+        "landmark_castle_keep",
+        "golf_castle_arch",
+        "party_dice_block",
+        "anim_plat_spring_bounce",
+        "creature_griffin_cub",
+        "party_cannon_confetti",
+        "party_trophy_cup"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "castle_catapult_coop",
+        "genre": "castle_catapult_coop",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
         ],
         "rollback_supported": false
       }
@@ -991,6 +1102,39 @@
           "dash_evade",
           "grab_star",
           "chat_callout"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "coral_garden_ecosystem",
+      "title": "Living Reef Caretakers",
+      "genre": "coral_garden_ecosystem",
+      "tagline": "Tend bleached coral back to bloom, turn the drifting currents and guide clownfish, seahorses, turtles, dolphins and baby whales into glowing coral sanctuaries.",
+      "pantry_assets": [
+        "animal_clownfish",
+        "animal_seahorse",
+        "animal_crab_reef",
+        "animal_dolphin",
+        "animal_whale_baby",
+        "human_diver_reef",
+        "animal_turtle",
+        "anim_party_treasure_chest"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "coral_garden_ecosystem",
+        "genre": "coral_garden_ecosystem",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "toggle_ai_partner"
         ],
         "rollback_supported": false
       }
@@ -1560,6 +1704,41 @@
       }
     },
     {
+      "id": "firefly_lantern_maze",
+      "title": "Midnight Firefly Woods",
+      "genre": "firefly_lantern_maze",
+      "tagline": "Carry warm lanterns through the twilight glades, light the campfire shrines, and lead the sleepy owls, foxes, red pandas and forest sprites home to the treehouse!",
+      "pantry_assets": [
+        "anim_cozy_lantern_sway",
+        "prop_treehouse_cozy",
+        "animal_owl",
+        "animal_fox",
+        "creature_forest_sprite",
+        "prop_campfire_cozy",
+        "anim_red_panda",
+        "plat_star_coin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "firefly_lantern_maze",
+        "genre": "firefly_lantern_maze",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_light_shrine",
+          "p2_light_shrine",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "fossil_dig_expedition",
       "title": "Dino Brush & Crane",
       "genre": "fossil_dig_expedition",
@@ -2083,6 +2262,40 @@
       }
     },
     {
+      "id": "kite_festival_duel",
+      "title": "Meadow Kite Festival",
+      "genre": "kite_festival_duel",
+      "tagline": "Two runners tether toy kites on a sunny meadow: ride the wind, dive under spinning windmills, soar through balloon arches, catch warm updraft rings and tag friendly butterflies together.",
+      "pantry_assets": [
+        "anim_hero_adventurer",
+        "anim_hero_gardener",
+        "anim_golf_windmill_spin",
+        "party_balloon_arch",
+        "animal_butterfly",
+        "animal_bunny",
+        "plat_star_coin",
+        "party_podium_winners"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "kite_festival_duel",
+        "genre": "kite_festival_duel",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "reel_kite",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "id": "koala_beach_soccer",
       "title": "Koala Beach 2v2 Soccer",
       "genre": "soccer_brawl",
@@ -2199,6 +2412,39 @@
           "reset",
           "p1_turn_mirror",
           "p2_turn_mirror",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "lighthouse_harbor_guide",
+      "title": "Storm Harbor Pilots",
+      "genre": "lighthouse_harbor_guide",
+      "tagline": "One pilot steers the cozy sailboat past rocky fog banks to scoop floating crates while the other sweeps the lighthouse beam to calm storm waves, burn off fog and light the harbor beacons.",
+      "pantry_assets": [
+        "prop_lighthouse_coastal",
+        "vehicle_sailboat_island",
+        "prop_pirate_ship",
+        "human_fisherman_harbor",
+        "anim_penguin_waddle",
+        "anim_cozy_lantern_sway",
+        "plat_goal_flagpole",
+        "plat_star_coin"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "lighthouse_harbor_guide",
+        "genre": "lighthouse_harbor_guide",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
           "toggle_ai_partner"
         ],
         "rollback_supported": false
@@ -2674,6 +2920,39 @@
           "p3_tap",
           "p4_tap",
           "restart"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "id": "orbital_planet_slingshot",
+      "title": "Pocket Solar Slingshot",
+      "genre": "orbital_planet_slingshot",
+      "tagline": "Slingshot a retro rocket around cartoon planets while your buddy drops gravity buoys and warp rings to sling comets into the goal portal.",
+      "pantry_assets": [
+        "vehicle_rocket_retro",
+        "human_astronaut_kid",
+        "landmark_magic_portal",
+        "plat_star_coin",
+        "plat_floating_island",
+        "anim_cozy_lantern_sway",
+        "party_cannon_confetti",
+        "anim_hero_racer"
+      ],
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "orbital_planet_slingshot",
+        "genre": "orbital_planet_slingshot",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "toggle_ai_partner"
         ],
         "rollback_supported": false
       }

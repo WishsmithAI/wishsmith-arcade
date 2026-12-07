@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "prop_lighthouse_coastal",
+      "file": "res://assets/prop_lighthouse_coastal.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "vehicle_sailboat_island",
+      "file": "res://assets/vehicle_sailboat_island.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_pirate_ship",
+      "file": "res://assets/prop_pirate_ship.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "human_fisherman_harbor",
+      "file": "res://assets/human_fisherman_harbor.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_penguin_waddle",
+      "file": "res://assets/anim_penguin_waddle.glb",
+      "pivot_y": -0.0014
+    },
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_goal_flagpole",
+      "file": "res://assets/plat_goal_flagpole.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

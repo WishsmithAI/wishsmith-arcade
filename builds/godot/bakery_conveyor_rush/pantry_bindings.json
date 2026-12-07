@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_chef",
+      "file": "res://assets/anim_hero_chef.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_corgi",
+      "file": "res://assets/animal_corgi.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_bakery_cottage",
+      "file": "res://assets/landmark_bakery_cottage.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_plat_spring_bounce",
+      "file": "res://assets/anim_plat_spring_bounce.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_gift_box",
+      "file": "res://assets/party_gift_box.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_balloon_arch",
+      "file": "res://assets/party_balloon_arch.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_koala_cute",
+      "file": "res://assets/anim_koala_cute.glb",
+      "pivot_y": -0.0274
+    }
+  ]
+}

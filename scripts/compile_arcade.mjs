@@ -52,6 +52,25 @@ import { buildPassport as buildBungeeRescuePassport, buildWeb as buildBungeeResc
 import { buildPassport as buildSubmarineSonarPassport, buildWeb as buildSubmarineSonarWeb, buildGodot as buildSubmarineSonarGodot } from '../kits/wave10/submarine_sonar_duo/submarine_sonar_duo.mjs';
 import { buildPassport as buildMusicLoopPassport, buildWeb as buildMusicLoopWeb, buildGodot as buildMusicLoopGodot } from '../kits/wave10/music_loop_factory/music_loop_factory.mjs';
 import { buildPassport as buildFossilDigPassport, buildWeb as buildFossilDigWeb, buildGodot as buildFossilDigGodot } from '../kits/wave10/fossil_dig_expedition/fossil_dig_expedition.mjs';
+import { buildPassport as buildOrbitalSlingshotPassport, buildWeb as buildOrbitalSlingshotWeb, buildGodot as buildOrbitalSlingshotGodot } from '../kits/wave11/orbital_planet_slingshot/orbital_planet_slingshot.mjs';
+import { buildPassport as buildCoralGardenPassport, buildWeb as buildCoralGardenWeb, buildGodot as buildCoralGardenGodot } from '../kits/wave11/coral_garden_ecosystem/coral_garden_ecosystem.mjs';
+import { buildPassport as buildBakeryConveyorPassport, buildWeb as buildBakeryConveyorWeb, buildGodot as buildBakeryConveyorGodot } from '../kits/wave11/bakery_conveyor_rush/bakery_conveyor_rush.mjs';
+import { buildPassport as buildLighthouseHarborPassport, buildWeb as buildLighthouseHarborWeb, buildGodot as buildLighthouseHarborGodot } from '../kits/wave11/lighthouse_harbor_guide/lighthouse_harbor_guide.mjs';
+import { buildPassport as buildKiteFestivalPassport, buildWeb as buildKiteFestivalWeb, buildGodot as buildKiteFestivalGodot } from '../kits/wave11/kite_festival_duel/kite_festival_duel.mjs';
+import { buildPassport as buildCastleCatapultPassport, buildWeb as buildCastleCatapultWeb, buildGodot as buildCastleCatapultGodot } from '../kits/wave11/castle_catapult_coop/castle_catapult_coop.mjs';
+import { buildPassport as buildFireflyMazePassport, buildWeb as buildFireflyMazeWeb, buildGodot as buildFireflyMazeGodot } from '../kits/wave11/firefly_lantern_maze/firefly_lantern_maze.mjs';
+import { buildPassport as buildBarnHarvestPassport, buildWeb as buildBarnHarvestWeb, buildGodot as buildBarnHarvestGodot } from '../kits/wave11/barn_harvest_tractor/barn_harvest_tractor.mjs';
+
+const WAVE11_GENRES = new Set([
+  'orbital_planet_slingshot',
+  'coral_garden_ecosystem',
+  'bakery_conveyor_rush',
+  'lighthouse_harbor_guide',
+  'kite_festival_duel',
+  'castle_catapult_coop',
+  'firefly_lantern_maze',
+  'barn_harvest_tractor',
+]);
 
 const COOP_GENRES = new Set([
   'chained_players',
@@ -342,6 +361,38 @@ function compileOne(recipe) {
     web = buildFossilDigWeb(recipe);
     godot = buildFossilDigGodot(recipe);
     passport = buildFossilDigPassport(recipe);
+  } else if (recipe.genre === 'orbital_planet_slingshot') {
+    web = buildOrbitalSlingshotWeb(recipe);
+    godot = buildOrbitalSlingshotGodot(recipe);
+    passport = buildOrbitalSlingshotPassport(recipe);
+  } else if (recipe.genre === 'coral_garden_ecosystem') {
+    web = buildCoralGardenWeb(recipe);
+    godot = buildCoralGardenGodot(recipe);
+    passport = buildCoralGardenPassport(recipe);
+  } else if (recipe.genre === 'bakery_conveyor_rush') {
+    web = buildBakeryConveyorWeb(recipe);
+    godot = buildBakeryConveyorGodot(recipe);
+    passport = buildBakeryConveyorPassport(recipe);
+  } else if (recipe.genre === 'lighthouse_harbor_guide') {
+    web = buildLighthouseHarborWeb(recipe);
+    godot = buildLighthouseHarborGodot(recipe);
+    passport = buildLighthouseHarborPassport(recipe);
+  } else if (recipe.genre === 'kite_festival_duel') {
+    web = buildKiteFestivalWeb(recipe);
+    godot = buildKiteFestivalGodot(recipe);
+    passport = buildKiteFestivalPassport(recipe);
+  } else if (recipe.genre === 'castle_catapult_coop') {
+    web = buildCastleCatapultWeb(recipe);
+    godot = buildCastleCatapultGodot(recipe);
+    passport = buildCastleCatapultPassport(recipe);
+  } else if (recipe.genre === 'firefly_lantern_maze') {
+    web = buildFireflyMazeWeb(recipe);
+    godot = buildFireflyMazeGodot(recipe);
+    passport = buildFireflyMazePassport(recipe);
+  } else if (recipe.genre === 'barn_harvest_tractor') {
+    web = buildBarnHarvestWeb(recipe);
+    godot = buildBarnHarvestGodot(recipe);
+    passport = buildBarnHarvestPassport(recipe);
   } else {
     throw new Error(`Unsupported genre: ${recipe.genre}`);
   }
@@ -368,7 +419,7 @@ function compileOne(recipe) {
   writeFileSync(join(webDir, 'game.js'), web.js);
   writeFileSync(join(webDir, 'passport.json'), JSON.stringify(passport, null, 2));
 
-  const isCoop = COOP_GENRES.has(recipe.genre);
+  const isCoop = COOP_GENRES.has(recipe.genre) || WAVE11_GENRES.has(recipe.genre);
   if (isCoop) {
     const juiceWebSrc = join(ROOT, 'tools', 'toybox_juice', 'web');
     if (existsSync(juiceWebSrc)) {
@@ -522,6 +573,14 @@ function syncPantryPackIndex(games) {
 function buildArcadeHub(games) {
   const kits = [...new Set(games.map((g) => g.genre))].sort();
   const coopOrder = [
+    'orbital_planet_slingshot',
+    'coral_garden_ecosystem',
+    'bakery_conveyor_rush',
+    'lighthouse_harbor_guide',
+    'kite_festival_duel',
+    'castle_catapult_coop',
+    'firefly_lantern_maze',
+    'barn_harvest_tractor',
     'cloud_glider_coop',
     'potion_alchemy_relay',
     'laser_mirror_vault',
@@ -545,8 +604,9 @@ function buildArcadeHub(games) {
   ];
   const gameById = new Map(games.map((g) => [g.id, g]));
   const coopGames = coopOrder.map((id) => gameById.get(id)).filter(Boolean);
-  const wave10Set = new Set(coopOrder.slice(0, 8));
-  const wave8Set = new Set(coopOrder.slice(8, 14));
+  const wave11Set = new Set(coopOrder.slice(0, 8));
+  const wave10Set = new Set(coopOrder.slice(8, 16));
+  const wave8Set = new Set(coopOrder.slice(16, 22));
   const hasWave10Gif = existsSync(join(ROOT, 'site', 'media', 'wave10_sizzle_15s.gif'));
   const hasWave8Gif = existsSync(join(ROOT, 'site', 'media', 'wave8_sizzle_15s.gif'));
   const hasHeroGif = hasWave10Gif || hasWave8Gif || existsSync(join(ROOT, 'site', 'media', 'hero_demo_15s.gif'));
@@ -557,7 +617,7 @@ function buildArcadeHub(games) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wishsmith Arcade v3.0.0 — ${games.length} Playable HTML5 WebGL2 &amp; Godot 4.4 Games</title>
+  <title>Wishsmith Arcade v3.5.0 — ${games.length} Playable HTML5 WebGL2 &amp; Godot 4.4 Games</title>
   <style>
     :root { --bg:#070b14; --card:#111827; --border:#1f2937; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -585,6 +645,7 @@ function buildArcadeHub(games) {
     .coop-card .cv { font-size:10px; font-weight:800; text-transform:uppercase; color:var(--accent); letter-spacing:.05em; }
     .coop-card .w8 { font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; background:rgba(250,204,21,0.18); color:var(--gold); border:1px solid rgba(250,204,21,0.4); }
     .coop-card .w10 { font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; background:rgba(34,197,94,0.2); color:#4ade80; border:1px solid rgba(74,222,128,0.45); }
+    .coop-card .w11 { font-size:9px; font-weight:800; padding:2px 6px; border-radius:999px; background:rgba(168,85,247,0.22); color:#e9d5ff; border:1px solid rgba(192,132,252,0.5); }
     .coop-card .cn { font-size:14px; font-weight:800; color:#fef9c3; margin-top:4px; margin-bottom:8px; }
     .coop-btns { margin-top:auto; display:flex; gap:6px; }
     .mini-play { flex:1; background:rgba(56,189,248,0.22); color:#7dd3fc; border:1px solid rgba(56,189,248,0.65); border-radius:7px; padding:5px 8px; font-size:11px; font-weight:800; cursor:pointer; }
@@ -625,8 +686,8 @@ function buildArcadeHub(games) {
 <body>
   <header>
     <div>
-      <h1>Wishsmith Arcade v3.0.0</h1>
-      <div class="sub">1-Click Playable Public Showcase · WebGL2 3D + Godot 4.4.1/4.7.2 · ${coopGames.length} Featured Co-Op, Wave 8 &amp; Wave 10 Games · Remix Studio + Party Hub · Xbox Controller + 36 Kokoro Voices · Range-206 Pantry Streaming</div>
+      <h1>Wishsmith Arcade v3.5.0</h1>
+      <div class="sub">1-Click Playable Public Showcase · WebGL2 3D + Godot 4.4.1/4.7.2 · ${coopGames.length} Featured Co-Op, Wave 8, 10 &amp; 11 Games · Remix Studio + Party Hub · Xbox Controller + 36 Kokoro Voices · Range-206 Pantry Streaming</div>
     </div>
     <div class="stats">
       <div class="pill">${games.length} Playable Games (${games.length * 2} Builds)</div>
@@ -650,7 +711,7 @@ function buildArcadeHub(games) {
       ${hasHeroGif ? `<img class="hero-gif" src="${heroGifSrc}" alt="Wishsmith Arcade v3.0.0 Hero Sizzle Reel" />` : ''}
     </div>
     <div class="coop-grid">
-      ${coopGames.map((g) => `<div class="coop-card"><img src="./thumbs/${g.id}.png" alt="${g.title}" loading="lazy" onclick="openGame('${g.id}')" /><div class="ct"><div class="cv-row"><span class="cv">${g.genre.replace(/_/g, ' ')}</span>${wave10Set.has(g.id) ? '<span class="w10">WAVE 10</span>' : (wave8Set.has(g.id) ? '<span class="w8">WAVE 8</span>' : '')}</div><div class="cn">${g.title}</div><div class="coop-btns"><button class="mini-play" onclick="openGame('${g.id}')">▶ Play Here</button><a class="mini-open" href="../builds/web/${g.id}/index.html">Full Tab</a></div></div></div>`).join('')}
+      ${coopGames.map((g) => `<div class="coop-card"><img src="./thumbs/${g.id}.png" alt="${g.title}" loading="lazy" onclick="openGame('${g.id}')" /><div class="ct"><div class="cv-row"><span class="cv">${g.genre.replace(/_/g, ' ')}</span>${wave11Set.has(g.id) ? '<span class="w11">WAVE 11</span>' : (wave10Set.has(g.id) ? '<span class="w10">WAVE 10</span>' : (wave8Set.has(g.id) ? '<span class="w8">WAVE 8</span>' : ''))}</div><div class="cn">${g.title}</div><div class="coop-btns"><button class="mini-play" onclick="openGame('${g.id}')">▶ Play Here</button><a class="mini-open" href="../builds/web/${g.id}/index.html">Full Tab</a></div></div></div>`).join('')}
     </div>
   </section>` : ''}
   <div class="controls">
@@ -792,7 +853,7 @@ function buildArcadeHub(games) {
   writeFileSync(join(ROOT, 'site', 'index.html'), html);
   writeFileSync(join(ROOT, 'arcade_catalog.json'), JSON.stringify({
     schema: 'wishsmith.arcade_catalog/1',
-    version: '3.0.0',
+    version: '3.5.0',
     total_games: games.length,
     kits,
     games,

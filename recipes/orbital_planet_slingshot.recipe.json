@@ -1,0 +1,301 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "orbital_planet_slingshot",
+  "title": "Pocket Solar Slingshot",
+  "genre": "orbital_planet_slingshot",
+  "tagline": "Slingshot a retro rocket around cartoon planets while your buddy drops gravity buoys and warp rings to sling comets into the goal portal.",
+  "pantry_assets": ["vehicle_rocket_retro","human_astronaut_kid","landmark_magic_portal","plat_star_coin","plat_floating_island","anim_cozy_lantern_sway","party_cannon_confetti","anim_hero_racer"],
+  "theme": {"sky":"#0b1026","ground":"#2a2f55","accent":"#a5b4fc"},
+  "params": {
+    "field_w": 40,
+    "field_h": 22,
+    "step_dt": 0.016667,
+    "soft": 1.4,
+    "rocket_r": 0.6,
+    "rocket_thrust": 9.5,
+    "rocket_max_speed": 14,
+    "rocket_drag": 0.04,
+    "bounce": 0.35,
+    "fuel_max": 100,
+    "fuel_use": 24,
+    "fuel_regen": 7,
+    "boost_impulse": 5.5,
+    "boost_cost": 22,
+    "boost_cooldown": 1.1,
+    "shields": 3,
+    "invuln": 1.6,
+    "comet_r": 0.5,
+    "comet_life": 22,
+    "comet_jitter": [
+      0,
+      0.07,
+      -0.07,
+      0.03,
+      -0.04
+    ],
+    "portal_r": 1.9,
+    "coin_r": 1,
+    "coin_fuel": 22,
+    "buoy_gm": 46,
+    "buoy_range": 9,
+    "buoy_soft": 1,
+    "ring_r": 1.2,
+    "ring_cd": 0.6,
+    "nudge_cd": 0.35,
+    "cursor_speed": 15,
+    "snap_r": 1.6,
+    "sling_band": 2.4,
+    "sling_close": 1.5,
+    "sling_cd": 4,
+    "coin_points": 100,
+    "comet_points": 500,
+    "sling_points": 250,
+    "pass_points": 100,
+    "clear_points": 1000,
+    "shield_points": 300,
+    "time_bonus": 20,
+    "combo_window": 6,
+    "combo_max": 5,
+    "predict_steps": 150,
+    "predict_stride": 5,
+    "ai_plan_secs": 0.9,
+    "ai_idle_secs": 1.3,
+    "buoys_max": [
+      3,
+      3,
+      4
+    ],
+    "quotas": [
+      3,
+      4,
+      5
+    ],
+    "supply": [
+      8,
+      9,
+      10
+    ],
+    "interval": [
+      6,
+      5.2,
+      4.6
+    ],
+    "par_time": [
+      70,
+      95,
+      120
+    ],
+    "stage_names": [
+      "Pebble Pass",
+      "Twin Moons",
+      "Ringed Giant"
+    ],
+    "tips": [
+      "Closer to a planet = stronger pull!",
+      "Gravity pulls harder the closer you get - fly wide to stay safe.",
+      "A slingshot swings you around a planet and flings you faster.",
+      "Buoys are mini gravity wells: P2 can bend a comet toward the portal.",
+      "Heavier planets pull harder. Try going around the big one.",
+      "Warp rings link two places - the comet keeps its speed!"
+    ],
+    "stages": [
+      {
+        "start": [
+          5,
+          6
+        ],
+        "portal": [
+          35,
+          14
+        ],
+        "launcher": [
+          3,
+          17,
+          7.5,
+          -2.2
+        ],
+        "planets": [
+          [
+            19,
+            10,
+            80,
+            1.9,
+            0
+          ]
+        ],
+        "rings": [],
+        "coins": [
+          [
+            10,
+            12
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            24,
+            16
+          ],
+          [
+            28,
+            8
+          ],
+          [
+            32,
+            19
+          ]
+        ]
+      },
+      {
+        "start": [
+          4,
+          4
+        ],
+        "portal": [
+          35,
+          5
+        ],
+        "launcher": [
+          3,
+          18,
+          8,
+          -2
+        ],
+        "planets": [
+          [
+            14,
+            12,
+            70,
+            1.7,
+            1
+          ],
+          [
+            27,
+            9,
+            90,
+            2.1,
+            2
+          ]
+        ],
+        "rings": [
+          [
+            8,
+            6,
+            31,
+            17
+          ]
+        ],
+        "coins": [
+          [
+            8,
+            15
+          ],
+          [
+            20,
+            4
+          ],
+          [
+            21,
+            17
+          ],
+          [
+            33,
+            11
+          ],
+          [
+            37,
+            18
+          ],
+          [
+            11,
+            8
+          ]
+        ]
+      },
+      {
+        "start": [
+          4,
+          18
+        ],
+        "portal": [
+          36,
+          4
+        ],
+        "launcher": [
+          3,
+          19,
+          8,
+          -1.5
+        ],
+        "planets": [
+          [
+            20,
+            11,
+            150,
+            2.6,
+            3
+          ],
+          [
+            10,
+            15,
+            50,
+            1.3,
+            4
+          ],
+          [
+            31,
+            6,
+            60,
+            1.5,
+            1
+          ]
+        ],
+        "rings": [
+          [
+            6,
+            10,
+            34,
+            11
+          ],
+          [
+            14,
+            4,
+            26,
+            18
+          ]
+        ],
+        "coins": [
+          [
+            7,
+            6
+          ],
+          [
+            13,
+            19
+          ],
+          [
+            27,
+            14
+          ],
+          [
+            36,
+            9
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            30,
+            20
+          ],
+          [
+            17,
+            8
+          ]
+        ]
+      }
+    ]
+  }
+}

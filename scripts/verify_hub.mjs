@@ -124,7 +124,7 @@ async function main() {
       throw new Error(`Hub JS exception: ${ev1.exceptionDetails.exception?.description || ev1.exceptionDetails.text}`);
     }
     const info1 = ev1?.result?.value || {};
-    if (info1.coopCount !== 20 || info1.cardCount < 142 || !info1.modalOpen || !info1.heroGifLoaded || !info1.hasRemixDrawer || !info1.hasPartyHub || !info1.hasAccessibilityBar) {
+    if (info1.coopCount < 28 || info1.cardCount < 150 || !info1.modalOpen || !info1.heroGifLoaded || !info1.hasRemixDrawer || !info1.hasPartyHub || !info1.hasAccessibilityBar) {
       throw new Error(`Hub DOM/modal check failed: ${JSON.stringify(info1)}`);
     }
 

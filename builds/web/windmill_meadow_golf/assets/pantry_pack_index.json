@@ -1,7 +1,7 @@
 {
   "schema": "wishsmith.pantry_packs/1",
   "version": "2.1.1",
-  "total_assets": 175,
+  "total_assets": 181,
   "total_pantry_assets": 643,
   "default_pack_base": "https://github.com/WishsmithAI/wishsmith-pantry/releases/download/v2.1.1/",
   "packs": [
@@ -361,6 +361,20 @@
         "hop"
       ]
     },
+    "animal_butterfly": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 10960288,
+      "byte_length": 326192,
+      "sha256": "4c9bc371d27bdda05f269a75874acc1361243298075bbecfb6b7e1ac4b9923cb",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 1857,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "flutter"
+      ]
+    },
     "animal_capybara": {
       "pack": "pantry_pack_01.bin",
       "byte_offset": 11286480,
@@ -387,6 +401,20 @@
       "animations": [
         "idle",
         "walk"
+      ]
+    },
+    "animal_chicken": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 11949248,
+      "byte_length": 353340,
+      "sha256": "a34b9279bfbfb3ba10099410bac03c37544ce8c22ae81ba4f5bf7f65dbfe5134",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 2024,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "peck"
       ]
     },
     "animal_clownfish": {
@@ -565,6 +593,20 @@
         "swim"
       ]
     },
+    "animal_owl": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 20233216,
+      "byte_length": 348472,
+      "sha256": "0e7f2d999951376180ff6dfd5a663d76af1c422150f0b60ac4887e251675ba13",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 2024,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "hop"
+      ]
+    },
     "animal_parrot_macaw": {
       "pack": "pantry_pack_01.bin",
       "byte_offset": 20896432,
@@ -661,6 +703,20 @@
       "animations": [
         "Armature|Armature|Idle",
         "Armature|Armature|Jump"
+      ]
+    },
+    "animal_sheep_pbr": {
+      "pack": "pantry_pack_01.bin",
+      "byte_offset": 23711680,
+      "byte_length": 349052,
+      "sha256": "9da16d3b6a2ccd2699ab548a8488aa67f214bbb1d66af7d9a3beab1f89623e08",
+      "category": "animals",
+      "license": "MIT",
+      "triangles": 1998,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk"
       ]
     },
     "animal_turtle": {
@@ -1893,6 +1949,35 @@
         "idle",
         "walk",
         "scout"
+      ]
+    },
+    "human_farmer_sunny": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 5672384,
+      "byte_length": 321572,
+      "sha256": "e1e89379389faf6dfcd8b48a8651179628920a559d7b42c8a640252874b44b16",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1843,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "walk",
+        "harvest"
+      ]
+    },
+    "human_fisherman_harbor": {
+      "pack": "pantry_pack_04.bin",
+      "byte_offset": 5993968,
+      "byte_length": 327536,
+      "sha256": "c994dfdbf42d0efa89e9e9a1617bb3605245b80332e9b15aafe9c471a0e68677",
+      "category": "humans",
+      "license": "MIT",
+      "triangles": 1854,
+      "rigged": false,
+      "animations": [
+        "idle",
+        "cast"
       ]
     },
     "human_kart_racer": {

@@ -1,0 +1,5 @@
+root ::= block+
+block ::= "FILE:" ws filepath "\n" "<<<<<<< SEARCH\n" anyline+ "=======\n" anyline+ ">>>>>>> REPLACE\n"
+filepath ::= [A-Za-z0-9_.\-/]+
+anyline ::= [^\n]* "\n"
+ws ::= [ \t]*

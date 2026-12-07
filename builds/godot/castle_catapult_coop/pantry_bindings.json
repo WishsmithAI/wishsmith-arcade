@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "anim_hero_knight",
+      "file": "res://assets/anim_hero_knight.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_castle_keep",
+      "file": "res://assets/landmark_castle_keep.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "golf_castle_arch",
+      "file": "res://assets/golf_castle_arch.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_dice_block",
+      "file": "res://assets/party_dice_block.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_plat_spring_bounce",
+      "file": "res://assets/anim_plat_spring_bounce.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "creature_griffin_cub",
+      "file": "res://assets/creature_griffin_cub.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_cannon_confetti",
+      "file": "res://assets/party_cannon_confetti.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "party_trophy_cup",
+      "file": "res://assets/party_trophy_cup.glb",
+      "pivot_y": 0
+    }
+  ]
+}

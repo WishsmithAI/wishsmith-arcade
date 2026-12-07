@@ -1,0 +1,461 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "coral_garden_ecosystem",
+  "title": "Living Reef Caretakers",
+  "genre": "coral_garden_ecosystem",
+  "tagline": "Tend bleached coral back to bloom, turn the drifting currents and guide clownfish, seahorses, turtles, dolphins and baby whales into glowing coral sanctuaries.",
+  "pantry_assets": [
+    "animal_clownfish",
+    "animal_seahorse",
+    "animal_crab_reef",
+    "animal_dolphin",
+    "animal_whale_baby",
+    "human_diver_reef",
+    "animal_turtle",
+    "anim_party_treasure_chest"
+  ],
+  "theme": {
+    "sky": "#22c3c9",
+    "ground": "#ecd49a",
+    "accent": "#ff7a93"
+  },
+  "params": {
+    "arena_hw": 22,
+    "arena_hd": 12,
+    "diver_speed": 7.2,
+    "diver_accel": 7,
+    "diver_radius": 0.7,
+    "diver_current_k": 0.3,
+    "crab_speed": 6.2,
+    "current_strength": 3.4,
+    "current_grace": 5,
+    "current_ramp": 4,
+    "tend_radius": 3.4,
+    "tend_rate": 0.11,
+    "symb_bonus": 0.3,
+    "spread_radius": 7,
+    "spread_rate": 0.015,
+    "sanct_radius": 4.8,
+    "sanct_cap": 2,
+    "seek_radius": 8,
+    "seek_pull": 0.9,
+    "call_radius": 8,
+    "call_pull": 0.85,
+    "wander": 0.5,
+    "friend_drag": 2.2,
+    "wall_push": 1.2,
+    "gate_reach": 3.6,
+    "act_cd": 0.45,
+    "frag_start": 1,
+    "frag_max": 5,
+    "frag_per_bloom": 1,
+    "plant_gap": 3.2,
+    "plant_bloom": 0.35,
+    "coral_cap": 14,
+    "chest_radius": 2.4,
+    "chest_points": 400,
+    "chest_frags": 2,
+    "chest_stay": 3,
+    "bloom_points": 300,
+    "shelter_points": 250,
+    "combo_window": 8,
+    "combo_max": 5,
+    "time_bonus": 5,
+    "coral_bonus": 50,
+    "clear_pause": 3.6,
+    "intro_auto": 2.5,
+    "kinds": {
+      "clownfish": {
+        "size": 1.3,
+        "speed": 2.6,
+        "sus": 1,
+        "y": 1.2,
+        "pts": 250
+      },
+      "seahorse": {
+        "size": 1.7,
+        "speed": 2,
+        "sus": 1.15,
+        "y": 1.5,
+        "pts": 300
+      },
+      "turtle": {
+        "size": 1.9,
+        "speed": 1.9,
+        "sus": 0.65,
+        "y": 0.9,
+        "pts": 300
+      },
+      "dolphin": {
+        "size": 3,
+        "speed": 3.2,
+        "sus": 0.45,
+        "y": 1.9,
+        "pts": 400
+      },
+      "whale": {
+        "size": 3.6,
+        "speed": 2.3,
+        "sus": 0.4,
+        "y": 1.9,
+        "pts": 500
+      }
+    },
+    "levels": [
+      {
+        "name": "Sunny Shallows",
+        "time": 150,
+        "quota": 5,
+        "corals": [
+          [
+            -13,
+            -6,
+            0.7
+          ],
+          [
+            -4,
+            5,
+            0
+          ],
+          [
+            3,
+            -5,
+            0
+          ],
+          [
+            12,
+            6,
+            0
+          ],
+          [
+            16,
+            -4,
+            0
+          ]
+        ],
+        "gates": [
+          [
+            -16,
+            4,
+            7,
+            3.5,
+            2
+          ],
+          [
+            10,
+            -8,
+            5.5,
+            4,
+            3
+          ]
+        ],
+        "friends": [
+          [
+            "clownfish",
+            -10,
+            3
+          ],
+          [
+            "clownfish",
+            -1,
+            0
+          ],
+          [
+            "seahorse",
+            9,
+            -6
+          ],
+          [
+            "clownfish",
+            14,
+            3
+          ],
+          [
+            "turtle",
+            -9,
+            -8
+          ],
+          [
+            "seahorse",
+            0,
+            8
+          ],
+          [
+            "turtle",
+            4,
+            3
+          ]
+        ],
+        "chest": [
+          -18,
+          -9,
+          25
+        ]
+      },
+      {
+        "name": "Kelp Channel",
+        "time": 160,
+        "quota": 7,
+        "corals": [
+          [
+            -16,
+            -7,
+            0.5
+          ],
+          [
+            -8,
+            5,
+            0
+          ],
+          [
+            -1,
+            -3,
+            0
+          ],
+          [
+            6,
+            8,
+            0
+          ],
+          [
+            13,
+            -6,
+            0
+          ],
+          [
+            18,
+            5,
+            0
+          ]
+        ],
+        "gates": [
+          [
+            -14,
+            4,
+            7,
+            3.5,
+            2
+          ],
+          [
+            3,
+            -9,
+            6,
+            4,
+            3
+          ],
+          [
+            16,
+            0,
+            5,
+            6,
+            0
+          ]
+        ],
+        "friends": [
+          [
+            "clownfish",
+            -12,
+            2
+          ],
+          [
+            "seahorse",
+            -3,
+            5
+          ],
+          [
+            "clownfish",
+            2,
+            -8
+          ],
+          [
+            "turtle",
+            8,
+            -2
+          ],
+          [
+            "seahorse",
+            12,
+            -7
+          ],
+          [
+            "clownfish",
+            15,
+            2
+          ],
+          [
+            "turtle",
+            -8,
+            -6
+          ],
+          [
+            "clownfish",
+            5,
+            7
+          ],
+          [
+            "dolphin",
+            -17,
+            -2
+          ],
+          [
+            "clownfish",
+            -16,
+            -9
+          ]
+        ],
+        "chest": [
+          20,
+          10,
+          28
+        ]
+      },
+      {
+        "name": "Open Blue",
+        "time": 170,
+        "quota": 9,
+        "corals": [
+          [
+            -18,
+            -8,
+            0.5
+          ],
+          [
+            -10,
+            7,
+            0
+          ],
+          [
+            -3,
+            -5,
+            0
+          ],
+          [
+            4,
+            6,
+            0
+          ],
+          [
+            10,
+            -9,
+            0
+          ],
+          [
+            17,
+            7,
+            0
+          ],
+          [
+            19,
+            -3,
+            0
+          ]
+        ],
+        "gates": [
+          [
+            -15,
+            -3,
+            7,
+            4,
+            2
+          ],
+          [
+            2,
+            -9,
+            5,
+            4,
+            3
+          ],
+          [
+            8,
+            5,
+            5,
+            3.5,
+            0
+          ],
+          [
+            18,
+            -5,
+            5,
+            4,
+            1
+          ]
+        ],
+        "friends": [
+          [
+            "clownfish",
+            -12,
+            -6
+          ],
+          [
+            "seahorse",
+            -8,
+            3
+          ],
+          [
+            "turtle",
+            -4,
+            -9
+          ],
+          [
+            "dolphin",
+            0,
+            2
+          ],
+          [
+            "whale",
+            6,
+            -2
+          ],
+          [
+            "clownfish",
+            10,
+            3
+          ],
+          [
+            "seahorse",
+            13,
+            -6
+          ],
+          [
+            "turtle",
+            16,
+            5
+          ],
+          [
+            "dolphin",
+            -14,
+            8
+          ],
+          [
+            "clownfish",
+            3,
+            -7
+          ],
+          [
+            "whale",
+            -6,
+            -3
+          ],
+          [
+            "seahorse",
+            19,
+            9
+          ]
+        ],
+        "chest": [
+          0,
+          10,
+          35
+        ]
+      }
+    ],
+    "hints": [
+      "Healthy coral hosts more fish: tend the pale coral until its color returns!",
+      "Bleached coral turns white when the water is too warm. Gentle care brings it back to bloom.",
+      "Fish and coral help each other. That teamwork is called symbiosis!",
+      "Currents carry food, but they can sweep small friends away. Crab, turn the current!",
+      "Clownfish and coral are partners: sheltered friends make nearby coral heal faster.",
+      "A blooming coral is a sanctuary. Guide friends inside its glowing ring!"
+    ]
+  }
+}

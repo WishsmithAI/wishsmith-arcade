@@ -1,0 +1,93 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "barn_harvest_tractor",
+  "title": "Golden Harvest Convoy",
+  "genre": "barn_harvest_tractor",
+  "tagline": "Haul golden wagons over wooden bridges while your farmhand rings the bells, tosses the hay and sells the crates at the market stall!",
+  "pantry_assets": [
+    "vehicle_tractor_farm",
+    "human_farmer_sunny",
+    "anim_dairy_cow",
+    "animal_sheep_pbr",
+    "animal_chicken",
+    "landmark_market_stall",
+    "landmark_wooden_bridge",
+    "plat_star_coin"
+  ],
+  "theme": {
+    "sky": "#f7b35a",
+    "ground": "#d9a63f",
+    "accent": "#b8321f"
+  },
+  "params": {
+    "maxSpeed": 7.2,
+    "cruise": 3.0,
+    "reverseSpeed": 1.8,
+    "lowGearMax": 4.5,
+    "lowGearPull": 1.8,
+    "accel": 9,
+    "brakeForce": 6,
+    "coastForce": 1.3,
+    "turnRate": 1.9,
+    "baleWeight": 0.3,
+    "wagonCap": 3,
+    "hitchBack": 1.3,
+    "wagonHalf": 1.15,
+    "p2Speed": 8.4,
+    "reach": 3.2,
+    "tossRange": 7,
+    "bellCooldown": 1,
+    "animalSpeed": 3.4,
+    "wanderSpeed": 0.9,
+    "coinR": 1.5,
+    "parkR": 5.5,
+    "stallReach": 4.5,
+    "lives": 3,
+    "countdown": 2.5,
+    "splashGrace": 2,
+    "splashStun": 1.1,
+    "clearDelay": 3.4,
+    "scoreCoin": 50,
+    "scoreBale": 60,
+    "scoreAnimal": 120,
+    "scoreCrate": 200,
+    "scoreClear": 500,
+    "scoreTime": 5,
+    "scoreFlawless": 300,
+    "comboTime": 4,
+    "comboStep": 3,
+    "comboMax": 5,
+    "levels": [
+      {
+        "name": "Sunny Meadow Lane", "time": 130, "quotaBales": 4, "quotaCrates": 2, "wagons": 2,
+        "start": [-27, 6, 0], "p2": [-24, 1], "park": [23, -5], "stall": [26.5, -9],
+        "rivers": [[-6, -1.5, -22, 22]],
+        "bridges": [[-7, -0.5, 4.2, 7.8]],
+        "coins": [[-22,6],[-18,6],[-14,6],[-10.5,6],[-7.5,6],[-5,6],[-2.5,6],[0,6],[3,6],[6.5,5.5],[10,4.2],[13.5,2.2],[16.5,-0.5],[19.5,-3],[22,-5]],
+        "pens": [[0,-25,-9,-22.5,-6.2],[1,-18.5,-13,-16,-10.4],[2,-12,-9.5,-12,-6.5]],
+        "animals": [[0,-27,-14],[0,-23,-15],[1,-20,-16.5],[1,-15,-15.5],[2,-9,-13],[2,-11,-15.5]],
+        "hay": [[-24,3],[-15,2.5],[7,9.5],[17,3.5]]
+      },
+      {
+        "name": "Twin Creeks", "time": 150, "quotaBales": 5, "quotaCrates": 3, "wagons": 3,
+        "start": [-28, -12, 0], "p2": [-22, -6], "park": [24, 11], "stall": [28, 15.5],
+        "rivers": [[-14, -9.5, -22, 22], [-9.5, 34, 1, 5.5]],
+        "bridges": [[-15, -8.5, -13.8, -10.2], [6.2, 9.8, 0, 6.5]],
+        "coins": [[-24,-12],[-20,-12],[-16.5,-12],[-13,-12],[-10.5,-12],[-7.5,-12],[-4,-12],[0,-12],[4,-12],[6.5,-11],[8,-8.5],[8,-6],[8,-3.5],[8,-1],[8,1.5],[8,3.5],[8,6],[8.6,8],[11,9.5],[14,10.5],[17.5,11],[21,11],[24,11]],
+        "pens": [[0,-26,-2,-23.5,0.5],[1,-20,4,-17.5,6.5],[2,-26,9,-23.5,11.5]],
+        "animals": [[0,-27,-6],[0,-22,-4],[1,-23,1],[1,-17,2],[1,-22,8],[2,-28,5],[2,-22,12],[2,-18,10]],
+        "hay": [[-24,-8],[-17,-6.5],[-5,-8],[12,-8],[12,8],[19,6]]
+      },
+      {
+        "name": "Harvest Gorge", "time": 170, "quotaBales": 6, "quotaCrates": 4, "wagons": 3,
+        "start": [-29, 8, 0], "p2": [-24, 3], "park": [25, -12], "stall": [28.5, -16],
+        "rivers": [[-17, -13, -22, 22], [-13, 34, -2, 2], [12, 16.5, -22, -2]],
+        "bridges": [[-18, -12, 6.5, 9.5], [1.5, 4.5, -3, 3], [11, 17.5, -12.5, -9.5]],
+        "coins": [[-25,8],[-21,8],[-18.5,8],[-15,8],[-11.5,8],[-8,8],[-4.5,8],[-1,8],[1.5,7.6],[3,6],[3,3.5],[3,1],[3,-1.5],[3,-4],[3.6,-6.5],[5.5,-9],[8,-10.5],[10,-11],[12.5,-11],[14.5,-11],[17,-11],[20,-11.5],[25,-12]],
+        "pens": [[0,-27,-6,-24.5,-3.5],[1,-22,-12,-19.5,-9.5],[2,-27.5,-15,-25,-12.5]],
+        "animals": [[0,-28,-9],[0,-24,-8],[0,-21,-5],[1,-24,-15],[1,-20,-15.5],[1,-23,-18],[2,-29,-18],[2,-21,-18.5],[2,-18,-14]],
+        "hay": [[-24,0],[-21,3],[-8,12],[-7,4.5],[7,-5],[20,-7.5]]
+      }
+    ]
+  }
+}

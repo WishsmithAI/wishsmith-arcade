@@ -1,19 +1,78 @@
 {
   "schema": "wishsmith.arcade_passport_bundle/1",
-  "version": "3.0.0",
-  "total_kits": 40,
-  "total_games": 142,
+  "version": "3.5.0",
+  "total_kits": 48,
+  "total_games": 150,
   "by_mode_counts": {
-    "dual_loop_realtime": 86,
+    "dual_loop_realtime": 94,
     "turn_based_tactical": 44,
     "world_builder": 12
   },
   "canonical_by_mode_counts": {
-    "dual_loop_realtime": 31,
+    "dual_loop_realtime": 39,
     "turn_based_tactical": 7,
     "world_builder": 2
   },
   "canonical_per_kit": [
+    {
+      "kit": "bakery_conveyor_rush",
+      "game_id": "bakery_conveyor_rush",
+      "title": "Corgi Cloud Bakery",
+      "genre": "bakery_conveyor_rush",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/bakery_conveyor_rush/passport.json",
+      "godot_passport_path": "builds/godot/bakery_conveyor_rush/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "bakery_conveyor_rush",
+        "genre": "bakery_conveyor_rush",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "barn_harvest_tractor",
+      "game_id": "barn_harvest_tractor",
+      "title": "Golden Harvest Convoy",
+      "genre": "barn_harvest_tractor",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/barn_harvest_tractor/passport.json",
+      "godot_passport_path": "builds/godot/barn_harvest_tractor/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "barn_harvest_tractor",
+        "genre": "barn_harvest_tractor",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_drive_tractor",
+          "p1_toggle_gear",
+          "p2_ring_bell",
+          "p2_toss_bale",
+          "p2_deliver_crate",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
     {
       "kit": "breakout_paddle",
       "game_id": "castle_gate_breakout",
@@ -52,6 +111,32 @@
         "schema": "wishsmith.passport_hook/1",
         "game_id": "bungee_rescue_crew",
         "genre": "bungee_rescue_crew",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "castle_catapult_coop",
+      "game_id": "castle_catapult_coop",
+      "title": "Bouncy Castle Siege",
+      "genre": "castle_catapult_coop",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/castle_catapult_coop/passport.json",
+      "godot_passport_path": "builds/godot/castle_catapult_coop/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "castle_catapult_coop",
+        "genre": "castle_catapult_coop",
         "mode": "dual_loop_realtime",
         "ws_port_default": 47812,
         "telemetry_hz": 2,
@@ -118,6 +203,33 @@
           "boost",
           "sail_trim",
           "grapple_hook",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "coral_garden_ecosystem",
+      "game_id": "coral_garden_ecosystem",
+      "title": "Living Reef Caretakers",
+      "genre": "coral_garden_ecosystem",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/coral_garden_ecosystem/passport.json",
+      "godot_passport_path": "builds/godot/coral_garden_ecosystem/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "coral_garden_ecosystem",
+        "genre": "coral_garden_ecosystem",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
           "toggle_ai_partner"
         ],
         "rollback_supported": false
@@ -265,6 +377,35 @@
           "p2_cycle_tool",
           "toggle_ai",
           "restart"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "firefly_lantern_maze",
+      "game_id": "firefly_lantern_maze",
+      "title": "Midnight Firefly Woods",
+      "genre": "firefly_lantern_maze",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/firefly_lantern_maze/passport.json",
+      "godot_passport_path": "builds/godot/firefly_lantern_maze/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "firefly_lantern_maze",
+        "genre": "firefly_lantern_maze",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "p1_light_shrine",
+          "p2_light_shrine",
+          "toggle_ai_partner"
         ],
         "rollback_supported": false
       }
@@ -429,6 +570,34 @@
       }
     },
     {
+      "kit": "kite_festival_duel",
+      "game_id": "kite_festival_duel",
+      "title": "Meadow Kite Festival",
+      "genre": "kite_festival_duel",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/kite_festival_duel/passport.json",
+      "godot_passport_path": "builds/godot/kite_festival_duel/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "kite_festival_duel",
+        "genre": "kite_festival_duel",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "reel_kite",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
       "kit": "laser_mirror_vault",
       "game_id": "laser_mirror_vault",
       "title": "Sunbeam Temple Mirrors",
@@ -452,6 +621,33 @@
           "reset",
           "p1_turn_mirror",
           "p2_turn_mirror",
+          "toggle_ai_partner"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "lighthouse_harbor_guide",
+      "game_id": "lighthouse_harbor_guide",
+      "title": "Storm Harbor Pilots",
+      "genre": "lighthouse_harbor_guide",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/lighthouse_harbor_guide/passport.json",
+      "godot_passport_path": "builds/godot/lighthouse_harbor_guide/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "lighthouse_harbor_guide",
+        "genre": "lighthouse_harbor_guide",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
           "toggle_ai_partner"
         ],
         "rollback_supported": false
@@ -615,6 +811,33 @@
           "p3_tap",
           "p4_tap",
           "restart"
+        ],
+        "rollback_supported": false
+      }
+    },
+    {
+      "kit": "orbital_planet_slingshot",
+      "game_id": "orbital_planet_slingshot",
+      "title": "Pocket Solar Slingshot",
+      "genre": "orbital_planet_slingshot",
+      "mode": "dual_loop_realtime",
+      "games_in_kit": 1,
+      "web_passport_path": "builds/web/orbital_planet_slingshot/passport.json",
+      "godot_passport_path": "builds/godot/orbital_planet_slingshot/passport.json",
+      "passport": {
+        "schema": "wishsmith.passport_hook/1",
+        "game_id": "orbital_planet_slingshot",
+        "genre": "orbital_planet_slingshot",
+        "mode": "dual_loop_realtime",
+        "ws_port_default": 47812,
+        "telemetry_hz": 2,
+        "reflex_hz": 60,
+        "allowed_actions": [
+          "move_vector",
+          "primary_action",
+          "p2_action",
+          "reset",
+          "toggle_ai_partner"
         ],
         "rollback_supported": false
       }

@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "anim_cozy_lantern_sway",
+      "file": "res://assets/anim_cozy_lantern_sway.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_treehouse_cozy",
+      "file": "res://assets/prop_treehouse_cozy.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_owl",
+      "file": "res://assets/animal_owl.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_fox",
+      "file": "res://assets/animal_fox.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "creature_forest_sprite",
+      "file": "res://assets/creature_forest_sprite.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "prop_campfire_cozy",
+      "file": "res://assets/prop_campfire_cozy.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_red_panda",
+      "file": "res://assets/anim_red_panda.glb",
+      "pivot_y": -0.0327
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

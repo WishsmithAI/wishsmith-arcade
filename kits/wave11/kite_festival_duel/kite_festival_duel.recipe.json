@@ -1,0 +1,391 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "kite_festival_duel",
+  "title": "Meadow Kite Festival",
+  "genre": "kite_festival_duel",
+  "tagline": "Two runners tether toy kites on a sunny meadow: ride the wind, dive under spinning windmills, soar through balloon arches, catch warm updraft rings and tag friendly butterflies together.",
+  "pantry_assets": [
+    "anim_hero_adventurer",
+    "anim_hero_gardener",
+    "anim_golf_windmill_spin",
+    "party_balloon_arch",
+    "animal_butterfly",
+    "animal_bunny",
+    "plat_star_coin",
+    "party_podium_winners"
+  ],
+  "theme": {
+    "sky": "#5cc8ff",
+    "ground": "#4caf50",
+    "accent": "#ffd23f"
+  },
+  "params": {
+    "introTime": 1.2,
+    "clearTime": 3.2,
+    "laneZ": 2.6,
+    "laneBand": 1.5,
+    "startX": 0,
+    "runner": {
+      "speed": 6.6,
+      "backMul": 0.7,
+      "accel": 26,
+      "laneSpeed": 4.2,
+      "groundMul": 0.6,
+      "reelStep": 0.3
+    },
+    "kite": {
+      "tether": 9,
+      "minTether": 2.4,
+      "reelRate": 6.5,
+      "payRate": 3.2,
+      "tetherK": 34,
+      "tetherDamp": 4,
+      "gravity": 7,
+      "drag": 1.25,
+      "liftK": 0.55,
+      "liftMax": 17,
+      "spill": 0.15,
+      "radius": 0.65,
+      "handY": 1.4,
+      "groundY": 0.35,
+      "stunTime": 1.3,
+      "boostAccel": 14,
+      "knock": 3
+    },
+    "thermal": {
+      "radius": 3,
+      "catchR": 2.5,
+      "topPad": 3,
+      "updraft": 6,
+      "score": 120,
+      "timeBonus": 1.5,
+      "cooldown": 4.5,
+      "boostTime": 1.4
+    },
+    "butterfly": {
+      "radius": 1.7,
+      "score": 60,
+      "timeBonus": 0.5
+    },
+    "coin": {
+      "radius": 1.5,
+      "score": 25
+    },
+    "arch": {
+      "halfW": 3,
+      "low": 1,
+      "high": 5.8,
+      "score": 150,
+      "size": 6.4
+    },
+    "windmill": {
+      "hubY": 6.8,
+      "radius": 2.8,
+      "depth": 3.2,
+      "zOff": 2.6,
+      "cooldown": 1.6,
+      "size": 9.5
+    },
+    "combo": {
+      "window": 4,
+      "step": 0.25,
+      "max": 3
+    },
+    "finish": {
+      "timeScore": 8,
+      "heartScore": 60,
+      "duelBonus": 100
+    },
+    "ai": {
+      "idleP2": 1.8,
+      "idleP1": 4,
+      "targetY": 4.2,
+      "runMul": 0.92,
+      "reactDelay": 0.2
+    },
+    "levels": [
+      {
+        "name": "Gentle Breeze Meadow",
+        "length": 120,
+        "time": 62,
+        "hearts": 5,
+        "wind": {
+          "base": 4.6,
+          "amp": 0.8,
+          "period": 9,
+          "swing": 0,
+          "swingPeriod": 12
+        },
+        "windmills": [
+          [
+            44,
+            0
+          ],
+          [
+            84,
+            1
+          ]
+        ],
+        "arches": [
+          [
+            24,
+            0
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            62,
+            1
+          ],
+          [
+            100,
+            0
+          ]
+        ],
+        "thermals": [
+          [
+            16,
+            0,
+            6.2
+          ],
+          [
+            38,
+            1,
+            6.6
+          ],
+          [
+            70,
+            0,
+            6.2
+          ],
+          [
+            96,
+            1,
+            6.6
+          ]
+        ],
+        "butterflies": 8,
+        "coinFirst": 8,
+        "coinEvery": 7,
+        "coinHighEvery": 3,
+        "stars": [
+          2000,
+          3800,
+          5600
+        ],
+        "tip": "Moving air flowing over a kite wing makes lift. Run into the wind for extra lift!"
+      },
+      {
+        "name": "Gusty Hilltop",
+        "length": 150,
+        "time": 70,
+        "hearts": 5,
+        "wind": {
+          "base": 4,
+          "amp": 2.2,
+          "period": 6.5,
+          "swing": 12,
+          "swingPeriod": 10
+        },
+        "windmills": [
+          [
+            34,
+            1
+          ],
+          [
+            58,
+            0
+          ],
+          [
+            88,
+            1
+          ],
+          [
+            112,
+            0
+          ],
+          [
+            132,
+            1
+          ]
+        ],
+        "arches": [
+          [
+            22,
+            0
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            74,
+            0
+          ],
+          [
+            100,
+            1
+          ],
+          [
+            124,
+            0
+          ]
+        ],
+        "thermals": [
+          [
+            14,
+            1,
+            6.4
+          ],
+          [
+            42,
+            0,
+            6.8
+          ],
+          [
+            66,
+            1,
+            6.4
+          ],
+          [
+            96,
+            0,
+            6.8
+          ],
+          [
+            120,
+            1,
+            6.4
+          ]
+        ],
+        "butterflies": 10,
+        "coinFirst": 8,
+        "coinEvery": 7,
+        "coinHighEvery": 3,
+        "stars": [
+          2500,
+          4800,
+          7000
+        ],
+        "tip": "Gusts are bursts of faster wind. Faster wind lifts the kite higher, calmer wind lets it sink."
+      },
+      {
+        "name": "Thermal Valley Storm",
+        "length": 180,
+        "time": 78,
+        "hearts": 4,
+        "wind": {
+          "base": 3.8,
+          "amp": 3.1,
+          "period": 5,
+          "swing": 24,
+          "swingPeriod": 8
+        },
+        "windmills": [
+          [
+            30,
+            0
+          ],
+          [
+            52,
+            1
+          ],
+          [
+            76,
+            0
+          ],
+          [
+            100,
+            1
+          ],
+          [
+            122,
+            0
+          ],
+          [
+            146,
+            1
+          ],
+          [
+            160,
+            0
+          ]
+        ],
+        "arches": [
+          [
+            20,
+            1
+          ],
+          [
+            44,
+            0
+          ],
+          [
+            64,
+            1
+          ],
+          [
+            88,
+            0
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            136,
+            0
+          ],
+          [
+            154,
+            1
+          ]
+        ],
+        "thermals": [
+          [
+            12,
+            0,
+            6.5
+          ],
+          [
+            38,
+            1,
+            7
+          ],
+          [
+            60,
+            0,
+            6.5
+          ],
+          [
+            84,
+            1,
+            7
+          ],
+          [
+            108,
+            0,
+            6.5
+          ],
+          [
+            132,
+            1,
+            7
+          ]
+        ],
+        "butterflies": 12,
+        "coinFirst": 8,
+        "coinEvery": 6,
+        "coinHighEvery": 3,
+        "stars": [
+          3500,
+          6500,
+          9500
+        ],
+        "tip": "Sunny ground heats the air. Warm air is lighter, so it rises in a thermal and carries kites up."
+      }
+    ]
+  }
+}

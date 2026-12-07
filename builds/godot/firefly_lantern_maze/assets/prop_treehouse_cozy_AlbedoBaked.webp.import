@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://di5ebsvq0qcsj"
+path="res://.godot/imported/prop_treehouse_cozy_AlbedoBaked.webp-8d00b4a3601e786d716f3d0f62beac11.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "0e866f79747b35197c2eba58964f1ef5"
+}
+
+[deps]
+
+source_file="res://assets/prop_treehouse_cozy_AlbedoBaked.webp"
+dest_files=["res://.godot/imported/prop_treehouse_cozy_AlbedoBaked.webp-8d00b4a3601e786d716f3d0f62beac11.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

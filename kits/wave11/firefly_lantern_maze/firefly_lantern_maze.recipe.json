@@ -1,0 +1,126 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "firefly_lantern_maze",
+  "title": "Midnight Firefly Woods",
+  "genre": "firefly_lantern_maze",
+  "tagline": "Carry warm lanterns through the twilight glades, light the campfire shrines, and lead the sleepy owls, foxes, red pandas and forest sprites home to the treehouse!",
+  "pantry_assets": [
+    "anim_cozy_lantern_sway",
+    "prop_treehouse_cozy",
+    "animal_owl",
+    "animal_fox",
+    "creature_forest_sprite",
+    "prop_campfire_cozy",
+    "anim_red_panda",
+    "plat_star_coin"
+  ],
+  "theme": {
+    "sky": "#1b1646",
+    "ground": "#2d4a2b",
+    "accent": "#fbbf24"
+  },
+  "params": {
+    "world": { "hx": 12.5, "hz": 7.0 },
+    "speed": 3.6,
+    "accel": 14,
+    "player_r": 0.45,
+    "intro_auto": 2.4,
+    "clear_delay": 4.5,
+    "retry_delay": 4,
+    "win_delay": 14,
+    "ai_press": 0.6,
+    "ai_free_lock": 6,
+    "hint_hold": 7,
+    "hint_period": 9,
+    "glow": {
+      "start": 1.0,
+      "drain_idle": 0.010,
+      "drain_move": 0.018,
+      "recharge": 0.30,
+      "min_radius": 2.2,
+      "max_radius": 5.6,
+      "coin": 0.12,
+      "home": 0.18,
+      "cost": 0.15,
+      "flare_cost": 0.04,
+      "flare_time": 0.9,
+      "flare_boost": 0.35
+    },
+    "shrine": { "press_r": 1.9, "glow_r": 4.2, "twin_r": 3.2, "twin_window": 1.2 },
+    "critter": { "follow_gap": 1.1, "lose_after": 3.5, "max_followers": 3, "home_r": 2.3, "wake_scale": 0.92 },
+    "combo": { "window": 8, "cap": 8, "step": 0.25 },
+    "score": { "shrine": 150, "twin": 300, "critter": 250, "coin": 50, "clear": 500, "time_per_s": 4, "glow_bonus": 300 },
+    "critter_kinds": {
+      "owl": { "speed": 3.2, "fly": 0.7, "h": 0.9 },
+      "fox": { "speed": 4.2, "fly": 0, "h": 0.85 },
+      "red_panda": { "speed": 3.4, "fly": 0, "h": 0.9 },
+      "sprite": { "speed": 4.0, "fly": 0.9, "h": 0.8 }
+    },
+    "controls": "P1 WASD + SPACE | P2 Arrows + ENTER | SPACE/ENTER lights a shrine or flares your lantern | Tab: AI buddy | R: restart",
+    "facts": {
+      "light": "Light travels in straight lines, so a lantern makes a round pool of light that gets dimmer farther away.",
+      "shadow": "A shadow is the dark place where an object blocks the light. Walk around a tree to see it move!",
+      "owl": "Owls have huge eyes that gather lots of light, so they can see well at night. They are nocturnal!",
+      "fox": "Foxes are nocturnal: they hunt, play and explore after the sun goes down.",
+      "red_panda": "Red pandas are most active at dawn and dusk, which scientists call crepuscular.",
+      "sprite": "Fireflies make their own light with a chemical glow called bioluminescence. No batteries needed!",
+      "moon": "The moon does not make its own light. It shines by reflecting sunlight.",
+      "low": "Your glow is low. Rest by a lit campfire or the treehouse to recharge your lantern."
+    },
+    "facts_cycle": ["light", "shadow", "owl", "fox", "red_panda", "sprite", "moon"],
+    "glades": [
+      {
+        "name": "Mossy Hollow",
+        "tip": "Stand by a campfire and press your action key to light it, then lead the sleepy friends home!",
+        "stem": "light",
+        "time_limit": 140,
+        "treehouse": [0, -5.2],
+        "p1": [-2, 4.8],
+        "p2": [2, 4.8],
+        "shrines": [{ "x": -6.5, "z": 1.5 }, { "x": 6.5, "z": 1.8 }],
+        "critters": [{ "k": "owl", "x": -9.5, "z": 3.5 }, { "k": "fox", "x": 9, "z": 4 }, { "k": "red_panda", "x": 0, "z": 1.6 }],
+        "coins": [{ "x": -4, "z": 3.2 }, { "x": 4, "z": 3.4 }, { "x": -8, "z": -3.5 }, { "x": 8, "z": -3.5 }],
+        "trees": [
+          { "x": -9, "z": -2.5, "r": 0.9 }, { "x": 9, "z": -2.5, "r": 0.9 }, { "x": -3.5, "z": -0.5, "r": 0.8 },
+          { "x": 3.8, "z": -0.8, "r": 0.8 }, { "x": -11, "z": 5.5, "r": 0.7 }, { "x": 11, "z": -5.5, "r": 0.7 },
+          { "x": 6, "z": 5.6, "r": 0.7 }, { "x": -6, "z": -5, "r": 0.9 }
+        ]
+      },
+      {
+        "name": "Fox Brook",
+        "tip": "The purple ring marks a twin campfire. Stand close together and press your action keys at the same time!",
+        "stem": "shadow",
+        "time_limit": 160,
+        "treehouse": [0, -5.2],
+        "p1": [-2, 5],
+        "p2": [2, 5],
+        "shrines": [{ "x": -8, "z": 2.5 }, { "x": 8, "z": 2.5 }, { "x": 0, "z": 2.2, "twin": true }],
+        "critters": [{ "k": "owl", "x": -10, "z": -3 }, { "k": "fox", "x": 10.5, "z": 0 }, { "k": "red_panda", "x": -6, "z": -5.6 }, { "k": "sprite", "x": 6, "z": -4.6 }],
+        "coins": [{ "x": -5, "z": 5 }, { "x": 5, "z": 5 }, { "x": -9, "z": -0.5 }, { "x": 9, "z": 5.5 }, { "x": 0, "z": -1.4 }],
+        "trees": [
+          { "x": -4.6, "z": 0.2, "r": 1.0 }, { "x": 4.6, "z": 0.2, "r": 1.0 }, { "x": -10.5, "z": 4, "r": 0.8 },
+          { "x": 10.5, "z": 4.5, "r": 0.8 }, { "x": -8, "z": -5.5, "r": 0.9 }, { "x": 8.5, "z": -5.8, "r": 0.9 },
+          { "x": -2.5, "z": -2.2, "r": 0.7 }, { "x": 2.8, "z": -2.6, "r": 0.7 }, { "x": 0, "z": 5.8, "r": 0.7 }
+        ]
+      },
+      {
+        "name": "Owl Canopy",
+        "tip": "Two twin campfires and five sleepy friends. Share the work and keep your chime combo going!",
+        "stem": "owl",
+        "time_limit": 185,
+        "treehouse": [0, -5.2],
+        "p1": [-2, 5.2],
+        "p2": [2, 5.2],
+        "shrines": [{ "x": -9, "z": 3.5 }, { "x": 9, "z": 3.5 }, { "x": -4.2, "z": -1.2, "twin": true }, { "x": 4.2, "z": -1.2, "twin": true }],
+        "critters": [{ "k": "owl", "x": -11, "z": -2.5 }, { "k": "fox", "x": 11, "z": -2 }, { "k": "red_panda", "x": -8, "z": -5.8 }, { "k": "sprite", "x": 7.5, "z": -5.8 }, { "k": "sprite", "x": 0, "z": 2.4 }],
+        "coins": [{ "x": -6, "z": 5.4 }, { "x": 6, "z": 5.4 }, { "x": -11, "z": 0.5 }, { "x": 11, "z": 1 }, { "x": 0, "z": -1.6 }, { "x": -2, "z": 0.5 }],
+        "trees": [
+          { "x": -6.5, "z": 0.8, "r": 1.0 }, { "x": 6.5, "z": 0.8, "r": 1.0 }, { "x": -11.2, "z": 5.4, "r": 0.8 },
+          { "x": 11.2, "z": 5.6, "r": 0.8 }, { "x": -5.5, "z": -4.4, "r": 0.9 }, { "x": 5.2, "z": -4.4, "r": 0.9 },
+          { "x": -9.5, "z": -1.6, "r": 0.7 }, { "x": 9.8, "z": -1.2, "r": 0.7 }, { "x": 0, "z": 0.2, "r": 0.8 },
+          { "x": -2.4, "z": 3.4, "r": 0.7 }, { "x": 2.6, "z": 3.8, "r": 0.7 }
+        ]
+      }
+    ]
+  }
+}

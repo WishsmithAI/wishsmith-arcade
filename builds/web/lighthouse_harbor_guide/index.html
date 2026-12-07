@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<link rel="icon" href="data:,">
+<title>Storm Harbor Pilots</title>
+<style>
+html, body { margin: 0; padding: 0; background: #1b2433; overflow: hidden; font-family: Verdana, Geneva, sans-serif; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; }
+#game-canvas { display: block; width: 1280px; height: 720px; }
+[data-hud="true"] { position: absolute; box-sizing: border-box; background: rgba(28, 40, 58, 0.74); border: 2px solid #f6c453; border-radius: 12px; color: #f1f6fb; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; text-shadow: 0 1px 2px #000; }
+#hud-tl { left: 10px; top: 10px; width: 164px; }
+#score-box { right: 10px; top: 10px; width: 180px; }
+#hint-box { top: 8px; left: 180px; right: 196px; text-align: center; font-size: 15px; min-height: 40px; }
+#sub-box { left: 180px; right: 240px; bottom: 8px; text-align: center; font-size: 12px; line-height: 1.45; padding: 5px 8px; }
+#pops { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; overflow: hidden; }
+.pop { position: absolute; transform: translate(-50%, -50%); font-weight: bold; font-size: 20px; text-shadow: 0 2px 4px #000; white-space: nowrap; }
+#end-box { display: none; position: absolute; left: 400px; top: 210px; width: 480px; text-align: center; background: rgba(22, 32, 48, 0.9); border: 3px solid #f6c453; border-radius: 18px; color: #f1f6fb; padding: 18px; pointer-events: none; }
+#end-box h2 { margin: 0 0 8px; font-size: 34px; color: #f6c453; }
+#end-box p { margin: 6px 0; font-size: 17px; }
+#end-box .sm { font-size: 13px; color: #c3d3e6; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="pops"></div>
+<div id="hud-tl" data-hud="true">STORM HARBOR</div>
+<div id="hint-box" data-hud="true">Loading the harbor...</div>
+<div id="score-box" data-hud="true">SCORE 0</div>
+<div id="sub-box" data-hud="true">P1: WASD + Space | P2: Arrows + Enter | Tab AI buddy | R reset</div>
+<div id="end-box"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"lighthouse_harbor_guide","title":"Storm Harbor Pilots","genre":"lighthouse_harbor_guide","pantry_assets":["prop_lighthouse_coastal","vehicle_sailboat_island","prop_pirate_ship","human_fisherman_harbor","anim_penguin_waddle","anim_cozy_lantern_sway"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

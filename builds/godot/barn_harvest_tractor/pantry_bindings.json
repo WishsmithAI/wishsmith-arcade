@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "vehicle_tractor_farm",
+      "file": "res://assets/vehicle_tractor_farm.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "human_farmer_sunny",
+      "file": "res://assets/human_farmer_sunny.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "anim_dairy_cow",
+      "file": "res://assets/anim_dairy_cow.glb",
+      "pivot_y": -0.0306
+    },
+    {
+      "id": "animal_sheep_pbr",
+      "file": "res://assets/animal_sheep_pbr.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "animal_chicken",
+      "file": "res://assets/animal_chicken.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_market_stall",
+      "file": "res://assets/landmark_market_stall.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "landmark_wooden_bridge",
+      "file": "res://assets/landmark_wooden_bridge.glb",
+      "pivot_y": 0
+    },
+    {
+      "id": "plat_star_coin",
+      "file": "res://assets/plat_star_coin.glb",
+      "pivot_y": 0
+    }
+  ]
+}

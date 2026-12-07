@@ -1,0 +1,232 @@
+{
+  "schema": "wishsmith.arcade_recipe/1",
+  "id": "castle_catapult_coop",
+  "title": "Bouncy Castle Siege",
+  "genre": "castle_catapult_coop",
+  "tagline": "P1 aims and charges the toy plush catapult while P2 slides a spring shield to bank dice-blocks and bumper shots into the castle targets.",
+  "pantry_assets": [
+    "anim_hero_knight",
+    "landmark_castle_keep",
+    "golf_castle_arch",
+    "party_dice_block",
+    "anim_plat_spring_bounce",
+    "creature_griffin_cub",
+    "party_cannon_confetti",
+    "party_trophy_cup"
+  ],
+  "theme": {
+    "sky": "#8fd3ff",
+    "ground": "#7ccf6a",
+    "accent": "#7c3aed"
+  },
+  "params": {
+    "gravity": 15,
+    "groundY": 0,
+    "ballR": 0.32,
+    "diceR": 0.42,
+    "vMin": 7,
+    "vMax": 22,
+    "diceSpeedMul": 0.94,
+    "angMin": 8,
+    "angMax": 80,
+    "angStart": 45,
+    "angRate": 38,
+    "chargeRate": 1.05,
+    "minPower": 0.1,
+    "previewPower": 0.62,
+    "reload": 0.75,
+    "armLen": 1.1,
+    "catY": 1.25,
+    "catX0": -12.5,
+    "catXMin": -13.2,
+    "catXMax": -9,
+    "catSpeed": 4.5,
+    "ballGroundE": 0.42,
+    "diceGroundE": 0.6,
+    "groundFric": 0.86,
+    "maxGroundBounces": 3,
+    "settleVy": 1.1,
+    "wallE": 0.5,
+    "wallDiceE": 0.72,
+    "bumperE": 1.1,
+    "bumperMinV": 9,
+    "backWallX": 14.2,
+    "castleX": 9.8,
+    "maxAge": 14,
+    "shieldY": 1.15,
+    "shieldHalf": 1.55,
+    "shieldThick": 0.24,
+    "shieldMinX": -9,
+    "shieldSpeed": 8,
+    "shieldAccel": 45,
+    "maxTilt": 38,
+    "tiltSpeed": 1.8,
+    "shieldE": 0.88,
+    "kickE": 1.3,
+    "kickMinV": 11,
+    "kickTime": 0.24,
+    "kickCd": 0.6,
+    "targetR": 0.62,
+    "pointsTarget": 100,
+    "pointsTrophy": 300,
+    "diceMul": 2,
+    "bankBonus": 40,
+    "assistBonus": 75,
+    "ammoBonus": 50,
+    "comboWindow": 5,
+    "comboMax": 5,
+    "clearPause": 2.8,
+    "introTime": 2.2,
+    "humanIdle": 4,
+    "aiDecideAt": 3.5,
+    "aiAngErr": 3,
+    "aiPowErr": 0.04,
+    "hintEvery": 7,
+    "goldColor": "#fbbf24",
+    "levels": [
+      {
+        "name": "Meadow Gate",
+        "ammo": 9,
+        "shieldX0": -3,
+        "shieldMaxX": 6,
+        "targets": [
+          [
+            8.4,
+            1.1
+          ],
+          [
+            10.6,
+            2.9
+          ],
+          [
+            12.6,
+            1.1
+          ],
+          [
+            10.8,
+            5.3,
+            1
+          ]
+        ],
+        "walls": [],
+        "bumpers": []
+      },
+      {
+        "name": "Tower Wall",
+        "ammo": 10,
+        "shieldX0": -3,
+        "shieldMaxX": 3,
+        "targets": [
+          [
+            8.2,
+            1.1
+          ],
+          [
+            10,
+            2.6
+          ],
+          [
+            12.4,
+            1.1
+          ],
+          [
+            10.2,
+            4.7
+          ],
+          [
+            12.2,
+            5.6,
+            1
+          ]
+        ],
+        "walls": [
+          [
+            4,
+            5.2,
+            0,
+            3.6
+          ]
+        ],
+        "bumpers": [
+          [
+            1,
+            4.4,
+            0.6
+          ]
+        ]
+      },
+      {
+        "name": "Royal Keep",
+        "ammo": 11,
+        "shieldX0": -4,
+        "shieldMaxX": 0,
+        "targets": [
+          [
+            8,
+            1.1
+          ],
+          [
+            10.2,
+            1.1
+          ],
+          [
+            12.4,
+            2.4
+          ],
+          [
+            8.8,
+            3.6
+          ],
+          [
+            11,
+            4.4
+          ],
+          [
+            9,
+            6.2
+          ],
+          [
+            12.2,
+            6.3,
+            1
+          ]
+        ],
+        "walls": [
+          [
+            1.2,
+            2.4,
+            0,
+            2.8
+          ],
+          [
+            6,
+            7.2,
+            0,
+            4.4
+          ]
+        ],
+        "bumpers": [
+          [
+            3.8,
+            4.2,
+            0.6
+          ],
+          [
+            10,
+            7.6,
+            0.6
+          ]
+        ]
+      }
+    ],
+    "hints": [
+      "Angle and power: 45 degrees flies farthest!",
+      "Steeper angle = higher arc. Lower angle = flatter, faster shot.",
+      "Double the launch speed and the shot flies four times as far!",
+      "Bounce rule: a ball leaves a surface at the same angle it arrived.",
+      "P2: tilt the spring shield to aim the bounce, then kick for extra spring!",
+      "Dice blocks bounce livelier and score double. Bank them off walls and bumpers!",
+      "Hit targets quickly to build a combo multiplier."
+    ]
+  }
+}

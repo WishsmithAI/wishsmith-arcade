@@ -1,0 +1,22 @@
+{
+  "schema": "wishsmith.passport_hook/1",
+  "game_id": "barn_harvest_tractor",
+  "genre": "barn_harvest_tractor",
+  "mode": "dual_loop_realtime",
+  "ws_port_default": 47812,
+  "telemetry_hz": 2,
+  "reflex_hz": 60,
+  "allowed_actions": [
+    "move_vector",
+    "primary_action",
+    "p2_action",
+    "reset",
+    "p1_drive_tractor",
+    "p1_toggle_gear",
+    "p2_ring_bell",
+    "p2_toss_bale",
+    "p2_deliver_crate",
+    "toggle_ai_partner"
+  ],
+  "rollback_supported": false
+}

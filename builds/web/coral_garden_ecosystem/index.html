@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<link rel="icon" href="data:,">
+<title>Living Reef Caretakers</title>
+<style>
+html, body { margin: 0; padding: 0; background: #0a4a55; overflow: hidden; font-family: Verdana, Geneva, sans-serif; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; }
+#game-canvas { display: block; width: 1280px; height: 720px; }
+[data-hud="true"] { position: absolute; box-sizing: border-box; background: rgba(7, 62, 72, 0.72); border: 2px solid #ff7a93; border-radius: 12px; color: #f0fdfa; padding: 7px 10px; font-size: 13px; line-height: 1.35; pointer-events: none; text-shadow: 0 1px 2px #000; }
+#hud-tl { left: 10px; top: 10px; width: 164px; }
+#score-box { right: 10px; top: 10px; width: 180px; }
+#hint-box { left: 180px; right: 196px; top: 8px; text-align: center; font-size: 15px; min-height: 40px; }
+#sub-box { left: 180px; right: 240px; bottom: 8px; text-align: center; font-size: 12px; }
+.bar { display: inline-block; vertical-align: middle; width: 70px; height: 8px; background: #06323a; border-radius: 5px; overflow: hidden; margin: 0 4px; }
+.bar i { display: block; height: 100%; background: #ff7a93; }
+#pops { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; overflow: hidden; }
+.pop { position: absolute; transform: translate(-50%, -50%); font-weight: bold; font-size: 20px; text-shadow: 0 2px 4px #000; white-space: nowrap; }
+#end-box { display: none; position: absolute; left: 380px; top: 200px; width: 520px; text-align: center; background: rgba(6, 50, 60, 0.92); border: 3px solid #ff7a93; border-radius: 18px; color: #f0fdfa; padding: 18px; pointer-events: none; }
+#end-box h2 { margin: 0 0 8px; font-size: 32px; color: #ff7a93; }
+#end-box p { margin: 6px 0; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="pops"></div>
+<div id="hud-tl" data-hud="true">LIVING REEF CARETAKERS</div>
+<div id="hint-box" data-hud="true">Healthy coral hosts more fish!</div>
+<div id="score-box" data-hud="true">SCORE 0</div>
+<div id="sub-box" data-hud="true">P1 diver: W A S D swim, hold Space to tend coral | P2 crab: Arrows move, Enter turns a current or plants coral | Tab AI buddy | R reset</div>
+<div id="end-box"></div>
+</div>
+<script type="module" src="./game.js"></script>
+<script>window.__WISHSMITH_GAME_META__={"id":"coral_garden_ecosystem","title":"Living Reef Caretakers","genre":"coral_garden_ecosystem","pantry_assets":["animal_clownfish","animal_seahorse","animal_crab_reef","animal_dolphin","animal_whale_baby","human_diver_reef"]};</script>
+  <script src="./runtime_kit.js"></script>
+</body>
+</html>

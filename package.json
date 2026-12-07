@@ -1,7 +1,7 @@
 {
   "name": "@wishsmith/arcade",
-  "version": "3.0.0",
-  "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 1-Click Playable Public Showcase, 40 Genre Kits, 130 playable games (260 builds), 20 Featured Co-Op/Wave 8/Wave 10 Flagships, 8 Dual-Target Shaders, 6 Studio Packs, Range-206 Pantry streaming, Remix Studio, Couch Party Hub, Xbox controller + 36 Kokoro voices & RTX 5050 GameCoder-4B-v04 Studio.",
+  "version": "3.5.0",
+  "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 1-Click Playable Public Showcase, 48 Genre Kits, 150 playable games (300 builds), 28 Featured Co-Op/Wave 8/10/11 Flagships, 12 Dual-Target Shaders, 9 Studio Packs, Range-206 Pantry streaming, Remix Studio, Couch Party Hub, Live Shader Studio & Wishsmith Foundry RSI.",
   "license": "MIT",
   "type": "module",
   "scripts": {
