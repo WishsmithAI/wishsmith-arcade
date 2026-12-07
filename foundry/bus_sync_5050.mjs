@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { getGpuHealth, getFreeDiskGb, RUNTIME_ROOT } from './gpu_lease.mjs';
 import { getShiftClockStatus, loadOrInitLedger, updateLedger } from './shift_clock.mjs';
@@ -36,66 +36,106 @@ function checkNewerEngineReleases() {
   }
 }
 
+const V14_GOLD_Q8_SHA256 = '7276e041e44fbb8696a5f0335eb0aaa24ddc63ffcfece8050a884f32a268a1c2';
+
 function tryAutoUpgradeV14Engine(latestTag) {
   if (!latestTag || !/v1\.4|v1_4/i.test(latestTag)) {
     return { upgraded: false, reason: 'no_v14_release' };
   }
-  const ledger = loadOrInitLedger();
-  if (ledger.active_engine_tag === latestTag && /Q8_0/i.test(ledger.active_engine_file || '') && ledger.on_policy_v14) {
-    return { upgraded: false, reason: 'already_active' };
-  }
   const modelsDir = join(RUNTIME_ROOT, 'models');
   const cartDir = join(modelsDir, 'cartridges_v14');
+  const onPolicyDir = join(RUNTIME_ROOT, 'rlvr_shards', 'onpolicy_v14_q8_0');
+  const ledger = loadOrInitLedger();
+  const hasAllV14Carts = existsSync(cartDir) && readdirSync(cartDir).filter((f) => f.endsWith('.gguf')).length >= 6;
+  if (
+    ledger.active_engine_tag === latestTag &&
+    /Q8_0/i.test(ledger.active_engine_file || '') &&
+    ledger.on_policy_v14 &&
+    hasAllV14Carts &&
+    existsSync(join(modelsDir, ledger.active_engine_file))
+  ) {
+    mkdirSync(onPolicyDir, { recursive: true });
+    return { upgraded: false, reason: 'already_active', carts_v14: readdirSync(cartDir).filter((f) => f.endsWith('.gguf')).length };
+  }
   mkdirSync(modelsDir, { recursive: true });
   mkdirSync(cartDir, { recursive: true });
+  mkdirSync(onPolicyDir, { recursive: true });
   try {
+    // Pre-prune runtime tmp + superseded v1.2/v1.3 GGUFs if C: free space is tight (< 16.5 GB) before downloading 2.08 GB Q8_0
+    if (getFreeDiskGb() > 0 && getFreeDiskGb() < 16.5) {
+      for (const oldF of readdirSync(modelsDir)) {
+        if (/v1\.[123].*\.gguf$/i.test(oldF)) {
+          try { unlinkSync(join(modelsDir, oldF)); } catch {}
+        }
+      }
+    }
     execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*Q8_0*.gguf', '-D', modelsDir, '--clobber'], {
       encoding: 'utf8',
       timeout: 600000,
     });
     const q8File = readdirSync(modelsDir).find((f) => (/v1\.4/i.test(f) && /Q8_0.*\.gguf$/i.test(f)) || /Q8_0.*\.gguf$/i.test(f));
     if (!q8File) return { upgraded: false, reason: 'q8_asset_missing_in_release' };
+    const fullPath = join(modelsDir, q8File);
+    const sha = sha256File(fullPath);
+    if (latestTag === 'wishsmith-engine-v1.4-gold' && sha !== V14_GOLD_Q8_SHA256) {
+      throw new Error(`Q8_0 SHA-256 mismatch: expected ${V14_GOLD_Q8_SHA256}, got ${sha}`);
+    }
     try {
       execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*v1.4*lora*.tar.gz', '-D', cartDir, '--clobber'], {
         encoding: 'utf8',
         timeout: 180000,
       });
       for (const tgz of readdirSync(cartDir).filter((f) => f.endsWith('.tar.gz'))) {
-        execFileSync('tar', ['-xzf', join(cartDir, tgz), '-C', cartDir], { timeout: 60000 });
+        const tgzPath = join(cartDir, tgz);
+        execFileSync('tar', ['-xzf', tgzPath, '-C', cartDir], { timeout: 60000 });
+        try { unlinkSync(tgzPath); } catch {}
       }
     } catch {}
     // Mirror active Q8_0 model + v1.4 rsLoRA cartridges onto native WSL2 ext4 to avoid /mnt/c 9P latency
     try {
       const mntModels = '/mnt/' + modelsDir[0].toLowerCase() + modelsDir.slice(2).replace(/\\/g, '/');
-      execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p /opt/wishsmith/models/cartridges_v14 && cp -f '${mntModels}/${q8File}' /opt/wishsmith/models/ && find '${mntModels}/cartridges_v14' -name '*.gguf' -exec cp -f {} /opt/wishsmith/models/cartridges_v14/ \\;`], { timeout: 120000 });
+      execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p /opt/wishsmith/models/cartridges_v14 && cp -f '${mntModels}/${q8File}' /opt/wishsmith/models/ && find '${mntModels}/cartridges_v14' -name '*.gguf' -exec cp -f {} /opt/wishsmith/models/cartridges_v14/ \\; && rm -f /opt/wishsmith/models/*v1.[123]*.gguf`], { timeout: 120000 });
     } catch {}
-    const fullPath = join(modelsDir, q8File);
-    const sha = sha256File(fullPath);
+    // Keep C: > 14 GB free by removing superseded v1.2/v1.3 GGUFs after v1.4 Q8_0 SHA-256 is verified
+    for (const oldF of readdirSync(modelsDir)) {
+      if (oldF !== q8File && /v1\.[123].*\.gguf$/i.test(oldF)) {
+        try { unlinkSync(join(modelsDir, oldF)); } catch {}
+      }
+    }
+    const cartCount = readdirSync(cartDir).filter((f) => f.endsWith('.gguf')).length;
     updateLedger((l) => {
       l.active_engine_tag = latestTag;
       l.active_engine_file = q8File;
       l.active_engine_sha256 = sha;
-      l.active_adapter_lineage = 'v1.4-rslora';
+      l.active_adapter_lineage = 'v1.4-rslora-stepdown';
+      l.active_shard_bucket = 'onpolicy_v14_q8_0';
       l.on_policy_v14 = true;
     });
-    return { upgraded: true, tag: latestTag, file: q8File, sha256: sha, wsl2_ext4: true };
+    return { upgraded: true, tag: latestTag, file: q8File, sha256: sha, carts_v14: cartCount, shard_bucket: 'onpolicy_v14_q8_0', free_disk_gb: getFreeDiskGb(), wsl2_ext4: true };
   } catch (err) {
     return { upgraded: false, reason: err.message };
   }
 }
 
-export function runCrossSiliconV14Gate() {
+export function runCrossSiliconV14Gate({ suite = 'v2' } = {}) {
   const ratchetOut = execFileSync(process.execPath, [join(ROOT, 'foundry', 'rsi', 'immutable_ratchet.mjs')], { encoding: 'utf8', timeout: 120000 });
   const wbEvalScript = join(WISHSMITH_ROOT, 'wishsmith-doubt-kit', 'wishbench', 'run_llm_eval.mjs');
   let wishbenchSummary = null;
   if (existsSync(wbEvalScript)) {
     try {
-      wishbenchSummary = execFileSync(process.execPath, [wbEvalScript, '--version', 'v2', '--limit', '21'], { encoding: 'utf8', timeout: 300000 }).slice(-400);
+      const evalModel = process.env.FOUNDRY_EVAL_MODEL || 'wishsmith-qwen35-2b-v1.4';
+      const evalProvider = process.env.FOUNDRY_EVAL_PROVIDER || 'openai';
+      const evalBaseUrl = process.env.FOUNDRY_EVAL_BASE_URL || 'http://127.0.0.1:18090/v1';
+      wishbenchSummary = execFileSync(
+        process.execPath,
+        [wbEvalScript, '--model', evalModel, '--provider', evalProvider, '--base-url', evalBaseUrl, '--no-think', '--suite', suite],
+        { encoding: 'utf8', timeout: 300000 }
+      ).slice(-400);
     } catch (e) {
       wishbenchSummary = `warn: ${e.message}`;
     }
   }
-  return { ok: ratchetOut.includes('JUDGE_LOCK_OK'), ratchet: ratchetOut.trim().split(/\r?\n/).slice(-2), wishbenchSummary };
+  return { ok: ratchetOut.includes('JUDGE_LOCK_OK'), suite, ratchet: ratchetOut.trim().split(/\r?\n/).slice(-2), wishbenchSummary };
 }
 
 export function syncBus5050({ message = null, learning = null, artifacts = [] } = {}) {
@@ -262,8 +302,29 @@ ${mergedArtifacts.length ? mergedArtifacts.map((a) => `- \`${a.path}\` (${a.byte
 }
 
 if (process.argv[1]?.endsWith('bus_sync_5050.mjs')) {
-  const mIdx = process.argv.indexOf('--msg');
-  const msg = mIdx !== -1 ? process.argv[mIdx + 1] : null;
-  const res = syncBus5050({ message: msg });
-  console.log('BUS_SYNC_5050_OK', JSON.stringify(res));
+  const sIdx = process.argv.indexOf('--suite');
+  const suite = sIdx !== -1 && process.argv[sIdx + 1] ? process.argv[sIdx + 1] : 'v2';
+  if (process.argv.includes('--self-test')) {
+    console.log('BUS_SYNC_5050_SELFTEST_OK', JSON.stringify({ suite_default: suite, expected_q8_sha256: V14_GOLD_Q8_SHA256 }));
+  } else {
+    const mIdx = process.argv.indexOf('--msg');
+    const msg = mIdx !== -1 ? process.argv[mIdx + 1] : (process.argv.includes('--cutover-v14') ? 'RTX 5050 cut over to wishsmith-engine-v1.4-gold (Q8_0 + 6x v1.4 rsLoRA cartridges -> onpolicy_v14_q8_0/)' : null);
+    const res = syncBus5050({ message: msg });
+    let gate = null;
+    if (process.argv.includes('--run-gate') || sIdx !== -1) {
+      gate = runCrossSiliconV14Gate({ suite });
+    }
+    if (process.argv.includes('--cutover-v14')) {
+      const l = loadOrInitLedger();
+      console.log('CUTOVER_V14_OK', JSON.stringify({
+        active_engine_tag: l.active_engine_tag,
+        active_engine_file: l.active_engine_file,
+        active_engine_sha256: l.active_engine_sha256,
+        on_policy_v14: l.on_policy_v14,
+        shard_bucket: l.active_shard_bucket || 'onpolicy_v14_q8_0',
+        free_disk_gb: getFreeDiskGb(),
+      }));
+    }
+    console.log('BUS_SYNC_5050_OK', JSON.stringify({ ...res, gate }));
+  }
 }

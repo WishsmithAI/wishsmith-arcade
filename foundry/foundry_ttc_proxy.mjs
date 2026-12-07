@@ -18,9 +18,20 @@ import { registerChildPid, killTrackedPid } from './child_pids.mjs';
 
 const DEFAULT_LLAMA_DIR = join(RUNTIME_ROOT, 'llama_bin');
 const DEFAULT_MODELS_DIR = join(RUNTIME_ROOT, 'models');
-const DEFAULT_CARTRIDGES_DIR = join(DEFAULT_MODELS_DIR, 'cartridges');
+const DEFAULT_CARTRIDGES_V14_DIR = join(DEFAULT_MODELS_DIR, 'cartridges_v14');
+const DEFAULT_CARTRIDGES_LEGACY_DIR = join(DEFAULT_MODELS_DIR, 'cartridges');
 const WSL2_LLAMA_BIN = '/opt/wishsmith/llama.cpp/build/bin/llama-server';
 const WSL2_EXT4_MODELS = '/opt/wishsmith/models';
+
+export function resolveActiveCartridgesDir(modelsDir = DEFAULT_MODELS_DIR) {
+  const v14Dir = join(modelsDir, 'cartridges_v14');
+  if (existsSync(v14Dir)) {
+    try {
+      if (readdirSync(v14Dir).some((f) => f.endsWith('.gguf'))) return v14Dir;
+    } catch {}
+  }
+  return join(modelsDir, 'cartridges');
+}
 
 export function hasWsl2LlguidanceServer() {
   try {
@@ -65,14 +76,15 @@ export function findLlamaServerExe(dir = DEFAULT_LLAMA_DIR) {
   return null;
 }
 
-export function discoverCartridges(dir = DEFAULT_CARTRIDGES_DIR) {
-  if (!existsSync(dir)) return [];
+export function discoverCartridges(dir = null) {
+  const targetDir = dir || resolveActiveCartridgesDir();
+  if (!existsSync(targetDir)) return [];
   const out = [];
-  for (const ent of readdirSync(dir, { withFileTypes: true })) {
+  for (const ent of readdirSync(targetDir, { withFileTypes: true })) {
     if (ent.isDirectory()) {
-      out.push(...discoverCartridges(join(dir, ent.name)));
+      out.push(...discoverCartridges(join(targetDir, ent.name)));
     } else if (ent.name.endsWith('.gguf')) {
-      out.push({ name: basename(ent.name, '.gguf'), path: join(dir, ent.name) });
+      out.push({ name: basename(ent.name, '.gguf'), path: join(targetDir, ent.name) });
     }
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
@@ -91,12 +103,14 @@ export function buildLlamaServerArgs({
   const rel = (p) => {
     if (ext4ModelSet && ext4ModelSet.size > 0) {
       const bn = basename(p);
+      const isV14Cart = String(p).replace(/\\/g, '/').includes('/cartridges_v14/');
       const direct = `${WSL2_EXT4_MODELS}/${bn}`;
-      if (ext4ModelSet.has(direct)) return direct;
-      const inCart = `${WSL2_EXT4_MODELS}/cartridges/${bn}`;
-      if (ext4ModelSet.has(inCart)) return inCart;
+      if (!isV14Cart && ext4ModelSet.has(direct)) return direct;
       const inCartV14 = `${WSL2_EXT4_MODELS}/cartridges_v14/${bn}`;
       if (ext4ModelSet.has(inCartV14)) return inCartV14;
+      const inCart = `${WSL2_EXT4_MODELS}/cartridges/${bn}`;
+      if (!isV14Cart && ext4ModelSet.has(inCart)) return inCart;
+      if (ext4ModelSet.has(direct)) return direct;
     }
     return relative(RUNTIME_ROOT, p).replace(/\\/g, '/');
   };
@@ -235,7 +249,16 @@ export async function startLlamaBackend({
       const clamped = clampAdapters(scaleMap);
       return adapterList.map((ad, idx) => {
         const fname = basename(ad.path || cartridges[idx]?.path || '', '.gguf');
-        const rawVal = clamped[ad.id] ?? clamped[fname] ?? clamped[idx] ?? 0.0;
+        const stem = fname.replace(/-f16$/i, '');
+        const aliasStem = stem === 'saboteur_challenge' ? 'saboteur_chaos' : (stem === 'saboteur_chaos' ? 'saboteur_challenge' : '');
+        const rawVal =
+          clamped[ad.id] ??
+          clamped[fname] ??
+          clamped[stem] ??
+          clamped[`${stem}-f16`] ??
+          (aliasStem ? (clamped[aliasStem] ?? clamped[`${aliasStem}-f16`]) : undefined) ??
+          clamped[idx] ??
+          0.0;
         const val = Number(rawVal) < 0.10 ? 0.0 : Number(rawVal);
         return { id: ad.id, scale: val };
       });
@@ -332,9 +355,25 @@ export async function startLlamaBackend({
   }
 }
 
-if (process.argv[1]?.endsWith('foundry_ttc_proxy.mjs') && process.argv.includes('--serve')) {
+if (process.argv[1]?.endsWith('foundry_ttc_proxy.mjs') && process.argv.includes('--self-test')) {
+  const sampleArgs = buildLlamaServerArgs({
+    modelPath: join(DEFAULT_MODELS_DIR, 'wishsmith-qwen35-2b-v1.4-Q8_0.gguf'),
+    cartridges: [{ name: 'godot4_pro-f16', path: join(DEFAULT_CARTRIDGES_V14_DIR, 'godot4_pro-f16.gguf') }],
+    ext4ModelSet: new Set([
+      '/opt/wishsmith/models/wishsmith-qwen35-2b-v1.4-Q8_0.gguf',
+      '/opt/wishsmith/models/cartridges/godot4_pro-f16.gguf',
+      '/opt/wishsmith/models/cartridges_v14/godot4_pro-f16.gguf',
+    ]),
+  });
+  const loraIdx = sampleArgs.indexOf('--lora-scaled');
+  if (loraIdx === -1 || !sampleArgs[loraIdx + 1].includes('cartridges_v14/godot4_pro-f16.gguf')) {
+    throw new Error(`cartridges_v14 ext4 path priority failed: ${sampleArgs.join(' ')}`);
+  }
+  console.log('FOUNDRY_TTC_PROXY_V14_SELFTEST_OK', JSON.stringify({ loraArg: sampleArgs[loraIdx + 1] }));
+} else if (process.argv[1]?.endsWith('foundry_ttc_proxy.mjs') && process.argv.includes('--serve')) {
+  const v14Default = join(DEFAULT_MODELS_DIR, 'wishsmith-qwen35-2b-v1.4-Q8_0.gguf');
   const modelArg = process.argv.find((a) => a.endsWith('.gguf'))
-    || join(DEFAULT_MODELS_DIR, 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf');
+    || (existsSync(v14Default) ? v14Default : join(DEFAULT_MODELS_DIR, 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf'));
   const proxyPort = Number(process.env.FOUNDRY_PROXY_PORT || 18090);
   const backend = await startLlamaBackend({ modelPath: modelArg, port: 18080, ownerTag: 'ttc_proxy_daemon' });
 

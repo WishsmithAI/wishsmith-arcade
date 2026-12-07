@@ -300,6 +300,10 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
   const gbnf = existsSync(WG_GBNF) ? readFileSync(WG_GBNF, 'utf8') : null;
   const lark = existsSync(WG_LARK) ? readFileSync(WG_LARK, 'utf8') : null;
   const patchLark = existsSync(PATCH_LARK) ? readFileSync(PATCH_LARK, 'utf8') : null;
+  const lorahubPath = join(ROOT, 'foundry', 'doubt_v2', 'lorahub_scales.json');
+  const lorahub = existsSync(lorahubPath) ? JSON.parse(readFileSync(lorahubPath, 'utf8')) : null;
+  const azrRolloutScales = lorahub?.profiles?.azr_saboteur || { 'saboteur_challenge-f16': 0.35, 'web_unity-f16': 0.20, 'godot4_pro-f16': 0.15 };
+  const azrRepairScales = lorahub?.profiles?.repair_search_replace || { 'debugger_search_replace-f16': 0.50, 'godot4_pro-f16': 0.20 };
   const cartridges = discoverCartridges();
   const adapterLineage = cartridges.map((c) => ({ name: c.name, sha256: fileSha256Short(c.path).slice(0, 16) }));
 
@@ -332,7 +336,7 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
           temperature: useGrammar ? 0.25 : 0.65,
           larkGrammar: useGrammar ? lark : null,
           gbnfGrammar: useGrammar ? gbnf : null,
-          adapterScales: { 'saboteur_challenge-f16': 0.25, 'web_unity-f16': 0.5 },
+          adapterScales: azrRolloutScales,
         });
         const bp = extractJsonObject(res.content);
         const schemaOk = bp ? validateWishGraphV2(bp).ok : false;
@@ -441,7 +445,7 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
         maxTokens: 160,
         temperature: 0.1,
         larkGrammar: patchLark,
-        adapterScales: { 'debugger_search_replace-f16': 0.75, 'godot4_pro-f16': 0.35 },
+        adapterScales: azrRepairScales,
       });
       const applied = applySearchReplaceBlocks(seed.broken, patchRes.content);
       if (applied.changed) {

@@ -46,6 +46,11 @@ export async function runWakeGear({ cellsPerWake = 8, generation = 1 } = {}) {
   const modelPath = join(RUNTIME_ROOT, 'models', ledger.active_engine_file || 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf');
   const gbnf = existsSync(WG_GBNF) ? readFileSync(WG_GBNF, 'utf8') : null;
   const lark = existsSync(WG_LARK) ? readFileSync(WG_LARK, 'utf8') : null;
+  const lorahubPath = join(ROOT, 'foundry', 'doubt_v2', 'lorahub_scales.json');
+  const lorahub = existsSync(lorahubPath) ? JSON.parse(readFileSync(lorahubPath, 'utf8')) : null;
+  const wakeScales = lorahub?.profiles?.web_threejs_greenfield
+    ? { ...lorahub.profiles.web_threejs_greenfield, 'godot4_pro-f16': lorahub?.profiles?.godot4_greenfield?.['godot4_pro-f16'] ?? 0.25 }
+    : { 'web_unity-f16': 0.25, 'godot4_pro-f16': 0.25 };
   const backend = await startLlamaBackend({ modelPath, port: 18086, specType: 'ngram-map-k', loadCartridges: true, backend: 'auto', ownerTag: `rsi-gen${generation}-wake` });
   const traces = [];
   let firstPassingBp = null;
@@ -68,7 +73,7 @@ Design game id "rsi_${cell.genre}_${generation}" for genre "${cell.genre}", topo
         temperature: 0.25,
         larkGrammar: useGrammar ? lark : null,
         gbnfGrammar: useGrammar ? gbnf : null,
-        adapterScales: { 'web_unity-f16': 0.55, 'godot4_pro-f16': 0.45 },
+        adapterScales: wakeScales,
       });
 
       const parsed = extractJsonObject(res.content);

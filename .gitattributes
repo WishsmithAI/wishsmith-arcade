@@ -1,0 +1,29 @@
+# Enforce LF line endings across Windows & WSL2 (guarantees sealed Judge Lock df274903be82 LF bytes on checkout)
+* text=auto eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets and compressed shards
+*.gguf binary
+*.glb binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.webm binary
+*.opus binary
+*.ogg binary
+*.wav binary
+*.pack binary
+*.bin binary
+*.zst binary
+*.gz binary
+*.tar binary
+*.zip binary
+*.pck binary
+*.ttf binary
+*.woff2 binary
