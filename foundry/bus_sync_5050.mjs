@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
 import { getGpuHealth, getFreeDiskGb, RUNTIME_ROOT } from './gpu_lease.mjs';
 import { getShiftClockStatus, loadOrInitLedger, updateLedger } from './shift_clock.mjs';
 
@@ -81,14 +81,36 @@ function tryAutoUpgradeV14Engine(latestTag) {
       throw new Error(`Q8_0 SHA-256 mismatch: expected ${V14_GOLD_Q8_SHA256}, got ${sha}`);
     }
     try {
-      execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*v1.4*lora*.tar.gz', '-D', cartDir, '--clobber'], {
-        encoding: 'utf8',
-        timeout: 180000,
-      });
-      for (const tgz of readdirSync(cartDir).filter((f) => f.endsWith('.tar.gz'))) {
-        const tgzPath = join(cartDir, tgz);
-        execFileSync('tar', ['-xzf', tgzPath, '-C', cartDir], { timeout: 60000 });
-        try { unlinkSync(tgzPath); } catch {}
+      let downloadedCart = false;
+      for (const cartGlob of ['*cartridges*v1.4*gguf*.tar.gz', '*v1.4*lora*.tar.gz']) {
+        try {
+          execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', cartGlob, '-D', cartDir, '--clobber'], {
+            encoding: 'utf8',
+            timeout: 180000,
+          });
+          downloadedCart = true;
+          break;
+        } catch {}
+      }
+      if (downloadedCart) {
+        for (const tgz of readdirSync(cartDir).filter((f) => f.endsWith('.tar.gz'))) {
+          const tgzPath = join(cartDir, tgz);
+          execFileSync('tar', ['-xzf', tgzPath, '-C', cartDir], { timeout: 60000 });
+          try { unlinkSync(tgzPath); } catch {}
+        }
+        // Flatten nested extracted .gguf files into top-level cartridges_v14/
+        const flattenGgufs = (dir) => {
+          for (const ent of readdirSync(dir, { withFileTypes: true })) {
+            const p = join(dir, ent.name);
+            if (ent.isDirectory()) {
+              flattenGgufs(p);
+              try { rmSync(p, { recursive: true, force: true }); } catch {}
+            } else if (ent.isFile() && ent.name.endsWith('.gguf') && dir !== cartDir) {
+              renameSync(p, join(cartDir, basename(p)));
+            }
+          }
+        };
+        flattenGgufs(cartDir);
       }
     } catch {}
     // Mirror active Q8_0 model + v1.4 rsLoRA cartridges onto native WSL2 ext4 to avoid /mnt/c 9P latency
