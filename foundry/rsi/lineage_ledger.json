@@ -1,8 +1,8 @@
 {
   "schema": "wishsmith.lineage_ledger/1",
   "created_ts": "2026-12-07T15:30:53.946Z",
-  "updated_ts": "2026-12-07T19:03:01.790Z",
-  "generation": 83,
+  "updated_ts": "2026-12-07T19:08:40.519Z",
+  "generation": 85,
   "active_engine_tag": "wishsmith-engine-v1.3-flywheel",
   "active_engine_file": "wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
   "completed_phases": [
@@ -74,15 +74,15 @@
     "rsi_prim_beacon_quest_walker_flat",
     "rsi_prim_maze_explorer_portal_relay"
   ],
-  "map_elites_coverage_pct": 97.5,
-  "total_dpo_pairs_mined": 249,
+  "map_elites_coverage_pct": 99.38,
+  "total_dpo_pairs_mined": 255,
   "total_diff_fuzz_runs": 125,
   "total_visual_counterfactuals": 1000,
   "speculative_tok_per_sec": 166.79,
-  "avg_game_fps": 144,
-  "last_bus_sync_ts": "2026-12-07T18:55:58.284Z",
+  "avg_game_fps": 144.1,
+  "last_bus_sync_ts": "2026-12-07T19:06:18.479Z",
   "unconstrained_pass_at_1": 0,
-  "constrained_pass_at_1": 0.9351,
+  "constrained_pass_at_1": 0.937,
   "prompt_token_cap_ok": true,
   "studio_v4_e2e_tok_per_sec": 29.5
 }

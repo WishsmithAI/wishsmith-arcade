@@ -1,23 +1,23 @@
 {
   "schema": "wishsmith.map_elites/1",
   "total_cells": 160,
-  "covered_cells": 156,
-  "coverage_pct": 97.5,
+  "covered_cells": 159,
+  "coverage_pct": 99.38,
   "cells": {
     "platformer_3d__walker_flat__solo_basic": {
       "key": "platformer_3d__walker_flat__solo_basic",
       "genre": "platformer_3d",
       "topology": "walker_flat",
       "tier": "solo_basic",
-      "attempts": 281,
-      "passes": 185,
-      "pass_rate": 0.6584,
+      "attempts": 284,
+      "passes": 188,
+      "pass_rate": 0.662,
       "best_fps": 0,
-      "learnability_score": 0.8996,
+      "learnability_score": 0.895,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_platformer_3d_83",
-        "title": "Rsi Platformer 3d 83",
+        "id": "rsi_platformer_3d_86",
+        "title": "Rsi Platformer 3D 86",
         "genre": "platformer_3d",
         "entities": [
           {
@@ -39,38 +39,38 @@
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              1,
+              1.5,
               0.8,
               0
             ],
             "color": "#ff0000"
           },
           {
-            "id": "orb1",
+            "id": "collectible_1",
             "kind": "collectible_orb",
             "pos": [
-              2,
-              0.5,
+              3.5,
+              1.2,
               0
             ],
             "color": "#00ff00"
           },
           {
-            "id": "hazard1",
+            "id": "hazard_1",
             "kind": "bounce_pad",
             "pos": [
-              3,
-              0.7,
+              5.5,
+              0.5,
               0
             ],
-            "color": "#ff00ff"
+            "color": "#ff0000"
           },
           {
-            "id": "goal1",
+            "id": "goal_1",
             "kind": "goal_pedestal",
             "pos": [
-              4,
-              0.6,
+              7.5,
+              2.5,
               0
             ],
             "color": "#ffff00"
@@ -78,25 +78,25 @@
         ],
         "objectives": [
           "collect_all_orbs",
-          "collect_all_orbs"
+          "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:54:44.012Z"
+      "last_updated_ts": "2026-12-07T19:06:32.016Z"
     },
     "platformer_3d__walker_flat__solo_timed": {
       "key": "platformer_3d__walker_flat__solo_timed",
       "genre": "platformer_3d",
       "topology": "walker_flat",
       "tier": "solo_timed",
-      "attempts": 281,
-      "passes": 182,
-      "pass_rate": 0.6477,
+      "attempts": 284,
+      "passes": 185,
+      "pass_rate": 0.6514,
       "best_fps": 0,
-      "learnability_score": 0.9127,
+      "learnability_score": 0.9083,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_platformer_3d_83",
-        "title": "Rsi Platformer 3d 83",
+        "id": "rsi_platformer_3d_86",
+        "title": "rsi platformer 3d 86",
         "genre": "platformer_3d",
         "entities": [
           {
@@ -112,47 +112,47 @@
               0.5,
               26
             ],
-            "color": "#85c1e9"
+            "color": "#8B4513"
           },
           {
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              0.5,
+              0,
               0.8,
               0
             ],
-            "color": "#ff4757"
+            "color": "#333333"
           },
           {
-            "id": "collectible_1",
+            "id": "collectibles",
             "kind": "collectible_orb",
             "pos": [
-              0.2,
-              0.9,
+              0,
+              0.5,
               0
             ],
-            "color": "#312e81"
+            "color": "#FFD740"
           },
           {
-            "id": "hazard_1",
+            "id": "hazard",
             "kind": "bounce_pad",
             "pos": [
-              0.7,
-              0.8,
+              0,
+              1.2,
               0
             ],
-            "color": "#e17055"
+            "color": "#FF6347"
           },
           {
-            "id": "goal_1",
+            "id": "goal",
             "kind": "goal_pedestal",
             "pos": [
-              0.3,
-              0.6,
+              0,
+              1.5,
               0
             ],
-            "color": "#0984e3"
+            "color": "#FF8C00"
           }
         ],
         "objectives": [
@@ -160,22 +160,22 @@
           "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:54:46.735Z"
+      "last_updated_ts": "2026-12-07T19:06:36.139Z"
     },
     "platformer_3d__walker_flat__coop_dual_goal": {
       "key": "platformer_3d__walker_flat__coop_dual_goal",
       "genre": "platformer_3d",
       "topology": "walker_flat",
       "tier": "coop_dual_goal",
-      "attempts": 280,
-      "passes": 184,
-      "pass_rate": 0.6571,
+      "attempts": 283,
+      "passes": 187,
+      "pass_rate": 0.6608,
       "best_fps": 0,
-      "learnability_score": 0.9013,
+      "learnability_score": 0.8966,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_platformer_3d_83",
-        "title": "Rsi Platformer 3d 83",
+        "id": "rsi_platformer_3d_86",
+        "title": "Rsi Platformer 3d 86",
         "genre": "platformer_3d",
         "entities": [
           {
@@ -197,41 +197,41 @@
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              1.5,
+              0.5,
               0.8,
               0
             ],
             "color": "#ff0000"
           },
           {
-            "id": "collectible_orb_1",
+            "id": "collectible_1",
             "kind": "collectible_orb",
             "pos": [
-              2.5,
               1.2,
+              0.6,
               0
             ],
-            "color": "#ffcc00"
+            "color": "#ffff00"
           },
           {
-            "id": "hazard_pad_1",
+            "id": "hazard_1",
             "kind": "bounce_pad",
             "pos": [
-              3.5,
-              0.8,
-              0
-            ],
-            "color": "#ff6600"
-          },
-          {
-            "id": "goal_pedestal_1",
-            "kind": "goal_pedestal",
-            "pos": [
-              4.5,
-              1.5,
+              2.5,
+              0.7,
               0
             ],
             "color": "#00ff00"
+          },
+          {
+            "id": "goal_1",
+            "kind": "goal_pedestal",
+            "pos": [
+              3.8,
+              0.5,
+              0
+            ],
+            "color": "#0000ff"
           }
         ],
         "objectives": [
@@ -239,7 +239,7 @@
           "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:54:49.442Z"
+      "last_updated_ts": "2026-12-07T19:06:38.794Z"
     },
     "platformer_3d__walker_flat__coop_boss_hazard": {
       "key": "platformer_3d__walker_flat__coop_boss_hazard",
@@ -5775,16 +5775,16 @@
       "genre": "maze_explorer",
       "topology": "walker_flat",
       "tier": "solo_basic",
-      "attempts": 7,
-      "passes": 5,
-      "pass_rate": 0.7143,
+      "attempts": 8,
+      "passes": 6,
+      "pass_rate": 0.75,
       "best_fps": 0,
-      "learnability_score": 0.8163,
+      "learnability_score": 0.75,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_maze_explorer_52",
-        "title": "Maze Explorer 52",
-        "genre": "kart_racer",
+        "id": "rsi_maze_explorer_84",
+        "title": "rsi maze explorer 84",
+        "genre": "survival_arena",
         "entities": [
           {
             "id": "Floor",
@@ -5799,68 +5799,68 @@
               0.5,
               26
             ],
-            "color": "#1e1e1e"
+            "color": "#333333"
           },
           {
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              0.5,
+              0,
               0.8,
               0
             ],
-            "color": "#ff6348"
+            "color": "#0000ff"
           },
           {
-            "id": "collectibles_1",
+            "id": "collectible_1",
             "kind": "collectible_orb",
             "pos": [
-              1.5,
+              1,
               0.5,
               0
             ],
-            "color": "#32cd32"
+            "color": "#ff0000"
           },
           {
             "id": "hazard_1",
             "kind": "bounce_pad",
             "pos": [
-              2.5,
-              0.8,
+              2,
+              0.7,
               0
             ],
-            "color": "#8b4513"
+            "color": "#ffff00"
           },
           {
             "id": "goal_1",
             "kind": "goal_pedestal",
             "pos": [
-              3.5,
-              0.5,
+              3,
+              0.6,
               0
             ],
-            "color": "#ffd700"
+            "color": "#00ff00"
           }
         ],
         "objectives": [
           "collect_all_orbs",
-          "survive_timer"
+          "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:07:34.606Z"
+      "last_updated_ts": "2026-12-07T19:03:37.807Z"
     },
     "maze_explorer__walker_flat__solo_timed": {
       "key": "maze_explorer__walker_flat__solo_timed",
       "genre": "maze_explorer",
       "topology": "walker_flat",
       "tier": "solo_timed",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 4,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0.9796,
+      "learnability_score": 1,
       "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T18:07:36.523Z"
+      "last_updated_ts": "2026-12-07T19:03:40.401Z"
     },
     "maze_explorer__walker_flat__coop_dual_goal": {
       "key": "maze_explorer__walker_flat__coop_dual_goal",
@@ -6028,15 +6028,15 @@
       "genre": "maze_explorer",
       "topology": "hopper_bounce",
       "tier": "solo_timed",
-      "attempts": 7,
-      "passes": 5,
-      "pass_rate": 0.7143,
+      "attempts": 8,
+      "passes": 6,
+      "pass_rate": 0.75,
       "best_fps": 0,
-      "learnability_score": 0.8163,
+      "learnability_score": 0.75,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_maze_explorer_53",
-        "title": "rsi maze explorer 53",
+        "id": "rsi_maze_explorer_85",
+        "title": "rsi maze explorer 85",
         "genre": "rhythm_hop",
         "entities": [
           {
@@ -6052,47 +6052,47 @@
               0.5,
               26
             ],
-            "color": "#4a90e2"
+            "color": "#111111"
           },
           {
             "id": "Player",
             "kind": "player_hopper",
             "pos": [
-              3.5,
+              1,
               0.8,
               0
             ],
-            "color": "#ff9800"
+            "color": "#ff0000"
           },
           {
             "id": "collectible_1",
             "kind": "collectible_orb",
             "pos": [
-              1.5,
-              1.2,
+              2,
+              0.5,
               0
             ],
-            "color": "#69f0ae"
+            "color": "#00ff00"
           },
           {
             "id": "hazard_1",
             "kind": "bounce_pad",
             "pos": [
-              1.5,
-              2.2,
+              3,
+              0.7,
               0
             ],
-            "color": "#f44336"
+            "color": "#ffff00"
           },
           {
             "id": "goal_1",
             "kind": "goal_pedestal",
             "pos": [
-              1.5,
-              3.2,
+              4,
+              0.6,
               0
             ],
-            "color": "#333333"
+            "color": "#0000ff"
           }
         ],
         "objectives": [
@@ -6100,20 +6100,20 @@
           "collect_all_orbs"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:08:54.977Z"
+      "last_updated_ts": "2026-12-07T19:05:04.660Z"
     },
     "maze_explorer__hopper_bounce__coop_dual_goal": {
       "key": "maze_explorer__hopper_bounce__coop_dual_goal",
       "genre": "maze_explorer",
       "topology": "hopper_bounce",
       "tier": "coop_dual_goal",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 4,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0.9796,
+      "learnability_score": 1,
       "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T18:08:57.045Z"
+      "last_updated_ts": "2026-12-07T19:05:09.332Z"
     },
     "maze_explorer__hopper_bounce__coop_boss_hazard": {
       "key": "maze_explorer__hopper_bounce__coop_boss_hazard",
@@ -6271,15 +6271,15 @@
       "genre": "maze_explorer",
       "topology": "kart_drift",
       "tier": "coop_dual_goal",
-      "attempts": 7,
-      "passes": 5,
-      "pass_rate": 0.7143,
+      "attempts": 8,
+      "passes": 6,
+      "pass_rate": 0.75,
       "best_fps": 0,
-      "learnability_score": 0.8163,
+      "learnability_score": 0.75,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_maze_explorer_54",
-        "title": "rsi maze explorer 54",
+        "id": "rsi_maze_explorer_86",
+        "title": "rsi maze explorer 86",
         "genre": "kart_racer",
         "entities": [
           {
@@ -6295,43 +6295,43 @@
               0.5,
               26
             ],
-            "color": "#1a1a1a"
+            "color": "#f0f0f0"
           },
           {
             "id": "Player",
             "kind": "player_kart",
             "pos": [
-              1.2,
+              0.5,
               0.8,
               0
             ],
             "color": "#ff0000"
           },
           {
-            "id": "collectible_orb_1",
+            "id": "collectibles",
             "kind": "collectible_orb",
             "pos": [
-              3.5,
-              0.5,
+              0.2,
+              0.7,
               0
             ],
             "color": "#00ff00"
           },
           {
-            "id": "hazard_pad_1",
+            "id": "hazard",
             "kind": "bounce_pad",
             "pos": [
-              5.8,
               0.8,
+              0.6,
               0
             ],
             "color": "#ff00ff"
           },
           {
-            "id": "goal_pedestal_1",
+            "id": "goal",
             "kind": "goal_pedestal",
             "pos": [
-              8.2,
+              0.3,
               0.5,
               0
             ],
@@ -6343,20 +6343,20 @@
           "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:10:50.983Z"
+      "last_updated_ts": "2026-12-07T19:06:41.260Z"
     },
     "maze_explorer__kart_drift__coop_boss_hazard": {
       "key": "maze_explorer__kart_drift__coop_boss_hazard",
       "genre": "maze_explorer",
       "topology": "kart_drift",
       "tier": "coop_boss_hazard",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 4,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0.9796,
+      "learnability_score": 1,
       "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T18:10:52.829Z"
+      "last_updated_ts": "2026-12-07T19:06:42.936Z"
     },
     "maze_explorer__orbit_hazard__solo_basic": {
       "key": "maze_explorer__orbit_hazard__solo_basic",
@@ -7960,12 +7960,68 @@
       "genre": "physics_arena",
       "topology": "walker_flat",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "gen_1234567890",
+        "title": "Boss Hazard",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#0000ff"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0,
+              1.2,
+              0
+            ],
+            "color": "#ffff00"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0,
+              2.5,
+              0
+            ],
+            "color": "#00ff00"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T18:00:19.591Z"
     },
     "physics_arena__hopper_bounce__solo_basic": {
@@ -8078,11 +8134,11 @@
       "genre": "physics_arena",
       "topology": "hopper_bounce",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_physics_arena_48",
@@ -8157,12 +8213,68 @@
       "genre": "physics_arena",
       "topology": "kart_drift",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "blp_arena_kart_drift_1",
+        "title": "Kart Drift Physics Arena",
+        "genre": "kart_racer",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#1a1a1a"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              1,
+              0.8,
+              1
+            ],
+            "color": "#00ff00"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              1,
+              1.5,
+              0
+            ],
+            "color": "#0000ff"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T18:01:51.435Z"
     },
     "physics_arena__kart_drift__solo_timed": {
@@ -8275,11 +8387,11 @@
       "genre": "physics_arena",
       "topology": "orbit_hazard",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_physics_arena_49",
@@ -8354,12 +8466,68 @@
       "genre": "physics_arena",
       "topology": "orbit_hazard",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "b0481641a49344b09012781077563381",
+        "title": "Physics Arena",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#111111"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0,
+              2.2,
+              0
+            ],
+            "color": "#00ff00"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T18:03:21.521Z"
     },
     "physics_arena__orbit_hazard__coop_dual_goal": {
@@ -8472,11 +8640,11 @@
       "genre": "physics_arena",
       "topology": "portal_relay",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_physics_arena_50",
