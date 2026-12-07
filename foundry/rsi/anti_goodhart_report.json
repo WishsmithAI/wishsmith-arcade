@@ -1,6 +1,6 @@
 {
   "schema": "wishsmith.anti_goodhart/1",
-  "ts": "2026-12-07T18:10:18.039Z",
+  "ts": "2026-12-07T18:26:14.586Z",
   "ok": true,
   "prompt_cap": {
     "ok": true,
@@ -13,10 +13,10 @@
     "violations": []
   },
   "map_elites_and_rlvr_audit": {
-    "non_trivial_covered_cells": 53,
-    "unconstrained_samples": 141,
+    "non_trivial_covered_cells": 63,
+    "unconstrained_samples": 171,
     "unconstrained_pass_at_1": 0,
-    "constrained_samples": 141,
-    "constrained_pass_at_1": 0.8936
+    "constrained_samples": 171,
+    "constrained_pass_at_1": 0.9123
   }
 }

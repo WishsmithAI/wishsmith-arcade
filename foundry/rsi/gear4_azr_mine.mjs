@@ -355,6 +355,9 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
       const rLearn = Number((4 * pHat * (1 - pHat)).toFixed(4));
       cell.attempts += rolloutK;
       cell.passes += passedRollouts.length;
+      if (passedRollouts.length > 0 && !cell.best_blueprint) {
+        try { cell.best_blueprint = JSON.parse(passedRollouts[0].text); } catch {}
+      }
       cell.pass_rate = Number((cell.passes / cell.attempts).toFixed(4));
       cell.learnability_score = rLearn;
 
