@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { getGpuHealth, getFreeDiskGb, RUNTIME_ROOT } from './gpu_lease.mjs';
 import { getShiftClockStatus, loadOrInitLedger, updateLedger } from './shift_clock.mjs';
@@ -20,7 +20,18 @@ function runGit(args, cwd = BUS_DIR) {
 }
 
 function sha256File(filePath) {
-  return createHash('sha256').update(readFileSync(filePath)).digest('hex');
+  const hash = createHash('sha256');
+  const buf = Buffer.allocUnsafe(8 * 1024 * 1024);
+  const fd = openSync(filePath, 'r');
+  try {
+    let bytesRead = 0;
+    while ((bytesRead = readSync(fd, buf, 0, buf.length, null)) > 0) {
+      hash.update(buf.subarray(0, bytesRead));
+    }
+  } finally {
+    closeSync(fd);
+  }
+  return hash.digest('hex');
 }
 
 function checkNewerEngineReleases() {
@@ -69,50 +80,62 @@ function tryAutoUpgradeV14Engine(latestTag) {
         }
       }
     }
-    execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*Q8_0*.gguf', '-D', modelsDir, '--clobber'], {
-      encoding: 'utf8',
-      timeout: 600000,
-    });
-    const q8File = readdirSync(modelsDir).find((f) => (/v1\.4/i.test(f) && /Q8_0.*\.gguf$/i.test(f)) || /Q8_0.*\.gguf$/i.test(f));
+    let q8File = readdirSync(modelsDir).find((f) => (/v1\.4/i.test(f) && /Q8_0.*\.gguf$/i.test(f)));
+    const q8AlreadyVerified = Boolean(
+      q8File &&
+      latestTag === 'wishsmith-engine-v1.4-gold' &&
+      statSync(join(modelsDir, q8File)).size > 1_000_000_000 &&
+      sha256File(join(modelsDir, q8File)) === V14_GOLD_Q8_SHA256
+    );
+    if (!q8AlreadyVerified) {
+      execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*Q8_0*.gguf', '-D', modelsDir, '--clobber'], {
+        encoding: 'utf8',
+        timeout: 600000,
+      });
+      q8File = readdirSync(modelsDir).find((f) => (/v1\.4/i.test(f) && /Q8_0.*\.gguf$/i.test(f)) || /Q8_0.*\.gguf$/i.test(f));
+    }
     if (!q8File) return { upgraded: false, reason: 'q8_asset_missing_in_release' };
     const fullPath = join(modelsDir, q8File);
-    const sha = sha256File(fullPath);
+    const sha = q8AlreadyVerified ? V14_GOLD_Q8_SHA256 : sha256File(fullPath);
     if (latestTag === 'wishsmith-engine-v1.4-gold' && sha !== V14_GOLD_Q8_SHA256) {
       throw new Error(`Q8_0 SHA-256 mismatch: expected ${V14_GOLD_Q8_SHA256}, got ${sha}`);
     }
-    try {
-      let downloadedCart = false;
-      for (const cartGlob of ['*cartridges*v1.4*gguf*.tar.gz', '*v1.4*lora*.tar.gz']) {
-        try {
-          execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', cartGlob, '-D', cartDir, '--clobber'], {
-            encoding: 'utf8',
-            timeout: 180000,
-          });
-          downloadedCart = true;
-          break;
-        } catch {}
-      }
-      if (downloadedCart) {
-        for (const tgz of readdirSync(cartDir).filter((f) => f.endsWith('.tar.gz'))) {
-          const tgzPath = join(cartDir, tgz);
-          execFileSync('tar', ['-xzf', tgzPath, '-C', cartDir], { timeout: 60000 });
-          try { unlinkSync(tgzPath); } catch {}
+    const existingCarts = readdirSync(cartDir).filter((f) => f.endsWith('.gguf')).length;
+    if (existingCarts < 6) {
+      try {
+        let downloadedCart = false;
+        for (const cartGlob of ['*cartridges*v1.4*gguf*.tar.gz', '*v1.4*lora*.tar.gz']) {
+          try {
+            execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', cartGlob, '-D', cartDir, '--clobber'], {
+              encoding: 'utf8',
+              timeout: 180000,
+            });
+            downloadedCart = true;
+            break;
+          } catch {}
         }
-        // Flatten nested extracted .gguf files into top-level cartridges_v14/
-        const flattenGgufs = (dir) => {
-          for (const ent of readdirSync(dir, { withFileTypes: true })) {
-            const p = join(dir, ent.name);
-            if (ent.isDirectory()) {
-              flattenGgufs(p);
-              try { rmSync(p, { recursive: true, force: true }); } catch {}
-            } else if (ent.isFile() && ent.name.endsWith('.gguf') && dir !== cartDir) {
-              renameSync(p, join(cartDir, basename(p)));
-            }
+        if (downloadedCart) {
+          for (const tgz of readdirSync(cartDir).filter((f) => f.endsWith('.tar.gz'))) {
+            const tgzPath = join(cartDir, tgz);
+            execFileSync('tar', ['-xzf', tgzPath, '-C', cartDir], { timeout: 60000 });
+            try { unlinkSync(tgzPath); } catch {}
           }
-        };
-        flattenGgufs(cartDir);
-      }
-    } catch {}
+          // Flatten nested extracted .gguf files into top-level cartridges_v14/
+          const flattenGgufs = (dir) => {
+            for (const ent of readdirSync(dir, { withFileTypes: true })) {
+              const p = join(dir, ent.name);
+              if (ent.isDirectory()) {
+                flattenGgufs(p);
+                try { rmSync(p, { recursive: true, force: true }); } catch {}
+              } else if (ent.isFile() && ent.name.endsWith('.gguf') && dir !== cartDir) {
+                renameSync(p, join(cartDir, basename(p)));
+              }
+            }
+          };
+          flattenGgufs(cartDir);
+        }
+      } catch {}
+    }
     // Mirror active Q8_0 model + v1.4 rsLoRA cartridges onto native WSL2 ext4 to avoid /mnt/c 9P latency
     try {
       const mntModels = '/mnt/' + modelsDir[0].toLowerCase() + modelsDir.slice(2).replace(/\\/g, '/');
