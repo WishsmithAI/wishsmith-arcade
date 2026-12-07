@@ -70,9 +70,8 @@ export async function runWebPlaybot(buildDir, { ticks = 300, ownerTag = 'playbot
     let wsUrl = null;
     for (let i = 0; i < 40; i++) {
       try {
-        const list = await (await fetch(`http://127.0.0.1:${dbgPort}/json/list`, { signal: AbortSignal.timeout(1500) })).json();
-        const p = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
-        if (p) { wsUrl = p.webSocketDebuggerUrl; break; }
+        const ver = await (await fetch(`http://127.0.0.1:${dbgPort}/json/version`, { signal: AbortSignal.timeout(1500) })).json();
+        if (ver?.webSocketDebuggerUrl) { wsUrl = ver.webSocketDebuggerUrl; break; }
       } catch {}
       await new Promise((r) => setTimeout(r, 150));
     }
@@ -114,6 +113,7 @@ export async function runWebPlaybot(buildDir, { ticks = 300, ownerTag = 'playbot
 
     await send('Page.enable', {}, sessionId);
     await send('Runtime.enable', {}, sessionId);
+    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false }, sessionId);
     await send('Fetch.enable', { patterns: [{ urlPattern: '*' }] }, sessionId);
 
     on('Fetch.requestPaused', async (p) => {

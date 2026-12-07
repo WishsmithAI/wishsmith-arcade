@@ -1,0 +1,38 @@
+{
+  "schema": "wishsmith.lorahub_scales/1",
+  "updated_ts": "2026-12-07T15:40:00Z",
+  "profiles": {
+    "repair_search_replace": {
+      "debugger_search_replace-f16": 0.85,
+      "godot4_pro-f16": 0.35,
+      "passport_director-f16": 0.0,
+      "recipe_remix-f16": 0.0,
+      "saboteur_challenge-f16": 0.0,
+      "web_unity-f16": 0.25
+    },
+    "godot4_greenfield": {
+      "debugger_search_replace-f16": 0.15,
+      "godot4_pro-f16": 0.85,
+      "passport_director-f16": 0.25,
+      "recipe_remix-f16": 0.1,
+      "saboteur_challenge-f16": 0.0,
+      "web_unity-f16": 0.0
+    },
+    "web_threejs_greenfield": {
+      "debugger_search_replace-f16": 0.1,
+      "godot4_pro-f16": 0.0,
+      "passport_director-f16": 0.2,
+      "recipe_remix-f16": 0.4,
+      "saboteur_challenge-f16": 0.0,
+      "web_unity-f16": 0.8
+    },
+    "azr_saboteur": {
+      "debugger_search_replace-f16": 0.0,
+      "godot4_pro-f16": 0.25,
+      "passport_director-f16": 0.0,
+      "recipe_remix-f16": 0.2,
+      "saboteur_challenge-f16": 0.85,
+      "web_unity-f16": 0.2
+    }
+  }
+}

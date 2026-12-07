@@ -1,0 +1,7 @@
+{
+  "recorded_ts": "2026-12-07T15:41:47.745Z",
+  "pass_rate": 1,
+  "mean_check_ms": 0.144,
+  "tok_per_sec": 166.79,
+  "stage_b_ms": 1933
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "wishsmith.judge_lock/1",
+  "sealed_ts": "2026-12-07T15:41:43.169Z",
+  "immutable_files": [
+    "foundry/rsi/immutable_ratchet.mjs",
+    "foundry/verify_rlvr_cleanroom.mjs"
+  ],
+  "sha256": {
+    "immutable_ratchet": "df274903be82d88c446dc617465ce339b4c406c60ce52e7abff0454ffebff7d7",
+    "verify_rlvr_cleanroom": "ce1f6e310baa727930ae57a5ccfce85dc96e03417430aad6776f220aaefe94c0"
+  }
+}

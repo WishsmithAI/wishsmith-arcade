@@ -14,7 +14,7 @@ const OUT_JSON = join(ROOT, 'foundry', 'benchmarks', 'p0_speed_bench.json');
 
 const MAIN_MODEL = join(MODELS_DIR, 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf');
 const DRAFT_MODEL = join(MODELS_DIR, 'Qwen3.5-0.8B-Q4_K_M.gguf');
-const RECIPE_GBNF_PATH = join(MODELS_DIR, 'arcade_recipe_v1.gbnf');
+const RECIPE_GBNF_PATH = join(ROOT, 'foundry', 'grammars', 'wishgraph_v2.gbnf');
 
 const REPAIR_PROMPT = `<|im_start|>system
 You are Wishsmith GameCoder. Repair the broken Godot 4 GDScript below cleanly.<|im_end|>

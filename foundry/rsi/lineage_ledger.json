@@ -1,19 +1,25 @@
 {
   "schema": "wishsmith.lineage_ledger/1",
   "created_ts": "2026-12-07T15:30:53.946Z",
-  "updated_ts": "2026-12-07T15:30:53.946Z",
+  "updated_ts": "2026-12-07T15:48:00.979Z",
   "generation": 0,
-  "active_engine_tag": "none",
-  "active_engine_file": null,
-  "completed_phases": [],
+  "active_engine_tag": "wishsmith-engine-v1.3-flywheel",
+  "active_engine_file": "wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
+  "completed_phases": [
+    "P0",
+    "P1",
+    "P2",
+    "P4",
+    "P3"
+  ],
   "pareto_promotions": [],
   "crystallized_autofixers": [],
   "crystallized_primitives": [],
   "map_elites_coverage_pct": 0,
   "total_dpo_pairs_mined": 0,
-  "total_diff_fuzz_runs": 0,
+  "total_diff_fuzz_runs": 50,
   "total_visual_counterfactuals": 0,
-  "speculative_tok_per_sec": 0,
+  "speculative_tok_per_sec": 166.79,
   "avg_game_fps": 0,
-  "last_bus_sync_ts": null
+  "last_bus_sync_ts": "2026-12-07T15:43:13.616Z"
 }

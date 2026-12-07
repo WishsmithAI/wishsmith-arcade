@@ -12,7 +12,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { basename, join, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { acquireGpuLease, getGpuHealth, RUNTIME_ROOT } from './gpu_lease.mjs';
 import { registerChildPid, killTrackedPid } from './child_pids.mjs';
 
@@ -55,8 +55,9 @@ export function buildLlamaServerArgs({
   cartridges = [],
   ngl = 99,
 }) {
+  const rel = (p) => relative(RUNTIME_ROOT, p).replace(/\\/g, '/');
   const args = [
-    '-m', modelPath,
+    '-m', rel(modelPath),
     '--host', '127.0.0.1',
     '--port', String(port),
     '-c', String(ctxSize),
@@ -72,7 +73,7 @@ export function buildLlamaServerArgs({
   ];
 
   if (draftModelPath && existsSync(draftModelPath)) {
-    args.push('-md', draftModelPath, '-ngld', String(ngl));
+    args.push('-md', rel(draftModelPath), '-ngld', String(ngl));
   } else if (specType === 'ngram-map-k') {
     args.push(
       '--spec-type', 'ngram-map-k',
@@ -89,8 +90,8 @@ export function buildLlamaServerArgs({
     );
   }
 
-  for (const cart of cartridges) {
-    args.push('--lora-scaled', `${cart.path}:0.0`);
+  if (cartridges.length > 0) {
+    args.push('--lora-scaled', cartridges.map((c) => `${rel(c.path)}:0.0`).join(','));
   }
   return args;
 }
@@ -114,7 +115,7 @@ export async function startLlamaBackend({
   const serverUrl = `http://127.0.0.1:${port}`;
 
   let stderrTail = '';
-  const proc = spawn(exe, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  const proc = spawn(exe, args, { cwd: RUNTIME_ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
   registerChildPid(proc.pid, ownerTag, 900000);
   proc.stderr?.on('data', (d) => {
     stderrTail = (stderrTail + d.toString()).slice(-4000);

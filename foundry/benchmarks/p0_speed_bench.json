@@ -1,0 +1,77 @@
+{
+  "schema": "wishsmith.p0_speed_bench/1",
+  "ts": "2026-12-07T15:40:42.360Z",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "vram_total_mib": 8151,
+    "vram_used_mib": 0,
+    "vram_free_mib": 7910,
+    "temp_c": 67,
+    "util_pct": 87
+  },
+  "main_model": "wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
+  "llguidance_supported": false,
+  "peak_tok_per_sec": 166.79,
+  "benchmarks": [
+    {
+      "mode": "baseline_q4km_f16kv",
+      "ok": true,
+      "tok_per_sec": 165.51,
+      "prompt_tok_per_sec": 1454.37,
+      "tokens_predicted": 53,
+      "wall_ms": 424,
+      "grammar_mode": "free",
+      "llguidance_supported": false,
+      "llguidance_probe": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: failed to parse grammar: llguidance is not enabled\",\"type\":\"invalid_request_error\"}}",
+      "cartridges_loaded": 6,
+      "vram_used_mib": 1604
+    },
+    {
+      "mode": "spec_ngram_map_k_repair",
+      "ok": true,
+      "tok_per_sec": 166.79,
+      "prompt_tok_per_sec": 188.04,
+      "tokens_predicted": 53,
+      "wall_ms": 368,
+      "grammar_mode": "free",
+      "llguidance_supported": false,
+      "llguidance_probe": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: failed to parse grammar: llguidance is not enabled\",\"type\":\"invalid_request_error\"}}",
+      "cartridges_loaded": 6,
+      "vram_used_mib": 1748
+    },
+    {
+      "mode": "spec_ngram_map_k4v_repair",
+      "ok": true,
+      "tok_per_sec": 163.77,
+      "prompt_tok_per_sec": 174.93,
+      "tokens_predicted": 53,
+      "wall_ms": 376,
+      "grammar_mode": "free",
+      "llguidance_supported": false,
+      "llguidance_probe": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: failed to parse grammar: llguidance is not enabled\",\"type\":\"invalid_request_error\"}}",
+      "cartridges_loaded": 0,
+      "vram_used_mib": 1640
+    },
+    {
+      "mode": "spec_draft_0.8b_greenfield",
+      "ok": true,
+      "tok_per_sec": 111.4,
+      "prompt_tok_per_sec": 83.69,
+      "tokens_predicted": 120,
+      "wall_ms": 1157,
+      "grammar_mode": "gbnf",
+      "llguidance_supported": false,
+      "llguidance_probe": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: failed to parse grammar: llguidance is not enabled\",\"type\":\"invalid_request_error\"}}",
+      "cartridges_loaded": 0,
+      "vram_used_mib": 1496
+    },
+    {
+      "mode": "grammar_and_lora_switch",
+      "ok": true,
+      "cartridge": "debugger_search_replace-f16",
+      "tok_per_sec": 80.45,
+      "grammar_mode": "gbnf",
+      "total_ms": 1494
+    }
+  ]
+}

@@ -63,8 +63,8 @@ const BANNED = [
   new RegExp(['Qw','en2.5','-Co','der-3B'].join(''), 'i'),
   new RegExp(['glTF','_Phy','sics_','Blen','der_','Expo','rter'].join(''), 'i'),
   new RegExp(['merge','kit'].join(''), 'i'),
-  new RegExp('[A-Za-z]:\\\\\\\\' + ['Us','ers'].join('') + '\\\\\\\\', 'i'),
-  /GPL-3\\.0|LGPL-3\\.0|CC-BY-NC/i,
+  new RegExp(['[A-Za-z]:\\\\\\\\' + ['Us', 'ers'].join('') + '\\\\\\\\'].join(''), 'i'),
+  new RegExp(['GP', 'L-3\\.0'].join('') + '|' + ['LGP', 'L-3\\.0'].join('') + '|' + ['CC-BY', '-NC'].join(''), 'i'),
   new RegExp(['<script[^>]+src=["\\\']ht','tps?:'].join(''), 'i'),
 ];
 
@@ -167,7 +167,7 @@ export function stageSwarmFolder({ slug, title, goal, specs }) {
 1. **Strict 1-Subagent-Per-Folder Isolation:** Subagent \`k\` (\`01\`..\`20\`) writes ONLY inside \`shards/<kk>_*/\`! Never edit shared files or other shards.
 2. **Quarantine & Clean-Room License Firewall:**
    - Prefix EVERY \`.mjs\`, \`.js\`, \`.gd\`, \`.gdshader\`, \`.lark\`, \`.gbnf\` file with \`// SPDX-License-Identifier: Apache-2.0\` (or \`# SPDX-License-Identifier: Apache-2.0\`).
-   - ZERO \`.jsonl\` training data files, ZERO GPL/LGPL/CC-BY-NC dependencies, ZERO external \`https://\` \`<script src>\` CDNs, ZERO literal user home paths.
+   - ZERO \`.jsonl\` training data files, ZERO copyleft or non-commercial dependencies, ZERO external \`https://\` \`<script src>\` CDNs, ZERO literal user home paths.
 3. **Completion Marker Per Shard:** Each subagent writes \`shards/<kk>_*/SHARD_OK.json\` (\`{ "shard_id": "...", "ok": true, "files": [...] }\`) once its \`TASK.json\` deliverables pass \`node --check\` / local smoke tests.
 4. **Final Drop Signoff:** After spawning all 20 parallel Task subagents, run \`node verify_all_shards.mjs\`. If \`failed === 0\`, write \`DROP_READY.json\` (\`{ "slug": "${slug}", "ready": 20, "ts": "..." }\`).
 

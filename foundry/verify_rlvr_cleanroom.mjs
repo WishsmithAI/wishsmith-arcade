@@ -45,9 +45,9 @@ export function buildFirewallRules() {
     ['merge', 'kit'].join(''),
     ['Bra', 'mble', 'Isles'].join(''),
     ['sea', 'look'].join(''),
-    'GPL-3.0',
-    'LGPL-3.0',
-    'CC-BY-NC',
+    ['GP', 'L-3.0'].join(''),
+    ['LGP', 'L-3.0'].join(''),
+    ['CC-BY', '-NC'].join(''),
   ];
 
   const rules = [

@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wishsmith V4 WebGPU Live Studio (@wllama/wllama + WishGraph v2)</title>
+  <script src="./coi-serviceworker.js"></script>
+  <style>
+    :root { --bg:#070b14; --panel:#0f172a; --border:#1e293b; --accent:#38bdf8; --gold:#facc15; --ok:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+    header { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#0b1120; }
+    h1 { font-size:20px; color:var(--gold); }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .pill { font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; }
+    .pill[data-ok="true"] { background:rgba(34,197,94,0.18); border-color:rgba(34,197,94,0.5); color:#4ade80; }
+    .workspace { flex:1; display:grid; grid-template-columns:430px 1fr; gap:14px; padding:14px; min-height:0; }
+    .pane { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+    label { font-size:12px; font-weight:700; color:var(--muted); }
+    select, textarea { width:100%; background:#020617; color:var(--text); border:1px solid #334155; border-radius:8px; padding:8px 10px; font-size:13px; }
+    textarea { font-family:ui-monospace,monospace; resize:vertical; }
+    .sliders { display:flex; flex-direction:column; gap:6px; background:#020617; padding:10px; border-radius:10px; border:1px solid #1e293b; }
+    .slider-row { display:grid; grid-template-columns:160px 1fr 40px; gap:8px; align-items:center; font-size:11px; }
+    .btns { display:flex; flex-wrap:wrap; gap:8px; }
+    button, .back-link { background:linear-gradient(90deg,#0284c7,#7c3aed); color:#fff; border:0; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:800; cursor:pointer; text-decoration:none; }
+    button.sec { background:#1e293b; border:1px solid #334155; }
+    #preview-frame { flex:1; width:100%; min-height:480px; border:1px solid #334155; border-radius:12px; background:#020617; }
+    .meter { font-size:12px; font-weight:700; color:#4ade80; }
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Wishsmith V4 WebGPU Live Studio</h1>
+      <div class="pills" style="margin-top:6px;">
+        <span class="pill" id="pill-gpu">Probing WebGPU...</span>
+        <span class="pill" id="pill-coi">Checking COOP/COEP...</span>
+        <span class="pill" id="pill-opfs">Checking OPFS...</span>
+        <span class="pill" id="pill-proxy">Checking 5050 Proxy...</span>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="back-link" href="../index.html">← Back to Arcade Hub</a>
+      <a class="back-link" href="../studio_gallery.html">🎨 Shader Studio</a>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="pane">
+      <label for="model-select">Local / OPFS GGUF Engine (@wllama/wllama V4 WebGPU)</label>
+      <select id="model-select"></select>
+      <label for="prompt-input">Game Design Prompt (WishGraph v2 · Compiles Dual WebGL2 + Godot 4.4.1)</label>
+      <textarea id="prompt-input" rows="3">Starlight crystal island hopper with spring launchpad, orbiting red hazard, and cozy emerald floor</textarea>
+      <label>Multi-LoRA r=8 Cartridge Mixer [w_0..w_5]</label>
+      <div class="sliders" id="cart-sliders"></div>
+      <div class="btns">
+        <button id="btn-generate">⚡ Compile &amp; Play Live</button>
+        <button class="sec" id="btn-cache-sample">💾 Test OPFS Cache</button>
+        <button class="sec" id="btn-export-godot">⬇ Export Godot .tscn</button>
+      </div>
+      <div class="meter" id="tps-meter">Ready...</div>
+      <label for="bp-json">WishGraph v2 Declarative Blueprint JSON</label>
+      <textarea id="bp-json" rows="10" readonly></textarea>
+    </section>
+    <section class="pane">
+      <label>Live Split-Pane RTX 5050 WebGL2 / WebGPU Playable Preview (WASD + Space · Go-Explore Ready)</label>
+      <iframe id="preview-frame" title="Wishsmith V4 Live Studio Preview" sandbox="allow-scripts"></iframe>
+    </section>
+  </main>
+  <script type="module" src="./studio_v4.js"></script>
+</body>
+</html>

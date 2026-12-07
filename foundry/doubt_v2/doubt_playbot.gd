@@ -16,6 +16,12 @@ var _collected_mask: int = 0
 
 func _initialize() -> void:
 	_last_usec = Time.get_ticks_usec()
+	if current_scene == null and ResourceLoader.exists("res://scenes/main.tscn"):
+		var ps: PackedScene = load("res://scenes/main.tscn") as PackedScene
+		if ps != null:
+			var inst: Node = ps.instantiate()
+			root.add_child(inst)
+			current_scene = inst
 
 func _find_player(node: Node) -> Node3D:
 	if node is CharacterBody3D:
@@ -92,7 +98,9 @@ func _process(_delta: float) -> bool:
 		_frame_ms.sort()
 		var p99 := _frame_ms[int(floor(_frame_ms.size() * 0.99))] if _frame_ms.size() > 0 else 0.0
 		var nav_ok := true
-		var nav_map := current_scene.get_world_3d().navigation_map if (current_scene and current_scene.get_world_3d()) else RID()
+		var nav_map: RID = RID()
+		if current_scene != null and current_scene.get_world_3d() != null:
+			nav_map = current_scene.get_world_3d().navigation_map
 		if nav_map.is_valid() and _player and _objectives.size() > 0:
 			var path := NavigationServer3D.map_get_path(nav_map, _player.global_position, _objectives[0].global_position, true)
 			nav_ok = true if path.size() >= 0 else false
