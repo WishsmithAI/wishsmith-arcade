@@ -1,0 +1,143 @@
+{
+  "schema": "wishsmith.unirig_pilot_16/1",
+  "ts": "2026-12-07T17:12:51.277Z",
+  "total_glbs": 15,
+  "godot_skeleton3d_passed": 15,
+  "results": [
+    {
+      "file": "animal_axolotl_rigged.glb",
+      "bytes": 285192,
+      "skins": 1,
+      "joints": 33,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 33,
+      "ok": true
+    },
+    {
+      "file": "animal_bear_grizzly_rigged.glb",
+      "bytes": 250404,
+      "skins": 1,
+      "joints": 4,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 4,
+      "ok": true
+    },
+    {
+      "file": "animal_bee_rigged.glb",
+      "bytes": 276488,
+      "skins": 1,
+      "joints": 26,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 26,
+      "ok": true
+    },
+    {
+      "file": "animal_bunny_rigged.glb",
+      "bytes": 255860,
+      "skins": 1,
+      "joints": 11,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 11,
+      "ok": true
+    },
+    {
+      "file": "animal_chicken_rigged.glb",
+      "bytes": 288416,
+      "skins": 1,
+      "joints": 40,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 40,
+      "ok": true
+    },
+    {
+      "file": "animal_corgi_rigged.glb",
+      "bytes": 262200,
+      "skins": 1,
+      "joints": 28,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 28,
+      "ok": true
+    },
+    {
+      "file": "animal_cow_pbr_rigged.glb",
+      "bytes": 284828,
+      "skins": 1,
+      "joints": 31,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 31,
+      "ok": true
+    },
+    {
+      "file": "animal_deer_rigged.glb",
+      "bytes": 286656,
+      "skins": 1,
+      "joints": 33,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 33,
+      "ok": true
+    },
+    {
+      "file": "animal_dragon_baby_rigged.glb",
+      "bytes": 283880,
+      "skins": 1,
+      "joints": 23,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 23,
+      "ok": true
+    },
+    {
+      "file": "animal_earthworm_rigged.glb",
+      "bytes": 278240,
+      "skins": 1,
+      "joints": 8,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 8,
+      "ok": true
+    },
+    {
+      "file": "animal_koala_rigged.glb",
+      "bytes": 280584,
+      "skins": 1,
+      "joints": 26,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 26,
+      "ok": true
+    },
+    {
+      "file": "animal_owl_rigged.glb",
+      "bytes": 277084,
+      "skins": 1,
+      "joints": 4,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 4,
+      "ok": true
+    },
+    {
+      "file": "animal_penguin_rigged.glb",
+      "bytes": 271668,
+      "skins": 1,
+      "joints": 12,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 12,
+      "ok": true
+    },
+    {
+      "file": "animal_rain_frog_rigged.glb",
+      "bytes": 270968,
+      "skins": 1,
+      "joints": 13,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 13,
+      "ok": true
+    },
+    {
+      "file": "animal_red_panda_rigged.glb",
+      "bytes": 275600,
+      "skins": 1,
+      "joints": 11,
+      "godot_err": 0,
+      "godot_skeleton3d_bones": 11,
+      "ok": true
+    }
+  ]
+}
