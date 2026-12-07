@@ -181,25 +181,132 @@ ${nodeBlocks.join('\n\n')}
   const mainGd = `# SPDX-License-Identifier: Apache-2.0
 extends Node3D
 
+const SNAP_GRID_M: float = 0.75
 var score: int = 0
 var tick: int = 0
+var wood: int = 0
+var stone: int = 0
+var crystal: int = 0
+var shelters_crafted: int = 0
+var warmth: float = 100.0
+var hour_of_day: float = 8.0
 @onready var _hud_label: Label = $HUD/ScoreLabel
+
+func snap_750mm(v: float) -> float:
+	return roundf(v / SNAP_GRID_M) * SNAP_GRID_M
 
 func _ready() -> void:
 	for c in get_children():
-		if c is Area3D and String(c.get_meta("wish_kind", "")) == "collectible_orb":
-			c.body_entered.connect(_on_orb_entered.bind(c))
+		if c is Area3D:
+			var kind: String = String(c.get_meta("wish_kind", ""))
+			if kind == "collectible_orb":
+				c.body_entered.connect(_on_orb_entered.bind(c))
+			elif kind.begins_with("voxel_resource_"):
+				c.body_entered.connect(_on_resource_entered.bind(c, kind))
+			elif kind == "crafting_bench":
+				c.body_entered.connect(_on_bench_entered.bind(c))
+			elif kind == "campfire_hearth":
+				c.body_entered.connect(_on_campfire_entered.bind(c))
+
+func _update_hud() -> void:
+	if _hud_label:
+		if "${String(bp.genre)}" == "voxel_survival":
+			_hud_label.text = "${String(bp.title).replace(/"/g, "'")} | Score: " + str(score) + " | W:" + str(wood) + " S:" + str(stone) + " C:" + str(crystal) + " | Shelters:" + str(shelters_crafted) + " | Warmth:" + str(int(roundf(warmth))) + "%"
+		else:
+			_hud_label.text = "${String(bp.title).replace(/"/g, "'")} | Score: " + str(score)
 
 func _on_orb_entered(body: Node3D, orb: Area3D) -> void:
 	if body is CharacterBody3D and orb.visible:
 		orb.visible = false
 		orb.set_deferred("monitoring", false)
 		score += 100
-		if _hud_label:
-			_hud_label.text = "${String(bp.title).replace(/"/g, "'")} | Score: " + str(score)
+		_update_hud()
 
-func _physics_process(_delta: float) -> void:
+func _on_resource_entered(body: Node3D, node_area: Area3D, kind: String) -> void:
+	if body is CharacterBody3D and node_area.visible:
+		node_area.visible = false
+		node_area.set_deferred("monitoring", false)
+		if kind == "voxel_resource_wood":
+			wood += 1
+			score += 75
+		elif kind == "voxel_resource_stone":
+			stone += 1
+			score += 75
+		elif kind == "voxel_resource_crystal":
+			crystal += 1
+			score += 150
+		_update_hud()
+
+func _spawn_shelter_wall(wx: float, wz: float) -> Vector3:
+	var sx: float = snap_750mm(wx)
+	var sz: float = snap_750mm(wz)
+	var wall := StaticBody3D.new()
+	wall.position = Vector3(sx, 1.125, sz)
+	var mesh_inst := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.75, 2.25, 0.75)
+	mesh_inst.mesh = box
+	var col := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(0.75, 2.25, 0.75)
+	col.shape = shape
+	wall.add_child(mesh_inst)
+	wall.add_child(col)
+	add_child(wall)
+	return wall.position
+
+func _on_bench_entered(body: Node3D, bench: Area3D) -> void:
+	if body is CharacterBody3D and wood >= 2 and stone >= 1:
+		wood -= 2
+		stone -= 1
+		shelters_crafted += 1
+		score += 250
+		_spawn_shelter_wall(bench.position.x + 1.5, bench.position.z)
+		_update_hud()
+
+func _on_campfire_entered(body: Node3D, _fire: Area3D) -> void:
+	if body is CharacterBody3D:
+		if wood >= 1 and warmth < 95.0:
+			wood -= 1
+			score += 60
+		warmth = minf(100.0, warmth + 30.0)
+		_update_hud()
+
+func apply_passport_action(act: Dictionary) -> Dictionary:
+	var atype: String = String(act.get("type", ""))
+	if atype == "gather_resource":
+		wood += 1
+		stone += 1
+		score += 150
+		_update_hud()
+		return {"ok": true, "wood": wood, "stone": stone}
+	elif atype == "craft_shelter":
+		if wood >= 2 and stone >= 1:
+			wood -= 2
+			stone -= 1
+			shelters_crafted += 1
+			score += 250
+			var p: Vector3 = _spawn_shelter_wall(float(act.get("x", 1.5)), float(act.get("z", 0.0)))
+			_update_hud()
+			return {"ok": true, "shelters": shelters_crafted, "snapped_x": p.x, "snapped_z": p.z}
+		return {"ok": false}
+	elif atype == "stoke_campfire":
+		if wood >= 1:
+			wood -= 1
+			warmth = minf(100.0, warmth + 30.0)
+			score += 60
+			_update_hud()
+			return {"ok": true, "warmth": warmth}
+		return {"ok": false}
+	return {"ok": false}
+
+func _physics_process(delta: float) -> void:
 	tick += 1
+	if "${String(bp.genre)}" == "voxel_survival":
+		hour_of_day = fmod(8.0 + (float(tick) * delta / 90.0) * 24.0, 24.0)
+		var is_night: bool = hour_of_day >= 19.5 or hour_of_day < 5.5
+		if is_night:
+			warmth = maxf(5.0, warmth - delta * 3.5)
 `;
 
   const speedVal = playerEnt.kind === 'player_kart' ? '8.5' : '6.0';
@@ -245,6 +352,10 @@ export function compileWishGraphGodot(bp, outDir) {
     id: bp.id,
     title: bp.title,
     genre: bp.genre,
+    grid_snap_m: bp.genre === 'voxel_survival' ? 0.75 : undefined,
+    actions: bp.genre === 'voxel_survival'
+      ? ['move_vector', 'gather_resource', 'craft_shelter', 'stoke_campfire']
+      : ['move_vector'],
     mode: 'dual_loop_realtime',
     wishgraph_v2: true,
   }, null, 2), 'utf8');

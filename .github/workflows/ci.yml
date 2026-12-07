@@ -18,5 +18,6 @@ jobs:
           node ./scripts/compile_arcade.mjs
           node ./scripts/provenance_check.mjs
           node ./scripts/verify_wave11_extras.mjs --skip-godot
+          node ./foundry/wishgraph_v2/stdlib_addons/test_voxel_survival_chassis.mjs
           node ./tools/toybox_juice/tests/test_range_206_stream.mjs --manifest-only
           node -e "const c=JSON.parse(require('fs').readFileSync('arcade_catalog.json','utf8')); if(c.total_games<150||c.kits.length<48) process.exit(1); console.log('ARCADE_OK', c.total_games, 'games,', c.kits.length, 'kits');"

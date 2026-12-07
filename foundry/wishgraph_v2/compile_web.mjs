@@ -59,22 +59,86 @@ export function buildWishGraphWebHtml(bp) {
     const statEl = document.getElementById('hud-stat');
     const playerEnt = SPEC.entities.find((e) => e.kind.startsWith('player_')) || { id: 'player', kind: 'player_walker', pos: [0, 0.7, 4], size: [0.9, 1.4, 0.9], color: '#38bdf8' };
     const collectibles = SPEC.entities.filter((e) => e.kind === 'collectible_orb').map((c, idx) => ({ ...c, idx, collected: false }));
+    const resourceNodes = SPEC.entities
+      .filter((e) => e.kind === 'voxel_resource_wood' || e.kind === 'voxel_resource_stone' || e.kind === 'voxel_resource_crystal')
+      .map((r, idx) => ({
+        ...r,
+        idx,
+        harvested: false,
+        resType: r.kind.replace('voxel_resource_', ''),
+      }));
+    const craftingBenches = SPEC.entities.filter((e) => e.kind === 'crafting_bench');
+    const campfires = SPEC.entities.filter((e) => e.kind === 'campfire_hearth');
+    const craftedShelters = [];
     const hazards = SPEC.entities.filter((e) => e.kind === 'moving_hazard');
     const bounces = SPEC.entities.filter((e) => e.kind === 'bounce_pad');
     const portals = SPEC.entities.filter((e) => e.kind === 'teleporter_pad');
     const goal = SPEC.entities.find((e) => e.kind === 'goal_pedestal');
+    const isVoxelSurvival = SPEC.genre === 'voxel_survival' || resourceNodes.length > 0;
 
     const STATE = {
       id: SPEC.id,
+      genre: SPEC.genre,
+      gridSnapM: isVoxelSurvival ? 0.75 : 0,
       tick: 0,
       score: 0,
       won: false,
       player: { x: Number(playerEnt.pos[0] || 0), y: Math.max(0.7, Number(playerEnt.pos[1] || 0.7)), z: Number(playerEnt.pos[2] || 4), vx: 0, vy: 0, vz: 0 },
       collected: 0,
-      totalObjectives: collectibles.length,
+      totalObjectives: collectibles.length + resourceNodes.length,
+      inventory: { wood: 0, stone: 0, crystal: 0, shelters: 0 },
+      survival: { hour: 8.0, warmth: 100.0, campfireFuel: 60.0, isNight: false },
     };
+    function snap750(v) { return Math.round(Number(v || 0) / 0.75) * 0.75; }
+    function applyPassportAction(act) {
+      if (!act || typeof act !== 'object') return { ok: false };
+      if (act.type === 'move_vector') {
+        const dx = Math.max(-1, Math.min(1, Number(act.x || 0)));
+        const dz = Math.max(-1, Math.min(1, Number(act.z || 0)));
+        STATE.player.x = Math.max(-12, Math.min(12, STATE.player.x + dx * 0.75));
+        STATE.player.z = Math.max(-12, Math.min(12, STATE.player.z + dz * 0.75));
+        return { ok: true, pos: [STATE.player.x, STATE.player.y, STATE.player.z] };
+      }
+      if (act.type === 'gather_resource') {
+        const target = resourceNodes.find((r) => !r.harvested && (!act.resource || r.resType === act.resource));
+        if (!target) return { ok: false, reason: 'no_resource' };
+        target.harvested = true;
+        STATE.inventory[target.resType] = (STATE.inventory[target.resType] || 0) + 1;
+        STATE.collected++;
+        STATE.score += target.resType === 'crystal' ? 150 : 75;
+        return { ok: true, harvested: target.resType, inventory: { ...STATE.inventory } };
+      }
+      if (act.type === 'craft_shelter') {
+        if (STATE.inventory.wood < 2 || STATE.inventory.stone < 1) return { ok: false, reason: 'insufficient_materials' };
+        STATE.inventory.wood -= 2;
+        STATE.inventory.stone -= 1;
+        STATE.inventory.shelters += 1;
+        const sx = snap750(act.x ?? (STATE.player.x + 1.5));
+        const sz = snap750(act.z ?? STATE.player.z);
+        craftedShelters.push({ pos: [sx, 1.125, sz], size: [0.75, 2.25, 0.75], color: '#78716c' });
+        STATE.score += 250;
+        if (isVoxelSurvival && STATE.inventory.shelters >= 1) STATE.won = true;
+        return { ok: true, shelters: STATE.inventory.shelters, snapped_pos: [sx, 1.125, sz] };
+      }
+      if (act.type === 'stoke_campfire') {
+        if (STATE.inventory.wood < 1) return { ok: false, reason: 'need_wood' };
+        STATE.inventory.wood -= 1;
+        STATE.survival.campfireFuel = Math.min(120, STATE.survival.campfireFuel + 45);
+        STATE.survival.warmth = Math.min(100, STATE.survival.warmth + 30);
+        STATE.score += 60;
+        return { ok: true, warmth: STATE.survival.warmth, campfireFuel: STATE.survival.campfireFuel };
+      }
+      return { ok: false, reason: 'unknown_action' };
+    }
     window.__WS_STATE = STATE;
-    window.__WISHSMITH_PASSPORT__ = { schema: 'wishsmith.passport_hook/1', id: SPEC.id, getState: () => STATE };
+    window.__WISHSMITH_PASSPORT__ = {
+      schema: 'wishsmith.passport_hook/1',
+      id: SPEC.id,
+      genre: SPEC.genre,
+      actions: ['move_vector', 'gather_resource', 'craft_shelter', 'stoke_campfire'],
+      getState: () => STATE,
+      dispatch: applyPassportAction,
+    };
 
     const keys = new Set();
     window.addEventListener('keydown', (e) => { keys.add(e.code); });
@@ -205,10 +269,48 @@ export function buildWishGraphWebHtml(bp) {
           STATE.score += 100;
         }
       }
+      for (const r of resourceNodes) {
+        if (!r.harvested && Math.hypot(STATE.player.x - r.pos[0], STATE.player.z - r.pos[2]) < 1.35) {
+          r.harvested = true;
+          STATE.inventory[r.resType] = (STATE.inventory[r.resType] || 0) + 1;
+          STATE.collected++;
+          STATE.score += r.resType === 'crystal' ? 150 : 75;
+        }
+      }
+      if (isVoxelSurvival) {
+        STATE.survival.hour = (8.0 + (tSec / 90.0) * 24.0) % 24.0;
+        STATE.survival.isNight = STATE.survival.hour >= 19.5 || STATE.survival.hour < 5.5;
+        STATE.survival.campfireFuel = Math.max(0, STATE.survival.campfireFuel - dt * 0.4);
+        let nearFire = false;
+        for (const cf of campfires) {
+          if (Math.hypot(STATE.player.x - cf.pos[0], STATE.player.z - cf.pos[2]) < 3.0 && STATE.survival.campfireFuel > 0) {
+            nearFire = true;
+          }
+        }
+        if (nearFire) {
+          STATE.survival.warmth = Math.min(100, STATE.survival.warmth + dt * 12.0);
+        } else if (STATE.survival.isNight) {
+          STATE.survival.warmth = Math.max(5, STATE.survival.warmth - dt * 3.5);
+        }
+        for (const cb of craftingBenches) {
+          if (STATE.inventory.wood >= 2 && STATE.inventory.stone >= 1 && Math.hypot(STATE.player.x - cb.pos[0], STATE.player.z - cb.pos[2]) < 1.65) {
+            applyPassportAction({ type: 'craft_shelter', x: cb.pos[0] + 1.5, z: cb.pos[2] });
+          }
+        }
+      }
       if (goal && STATE.collected >= collectibles.length && Math.hypot(STATE.player.x - goal.pos[0], STATE.player.z - goal.pos[2]) < 1.8) {
         STATE.won = true;
       }
-      statEl.textContent = 'Score: ' + STATE.score + ' · Orbs: ' + STATE.collected + '/' + collectibles.length + (STATE.won ? ' · VICTORY!' : '');
+      if (isVoxelSurvival) {
+        statEl.textContent =
+          'Score: ' + STATE.score +
+          ' · W:' + STATE.inventory.wood + ' S:' + STATE.inventory.stone + ' C:' + STATE.inventory.crystal +
+          ' · Shelters:' + STATE.inventory.shelters +
+          ' · Warmth:' + Math.round(STATE.survival.warmth) + '%' +
+          (STATE.won ? ' · SURVIVAL SHELTER BUILT!' : '');
+      } else {
+        statEl.textContent = 'Score: ' + STATE.score + ' · Orbs: ' + STATE.collected + '/' + collectibles.length + (STATE.won ? ' · VICTORY!' : '');
+      }
     }
 
     function render() {
@@ -246,7 +348,14 @@ export function buildWishGraphWebHtml(bp) {
           const ref = collectibles.find((c) => c.id === e.id);
           if (ref?.collected) continue;
         }
+        if (e.kind.startsWith('voxel_resource_')) {
+          const rRef = resourceNodes.find((r) => r.id === e.id);
+          if (rRef?.harvested) continue;
+        }
         drawBox(e.pos, e.size, e.color);
+      }
+      for (const sh of craftedShelters) {
+        drawBox(sh.pos, sh.size, sh.color);
       }
       drawBox([STATE.player.x, STATE.player.y, STATE.player.z], playerEnt.size, playerEnt.color);
     }
@@ -273,6 +382,10 @@ export function compileWishGraphWeb(bp, outDir) {
     id: bp.id,
     title: bp.title,
     genre: bp.genre,
+    grid_snap_m: bp.genre === 'voxel_survival' ? 0.75 : undefined,
+    actions: bp.genre === 'voxel_survival'
+      ? ['move_vector', 'gather_resource', 'craft_shelter', 'stoke_campfire']
+      : ['move_vector'],
     mode: 'dual_loop_realtime',
     wishgraph_v2: true,
   }, null, 2), 'utf8');

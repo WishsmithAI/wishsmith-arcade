@@ -6,6 +6,14 @@
 import { isValidColorHex, normalizePrimitiveRef } from './stdlib.mjs';
 
 export const WISHGRAPH_SCHEMA = 'wishsmith.wishgraph/2';
+export const VOXEL_SNAP_GRID_M = 0.75; // 750 mm universal snap grid
+
+export function snapToGrid750mm(v) {
+  const n = Number(v || 0);
+  if (!Number.isFinite(n)) return 0;
+  const snapped = Math.round(n / VOXEL_SNAP_GRID_M) * VOXEL_SNAP_GRID_M;
+  return Object.is(snapped, -0) ? 0 : Number(snapped.toFixed(4));
+}
 
 export function validateWishGraphV2(bp) {
   const errors = [];
@@ -84,6 +92,25 @@ export function resolveEntitySpatial(bp) {
       const count = Math.max(1, Number(rel.count || 6));
       const ang = (idx / count) * Math.PI * 2;
       target.pos = [Number((anchor.pos[0] + Math.cos(ang) * r).toFixed(3)), Math.max(0.5, rel.y || 0.6), Number((anchor.pos[2] + Math.sin(ang) * r).toFixed(3))];
+    } else if (rel.type === 'snap_grid_750mm') {
+      const gx = Number(rel.cell_x || 0) * VOXEL_SNAP_GRID_M;
+      const gz = Number(rel.cell_z || 0) * VOXEL_SNAP_GRID_M;
+      target.pos = [
+        snapToGrid750mm(anchor.pos[0] + gx),
+        Math.max(0.375, Number(rel.y ?? target.pos[1] ?? 0.375)),
+        snapToGrid750mm(anchor.pos[2] + gz),
+      ];
+    }
+  }
+  const enforceVoxelSnap = bp.genre === 'voxel_survival' || Number(bp.grid_snap_m) === VOXEL_SNAP_GRID_M;
+  if (enforceVoxelSnap) {
+    for (const ent of byId.values()) {
+      if (ent.kind === 'arena_floor') continue;
+      ent.pos = [
+        snapToGrid750mm(ent.pos[0]),
+        Number(ent.pos[1]),
+        snapToGrid750mm(ent.pos[2]),
+      ];
     }
   }
   return [...byId.values()];
