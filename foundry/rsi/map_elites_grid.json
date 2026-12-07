@@ -1,23 +1,23 @@
 {
   "schema": "wishsmith.map_elites/1",
   "total_cells": 160,
-  "covered_cells": 122,
-  "coverage_pct": 76.25,
+  "covered_cells": 140,
+  "coverage_pct": 87.5,
   "cells": {
     "platformer_3d__walker_flat__solo_basic": {
       "key": "platformer_3d__walker_flat__solo_basic",
       "genre": "platformer_3d",
       "topology": "walker_flat",
       "tier": "solo_basic",
-      "attempts": 260,
-      "passes": 164,
-      "pass_rate": 0.6308,
+      "attempts": 271,
+      "passes": 175,
+      "pass_rate": 0.6458,
       "best_fps": 0,
-      "learnability_score": 0.9316,
+      "learnability_score": 0.915,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_platformer_3d_63",
-        "title": "rsi platformer 3d 63",
+        "id": "rsi_platformer_3d_73",
+        "title": "rsi platformer 3d 73",
         "genre": "platformer_3d",
         "entities": [
           {
@@ -33,13 +33,13 @@
               0.5,
               26
             ],
-            "color": "#808080"
+            "color": "#333333"
           },
           {
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              0,
+              1,
               0.8,
               0
             ],
@@ -49,7 +49,7 @@
             "id": "collectible_1",
             "kind": "collectible_orb",
             "pos": [
-              0.5,
+              1,
               0.5,
               0
             ],
@@ -59,21 +59,100 @@
             "id": "hazard_1",
             "kind": "bounce_pad",
             "pos": [
-              0.2,
-              0.8,
+              1,
+              1.2,
               0
             ],
-            "color": "#00ff00"
+            "color": "#ffff00"
           },
           {
             "id": "goal_1",
             "kind": "goal_pedestal",
             "pos": [
-              0.7,
+              1,
+              1.5,
+              0
+            ],
+            "color": "#00ff00"
+          }
+        ],
+        "objectives": [
+          "reach_goal_pedestal",
+          "collect_all_orbs"
+        ]
+      },
+      "last_updated_ts": "2026-12-07T18:39:54.332Z"
+    },
+    "platformer_3d__walker_flat__solo_timed": {
+      "key": "platformer_3d__walker_flat__solo_timed",
+      "genre": "platformer_3d",
+      "topology": "walker_flat",
+      "tier": "solo_timed",
+      "attempts": 271,
+      "passes": 172,
+      "pass_rate": 0.6347,
+      "best_fps": 0,
+      "learnability_score": 0.9274,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "rsi_platformer_3d_73",
+        "title": "Rsi Platformer 3d 73",
+        "genre": "platformer_3d",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
               0.5,
+              26
+            ],
+            "color": "#888888"
+          },
+          {
+            "id": "Player",
+            "kind": "player_walker",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "orb1",
+            "kind": "collectible_orb",
+            "pos": [
+              0.2,
+              0.9,
               0
             ],
             "color": "#ffff00"
+          },
+          {
+            "id": "hazard1",
+            "kind": "bounce_pad",
+            "pos": [
+              0.5,
+              0.7,
+              0
+            ],
+            "color": "#00ff00"
+          },
+          {
+            "id": "goal1",
+            "kind": "goal_pedestal",
+            "pos": [
+              0.8,
+              0.6,
+              0
+            ],
+            "color": "#0000ff"
           }
         ],
         "objectives": [
@@ -81,22 +160,22 @@
           "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:24:00.557Z"
+      "last_updated_ts": "2026-12-07T18:39:56.867Z"
     },
-    "platformer_3d__walker_flat__solo_timed": {
-      "key": "platformer_3d__walker_flat__solo_timed",
+    "platformer_3d__walker_flat__coop_dual_goal": {
+      "key": "platformer_3d__walker_flat__coop_dual_goal",
       "genre": "platformer_3d",
       "topology": "walker_flat",
-      "tier": "solo_timed",
-      "attempts": 260,
-      "passes": 162,
-      "pass_rate": 0.6231,
+      "tier": "coop_dual_goal",
+      "attempts": 270,
+      "passes": 174,
+      "pass_rate": 0.6444,
       "best_fps": 0,
-      "learnability_score": 0.9394,
+      "learnability_score": 0.9166,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_platformer_3d_63",
-        "title": "Rsi Platformer 3d 63",
+        "id": "rsi_platformer_3d_73",
+        "title": "Rsi Platformer 3D 73",
         "genre": "platformer_3d",
         "entities": [
           {
@@ -122,17 +201,17 @@
               0.8,
               0
             ],
-            "color": "#333333"
+            "color": "#ff0000"
           },
           {
-            "id": "collectible_1",
+            "id": "orb_1",
             "kind": "collectible_orb",
             "pos": [
               2,
               0.5,
               0
             ],
-            "color": "#ffcc00"
+            "color": "#ffff00"
           },
           {
             "id": "hazard_1",
@@ -142,7 +221,7 @@
               0.7,
               0
             ],
-            "color": "#ff6600"
+            "color": "#00ff00"
           },
           {
             "id": "goal_1",
@@ -152,94 +231,15 @@
               0.6,
               0
             ],
-            "color": "#666666"
+            "color": "#0000ff"
           }
         ],
         "objectives": [
           "collect_all_orbs",
-          "collect_all_orbs"
+          "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T18:24:03.245Z"
-    },
-    "platformer_3d__walker_flat__coop_dual_goal": {
-      "key": "platformer_3d__walker_flat__coop_dual_goal",
-      "genre": "platformer_3d",
-      "topology": "walker_flat",
-      "tier": "coop_dual_goal",
-      "attempts": 260,
-      "passes": 164,
-      "pass_rate": 0.6308,
-      "best_fps": 0,
-      "learnability_score": 0.9316,
-      "best_blueprint": {
-        "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_platformer_3d_63",
-        "title": "Rsi Platformer 3d 63",
-        "genre": "platformer_3d",
-        "entities": [
-          {
-            "id": "Floor",
-            "kind": "arena_floor",
-            "pos": [
-              0,
-              -0.25,
-              0
-            ],
-            "size": [
-              26,
-              0.5,
-              26
-            ],
-            "color": "#888888"
-          },
-          {
-            "id": "Player",
-            "kind": "player_walker",
-            "pos": [
-              1.5,
-              0.8,
-              0
-            ],
-            "color": "#ff0000"
-          },
-          {
-            "id": "collectible_orb_1",
-            "kind": "collectible_orb",
-            "pos": [
-              0.5,
-              1.2,
-              0
-            ],
-            "color": "#00ff00"
-          },
-          {
-            "id": "hazard_pad_1",
-            "kind": "bounce_pad",
-            "pos": [
-              1.5,
-              0.8,
-              0
-            ],
-            "color": "#ff0000"
-          },
-          {
-            "id": "goal_pedestal_1",
-            "kind": "goal_pedestal",
-            "pos": [
-              2.5,
-              1.2,
-              0
-            ],
-            "color": "#00ff00"
-          }
-        ],
-        "objectives": [
-          "collect_all_orbs",
-          "collect_all_orbs"
-        ]
-      },
-      "last_updated_ts": "2026-12-07T18:24:05.890Z"
+      "last_updated_ts": "2026-12-07T18:39:59.306Z"
     },
     "platformer_3d__walker_flat__coop_boss_hazard": {
       "key": "platformer_3d__walker_flat__coop_boss_hazard",
@@ -272,26 +272,92 @@
       "genre": "platformer_3d",
       "topology": "hopper_bounce",
       "tier": "solo_timed",
-      "attempts": 7,
-      "passes": 4,
-      "pass_rate": 0.5714,
+      "attempts": 8,
+      "passes": 5,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
-      "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T15:50:56.338Z"
+      "learnability_score": 0.9375,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "rsi_platformer_3d_65",
+        "title": "rsi platformer 3d 65",
+        "genre": "platformer_3d",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_hopper",
+            "pos": [
+              0.2,
+              0.8,
+              0
+            ],
+            "color": "#FF00FF"
+          },
+          {
+            "id": "collectibles",
+            "kind": "collectible_orb",
+            "pos": [
+              0.5,
+              0.5,
+              0
+            ],
+            "color": "#FFFF00"
+          },
+          {
+            "id": "hazard",
+            "kind": "bounce_pad",
+            "pos": [
+              0.1,
+              0.9,
+              0
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0.8,
+              0.6,
+              0
+            ],
+            "color": "#FFD740"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
+      "last_updated_ts": "2026-12-07T18:28:23.128Z"
     },
     "platformer_3d__hopper_bounce__coop_dual_goal": {
       "key": "platformer_3d__hopper_bounce__coop_dual_goal",
       "genre": "platformer_3d",
       "topology": "hopper_bounce",
       "tier": "coop_dual_goal",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 4,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 1,
       "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T15:50:58.396Z"
+      "last_updated_ts": "2026-12-07T18:28:24.968Z"
     },
     "platformer_3d__hopper_bounce__coop_boss_hazard": {
       "key": "platformer_3d__hopper_bounce__coop_boss_hazard",
@@ -337,11 +403,11 @@
       "genre": "platformer_3d",
       "topology": "kart_drift",
       "tier": "coop_dual_goal",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 5,
-      "pass_rate": 0.7143,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.9375,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_platformer_3d_3",
@@ -409,18 +475,18 @@
           "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T15:53:52.197Z"
+      "last_updated_ts": "2026-12-07T18:29:54.497Z"
     },
     "platformer_3d__kart_drift__coop_boss_hazard": {
       "key": "platformer_3d__kart_drift__coop_boss_hazard",
       "genre": "platformer_3d",
       "topology": "kart_drift",
       "tier": "coop_boss_hazard",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 5,
-      "pass_rate": 0.7143,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.9375,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_platformer_3d_3",
@@ -488,7 +554,7 @@
           "collect_all_orbs"
         ]
       },
-      "last_updated_ts": "2026-12-07T15:53:56.023Z"
+      "last_updated_ts": "2026-12-07T18:29:55.655Z"
     },
     "platformer_3d__orbit_hazard__solo_basic": {
       "key": "platformer_3d__orbit_hazard__solo_basic",
@@ -732,15 +798,15 @@
       "genre": "platformer_3d",
       "topology": "orbit_hazard",
       "tier": "coop_boss_hazard",
-      "attempts": 7,
-      "passes": 5,
-      "pass_rate": 0.7143,
+      "attempts": 8,
+      "passes": 6,
+      "pass_rate": 0.75,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.75,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_platformer_3d_4",
-        "title": "Rsi Platformer 3d 4",
+        "id": "rsi_platformer_3d_67",
+        "title": "Rsi Platformer 3d 67",
         "genre": "platformer_3d",
         "entities": [
           {
@@ -756,47 +822,47 @@
               0.5,
               26
             ],
-            "color": "#555555"
+            "color": "#85c1e9"
           },
           {
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              1,
+              1.5,
               0.8,
               0
             ],
-            "color": "#0000ff"
+            "color": "#ff6b6b"
           },
           {
-            "id": "collectible_orb_1",
+            "id": "collectibles_1",
             "kind": "collectible_orb",
             "pos": [
-              1,
+              3,
               0.5,
               0
             ],
-            "color": "#ff0000"
+            "color": "#feca57"
           },
           {
-            "id": "hazard_pad_1",
+            "id": "hazard_1",
             "kind": "bounce_pad",
             "pos": [
-              2,
+              5,
               0.7,
               0
             ],
-            "color": "#888888"
+            "color": "#57f2d7"
           },
           {
-            "id": "goal_pedestal_1",
+            "id": "goal_1",
             "kind": "goal_pedestal",
             "pos": [
-              3,
-              0.6,
+              1,
+              0.9,
               0
             ],
-            "color": "#333333"
+            "color": "#48dbf7"
           }
         ],
         "objectives": [
@@ -804,18 +870,18 @@
           "collect_all_orbs"
         ]
       },
-      "last_updated_ts": "2026-12-07T15:55:49.989Z"
+      "last_updated_ts": "2026-12-07T18:31:21.368Z"
     },
     "platformer_3d__portal_relay__solo_basic": {
       "key": "platformer_3d__portal_relay__solo_basic",
       "genre": "platformer_3d",
       "topology": "portal_relay",
       "tier": "solo_basic",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 5,
-      "pass_rate": 0.7143,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.9375,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_platformer_3d_4",
@@ -883,7 +949,7 @@
           "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T15:55:54.655Z"
+      "last_updated_ts": "2026-12-07T18:31:22.473Z"
     },
     "platformer_3d__portal_relay__solo_timed": {
       "key": "platformer_3d__portal_relay__solo_timed",
@@ -1127,15 +1193,15 @@
       "genre": "kart_racer",
       "topology": "walker_flat",
       "tier": "solo_basic",
-      "attempts": 7,
-      "passes": 5,
-      "pass_rate": 0.7143,
+      "attempts": 8,
+      "passes": 6,
+      "pass_rate": 0.75,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.75,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_kart_racer_6",
-        "title": "Rsi Kart Racer 6",
+        "id": "rsi_kart_racer_68",
+        "title": "kart racer",
         "genre": "kart_racer",
         "entities": [
           {
@@ -1151,66 +1217,66 @@
               0.5,
               26
             ],
-            "color": "#333333"
+            "color": "#f0f0f0"
           },
           {
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              1,
+              1.5,
               0.8,
               0
             ],
-            "color": "#0000ff"
+            "color": "#3498db"
           },
           {
             "id": "collectibles",
             "kind": "collectible_orb",
             "pos": [
-              2,
-              0.7,
-              0
+              1,
+              0.5,
+              1
             ],
-            "color": "#ff0000"
+            "color": "#ff6347"
           },
           {
             "id": "hazard",
             "kind": "bounce_pad",
             "pos": [
-              3,
-              0.5,
-              0
+              2,
+              0.8,
+              2
             ],
-            "color": "#ffff00"
+            "color": "#e74c3c"
           },
           {
             "id": "goal",
             "kind": "goal_pedestal",
             "pos": [
-              4,
-              0.6,
-              0
+              3,
+              0.5,
+              3
             ],
-            "color": "#00ff00"
+            "color": "#2ecc71"
           }
         ],
         "objectives": [
           "collect_all_orbs",
-          "collect_all_orbs"
+          "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T15:59:31.369Z"
+      "last_updated_ts": "2026-12-07T18:32:50.711Z"
     },
     "kart_racer__walker_flat__solo_timed": {
       "key": "kart_racer__walker_flat__solo_timed",
       "genre": "kart_racer",
       "topology": "walker_flat",
       "tier": "solo_timed",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 5,
-      "pass_rate": 0.7143,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.9375,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_kart_racer_7",
@@ -1278,7 +1344,7 @@
           "collect_all_orbs"
         ]
       },
-      "last_updated_ts": "2026-12-07T16:07:12.998Z"
+      "last_updated_ts": "2026-12-07T18:32:51.795Z"
     },
     "kart_racer__walker_flat__coop_dual_goal": {
       "key": "kart_racer__walker_flat__coop_dual_goal",
@@ -1324,26 +1390,92 @@
       "genre": "kart_racer",
       "topology": "hopper_bounce",
       "tier": "solo_timed",
-      "attempts": 7,
-      "passes": 4,
-      "pass_rate": 0.5714,
+      "attempts": 8,
+      "passes": 5,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
-      "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T16:28:09.030Z"
+      "learnability_score": 0.9375,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "rsi_kart_racer_69",
+        "title": "Kart Racer 69",
+        "genre": "kart_racer",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#f0f0f0"
+          },
+          {
+            "id": "Player",
+            "kind": "player_hopper",
+            "pos": [
+              1.5,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "collectible_1",
+            "kind": "collectible_orb",
+            "pos": [
+              1.5,
+              1.2,
+              0
+            ],
+            "color": "#00ff00"
+          },
+          {
+            "id": "hazard_1",
+            "kind": "bounce_pad",
+            "pos": [
+              2.5,
+              0.8,
+              0
+            ],
+            "color": "#ff6600"
+          },
+          {
+            "id": "goal_1",
+            "kind": "goal_pedestal",
+            "pos": [
+              3.5,
+              1.2,
+              0
+            ],
+            "color": "#0000ff"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "collect_all_orbs"
+        ]
+      },
+      "last_updated_ts": "2026-12-07T18:34:18.040Z"
     },
     "kart_racer__hopper_bounce__coop_dual_goal": {
       "key": "kart_racer__hopper_bounce__coop_dual_goal",
       "genre": "kart_racer",
       "topology": "hopper_bounce",
       "tier": "coop_dual_goal",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 4,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 1,
       "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T16:28:10.239Z"
+      "last_updated_ts": "2026-12-07T18:34:19.884Z"
     },
     "kart_racer__hopper_bounce__coop_boss_hazard": {
       "key": "kart_racer__hopper_bounce__coop_boss_hazard",
@@ -1389,26 +1521,92 @@
       "genre": "kart_racer",
       "topology": "kart_drift",
       "tier": "coop_dual_goal",
-      "attempts": 7,
-      "passes": 4,
-      "pass_rate": 0.5714,
+      "attempts": 8,
+      "passes": 5,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
-      "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T16:30:06.451Z"
+      "learnability_score": 0.9375,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "rsi_kart_racer_70",
+        "title": "Rsi Kart Racer 70",
+        "genre": "kart_racer",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#1a1a7a"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.5,
+              0.8,
+              0
+            ],
+            "color": "#fca311"
+          },
+          {
+            "id": "collectibles",
+            "kind": "collectible_orb",
+            "pos": [
+              0.1,
+              0.6,
+              0
+            ],
+            "color": "#3b82f6"
+          },
+          {
+            "id": "hazard",
+            "kind": "bounce_pad",
+            "pos": [
+              0.2,
+              0.7,
+              0
+            ],
+            "color": "#ef4444"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0.3,
+              0.5,
+              0
+            ],
+            "color": "#673ab7"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
+      "last_updated_ts": "2026-12-07T18:35:39.409Z"
     },
     "kart_racer__kart_drift__coop_boss_hazard": {
       "key": "kart_racer__kart_drift__coop_boss_hazard",
       "genre": "kart_racer",
       "topology": "kart_drift",
       "tier": "coop_boss_hazard",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 4,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 1,
       "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T16:31:12.095Z"
+      "last_updated_ts": "2026-12-07T18:35:41.275Z"
     },
     "kart_racer__orbit_hazard__solo_basic": {
       "key": "kart_racer__orbit_hazard__solo_basic",
@@ -1520,15 +1718,15 @@
       "genre": "kart_racer",
       "topology": "orbit_hazard",
       "tier": "coop_boss_hazard",
-      "attempts": 7,
-      "passes": 5,
-      "pass_rate": 0.7143,
+      "attempts": 8,
+      "passes": 6,
+      "pass_rate": 0.75,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.75,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_kart_racer_13",
-        "title": "Kart Racer 13",
+        "id": "rsi_kart_racer_71",
+        "title": "Rsi Kart Racer 71",
         "genre": "kart_racer",
         "entities": [
           {
@@ -1550,41 +1748,41 @@
             "id": "Player",
             "kind": "player_walker",
             "pos": [
-              0.1,
+              0.5,
               0.8,
               0
             ],
             "color": "#3498db"
           },
           {
-            "id": "collectibles_1",
+            "id": "collectibles",
             "kind": "collectible_orb",
             "pos": [
-              0.2,
-              0.5,
+              0.7,
+              0.9,
               0
             ],
-            "color": "#ff6348"
+            "color": "#ffeb3b"
           },
           {
-            "id": "hazard_1",
+            "id": "hazard",
             "kind": "bounce_pad",
             "pos": [
               0.3,
-              0.7,
-              0
-            ],
-            "color": "#90ee90"
-          },
-          {
-            "id": "goal_1",
-            "kind": "goal_pedestal",
-            "pos": [
-              0.4,
               0.6,
               0
             ],
-            "color": "#2980b9"
+            "color": "#e91e63"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0.1,
+              0.7,
+              0
+            ],
+            "color": "#9c27b0"
           }
         ],
         "objectives": [
@@ -1592,20 +1790,20 @@
           "collect_all_orbs"
         ]
       },
-      "last_updated_ts": "2026-12-07T16:38:48.074Z"
+      "last_updated_ts": "2026-12-07T18:37:06.836Z"
     },
     "kart_racer__portal_relay__solo_basic": {
       "key": "kart_racer__portal_relay__solo_basic",
       "genre": "kart_racer",
       "topology": "portal_relay",
       "tier": "solo_basic",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 4,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 1,
       "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T16:38:52.296Z"
+      "last_updated_ts": "2026-12-07T18:37:08.229Z"
     },
     "kart_racer__portal_relay__solo_timed": {
       "key": "kart_racer__portal_relay__solo_timed",
@@ -1783,24 +1981,90 @@
       "genre": "mini_golf",
       "topology": "walker_flat",
       "tier": "solo_basic",
-      "attempts": 7,
-      "passes": 4,
-      "pass_rate": 0.5714,
+      "attempts": 8,
+      "passes": 5,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
-      "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T16:41:49.420Z"
+      "learnability_score": 0.9375,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "rsi_mini_golf_72",
+        "title": "Mini Golf 72",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#87ceeb"
+          },
+          {
+            "id": "Player",
+            "kind": "player_walker",
+            "pos": [
+              1.2,
+              0.8,
+              0
+            ],
+            "color": "#ff6347"
+          },
+          {
+            "id": "collectible_orb_1",
+            "kind": "collectible_orb",
+            "pos": [
+              3.5,
+              0.5,
+              0
+            ],
+            "color": "#ffd700"
+          },
+          {
+            "id": "hazard_pad_1",
+            "kind": "bounce_pad",
+            "pos": [
+              5.8,
+              0.8,
+              0
+            ],
+            "color": "#8b4513"
+          },
+          {
+            "id": "goal_pedestal_1",
+            "kind": "goal_pedestal",
+            "pos": [
+              8.2,
+              0.5,
+              0
+            ],
+            "color": "#9370db"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "collect_all_orbs"
+        ]
+      },
+      "last_updated_ts": "2026-12-07T18:38:33.717Z"
     },
     "mini_golf__walker_flat__solo_timed": {
       "key": "mini_golf__walker_flat__solo_timed",
       "genre": "mini_golf",
       "topology": "walker_flat",
       "tier": "solo_timed",
-      "attempts": 7,
+      "attempts": 8,
       "passes": 5,
-      "pass_rate": 0.7143,
+      "pass_rate": 0.625,
       "best_fps": 0,
-      "learnability_score": 0.8889,
+      "learnability_score": 0.9375,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_mini_golf_16",
@@ -1868,7 +2132,7 @@
           "collect_all_orbs"
         ]
       },
-      "last_updated_ts": "2026-12-07T16:43:11.232Z"
+      "last_updated_ts": "2026-12-07T18:38:35.153Z"
     },
     "mini_golf__walker_flat__coop_dual_goal": {
       "key": "mini_golf__walker_flat__coop_dual_goal",
@@ -1967,28 +2231,15 @@
       "genre": "mini_golf",
       "topology": "hopper_bounce",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T16:44:28.842Z"
-    },
-    "mini_golf__hopper_bounce__solo_timed": {
-      "key": "mini_golf__hopper_bounce__solo_timed",
-      "genre": "mini_golf",
-      "topology": "hopper_bounce",
-      "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
-      "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
-        "id": "rsi_mini_golf_18",
-        "title": "Mini Golf 18",
+        "id": "mini_golf_hopper_bounce_solo",
+        "title": "Mini Golf Hopper Bounce Solo",
         "genre": "rhythm_hop",
         "entities": [
           {
@@ -2004,79 +2255,204 @@
               0.5,
               26
             ],
-            "color": "#555555"
+            "color": "#2e7d32"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0,
+              0.5,
+              0
+            ],
+            "color": "#f44336"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0,
+              0.7,
+              0
+            ],
+            "color": "#1565c0"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
+      "last_updated_ts": "2026-12-07T16:44:28.842Z"
+    },
+    "mini_golf__hopper_bounce__solo_timed": {
+      "key": "mini_golf__hopper_bounce__solo_timed",
+      "genre": "mini_golf",
+      "topology": "hopper_bounce",
+      "tier": "solo_timed",
+      "attempts": 8,
+      "passes": 6,
+      "pass_rate": 0.75,
+      "best_fps": 0,
+      "learnability_score": 0.75,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "rsi_mini_golf_73",
+        "title": "Mini Golf 73",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#f0f0f0"
           },
           {
             "id": "Player",
             "kind": "player_hopper",
             "pos": [
-              5,
+              0,
               0.8,
               0
             ],
             "color": "#ff0000"
           },
           {
-            "id": "collectibles",
+            "id": "collectible_orb",
             "kind": "collectible_orb",
             "pos": [
-              1,
-              0.7,
+              0.5,
+              0.5,
               0
             ],
             "color": "#00ff00"
           },
           {
-            "id": "hazard",
+            "id": "hazard_pad",
             "kind": "bounce_pad",
             "pos": [
               1,
               0.5,
-              0
+              1
             ],
-            "color": "#005555"
+            "color": "#ff0000"
           },
           {
-            "id": "goal",
+            "id": "goal_pedestal",
             "kind": "goal_pedestal",
             "pos": [
               2,
-              0.6,
-              0
+              0.8,
+              2
             ],
-            "color": "#ff00ff"
+            "color": "#00ff00"
           }
         ],
         "objectives": [
           "collect_all_orbs",
-          "collect_all_orbs"
+          "reach_goal_pedestal"
         ]
       },
-      "last_updated_ts": "2026-12-07T17:13:56.368Z"
+      "last_updated_ts": "2026-12-07T18:40:03.295Z"
     },
     "mini_golf__hopper_bounce__coop_dual_goal": {
       "key": "mini_golf__hopper_bounce__coop_dual_goal",
       "genre": "mini_golf",
       "topology": "hopper_bounce",
       "tier": "coop_dual_goal",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 8,
+      "passes": 4,
+      "pass_rate": 0.5,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
-      "last_updated_ts": "2026-12-07T17:13:58.156Z"
+      "learnability_score": 1,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "mini_golf_hopper_bounce_coop",
+        "title": "Mini Golf Hopper Bounce Coop",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.2,
+              0.8,
+              0
+            ],
+            "color": "#00ff00"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0.5,
+              0.5,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              2.5,
+              0.7,
+              0
+            ],
+            "color": "#0000ff"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
+      "last_updated_ts": "2026-12-07T18:40:04.491Z"
     },
     "mini_golf__hopper_bounce__coop_boss_hazard": {
       "key": "mini_golf__hopper_bounce__coop_boss_hazard",
       "genre": "mini_golf",
       "topology": "hopper_bounce",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_mini_golf_19",
@@ -2151,12 +2527,68 @@
       "genre": "mini_golf",
       "topology": "kart_drift",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "mini_golf_kart_drift_solo_basic_",
+        "title": "Mini Golf Kart Drift Solo Basic",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#1a1a1a"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.2,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0.5,
+              0.5,
+              0
+            ],
+            "color": "#00ff00"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0.8,
+              0.8,
+              0
+            ],
+            "color": "#0000ff"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:15:30.342Z"
     },
     "mini_golf__kart_drift__solo_timed": {
@@ -2164,11 +2596,11 @@
       "genre": "mini_golf",
       "topology": "kart_drift",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_mini_golf_20",
@@ -2243,12 +2675,68 @@
       "genre": "mini_golf",
       "topology": "kart_drift",
       "tier": "coop_dual_goal",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "mini_golf_kart_drift_coop_dual_1",
+        "title": "Mini Golf Kart Drift Coop Dual Goal",
+        "genre": "kart_racer",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#1a1a1a"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#3498db"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              1,
+              0.5,
+              1
+            ],
+            "color": "#f00808"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              2,
+              0.7,
+              2
+            ],
+            "color": "#f44336"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:16:49.263Z"
     },
     "mini_golf__kart_drift__coop_boss_hazard": {
@@ -2256,11 +2744,11 @@
       "genre": "mini_golf",
       "topology": "kart_drift",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_mini_golf_21",
@@ -2335,12 +2823,68 @@
       "genre": "mini_golf",
       "topology": "orbit_hazard",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "minigolf_orbit_hazard_solo_basic",
+        "title": "Mini Golf Orbit Hazard Solo Basic",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#888888"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "orb1",
+            "kind": "collectible_orb",
+            "pos": [
+              0,
+              1.5,
+              0
+            ],
+            "color": "#00ff00"
+          },
+          {
+            "id": "goal1",
+            "kind": "goal_pedestal",
+            "pos": [
+              0,
+              2.5,
+              0
+            ],
+            "color": "#0000ff"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:18:12.338Z"
     },
     "mini_golf__orbit_hazard__solo_timed": {
@@ -2348,12 +2892,68 @@
       "genre": "mini_golf",
       "topology": "orbit_hazard",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "mini_golf_orbit_hazard_solo_tim_",
+        "title": "Mini Golf Orbit Hazard Solo Timed",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#f0f0f0"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.1,
+              0.8,
+              0
+            ],
+            "color": "#3498db"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0.5,
+              0.5,
+              0
+            ],
+            "color": "#ff6b6b"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0.9,
+              0.9,
+              0
+            ],
+            "color": "#2ecc71"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:19:36.850Z"
     },
     "mini_golf__orbit_hazard__coop_dual_goal": {
@@ -2361,12 +2961,68 @@
       "genre": "mini_golf",
       "topology": "orbit_hazard",
       "tier": "coop_dual_goal",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "gen_1234567890",
+        "title": "Mini Golf Orbit Hazard",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#111111"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.2,
+              0.8,
+              0
+            ],
+            "color": "#FF0000"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              1.5,
+              0.5,
+              1.5
+            ],
+            "color": "#00FF00"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              2.5,
+              2.5,
+              2.2
+            ],
+            "color": "#FF5555"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:19:38.833Z"
     },
     "mini_golf__orbit_hazard__coop_boss_hazard": {
@@ -2374,11 +3030,11 @@
       "genre": "mini_golf",
       "topology": "orbit_hazard",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_mini_golf_23",
@@ -2453,12 +3109,68 @@
       "genre": "mini_golf",
       "topology": "portal_relay",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "mini_golf_portal_relay_solo",
+        "title": "Mini Golf Portal Relay Solo",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.2,
+              0.8,
+              0
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0.5,
+              0.5,
+              0
+            ],
+            "color": "#FFD740"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              2.5,
+              1.5,
+              0
+            ],
+            "color": "#FF5722"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:21:00.445Z"
     },
     "mini_golf__portal_relay__solo_timed": {
@@ -2466,11 +3178,11 @@
       "genre": "mini_golf",
       "topology": "portal_relay",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_mini_golf_24",
@@ -2545,12 +3257,68 @@
       "genre": "mini_golf",
       "topology": "portal_relay",
       "tier": "coop_dual_goal",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "mini_golf_portal_relay_coop_dual",
+        "title": "Mini Golf Portal Relay Coop Dual Goal",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#f0f0f0"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              1,
+              0.8,
+              0
+            ],
+            "color": "#3498db"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              1,
+              1.2,
+              0
+            ],
+            "color": "#9b59b6"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              1,
+              2.2,
+              0
+            ],
+            "color": "#e74c3c"
+          }
+        ],
+        "objectives": [
+          "reach_goal_pedestal",
+          "collect_all_orbs"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:22:48.660Z"
     },
     "mini_golf__portal_relay__coop_boss_hazard": {
@@ -2558,12 +3326,68 @@
       "genre": "mini_golf",
       "topology": "portal_relay",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "mini_golf_portal_relay_coop_boss",
+        "title": "Mini Golf Portal Relay Coop Boss",
+        "genre": "rhythm_hop",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#1a1a1a"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#3498db"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0,
+              1.2,
+              0
+            ],
+            "color": "#f1c40f"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0,
+              1.6,
+              0
+            ],
+            "color": "#2ecc71"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:24:11.836Z"
     },
     "cozy_collect__walker_flat__solo_basic": {
@@ -2571,12 +3395,68 @@
       "genre": "cozy_collect",
       "topology": "walker_flat",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "blp_cozy_walker_flat_1",
+        "title": "Cozy Walker Flat",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#888888"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              1,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              1,
+              0.7,
+              0
+            ],
+            "color": "#ffff00"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              1,
+              0.5,
+              0
+            ],
+            "color": "#00ff00"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:24:12.835Z"
     },
     "cozy_collect__walker_flat__solo_timed": {
@@ -2584,11 +3464,11 @@
       "genre": "cozy_collect",
       "topology": "walker_flat",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_cozy_collect_26",
@@ -2663,12 +3543,68 @@
       "genre": "cozy_collect",
       "topology": "walker_flat",
       "tier": "coop_dual_goal",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "gen_cozy_collect_walker_flat_co2",
+        "title": "Cozy Collect Walker Flat Co2",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#0000ff"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0,
+              1.2,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0,
+              2.2,
+              0
+            ],
+            "color": "#888888"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:25:36.636Z"
     },
     "cozy_collect__walker_flat__coop_boss_hazard": {
@@ -2676,11 +3612,11 @@
       "genre": "cozy_collect",
       "topology": "walker_flat",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_cozy_collect_27",
@@ -2755,12 +3691,68 @@
       "genre": "cozy_collect",
       "topology": "hopper_bounce",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "gen_cozy_collect_hopper_bounce_s",
+        "title": "Cozy Collect Hopper Bounce",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_hopper",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              1,
+              0.5,
+              1
+            ],
+            "color": "#FFD740"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              2,
+              0.7,
+              2
+            ],
+            "color": "#FF6347"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:27:00.604Z"
     },
     "cozy_collect__hopper_bounce__solo_timed": {
@@ -2768,11 +3760,11 @@
       "genre": "cozy_collect",
       "topology": "hopper_bounce",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_cozy_collect_28",
@@ -2847,12 +3839,68 @@
       "genre": "cozy_collect",
       "topology": "hopper_bounce",
       "tier": "coop_dual_goal",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "coop_dual_goal",
+        "title": "Coop Dual Goal",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0.5,
+              0.5,
+              1
+            ],
+            "color": "#FF00FF"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              2,
+              0.8,
+              0
+            ],
+            "color": "#FFD740"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:28:28.008Z"
     },
     "cozy_collect__hopper_bounce__coop_boss_hazard": {
@@ -2860,12 +3908,68 @@
       "genre": "cozy_collect",
       "topology": "hopper_bounce",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "coop_boss_hazard",
+        "title": "Coop Boss Hazard",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              1.2,
+              0.8,
+              1.5
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              1.2,
+              1.2,
+              2.5
+            ],
+            "color": "#FFD740"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              1.2,
+              0.5,
+              2.5
+            ],
+            "color": "#FF6347"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:29:50.380Z"
     },
     "cozy_collect__kart_drift__solo_basic": {
@@ -2873,12 +3977,68 @@
       "genre": "cozy_collect",
       "topology": "kart_drift",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "kart_drift_1",
+        "title": "Cozy Kart Drift",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.2,
+              0.8,
+              0
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0.5,
+              0.5,
+              0
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0.1,
+              0.5,
+              1
+            ],
+            "color": "#FF5722"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:29:51.927Z"
     },
     "cozy_collect__kart_drift__solo_timed": {
@@ -2886,11 +4046,11 @@
       "genre": "cozy_collect",
       "topology": "kart_drift",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_cozy_collect_30",
@@ -2965,12 +4125,68 @@
       "genre": "cozy_collect",
       "topology": "kart_drift",
       "tier": "coop_dual_goal",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "cozy_collect_kart_drift_coop",
+        "title": "Cozy Kart Drift Coop Dual Goal",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0.2,
+              0.8,
+              0
+            ],
+            "color": "#FF0000"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              -0.5,
+              0.5,
+              0
+            ],
+            "color": "#FF5722"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              -0.7,
+              0.7,
+              0
+            ],
+            "color": "#FFD740"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:31:23.819Z"
     },
     "cozy_collect__kart_drift__coop_boss_hazard": {
@@ -2978,11 +4194,11 @@
       "genre": "cozy_collect",
       "topology": "kart_drift",
       "tier": "coop_boss_hazard",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_cozy_collect_31",
@@ -3057,12 +4273,68 @@
       "genre": "cozy_collect",
       "topology": "orbit_hazard",
       "tier": "solo_basic",
-      "attempts": 1,
-      "passes": 0,
-      "pass_rate": 0,
+      "attempts": 7,
+      "passes": 4,
+      "pass_rate": 0.5714,
       "best_fps": 0,
-      "learnability_score": 0,
-      "best_blueprint": null,
+      "learnability_score": 0.8889,
+      "best_blueprint": {
+        "schema": "wishsmith.wishgraph/2",
+        "id": "b1234567890abcdef",
+        "title": "Cozy Collect Orb",
+        "genre": "cozy_collect",
+        "entities": [
+          {
+            "id": "Floor",
+            "kind": "arena_floor",
+            "pos": [
+              0,
+              -0.25,
+              0
+            ],
+            "size": [
+              26,
+              0.5,
+              26
+            ],
+            "color": "#333333"
+          },
+          {
+            "id": "Player",
+            "kind": "player_kart",
+            "pos": [
+              0,
+              0.8,
+              0
+            ],
+            "color": "#ff0000"
+          },
+          {
+            "id": "orb",
+            "kind": "collectible_orb",
+            "pos": [
+              0,
+              0.5,
+              0
+            ],
+            "color": "#00ff00"
+          },
+          {
+            "id": "goal",
+            "kind": "goal_pedestal",
+            "pos": [
+              0,
+              0.7,
+              0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "objectives": [
+          "collect_all_orbs",
+          "reach_goal_pedestal"
+        ]
+      },
       "last_updated_ts": "2026-12-07T17:32:56.416Z"
     },
     "cozy_collect__orbit_hazard__solo_timed": {
@@ -3070,11 +4342,11 @@
       "genre": "cozy_collect",
       "topology": "orbit_hazard",
       "tier": "solo_timed",
-      "attempts": 1,
-      "passes": 1,
-      "pass_rate": 1,
+      "attempts": 7,
+      "passes": 5,
+      "pass_rate": 0.7143,
       "best_fps": 0,
-      "learnability_score": 0,
+      "learnability_score": 0.8889,
       "best_blueprint": {
         "schema": "wishsmith.wishgraph/2",
         "id": "rsi_cozy_collect_32",
