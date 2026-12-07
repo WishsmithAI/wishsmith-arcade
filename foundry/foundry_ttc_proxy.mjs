@@ -122,7 +122,7 @@ export async function startLlamaBackend({
   draftModelPath = null,
   specType = null,
   loadCartridges = true,
-  backend = 'win',
+  backend = 'auto',
   ownerTag = 'foundry_ttc',
 } = {}) {
   const useWsl2 = backend === 'wsl2' || (backend === 'auto' && hasWsl2LlguidanceServer());

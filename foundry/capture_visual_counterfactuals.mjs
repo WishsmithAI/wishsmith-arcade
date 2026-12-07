@@ -146,6 +146,10 @@ export async function captureVisualCounterfactuals({ count = 100 } = {}) {
     for (let i = 0; i < count; i++) {
       const sc = buildScenarioPair(i);
       const caseDir = join(outRoot, sc.id);
+      if (existsSync(join(caseDir, 'healthy.png')) && existsSync(join(caseDir, 'defect.png')) && existsSync(join(caseDir, 'search_replace.patch'))) {
+        manifest.push({ id: sc.id, defect_kind: sc.defectKind });
+        continue;
+      }
       mkdirSync(caseDir, { recursive: true });
       htmlMap.set('healthy.html', sc.healthyHtml);
       htmlMap.set('defect.html', sc.defectHtml);

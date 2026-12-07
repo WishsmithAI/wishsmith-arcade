@@ -46,7 +46,7 @@ export async function runWakeGear({ cellsPerWake = 8, generation = 1 } = {}) {
   const modelPath = join(RUNTIME_ROOT, 'models', ledger.active_engine_file || 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf');
   const gbnf = existsSync(WG_GBNF) ? readFileSync(WG_GBNF, 'utf8') : null;
   const lark = existsSync(WG_LARK) ? readFileSync(WG_LARK, 'utf8') : null;
-  const backend = await startLlamaBackend({ modelPath, port: 18086, specType: 'ngram-map-k', loadCartridges: true, ownerTag: `rsi-gen${generation}-wake` });
+  const backend = await startLlamaBackend({ modelPath, port: 18086, specType: 'ngram-map-k', loadCartridges: true, backend: 'auto', ownerTag: `rsi-gen${generation}-wake` });
   const traces = [];
   let firstPassingBp = null;
 

@@ -16,6 +16,7 @@ export function loadClassDbIndex() {
   _cachedIndex = JSON.parse(readFileSync(INDEX_PATH, 'utf8'));
   return _cachedIndex;
 }
+if (existsSync(INDEX_PATH)) loadClassDbIndex();
 
 export function getClassMembers(className) {
   if (_resolvedMembers.has(className)) return _resolvedMembers.get(className);

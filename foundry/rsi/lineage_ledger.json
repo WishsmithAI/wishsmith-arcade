@@ -1,7 +1,7 @@
 {
   "schema": "wishsmith.lineage_ledger/1",
   "created_ts": "2026-12-07T15:30:53.946Z",
-  "updated_ts": "2026-12-07T16:17:56.215Z",
+  "updated_ts": "2026-12-07T16:26:28.502Z",
   "generation": 7,
   "active_engine_tag": "wishsmith-engine-v1.3-flywheel",
   "active_engine_file": "wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
@@ -30,7 +30,7 @@
   ],
   "map_elites_coverage_pct": 9.38,
   "total_dpo_pairs_mined": 21,
-  "total_diff_fuzz_runs": 50,
+  "total_diff_fuzz_runs": 75,
   "total_visual_counterfactuals": 100,
   "speculative_tok_per_sec": 166.79,
   "avg_game_fps": 144,

@@ -1,0 +1,463 @@
+{
+  "schema": "wishsmith.wishgraph_v2_full_parity/1",
+  "ts": "2026-12-07T16:25:25.895Z",
+  "ok": true,
+  "count": 25,
+  "passed": 25,
+  "failed": 0,
+  "godotBootChecks": 25,
+  "webBootChecks": 25,
+  "failures": [],
+  "parityRecords": [
+    {
+      "id": "wg_fuzz_000",
+      "genre": "platformer_3d",
+      "godot_causal_disp_m": 3.979,
+      "web_causal_disp_m": 10.975,
+      "godot_pos_tick60": [
+        -2.4,
+        1.98,
+        -0.25
+      ],
+      "web_pos_tick60": [
+        -0.77,
+        0.7,
+        -7.35
+      ],
+      "web_fps": 144.1,
+      "godot_p99_ms": 1.1
+    },
+    {
+      "id": "wg_fuzz_001",
+      "genre": "kart_racer",
+      "godot_causal_disp_m": 8.604,
+      "web_causal_disp_m": 15.507,
+      "godot_pos_tick60": [
+        -1.2,
+        1.83,
+        -5
+      ],
+      "web_pos_tick60": [
+        -0.74,
+        0.7,
+        -12
+      ],
+      "web_fps": 144.2,
+      "godot_p99_ms": 1.89
+    },
+    {
+      "id": "wg_fuzz_002",
+      "genre": "cozy_collect",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.9,
+      "godot_pos_tick60": [
+        0,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        0,
+        0.7,
+        -10.4
+      ],
+      "web_fps": 144,
+      "godot_p99_ms": 0.73
+    },
+    {
+      "id": "wg_fuzz_003",
+      "genre": "beacon_quest",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 14,
+      "godot_pos_tick60": [
+        1.2,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        1.2,
+        0.7,
+        -10.5
+      ],
+      "web_fps": 143.7,
+      "godot_p99_ms": 1.56
+    },
+    {
+      "id": "wg_fuzz_004",
+      "genre": "platformer_3d",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.7,
+      "godot_pos_tick60": [
+        2.4,
+        1.98,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        2.4,
+        0.7,
+        -10.2
+      ],
+      "web_fps": 143.9,
+      "godot_p99_ms": 0.57
+    },
+    {
+      "id": "wg_fuzz_005",
+      "genre": "kart_racer",
+      "godot_causal_disp_m": 3.42,
+      "web_causal_disp_m": 15.586,
+      "godot_pos_tick60": [
+        -2.4,
+        1.83,
+        0.35
+      ],
+      "web_pos_tick60": [
+        -0.77,
+        0.7,
+        -12
+      ],
+      "web_fps": 144.2,
+      "godot_p99_ms": 0.34
+    },
+    {
+      "id": "wg_fuzz_006",
+      "genre": "cozy_collect",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 12.387,
+      "godot_pos_tick60": [
+        -1.2,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        -0.74,
+        0.7,
+        -8.88
+      ],
+      "web_fps": 143.6,
+      "godot_p99_ms": 0.72
+    },
+    {
+      "id": "wg_fuzz_007",
+      "genre": "beacon_quest",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.8,
+      "godot_pos_tick60": [
+        0,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        0,
+        0.7,
+        -10.3
+      ],
+      "web_fps": 143.7,
+      "godot_p99_ms": 0.44
+    },
+    {
+      "id": "wg_fuzz_008",
+      "genre": "platformer_3d",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.8,
+      "godot_pos_tick60": [
+        1.2,
+        1.98,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        1.2,
+        0.7,
+        -10.3
+      ],
+      "web_fps": 142.9,
+      "godot_p99_ms": 0.43
+    },
+    {
+      "id": "wg_fuzz_009",
+      "genre": "kart_racer",
+      "godot_causal_disp_m": 8.604,
+      "web_causal_disp_m": 15.5,
+      "godot_pos_tick60": [
+        2.4,
+        1.83,
+        -5
+      ],
+      "web_pos_tick60": [
+        2.4,
+        0.7,
+        -12
+      ],
+      "web_fps": 144.1,
+      "godot_p99_ms": 0.53
+    },
+    {
+      "id": "wg_fuzz_010",
+      "genre": "cozy_collect",
+      "godot_causal_disp_m": 3.979,
+      "web_causal_disp_m": 10.678,
+      "godot_pos_tick60": [
+        -2.4,
+        2.03,
+        -0.25
+      ],
+      "web_pos_tick60": [
+        -0.77,
+        0.7,
+        -7.05
+      ],
+      "web_fps": 144.3,
+      "godot_p99_ms": 0.27
+    },
+    {
+      "id": "wg_fuzz_011",
+      "genre": "beacon_quest",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 12.387,
+      "godot_pos_tick60": [
+        -1.2,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        -0.74,
+        0.7,
+        -8.88
+      ],
+      "web_fps": 143.1,
+      "godot_p99_ms": 0.29
+    },
+    {
+      "id": "wg_fuzz_012",
+      "genre": "platformer_3d",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.9,
+      "godot_pos_tick60": [
+        0,
+        1.98,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        0,
+        0.7,
+        -10.4
+      ],
+      "web_fps": 144.1,
+      "godot_p99_ms": 0.31
+    },
+    {
+      "id": "wg_fuzz_013",
+      "genre": "kart_racer",
+      "godot_causal_disp_m": 8.604,
+      "web_causal_disp_m": 15.5,
+      "godot_pos_tick60": [
+        1.2,
+        1.83,
+        -5
+      ],
+      "web_pos_tick60": [
+        1.2,
+        0.7,
+        -12
+      ],
+      "web_fps": 144.1,
+      "godot_p99_ms": 0.24
+    },
+    {
+      "id": "wg_fuzz_014",
+      "genre": "cozy_collect",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.8,
+      "godot_pos_tick60": [
+        2.4,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        2.4,
+        0.7,
+        -10.3
+      ],
+      "web_fps": 144.2,
+      "godot_p99_ms": 0.41
+    },
+    {
+      "id": "wg_fuzz_015",
+      "genre": "beacon_quest",
+      "godot_causal_disp_m": 3.979,
+      "web_causal_disp_m": 10.678,
+      "godot_pos_tick60": [
+        -2.4,
+        2.03,
+        -0.25
+      ],
+      "web_pos_tick60": [
+        -0.77,
+        0.7,
+        -7.05
+      ],
+      "web_fps": 144.2,
+      "godot_p99_ms": 2.8
+    },
+    {
+      "id": "wg_fuzz_016",
+      "genre": "platformer_3d",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 12.387,
+      "godot_pos_tick60": [
+        -1.2,
+        1.98,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        -0.74,
+        0.7,
+        -8.88
+      ],
+      "web_fps": 144.2,
+      "godot_p99_ms": 0.41
+    },
+    {
+      "id": "wg_fuzz_017",
+      "genre": "kart_racer",
+      "godot_causal_disp_m": 8.604,
+      "web_causal_disp_m": 15.5,
+      "godot_pos_tick60": [
+        0,
+        1.83,
+        -5
+      ],
+      "web_pos_tick60": [
+        0,
+        0.7,
+        -12
+      ],
+      "web_fps": 143.7,
+      "godot_p99_ms": 0.83
+    },
+    {
+      "id": "wg_fuzz_018",
+      "genre": "cozy_collect",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.9,
+      "godot_pos_tick60": [
+        1.2,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        1.2,
+        0.7,
+        -10.4
+      ],
+      "web_fps": 144.2,
+      "godot_p99_ms": 0.87
+    },
+    {
+      "id": "wg_fuzz_019",
+      "genre": "beacon_quest",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.9,
+      "godot_pos_tick60": [
+        2.4,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        2.4,
+        0.7,
+        -10.4
+      ],
+      "web_fps": 144,
+      "godot_p99_ms": 0.32
+    },
+    {
+      "id": "wg_fuzz_020",
+      "genre": "platformer_3d",
+      "godot_causal_disp_m": 3.979,
+      "web_causal_disp_m": 10.58,
+      "godot_pos_tick60": [
+        -2.4,
+        1.98,
+        -0.25
+      ],
+      "web_pos_tick60": [
+        -0.77,
+        0.7,
+        -6.95
+      ],
+      "web_fps": 144.1,
+      "godot_p99_ms": 0.22
+    },
+    {
+      "id": "wg_fuzz_021",
+      "genre": "kart_racer",
+      "godot_causal_disp_m": 8.604,
+      "web_causal_disp_m": 15.507,
+      "godot_pos_tick60": [
+        -1.2,
+        1.83,
+        -5
+      ],
+      "web_pos_tick60": [
+        -0.74,
+        0.7,
+        -12
+      ],
+      "web_fps": 144,
+      "godot_p99_ms": 0.26
+    },
+    {
+      "id": "wg_fuzz_022",
+      "genre": "cozy_collect",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.9,
+      "godot_pos_tick60": [
+        0,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        0,
+        0.7,
+        -10.4
+      ],
+      "web_fps": 144,
+      "godot_p99_ms": 0.18
+    },
+    {
+      "id": "wg_fuzz_023",
+      "genre": "beacon_quest",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.8,
+      "godot_pos_tick60": [
+        1.2,
+        2.03,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        1.2,
+        0.7,
+        -10.3
+      ],
+      "web_fps": 144.1,
+      "godot_p99_ms": 0.16
+    },
+    {
+      "id": "wg_fuzz_024",
+      "genre": "platformer_3d",
+      "godot_causal_disp_m": 6.147,
+      "web_causal_disp_m": 13.9,
+      "godot_pos_tick60": [
+        2.4,
+        1.98,
+        -2.5
+      ],
+      "web_pos_tick60": [
+        2.4,
+        0.7,
+        -10.4
+      ],
+      "web_fps": 144.1,
+      "godot_p99_ms": 0.23
+    }
+  ]
+}

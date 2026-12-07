@@ -1,0 +1,28 @@
+{
+  "schema": "wishsmith.p0_wsl2_llguidance_bench/1",
+  "ts": "2026-12-07T16:25:58.066Z",
+  "backend": "wsl2-cuda12.8-sm120a",
+  "llguidanceSupported": true,
+  "unconstrained": {
+    "ok": true,
+    "tok_per_sec": 149.06,
+    "tokens": 73,
+    "wall_ms": 554,
+    "mode": "free"
+  },
+  "gbnf": {
+    "ok": true,
+    "tok_per_sec": 65.2,
+    "tokens": 160,
+    "wall_ms": 2469,
+    "mode": "gbnf"
+  },
+  "llguidance": {
+    "ok": true,
+    "tok_per_sec": 146.71,
+    "tokens": 50,
+    "wall_ms": 385,
+    "mode": "llguidance",
+    "sample": "{\n  \"schema\": \"wishsmith.wishgraph/2\",\n  \"id\": \"platformer_world\",\n  \"title\": \"Platformer World\",\n  \"genre\": \"platformer_3d\"\n}"
+  }
+}

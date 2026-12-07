@@ -80,7 +80,7 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
   const cartridges = discoverCartridges();
   const adapterLineage = cartridges.map((c) => ({ name: c.name, sha256: fileSha256Short(c.path).slice(0, 16) }));
 
-  const backend = await startLlamaBackend({ modelPath, port: 18087, specType: 'ngram-map-k', loadCartridges: true, ownerTag: `rsi-gen${generation}-azr` });
+  const backend = await startLlamaBackend({ modelPath, port: 18087, specType: 'ngram-map-k', loadCartridges: true, backend: 'auto', ownerTag: `rsi-gen${generation}-azr` });
 
   let newDpoPairs = 0;
   let newSftRows = 0;
