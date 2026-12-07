@@ -45,7 +45,7 @@ const HEAL_SEEDS = [
     id: 'godot3_spatial_root',
     file: 'world.gd',
     instruction: 'Replace deprecated Spatial base class with Node3D in world.gd.',
-    broken: '# SPDX-License-Identifier: Apache-2.0\nextends Spatial\n\nvar elapsed: float = 0.0\n\nfunc _ready() -> void:\n\tposition = Vector3.ZERO\n\nfunc _process(delta: float) -> void:\n\telased_tick(delta)\n\nfunc elased_tick(delta: float) -> void:\n\telapsed += delta\n',
+    broken: '# SPDX-License-Identifier: Apache-2.0\nextends Spatial\n\nfunc _ready() -> void:\n\tposition = Vector3.ZERO\n',
   },
   {
     id: 'godot3_deg2rad',
