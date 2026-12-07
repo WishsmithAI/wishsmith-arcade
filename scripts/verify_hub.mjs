@@ -152,7 +152,14 @@ async function main() {
     ws.close();
     console.log('HUB_VERIFY_OK', JSON.stringify({ ...info1, ...info2, missing404s: 0 }));
   } finally {
-    if (chrome.pid) spawnSync('taskkill', ['/F', '/T', '/PID', String(chrome.pid)], { stdio: 'ignore', timeout: 5000 });
+    if (chrome.pid) {
+      if (process.platform === 'win32') {
+        try { spawnSync('taskkill', ['/F', '/T', '/PID', String(chrome.pid)], { stdio: 'ignore', timeout: 5000 }); } catch {}
+      } else {
+        try { process.kill(-chrome.pid, 'SIGKILL'); } catch {}
+        try { process.kill(chrome.pid, 'SIGKILL'); } catch {}
+      }
+    }
     try { srv.closeAllConnections?.(); } catch {}
     srv.close();
     setTimeout(() => { try { rmSync(ud, { recursive: true, force: true }); } catch {} }, 300);

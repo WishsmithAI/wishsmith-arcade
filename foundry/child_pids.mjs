@@ -36,6 +36,7 @@ export function killTrackedPid(pid) {
     if (process.platform === 'win32') {
       execFileSync('taskkill', ['/F', '/T', '/PID', String(pid)], { stdio: 'ignore', timeout: 5000 });
     } else {
+      try { process.kill(-pid, 'SIGKILL'); } catch {}
       process.kill(pid, 'SIGKILL');
     }
   } catch {}
@@ -55,6 +56,7 @@ export function sweepExpiredChildPids({ forceAll = false } = {}) {
         if (process.platform === 'win32') {
           execFileSync('taskkill', ['/F', '/T', '/PID', String(e.pid)], { stdio: 'ignore', timeout: 5000 });
         } else {
+          try { process.kill(-e.pid, 'SIGKILL'); } catch {}
           process.kill(e.pid, 'SIGKILL');
         }
       } catch {}
