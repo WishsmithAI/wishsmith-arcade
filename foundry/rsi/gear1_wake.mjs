@@ -64,7 +64,7 @@ Design game id "rsi_${cell.genre}_${generation}" for genre "${cell.genre}", topo
 
       const res = await backend.complete({
         prompt,
-        maxTokens: 380,
+        maxTokens: 420,
         temperature: 0.25,
         larkGrammar: useGrammar ? lark : null,
         gbnfGrammar: useGrammar ? gbnf : null,

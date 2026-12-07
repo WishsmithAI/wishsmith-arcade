@@ -58,7 +58,7 @@ export function auditUnconstrainedVsConstrained() {
   let constrainedTotal = 0;
   let constrainedPass = 0;
 
-  for (const sub of ['offpolicy_v13', 'onpolicy_v14', '']) {
+  for (const sub of ['offpolicy_v13', 'onpolicy_v14_q8_0', 'onpolicy_v14', '']) {
     const p = sub
       ? join(RUNTIME_ROOT, 'rlvr_shards', sub, 'azr_map_elites_playbot_dpo.jsonl')
       : join(RUNTIME_ROOT, 'rlvr_shards', 'azr_map_elites_playbot_dpo.jsonl');
