@@ -1,8 +1,8 @@
 {
   "schema": "wishsmith.lineage_ledger/1",
   "created_ts": "2026-12-07T15:30:53.946Z",
-  "updated_ts": "2026-12-07T16:52:07.377Z",
-  "generation": 17,
+  "updated_ts": "2026-12-07T17:22:22.411Z",
+  "generation": 23,
   "active_engine_tag": "wishsmith-engine-v1.3-flywheel",
   "active_engine_file": "wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
   "completed_phases": [
@@ -35,17 +35,20 @@
     "rsi_prim_platformer_3d_portal_relay",
     "rsi_prim_kart_racer_walker_flat",
     "rsi_prim_kart_racer_orbit_hazard",
-    "rsi_prim_kart_racer_portal_relay"
+    "rsi_prim_kart_racer_portal_relay",
+    "rsi_prim_mini_golf_walker_flat",
+    "rsi_prim_mini_golf_hopper_bounce",
+    "rsi_prim_mini_golf_kart_drift"
   ],
-  "map_elites_coverage_pct": 13.13,
-  "total_dpo_pairs_mined": 51,
+  "map_elites_coverage_pct": 16.25,
+  "total_dpo_pairs_mined": 69,
   "total_diff_fuzz_runs": 75,
   "total_visual_counterfactuals": 1000,
   "speculative_tok_per_sec": 166.79,
   "avg_game_fps": 144,
-  "last_bus_sync_ts": "2026-12-07T16:45:26.700Z",
+  "last_bus_sync_ts": "2026-12-07T17:22:04.974Z",
   "unconstrained_pass_at_1": 0,
-  "constrained_pass_at_1": 0.5455,
+  "constrained_pass_at_1": 0.7059,
   "prompt_token_cap_ok": true,
   "studio_v4_e2e_tok_per_sec": 29.5
 }
