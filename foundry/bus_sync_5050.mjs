@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { getGpuHealth, getFreeDiskGb } from './gpu_lease.mjs';
+import { getGpuHealth, getFreeDiskGb, RUNTIME_ROOT } from './gpu_lease.mjs';
 import { getShiftClockStatus, loadOrInitLedger, updateLedger } from './shift_clock.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -36,12 +36,58 @@ function checkNewerEngineReleases() {
   }
 }
 
+function tryAutoUpgradeV14Engine(latestTag) {
+  if (!latestTag || !/v1\.4|v1_4/i.test(latestTag)) {
+    return { upgraded: false, reason: 'no_v14_release' };
+  }
+  const ledger = loadOrInitLedger();
+  if (ledger.active_engine_tag === latestTag && /Q8_0/i.test(ledger.active_engine_file || '')) {
+    return { upgraded: false, reason: 'already_active' };
+  }
+  const modelsDir = join(RUNTIME_ROOT, 'models');
+  mkdirSync(modelsDir, { recursive: true });
+  try {
+    execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*Q8_0*.gguf', '-D', modelsDir, '--clobber'], {
+      encoding: 'utf8',
+      timeout: 600000,
+    });
+    const q8File = readdirSync(modelsDir).find((f) => /v1\.4.*Q8_0.*\.gguf$/i.test(f) || /Q8_0.*\.gguf$/i.test(f));
+    if (!q8File) return { upgraded: false, reason: 'q8_asset_missing_in_release' };
+    try {
+      execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*v1.4*lora*.tar.gz', '-D', join(RUNTIME_ROOT, 'cartridges_v14'), '--clobber'], {
+        encoding: 'utf8',
+        timeout: 180000,
+      });
+    } catch {}
+    const fullPath = join(modelsDir, q8File);
+    const sha = sha256File(fullPath);
+    updateLedger((l) => {
+      l.active_engine_tag = latestTag;
+      l.active_engine_file = q8File;
+      l.active_engine_sha256 = sha;
+      l.active_adapter_lineage = 'v1.4-rslora';
+    });
+    return { upgraded: true, tag: latestTag, file: q8File, sha256: sha };
+  } catch (err) {
+    return { upgraded: false, reason: err.message };
+  }
+}
+
 export function syncBus5050({ message = null, learning = null, artifacts = [] } = {}) {
   mkdirSync(join(BUS_DIR, 'drops', 'foundry'), { recursive: true });
+  let stashed = false;
   try {
+    if (runGit(['status', '--porcelain'])) {
+      runGit(['stash', '--include-untracked']);
+      stashed = true;
+    }
     runGit(['pull', '--rebase', 'origin', 'main']);
   } catch (err) {
-    console.warn('[bus_sync] initial pull warning:', err.message);
+    console.warn('[bus_sync] pull/rebase warning:', err.message);
+  } finally {
+    if (stashed) {
+      try { runGit(['stash', 'pop']); } catch {}
+    }
   }
 
   const clock = getShiftClockStatus();
@@ -50,6 +96,11 @@ export function syncBus5050({ message = null, learning = null, artifacts = [] } 
   const diskGb = getFreeDiskGb();
   const releases = checkNewerEngineReleases();
   const latestEngineTag = releases[0]?.tagName || ledger.active_engine_tag || 'none';
+  const upgradeRes = tryAutoUpgradeV14Engine(latestEngineTag);
+  if (upgradeRes.upgraded) {
+    console.log('[bus_sync] AUTO-UPGRADED TO V1.4:', JSON.stringify(upgradeRes));
+  }
+  const activeLedger = upgradeRes.upgraded ? loadOrInitLedger() : ledger;
   const stagedSwarms = existsSync(SWARM_DROPS_DIR)
     ? readdirSync(SWARM_DROPS_DIR, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()
     : [];
@@ -87,14 +138,14 @@ export function syncBus5050({ message = null, learning = null, artifacts = [] } 
     machine: 'RTX-5050-Laptop-8GB-SM120',
     shift_hours: clock.shift_hours || 8,
     remaining_min: clock.remaining_min ?? 0,
-    rsi_generation: ledger.generation || 0,
-    completed_phases: ledger.completed_phases || [],
-    active_engine_tag: ledger.active_engine_tag || latestEngineTag,
+    rsi_generation: activeLedger.generation || 0,
+    completed_phases: activeLedger.completed_phases || [],
+    active_engine_tag: activeLedger.active_engine_tag || latestEngineTag,
     latest_bus_engine_tag: latestEngineTag,
-    pareto_promotions_count: (ledger.pareto_promotions || []).length,
-    crystallized_autofixers_count: (ledger.crystallized_autofixers || []).length,
-    crystallized_primitives_count: (ledger.crystallized_primitives || []).length,
-    map_elites_coverage_pct: ledger.map_elites_coverage_pct || 0,
+    pareto_promotions_count: (activeLedger.pareto_promotions || []).length,
+    crystallized_autofixers_count: (activeLedger.crystallized_autofixers || []).length,
+    crystallized_primitives_count: (activeLedger.crystallized_primitives || []).length,
+    map_elites_coverage_pct: activeLedger.map_elites_coverage_pct || 0,
     staged_claude_swarms: stagedSwarms,
     artifacts: mergedArtifacts,
   };
@@ -110,10 +161,10 @@ export function syncBus5050({ message = null, learning = null, artifacts = [] } 
 - **Updated:** ${ts}
 - **Hardware:** ${gpu.name} | Temp: **${gpu.temp_c} C** | VRAM: **${gpu.vram_used_mib}/${gpu.vram_total_mib} MiB** | Disk Free (C:): **${diskGb} GB**
 - **Shift Clock:** \`${clock.shift_hours || 8}h\` | Remaining before wrap-up: **${clock.remaining_min ?? 0} min** | Status: \`${clock.status || 'running'}\`
-- **RSI Generation:** \`Gen ${ledger.generation || 0}\` | Completed Phases: \`${(ledger.completed_phases || []).join(', ') || 'initializing'}\`
-- **Pareto Promotions:** ${(ledger.pareto_promotions || []).length} | **Crystallized Autofixers:** ${(ledger.crystallized_autofixers || []).length} | **WishGraph Primitives:** ${(ledger.crystallized_primitives || []).length}
-- **MAP-Elites Coverage:** ${ledger.map_elites_coverage_pct || 0}% | **DPO/GRPO Pairs Mined:** ${ledger.total_dpo_pairs_mined || 0} | **Diff Fuzz Runs:** ${ledger.total_diff_fuzz_runs || 0} | **Visual Counterfactuals:** ${ledger.total_visual_counterfactuals || 0}
-- **Active Local Engine:** \`${ledger.active_engine_tag || 'none'}\` (Latest Bus Release: \`${latestEngineTag}\`) | **Speculative Speed:** ${ledger.speculative_tok_per_sec || 0} tok/s | **Avg QA FPS:** ${ledger.avg_game_fps || 0}
+- **RSI Generation:** \`Gen ${activeLedger.generation || 0}\` | Completed Phases: \`${(activeLedger.completed_phases || []).join(', ') || 'initializing'}\`
+- **Pareto Promotions:** ${(activeLedger.pareto_promotions || []).length} | **Crystallized Autofixers:** ${(activeLedger.crystallized_autofixers || []).length} | **WishGraph Primitives:** ${(activeLedger.crystallized_primitives || []).length}
+- **MAP-Elites Coverage:** ${activeLedger.map_elites_coverage_pct || 0}% | **DPO/GRPO Pairs Mined:** ${activeLedger.total_dpo_pairs_mined || 0} | **Diff Fuzz Runs:** ${activeLedger.total_diff_fuzz_runs || 0} | **Visual Counterfactuals:** ${activeLedger.total_visual_counterfactuals || 0}
+- **Active Local Engine:** \`${activeLedger.active_engine_tag || 'none'}\` (Latest Bus Release: \`${latestEngineTag}\`) | **Speculative Speed:** ${activeLedger.speculative_tok_per_sec || 0} tok/s | **Avg QA FPS:** ${activeLedger.avg_game_fps || 0}
 
 ## Staged 20-Subagent Claude Swarm Folders (\`../_claude_swarm_drops/\`)
 ${stagedSwarms.length ? stagedSwarms.map((s) => `- \`_claude_swarm_drops/${s}\``).join('\n') : '- None staged'}
@@ -128,21 +179,21 @@ ${mergedArtifacts.length ? mergedArtifacts.map((a) => `- \`${a.path}\` (${a.byte
     ts,
     agent: 'session3',
     state: clock.should_wrapup ? 'idle' : 'running_foundry_rsi',
-    summary: `Foundry RSI Gen ${ledger.generation || 0} | Phases: ${(ledger.completed_phases || []).join(',') || 'init'} | RTX 5050 ${gpu.temp_c}C ${gpu.vram_used_mib}MiB | ${clock.remaining_min}m left | ${stagedSwarms.length} Claude swarms staged`,
+    summary: `Foundry RSI Gen ${activeLedger.generation || 0} | Phases: ${(activeLedger.completed_phases || []).join(',') || 'init'} | RTX 5050 ${gpu.temp_c}C ${gpu.vram_used_mib}MiB | ${clock.remaining_min}m left | ${stagedSwarms.length} Claude swarms staged`,
     metrics: {
       shift_hours: clock.shift_hours || 8,
       remaining_min: clock.remaining_min ?? 0,
-      rsi_generation: ledger.generation || 0,
-      pareto_promotions_count: (ledger.pareto_promotions || []).length,
-      crystallized_autofixers_count: (ledger.crystallized_autofixers || []).length,
-      crystallized_primitives_count: (ledger.crystallized_primitives || []).length,
-      map_elites_coverage_pct: ledger.map_elites_coverage_pct || 0,
+      rsi_generation: activeLedger.generation || 0,
+      pareto_promotions_count: (activeLedger.pareto_promotions || []).length,
+      crystallized_autofixers_count: (activeLedger.crystallized_autofixers || []).length,
+      crystallized_primitives_count: (activeLedger.crystallized_primitives || []).length,
+      map_elites_coverage_pct: activeLedger.map_elites_coverage_pct || 0,
       gpu_temp_c: gpu.temp_c,
       vram_used_mib: gpu.vram_used_mib,
-      active_engine_tag: ledger.active_engine_tag || 'none',
+      active_engine_tag: activeLedger.active_engine_tag || 'none',
       latest_bus_engine_tag: latestEngineTag,
-      speculative_tok_per_sec: ledger.speculative_tok_per_sec || 0,
-      avg_game_fps: ledger.avg_game_fps || 0,
+      speculative_tok_per_sec: activeLedger.speculative_tok_per_sec || 0,
+      avg_game_fps: activeLedger.avg_game_fps || 0,
     },
   };
   writeFileSync(join(BUS_DIR, 'status', 'session3.json'), JSON.stringify(statusObj, null, 2) + '\n', 'utf8');
@@ -173,7 +224,7 @@ ${mergedArtifacts.length ? mergedArtifacts.map((a) => `- \`${a.path}\` (${a.byte
   runGit(['add', 'LIVE_5050_DASHBOARD.md', 'status/session3.json', 'drops/foundry', 'channels/session3.jsonl', 'learnings/session3.jsonl']);
   const diffStat = runGit(['status', '--porcelain']);
   if (diffStat) {
-    runGit(['commit', '-m', `bus(session3): Foundry heartbeat Gen ${ledger.generation || 0} (${clock.remaining_min}m left)`]);
+    runGit(['commit', '-m', `bus(session3): Foundry heartbeat Gen ${activeLedger.generation || 0} (${clock.remaining_min}m left)`]);
     try {
       runGit(['push', 'origin', 'main']);
     } catch {

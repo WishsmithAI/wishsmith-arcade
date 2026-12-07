@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-import { getOpfsStatus, saveBlobToOpfs, STUDIO_CARTRIDGES, STUDIO_MODELS } from './opfs_cache.js';
-import { probeLocalFoundryProxy, probeWebGpuAdapter, synthesizeWishGraphBlueprint } from './wllama_bridge.js';
+import { getEffectiveModelUrl, getOpfsStatus, saveBlobToOpfs, STUDIO_CARTRIDGES, STUDIO_MODELS } from './opfs_cache.js';
+import { getWllamaStats, loadWllamaModel, probeLocalFoundryProxy, probeWebGpuAdapter, runWllamaTokens, synthesizeWishGraphBlueprint } from './wllama_bridge.js';
 
 function renderPreviewHtml(bp) {
   const specJson = JSON.stringify(bp).replace(/</g, '\\u003c');
@@ -14,8 +14,8 @@ const keys=new Set();window.addEventListener('keydown',e=>keys.add(e.code));wind
 const hex=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'#38bdf8');const n=m?parseInt(m[1],16):0x38bdf8;return[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255]};
 let pg,vb,ib;if(gl){
 const s=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o};pg=gl.createProgram();
-gl.attachShader(pg,s(gl.VERTEX_SHADER,'#version 300 es\nlayout(location=0)in vec3 a;layout(location=1)in vec3 n;uniform mat4 m;out vec3 v;void main(){v=n;gl_Position=m*vec4(a,1.);}'));
-gl.attachShader(pg,s(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec3 v;uniform vec3 c;out vec4 o;void main(){o=vec4(c*max(.3,dot(normalize(v),normalize(vec3(.4,.9,.5)))),1.);}'));
+gl.attachShader(pg,s(gl.VERTEX_SHADER,'#version 300 es\\nlayout(location=0)in vec3 a;layout(location=1)in vec3 n;uniform mat4 m;out vec3 v;void main(){v=n;gl_Position=m*vec4(a,1.);}'));
+gl.attachShader(pg,s(gl.FRAGMENT_SHADER,'#version 300 es\\nprecision highp float;in vec3 v;uniform vec3 c;out vec4 o;void main(){o=vec4(c*max(.3,dot(normalize(v),normalize(vec3(.4,.9,.5)))),1.);}'));
 gl.linkProgram(pg);
 const V=new Float32Array([-.5,-.5,.5,0,0,1,.5,-.5,.5,0,0,1,.5,.5,.5,0,0,1,-.5,.5,.5,0,0,1,-.5,-.5,-.5,0,0,-1,-.5,.5,-.5,0,0,-1,.5,.5,-.5,0,0,-1,.5,-.5,-.5,0,0,-1,-.5,.5,-.5,0,1,0,-.5,.5,.5,0,1,0,.5,.5,.5,0,1,0,.5,.5,-.5,0,1,0,-.5,-.5,-.5,0,-1,0,.5,-.5,-.5,0,-1,0,.5,-.5,.5,0,-1,0,-.5,-.5,.5,0,-1,0,.5,-.5,-.5,1,0,0,.5,.5,-.5,1,0,0,.5,.5,.5,1,0,0,.5,-.5,.5,1,0,0,-.5,-.5,-.5,-1,0,0,-.5,-.5,.5,-1,0,0,-.5,.5,.5,-1,0,0,-.5,.5,-.5,-1,0,0]);
 const I=new Uint16Array([0,1,2,0,2,3,4,5,6,4,6,7,8,9,10,8,10,11,12,13,14,12,14,15,16,17,18,16,18,19,20,21,22,20,22,23]);
@@ -24,12 +24,12 @@ ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.
 }
 const mul=(a,b)=>{const o=new Float32Array(16);for(let r=0;r<4;r++)for(let c=0;c<4;c++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
 const psp=(f,a,n,r)=>{const q=1/Math.tan(f/2),z=1/(n-r);return new Float32Array([q/a,0,0,0,0,q,0,0,0,0,(r+n)*z,-1,0,0,2*r*n*z,0])};
-const la=(e,c)=>{let fx=c[0]-e[0],fy=c[1]-e[1],fz=c[2]-e[2],fl=Math.hypot(fx,fy,fz)||1;fx/=fl;fy/=fl;fz/=fl;let sx=-fz,sz=fx,sl=Math.hypot(sx,sz)||1;sx/=sl;sz/=sl;const ux=-fz*0-0*fx,uy=sz*fx-sx*fz,uz=sx*0;return new Float32Array([sx,0,-fx,0,0,1,-fy,0,sz,uy,-fz,0,-(sx*e[0]+sz*e[2]),-e[1],fx*e[0]+fy*e[1]+fz*e[2],1])};
 function loop(){
   st.tick++;let ix=0,iz=0;if(keys.has('KeyA')||keys.has('ArrowLeft'))ix--;if(keys.has('KeyD')||keys.has('ArrowRight'))ix++;if(keys.has('KeyW')||keys.has('ArrowUp'))iz--;if(keys.has('KeyS')||keys.has('ArrowDown'))iz++;
   st.p.x=Math.max(-11,Math.min(11,st.p.x+ix*.1));st.p.z=Math.max(-11,Math.min(11,st.p.z+iz*.1));
   if(keys.has('Space')&&st.p.y<=.72)st.p.vy=.24;st.p.vy-=.012;st.p.y=Math.max(.7,st.p.y+st.p.vy);if(st.p.y<=.7)st.p.vy=0;
   for(const o of orbs)if(!o.got&&Math.hypot(st.p.x-o.pos[0],st.p.z-o.pos[2])<1.4){o.got=true;st.score+=100}
+  if((st.tick===1||st.tick%10===0)&&window.parent){try{window.parent.postMessage({type:'ws_studio_v4_tick',tick:st.tick},'*')}catch{}}
   document.getElementById('st').textContent='Score: '+st.score+' · Orbs '+orbs.filter(x=>x.got).length+'/'+orbs.length;
   if(cv.width!==cv.clientWidth||cv.height!==cv.clientHeight){cv.width=cv.clientWidth;cv.height=cv.clientHeight}
   if(gl&&pg){
@@ -132,10 +132,47 @@ async function bootStudio() {
     }
     currentBp = synthesizeWishGraphBlueprint(text);
     bpOut.value = JSON.stringify(currentBp, null, 2);
+    window.__STUDIO_V4_IFRAME_TICK__ = 0;
     frameEl.srcdoc = renderPreviewHtml(currentBp);
   }
 
+  async function runBrowserWllamaE2E(overrideUrl = null, maxTokens = 12) {
+    const modelUrl = overrideUrl || getEffectiveModelUrl(modelSel.value);
+    tpsEl.textContent = `Loading GGUF into @wllama/wllama OPFS (${modelUrl.split('/').pop()})...`;
+    const loadInfo = await loadWllamaModel(modelUrl, ({ loaded, total }) => {
+      if (total > 0) {
+        const pct = Math.min(100, Math.round((loaded / total) * 100));
+        tpsEl.textContent = `Streaming GGUF to OPFS: ${pct}% (${(loaded / 1e6).toFixed(1)} MB)`;
+      }
+    });
+    const textPrompt = `<|im_start|>user\nName 3 keywords for: ${promptEl.value.trim().slice(0, 60)}<|im_end|>\n<|im_start|>assistant\n`;
+    const dec = await runWllamaTokens(textPrompt, maxTokens);
+    const nextOpfs = await getOpfsStatus();
+    opfsPill.textContent = `OPFS Cache: ${nextOpfs.files.length} files (${nextOpfs.usage_mb} MB)`;
+    tpsEl.textContent = `${dec.tok_per_sec} tok/s (@wllama/wllama ${loadInfo.webgpu ? 'WebGPU' : 'WASM-SIMD'} · ${dec.tokens} toks)`;
+    await compileCurrent('instant');
+    const out = {
+      ok: Boolean(loadInfo.loaded && dec.ok),
+      loadInfo,
+      decode: dec,
+      opfs: nextOpfs,
+      crossOriginIsolated: Boolean(window.crossOriginIsolated),
+      wllamaStats: getWllamaStats(),
+    };
+    window.__STUDIO_V4_E2E_RESULT__ = out;
+    return out;
+  }
+
+  window.__STUDIO_V4_RUN_E2E__ = runBrowserWllamaE2E;
+
   document.getElementById('btn-generate').addEventListener('click', () => compileCurrent('auto'));
+  document.getElementById('btn-wllama-run').addEventListener('click', async () => {
+    try {
+      await runBrowserWllamaE2E();
+    } catch (err) {
+      tpsEl.textContent = `Wllama load error: ${err.message}`;
+    }
+  });
   document.getElementById('btn-cache-sample').addEventListener('click', async () => {
     await saveBlobToOpfs('wishgraph_v2_studio_cache_probe.json', JSON.stringify({ cached_ts: new Date().toISOString(), bp: currentBp }));
     const nextOpfs = await getOpfsStatus();
@@ -151,6 +188,11 @@ async function bootStudio() {
     a.click();
   });
 
+  window.addEventListener('message', (ev) => {
+    if (ev?.data?.type === 'ws_studio_v4_tick') {
+      window.__STUDIO_V4_IFRAME_TICK__ = ev.data.tick;
+    }
+  });
   window.__STUDIO_V4_STATUS__ = { gpu, coi: window.crossOriginIsolated, opfs, proxy };
   await compileCurrent('instant');
 }

@@ -11,14 +11,16 @@ import { RUNTIME_ROOT } from '../gpu_lease.mjs';
 import { startLlamaBackend } from '../foundry_ttc_proxy.mjs';
 import { validateGdScriptAgainstClassDb, healGdAndTscnDeterministic } from '../doubt_v2/classdb_oracle_441.mjs';
 import { initOrLoadMapElites, saveMapElites } from './map_elites_grid.mjs';
-import { buildWishGraphWebHtml } from '../wishgraph_v2/compile_web.mjs';
+import { buildWishGraphWebHtml, compileWishGraphWeb } from '../wishgraph_v2/compile_web.mjs';
 import { buildWishGraphGodotProject } from '../wishgraph_v2/compile_godot.mjs';
 import { validateWishGraphV2 } from '../wishgraph_v2/schema.mjs';
+import { runWebPlaybot } from '../doubt_v2/doubt_playbot.mjs';
+import { updateLedger } from '../shift_clock.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const WAKE_TRACES = join(RUNTIME_ROOT, 'rsi', 'wake_traces.jsonl');
-const MAIN_MODEL = join(RUNTIME_ROOT, 'models', 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf');
 const WG_GBNF = join(ROOT, 'foundry', 'grammars', 'wishgraph_v2.gbnf');
+const WG_LARK = join(ROOT, 'foundry', 'grammars', 'wishgraph_v2.llg.lark');
 
 export function extractJsonObject(text) {
   const s = String(text || '');
@@ -28,30 +30,44 @@ export function extractJsonObject(text) {
   try { return JSON.parse(s.slice(i, j + 1)); } catch { return null; }
 }
 
-export async function runWakeGear({ cellsPerWake = 6, generation = 1 } = {}) {
+export async function runWakeGear({ cellsPerWake = 8, generation = 1 } = {}) {
   mkdirSync(join(RUNTIME_ROOT, 'rsi'), { recursive: true });
   const grid = initOrLoadMapElites();
   const cellList = Object.values(grid.cells);
-  // Pick uncovered or frontier cells round-robin by generation
-  const candidates = cellList
-    .filter((c) => c.attempts === 0 || (c.pass_rate > 0.1 && c.pass_rate < 0.85))
-    .slice(0, cellsPerWake);
-  const picked = candidates.length ? candidates : cellList.slice((generation * cellsPerWake) % cellList.length, ((generation * cellsPerWake) % cellList.length) + cellsPerWake);
+  // Pick uncovered or frontier cells across genres round-robin
+  const unvisited = cellList.filter((c) => c.attempts === 0);
+  const frontier = cellList.filter((c) => c.pass_rate > 0.1 && c.pass_rate < 0.85);
+  const pool = [...frontier.slice(0, 3), ...unvisited];
+  const picked = pool.length >= cellsPerWake
+    ? pool.slice(0, cellsPerWake)
+    : [...pool, ...cellList.slice((generation * cellsPerWake) % cellList.length, ((generation * cellsPerWake) % cellList.length) + cellsPerWake)].slice(0, cellsPerWake);
 
+  const ledger = JSON.parse(readFileSync(join(import.meta.dirname, 'lineage_ledger.json'), 'utf8'));
+  const modelPath = join(RUNTIME_ROOT, 'models', ledger.active_engine_file || 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf');
   const gbnf = existsSync(WG_GBNF) ? readFileSync(WG_GBNF, 'utf8') : null;
-  const backend = await startLlamaBackend({ modelPath: MAIN_MODEL, port: 18086, specType: 'ngram-map-k', loadCartridges: true, ownerTag: `rsi-gen${generation}-wake` });
+  const lark = existsSync(WG_LARK) ? readFileSync(WG_LARK, 'utf8') : null;
+  const backend = await startLlamaBackend({ modelPath, port: 18086, specType: 'ngram-map-k', loadCartridges: true, ownerTag: `rsi-gen${generation}-wake` });
   const traces = [];
+  let firstPassingBp = null;
 
   try {
-    for (const cell of picked) {
+    for (let idx = 0; idx < picked.length; idx++) {
+      const cell = picked[idx];
+      const useGrammar = idx < picked.length - 1; // leave 1 slot unconstrained to detect raw drift
       const playerKind = cell.topology === 'kart_drift' ? 'player_kart' : (cell.topology === 'hopper_bounce' ? 'player_hopper' : 'player_walker');
-      const prompt = `<|im_start|>system\nEmit a valid JSON object matching wishsmith.wishgraph/2 for genre=${cell.genre}, topology=${cell.topology}, tier=${cell.tier}. Use Player kind ${playerKind}, arena_floor, and collectible_orb.<|im_end|>\n<|im_start|>user\nDesign game id "rsi_${cell.genre}_${generation}" with 4 entities and 1 objective.<|im_end|>\n<|im_start|>assistant\n`;
+      const prompt = `<|im_start|>system
+Emit compact valid wishsmith.wishgraph/2 JSON matching the GBNF grammar. Example entities: Floor (arena_floor), Player (${playerKind}), Orb (collectible_orb), Goal (goal_pedestal).<|im_end|>
+<|im_start|>user
+Design game id "rsi_${cell.genre}_${generation}" for genre "${cell.genre}", topology "${cell.topology}", tier "${cell.tier}" with Floor, Player (${playerKind}), collectibles, hazard or bounce_pad, and Goal.<|im_end|>
+<|im_start|>assistant
+`;
 
       const res = await backend.complete({
         prompt,
-        maxTokens: 260,
-        temperature: 0.35,
-        gbnfGrammar: gbnf,
+        maxTokens: 380,
+        temperature: 0.25,
+        larkGrammar: useGrammar ? lark : null,
+        gbnfGrammar: useGrammar ? gbnf : null,
         adapterScales: { 'web_unity-f16': 0.55, 'godot4_pro-f16': 0.45 },
       });
 
@@ -76,6 +92,7 @@ export async function runWakeGear({ cellsPerWake = 6, generation = 1 } = {}) {
       if (compiledOk) {
         cell.passes += 1;
         cell.best_blueprint = parsed;
+        if (!firstPassingBp) firstPassingBp = parsed;
       }
       cell.pass_rate = Number((cell.passes / cell.attempts).toFixed(4));
       cell.learnability_score = Number((4 * cell.pass_rate * (1 - cell.pass_rate)).toFixed(4));
@@ -99,11 +116,29 @@ export async function runWakeGear({ cellsPerWake = 6, generation = 1 } = {}) {
     await backend.stop();
   }
 
+  let sampleFps = null;
+  if (firstPassingBp) {
+    const tmpWeb = join(RUNTIME_ROOT, 'tmp', `wake_playbot_gen${generation}`);
+    try {
+      compileWishGraphWeb(firstPassingBp, tmpWeb);
+      const wp = await runWebPlaybot(tmpWeb, { ticks: 90, ownerTag: `wake-gen${generation}-fps` });
+      if (wp.ok && wp.fps > 0) {
+        sampleFps = wp.fps;
+        updateLedger({ avg_game_fps: wp.fps });
+      }
+    } catch {}
+    try {
+      const { rmSync } = await import('node:fs');
+      rmSync(tmpWeb, { recursive: true, force: true });
+    } catch {}
+  }
+
   const savedGrid = saveMapElites(grid);
   return {
     generation,
     cells_probed: picked.length,
     passed: traces.filter((t) => t.compiled_ok).length,
+    sample_fps: sampleFps,
     coverage_pct: savedGrid.coverage_pct,
     covered_cells: savedGrid.covered_cells,
   };

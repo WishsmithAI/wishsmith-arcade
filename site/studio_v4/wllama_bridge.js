@@ -1,7 +1,76 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * `@wllama/wllama` V4 WebGPU Runtime & Local RTX 5050 Turbo Proxy Bridge (`wllama_bridge.js`).
+ * `@wllama/wllama@4.0.0` V4 WebGPU Runtime & Local RTX 5050 Turbo Proxy Bridge (`wllama_bridge.js`).
  */
+import { Wllama } from './vendor/wllama/index.min.js';
+
+let activeWllama = null;
+let loadedModelUrl = null;
+
+export async function loadWllamaModel(modelUrl, onProgress = null) {
+  if (!modelUrl) throw new Error('modelUrl required for loadWllamaModel');
+  if (activeWllama && loadedModelUrl === modelUrl && activeWllama.isModelLoaded()) {
+    return { loaded: true, cached: true, modelUrl, webgpu: activeWllama.isSupportWebGPU() };
+  }
+  const wasmUrl = new URL('./vendor/wllama/wllama.wasm', import.meta.url).href;
+  const w = new Wllama({ default: wasmUrl }, { allowOffline: true, skipVersionCheck: true });
+  w.setCompat(null);
+  await w.loadModelFromUrl(modelUrl, {
+    n_ctx: 1024,
+    n_gpu_layers: 99,
+    flash_attn: true,
+    useCache: true,
+    connections: 1,
+    progressCallback: ({ loaded, total }) => {
+      if (onProgress) onProgress({ loaded, total });
+    },
+  });
+  activeWllama = w;
+  loadedModelUrl = modelUrl;
+  return {
+    loaded: true,
+    cached: false,
+    modelUrl,
+    webgpu: w.isSupportWebGPU(),
+    multithread: w.isMultithread(),
+    threads: w.getNumThreads(),
+    ctx: w.getLoadedContextInfo(),
+  };
+}
+
+export async function runWllamaTokens(prompt, maxTokens = 16) {
+  if (!activeWllama || !activeWllama.isModelLoaded()) {
+    throw new Error('Wllama model not loaded yet');
+  }
+  const t0 = performance.now();
+  const resp = await activeWllama.createCompletion({
+    prompt,
+    max_tokens: maxTokens,
+    temperature: 0.1,
+    stream: false,
+  });
+  const wallMs = Math.max(1, performance.now() - t0);
+  const text = resp?.choices?.[0]?.text || '';
+  const predictedN = resp?.timings?.predicted_n ?? resp?.usage?.completion_tokens ?? 0;
+  const tps = resp?.timings?.predicted_per_second ?? (predictedN > 0 ? (predictedN * 1000) / wallMs : 0);
+  return {
+    ok: text.length > 0 || predictedN > 0,
+    text,
+    tokens: predictedN,
+    tok_per_sec: Number(Number(tps).toFixed(2)),
+    wall_ms: Math.round(wallMs),
+    timings: resp?.timings || null,
+  };
+}
+
+export function getWllamaStats() {
+  return {
+    initialized: Boolean(activeWllama),
+    modelLoaded: Boolean(activeWllama && activeWllama.isModelLoaded()),
+    loadedModelUrl,
+    webgpuSupported: Boolean(activeWllama && activeWllama.isSupportWebGPU()),
+  };
+}
 export async function probeWebGpuAdapter() {
   if (!navigator.gpu) {
     return { available: false, reason: 'navigator.gpu unavailable' };

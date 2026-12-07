@@ -1,0 +1,22 @@
+{
+  "schema": "wishsmith.p0_lora_cache_bench/1",
+  "ok": true,
+  "r1": {
+    "tok_per_sec": 123.47,
+    "wall_ms": 483,
+    "lora_cache_hit": false,
+    "lora_switches": 1
+  },
+  "r2": {
+    "tok_per_sec": 125.92,
+    "wall_ms": 438,
+    "lora_cache_hit": true,
+    "lora_switches": 1
+  },
+  "r3": {
+    "tok_per_sec": 125.89,
+    "wall_ms": 450,
+    "lora_cache_hit": false,
+    "lora_switches": 2
+  }
+}

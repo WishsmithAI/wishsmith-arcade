@@ -1,9 +1,22 @@
-root ::= "{" ws "\"schema\"" ws ":" ws "\"wishsmith.wishgraph/2\"" ws "," ws "\"id\"" ws ":" ws string ws "," ws "\"title\"" ws ":" ws string ws "," ws "\"genre\"" ws ":" ws string ws "," ws "\"entities\"" ws ":" ws array ws "," ws "\"objectives\"" ws ":" ws array ws "}" ws
+root ::= "{" ws "\"schema\"" ws ":" ws "\"wishsmith.wishgraph/2\"" ws "," ws "\"id\"" ws ":" ws slug ws "," ws "\"title\"" ws ":" ws title ws "," ws "\"genre\"" ws ":" ws slug ws "," ws "\"entities\"" ws ":" ws entities ws "," ws "\"objectives\"" ws ":" ws objectives ws "}" ws
 
-array ::= "[" ws (value (ws "," ws value)*)? ws "]"
-object ::= "{" ws (pair (ws "," ws pair)*)? ws "}"
-pair ::= string ws ":" ws value
-value ::= string | number | "true" | "false" | "null" | object | array
-string ::= "\"" ([^"\\\x00-\x1f] | "\\" ["\\/bfnrt])* "\""
-number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [+-]? [0-9]+)?
-ws ::= ([ \t\n\r])*
+entities ::= "[" ws floor-ent "," ws player-ent "," ws extra-ent ("," ws extra-ent)? ("," ws extra-ent)? ws "]"
+floor-ent ::= "{" ws "\"id\":\"Floor\",\"kind\":\"arena_floor\",\"pos\":[0,-0.25,0],\"size\":[26,0.5,26],\"color\":" hex "}"
+player-ent ::= "{" ws "\"id\":\"Player\",\"kind\":" player-kind ",\"pos\":" player-vec ",\"color\":" hex "}"
+extra-ent ::= "{" ws "\"id\":" slug ",\"kind\":" extra-kind ",\"pos\":" pos-vec ",\"color\":" hex "}"
+
+player-kind ::= "\"player_walker\"" | "\"player_kart\"" | "\"player_hopper\""
+extra-kind ::= "\"collectible_orb\"" | "\"moving_hazard\"" | "\"bounce_pad\"" | "\"prop_crate\"" | "\"goal_pedestal\"" | "\"beacon_pillar\"" | "\"companion_npc\"" | "\"teleporter_pad\""
+
+player-vec ::= "[" small-num "," "0.8" "," small-num "]"
+pos-vec ::= "[" small-num "," pos-y "," small-num "]"
+small-num ::= "-"? ("0" | [1-9]) ("." [0-9])?
+pos-y ::= ("0." [5-9]) | ([1-4] "." [0-9])
+
+objectives ::= "[" ws obj-str ("," ws obj-str)? ws "]"
+obj-str ::= "\"collect_all_orbs\"" | "\"reach_goal_pedestal\"" | "\"survive_timer\""
+
+slug ::= "\"" [a-z] [a-z0-9_]+ "\""
+title ::= "\"" [A-Za-z0-9 ]+ "\""
+hex ::= "\"#" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] "\""
+ws ::= [ \t\n\r]*

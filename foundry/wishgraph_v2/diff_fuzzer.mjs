@@ -49,7 +49,7 @@ function makeRandomBlueprint(idx) {
   };
 }
 
-export async function runDiffFuzzer({ count = 25, runtimeVerifyEvery = 5 } = {}) {
+export async function runDiffFuzzer({ count = 25, runtimeVerifyEvery = 1, runWebOnAll = true } = {}) {
   const baseTmp = join(RUNTIME_ROOT, 'tmp', `wg_fuzz_${Date.now()}`);
   mkdirSync(baseTmp, { recursive: true });
   let passed = 0;
@@ -57,6 +57,7 @@ export async function runDiffFuzzer({ count = 25, runtimeVerifyEvery = 5 } = {})
   let godotBootChecks = 0;
   let webBootChecks = 0;
   const failures = [];
+  const parityRecords = [];
 
   try {
     for (let i = 0; i < count; i++) {
@@ -76,22 +77,47 @@ export async function runDiffFuzzer({ count = 25, runtimeVerifyEvery = 5 } = {})
         }
         compileWishGraphGodot(bp, gdDir);
 
-        // Run real Godot 4.4.1 Go-Explore Playbot on sampled cases (and Chrome on idx 0)
+        let gdRep = null;
         if (i % runtimeVerifyEvery === 0 && existsSync(GODOT_441)) {
           copyFileSync(PLAYBOT_GD, join(gdDir, 'doubt_playbot.gd'));
           const out = execFileSync(GODOT_441, [
             '--headless', '--fixed-fps', '60', '--path', gdDir, '--script', 'res://doubt_playbot.gd',
-          ], { encoding: 'utf8', timeout: 30000 });
+          ], { encoding: 'utf8', timeout: 45000 });
           const m = out.match(/DOUBT_PLAYBOT_GODOT=(\{.*\})/);
           if (!m) throw new Error(`Missing DOUBT_PLAYBOT_GODOT marker: ${out.slice(-400)}`);
-          const rep = JSON.parse(m[1]);
-          if (!rep.ok) throw new Error(`Godot Go-Explore playbot failed: ${JSON.stringify(rep)}`);
+          gdRep = JSON.parse(m[1]);
+          if (!gdRep.ok || !gdRep.causal_input_ok || gdRep.fell_void) {
+            throw new Error(`Godot Go-Explore/causal failed: ${JSON.stringify(gdRep)}`);
+          }
           godotBootChecks++;
         }
-        if (i === 0) {
-          const wRep = await runWebPlaybot(webDir, { ticks: 120, ownerTag: 'diff-fuzzer-web' });
-          if (!wRep.ok) throw new Error(`Web Go-Explore playbot failed: ${JSON.stringify(wRep)}`);
+        let wRep = null;
+        if (runWebOnAll || i === 0) {
+          wRep = await runWebPlaybot(webDir, { ticks: 120, ownerTag: 'diff-fuzzer-web' });
+          if (!wRep.ok || !wRep.causal_input_ok || (wRep.console_errors?.length || 0) > 0) {
+            throw new Error(`Web Go-Explore/causal failed: ${JSON.stringify(wRep)}`);
+          }
           webBootChecks++;
+        }
+
+        if (gdRep && wRep) {
+          const gp = gdRep.pos_tick60 || [];
+          const wp = wRep.pos_tick60 || [];
+          const arenaHalf = 14.0;
+          const validPos = (arr) => arr.length === 3 && arr.every(Number.isFinite) && Math.abs(arr[0]) <= arenaHalf && Math.abs(arr[2]) <= arenaHalf && arr[1] >= -1.0;
+          if (!validPos(gp) || !validPos(wp)) {
+            throw new Error(`Tick-60 arena AABB parity failed: godot=${JSON.stringify(gp)} web=${JSON.stringify(wp)}`);
+          }
+          parityRecords.push({
+            id: bp.id,
+            genre: bp.genre,
+            godot_causal_disp_m: gdRep.causal_disp_m,
+            web_causal_disp_m: wRep.causal_disp_m,
+            godot_pos_tick60: gp,
+            web_pos_tick60: wp,
+            web_fps: wRep.fps,
+            godot_p99_ms: gdRep.p99_frame_ms,
+          });
         }
         passed++;
       } catch (err) {
@@ -103,18 +129,33 @@ export async function runDiffFuzzer({ count = 25, runtimeVerifyEvery = 5 } = {})
     try { rmSync(baseTmp, { recursive: true, force: true }); } catch {}
   }
 
+  const summary = {
+    schema: 'wishsmith.wishgraph_v2_full_parity/1',
+    ts: new Date().toISOString(),
+    ok: failed === 0 && passed === count && godotBootChecks === count && webBootChecks === count,
+    count,
+    passed,
+    failed,
+    godotBootChecks,
+    webBootChecks,
+    failures,
+    parityRecords,
+  };
+  mkdirSync(resolve(ROOT, 'foundry', 'benchmarks'), { recursive: true });
+  writeFileSync(resolve(ROOT, 'foundry', 'benchmarks', 'wishgraph_v2_full_parity.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+
   updateLedger((l) => {
     l.total_diff_fuzz_runs = (l.total_diff_fuzz_runs || 0) + count;
     if (passed > 0 && !l.completed_phases.includes('P2')) l.completed_phases.push('P2');
   });
 
-  return { ok: failed === 0, count, passed, failed, godotBootChecks, webBootChecks, failures };
+  return summary;
 }
 
 if (process.argv[1]?.endsWith('diff_fuzzer.mjs')) {
   const cIdx = process.argv.indexOf('--count');
   const count = cIdx !== -1 ? Number(process.argv[cIdx + 1] || 25) : 25;
   const res = await runDiffFuzzer({ count });
-  console.log('WISHGRAPH_V2_DIFF_OK', JSON.stringify(res));
+  console.log('WISHGRAPH_V2_FULL_PARITY_OK', JSON.stringify({ ok: res.ok, count: res.count, passed: res.passed, failed: res.failed, godotBootChecks: res.godotBootChecks, webBootChecks: res.webBootChecks }));
   if (!res.ok) process.exit(1);
 }

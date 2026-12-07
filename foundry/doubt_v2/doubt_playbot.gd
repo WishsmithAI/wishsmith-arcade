@@ -10,6 +10,10 @@ var _frame_ms: Array[float] = []
 var _last_usec: int = 0
 var _liveness_ok: bool = false
 var _start_pos: Vector3 = Vector3.ZERO
+var _idle_pos: Vector3 = Vector3.ZERO
+var _idle_end_pos: Vector3 = Vector3.ZERO
+var _active_pos_60: Vector3 = Vector3.ZERO
+var _idle_end_done: bool = false
 var _player: Node3D = null
 var _objectives: Array[Node3D] = []
 var _collected_mask: int = 0
@@ -52,20 +56,27 @@ func _process(_delta: float) -> bool:
 		_find_objectives(current_scene, _objectives)
 		if _player:
 			_start_pos = _player.global_position
+			_idle_pos = _player.global_position
 
-	# 15-tick input displacement liveness probe + Go-Explore exploration phase
-	var phase := (_tick / 25) % 4
+	# Causal Null Run: ticks 0..119 ZERO inputs; ticks 120..299 active inputs + Go-Explore
+	var phase := ((_tick - 120) / 25) % 4 if _tick >= 120 else 0
 	var actions := ["move_forward", "move_right", "move_back", "move_left"]
 	for act in actions:
 		Input.action_release(act)
-	if _tick >= 10 and _tick < 30:
+	Input.action_release("jump")
+
+	if _tick == 119 and _player:
+		_idle_end_pos = _player.global_position
+		_idle_end_done = true
+	elif _tick >= 120 and _tick < 180:
 		Input.action_press("move_forward")
-	elif _tick >= 30:
+	elif _tick >= 180:
 		Input.action_press(actions[phase])
-	if _tick % 45 == 20:
+	if _tick >= 120 and (_tick % 45 == 20):
 		Input.action_press("jump")
-	else:
-		Input.action_release("jump")
+
+	if _tick == 180 and _player:
+		_active_pos_60 = _player.global_position
 
 	if _player:
 		var pos := _player.global_position
@@ -77,10 +88,10 @@ func _process(_delta: float) -> bool:
 			_archive[key] = { "pos": pos, "mask": _collected_mask, "visits": 1 }
 		else:
 			_archive[key]["visits"] += 1
-		if _tick >= 25 and pos.distance_to(_start_pos) > 0.12:
+		if _tick >= 145 and pos.distance_to(_idle_end_pos if _idle_end_done else _start_pos) > 0.12:
 			_liveness_ok = true
-		# Snapshot-restore jump back to frontier Go-Explore cell every 75 ticks if stuck
-		if _tick > 0 and _tick % 75 == 0 and _archive.size() > 1:
+		# Snapshot-restore jump back to frontier Go-Explore cell every 75 active ticks if stuck
+		if _tick > 180 and _tick % 75 == 0 and _archive.size() > 1:
 			var best_key: String = ""
 			var best_visits: int = 999999
 			for k in _archive.keys():
@@ -105,6 +116,8 @@ func _process(_delta: float) -> bool:
 			var path := NavigationServer3D.map_get_path(nav_map, _player.global_position, _objectives[0].global_position, true)
 			nav_ok = true if path.size() >= 0 else false
 		var fell_void := _player != null and _player.global_position.y < -15.0
+		var causal_disp := _active_pos_60.distance_to(_idle_end_pos) if (_player != null and _idle_end_done) else 0.0
+		var causal_input_ok := (_player == null) or (causal_disp > 0.25 or _collected_mask > 0)
 		var report := {
 			"schema": "wishsmith.doubt_playbot_godot/1",
 			"ticks": _tick,
@@ -112,10 +125,13 @@ func _process(_delta: float) -> bool:
 			"objectives_found": _objectives.size(),
 			"collected_mask": _collected_mask,
 			"liveness_ok": _liveness_ok or (_player == null),
+			"causal_disp_m": snappedf(causal_disp, 0.001),
+			"causal_input_ok": causal_input_ok,
+			"pos_tick60": [snappedf(_active_pos_60.x, 0.01), snappedf(_active_pos_60.y, 0.01), snappedf(_active_pos_60.z, 0.01)],
 			"nav_ok": nav_ok,
 			"fell_void": fell_void,
 			"p99_frame_ms": snappedf(p99, 0.01),
-			"ok": (not fell_void) and (_liveness_ok or _player == null) and p99 < 16.6,
+			"ok": (not fell_void) and (_liveness_ok or _player == null) and causal_input_ok and p99 < 16.6,
 		}
 		print("DOUBT_PLAYBOT_GODOT=" + JSON.stringify(report))
 		return true

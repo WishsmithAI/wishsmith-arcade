@@ -165,26 +165,40 @@ export async function runWebPlaybot(buildDir, { ticks = 300, ownerTag = 'playbot
     const gpuRenderer = rendererRes?.result?.value || '';
     assertHardwareRtx5050Renderer(gpuRenderer);
 
-    // Sample Go-Explore cells + input liveness across 4 directional probes
+    // Sample Zero-Input Null Run (idle baseline) then Active Input Run + Go-Explore cells
     const stateArchive = new Set();
     const readPos = async () => {
       const ev = await send('Runtime.evaluate', {
         expression: `(() => {
           const st = window.__WS_STATE || window.__WISHSMITH_PASSPORT__ || {};
-          const p = st.player || st.p1 || { x: 0, y: 0, z: 0 };
-          return { x: Number(p.x || 0), y: Number(p.y || 0), z: Number(p.z || 0), score: Number(st.score || 0), canvas: Boolean(document.querySelector('canvas')) };
+          const p = st.player || st.p1 || null;
+          return {
+            hasPlayer: Boolean(window.__WS_STATE?.player),
+            x: Number(p?.x || 0), y: Number(p?.y || 0), z: Number(p?.z || 0),
+            score: Number(st.score || 0),
+            canvas: Boolean(document.querySelector('canvas')),
+          };
         })()`,
         returnByValue: true,
       }, sessionId);
-      return ev?.result?.value || { x: 0, y: 0, z: 0, score: 0, canvas: false };
+      return ev?.result?.value || { hasPlayer: false, x: 0, y: 0, z: 0, score: 0, canvas: false };
     };
 
-    const p0 = await readPos();
-    stateArchive.add(`${Math.floor(p0.x * 0.5)},${Math.floor(p0.z * 0.5)}|${p0.score}`);
+    const pIdle0 = await readPos();
+    await new Promise((r) => setTimeout(r, 700)); // zero-input null phase
+    const pIdle1 = await readPos();
+    const idleDrift = Math.hypot(pIdle1.x - pIdle0.x, pIdle1.z - pIdle0.z);
+    stateArchive.add(`${Math.floor(pIdle1.x * 0.5)},${Math.floor(pIdle1.z * 0.5)}|${pIdle1.score}`);
 
-    const keys = ['KeyD', 'KeyW', 'KeyA', 'KeyS'];
-    const waitMs = Math.max(800, Math.min(3500, ticks * 6));
-    const sliceMs = Math.floor(waitMs / keys.length);
+    // Primary active probe (KeyW forward for ~1000ms -> tick-60 parity anchor)
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', code: 'KeyW', key: 'w' }, sessionId);
+    await new Promise((r) => setTimeout(r, 950));
+    const pActive60 = await readPos();
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', code: 'KeyW', key: 'w' }, sessionId);
+    stateArchive.add(`${Math.floor(pActive60.x * 0.5)},${Math.floor(pActive60.z * 0.5)}|${pActive60.score}`);
+
+    const keys = ['KeyD', 'KeyA', 'KeyS'];
+    const sliceMs = Math.max(200, Math.floor(Math.min(1800, ticks * 3) / keys.length));
     for (const code of keys) {
       await send('Input.dispatchKeyEvent', { type: 'keyDown', code, key: code.slice(-1).toLowerCase() }, sessionId);
       await new Promise((r) => setTimeout(r, sliceMs));
@@ -192,6 +206,9 @@ export async function runWebPlaybot(buildDir, { ticks = 300, ownerTag = 'playbot
       stateArchive.add(`${Math.floor(pCur.x * 0.5)},${Math.floor(pCur.z * 0.5)}|${pCur.score}`);
       await send('Input.dispatchKeyEvent', { type: 'keyUp', code, key: code.slice(-1).toLowerCase() }, sessionId);
     }
+    const causalDisp = Math.hypot(pActive60.x - pIdle1.x, pActive60.z - pIdle1.z);
+    const causalNetDisp = Math.max(0, causalDisp - idleDrift * 1.4);
+    const causalInputOk = !pIdle0.hasPlayer || (causalNetDisp > 0.25 || pActive60.score !== pIdle1.score);
 
     const metricsRes = await send('Runtime.evaluate', {
       expression: `(() => {
@@ -226,7 +243,7 @@ export async function runWebPlaybot(buildDir, { ticks = 300, ownerTag = 'playbot
     }, sessionId);
     const m = metricsRes?.result?.value || {};
     const rafBomb = m.rafCount > Math.max(4000, m.framesMeasured * 4 + 500);
-    const ok = m.hasCanvas && !m.hudClipped && !m.hudOverlap && !rafBomb && consoleErrors.length === 0 && externalBlocked.length === 0 && m.p99FrameMs < 50;
+    const ok = m.hasCanvas && causalInputOk && !m.hudClipped && !m.hudOverlap && !rafBomb && consoleErrors.length === 0 && externalBlocked.length === 0 && m.p99FrameMs < 50;
 
     try { await send('Target.disposeBrowserContext', { browserContextId }); } catch {}
     ws.close();
@@ -236,6 +253,10 @@ export async function runWebPlaybot(buildDir, { ticks = 300, ownerTag = 'playbot
       ok,
       gpu_renderer: gpuRenderer,
       go_explore_cells: stateArchive.size,
+      causal_input_ok: causalInputOk,
+      causal_disp_m: Number(causalNetDisp.toFixed(3)),
+      idle_drift_m: Number(idleDrift.toFixed(3)),
+      pos_tick60: [Number(pActive60.x.toFixed(2)), Number(pActive60.y.toFixed(2)), Number(pActive60.z.toFixed(2))],
       raf_count: m.rafCount,
       raf_bomb: rafBomb,
       fps: m.fps,

@@ -1,6 +1,6 @@
 /*! SPDX-License-Identifier: MIT
  * Minimal Cross-Origin Isolation Service Worker for GitHub Pages static hosting.
- * Grants COOP (`same-origin`) + COEP (`require-corp`) headers for SharedArrayBuffer & WebGPU/WASM threads.
+ * Grants COOP (`same-origin`) + COEP (`credentialless`) headers for SharedArrayBuffer & WebGPU/WASM threads + CORS HF fetches.
  */
 if (typeof window === 'undefined') {
   self.addEventListener('install', () => self.skipWaiting());
@@ -12,7 +12,7 @@ if (typeof window === 'undefined') {
       fetch(req).then((resp) => {
         if (resp.status === 0) return resp;
         const headers = new Headers(resp.headers);
-        headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+        headers.set('Cross-Origin-Embedder-Policy', 'credentialless');
         headers.set('Cross-Origin-Opener-Policy', 'same-origin');
         return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
       }).catch((err) => new Response(String(err), { status: 500 }))

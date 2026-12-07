@@ -4,12 +4,20 @@
  */
 export const STUDIO_MODELS = [
   {
+    id: 'qwen35-0.8b-q4km',
+    label: 'Qwen3.5-0.8B Q4_K_M (Fast In-Browser WebGPU · 508 MiB)',
+    filename: 'Qwen3.5-0.8B-Q4_K_M.gguf',
+    bytes: 532517120,
+    hfUrl: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf',
+  },
+  {
     id: 'wishsmith-qwen35-2b-v1.3-Q4_K_M',
     label: 'Wishsmith Engine v1.3 Flywheel (Qwen3.5-2B Q4_K_M · 1.22 GiB)',
     filename: 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf',
     bytes: 1285206016,
     sha256: 'c3cd532cb92a91d5e0b6861bc017adc257bddbb3d681c8df5f9acfa73b18a65d',
     releaseTag: 'wishsmith-engine-v1.3-flywheel',
+    hfUrl: 'https://huggingface.co/WishsmithAI/wishsmith-engine-v1.3-GGUF/resolve/main/wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf',
   },
   {
     id: 'wishsmith-qwen35-2b-v1.3-Q3_K_M',
@@ -19,6 +27,14 @@ export const STUDIO_MODELS = [
     releaseTag: 'wishsmith-engine-v1.3-flywheel',
   },
 ];
+
+export function getEffectiveModelUrl(modelId = 'qwen35-0.8b-q4km') {
+  const params = new URLSearchParams(window.location.search);
+  const override = params.get('modelUrl');
+  if (override) return override;
+  const entry = STUDIO_MODELS.find((m) => m.id === modelId) || STUDIO_MODELS[0];
+  return entry?.hfUrl || STUDIO_MODELS[0].hfUrl;
+}
 
 export const STUDIO_CARTRIDGES = [
   'debugger_search_replace',
@@ -34,12 +50,17 @@ export async function getOpfsStatus() {
     if (!navigator.storage?.getDirectory) return { supported: false, files: [] };
     const root = await navigator.storage.getDirectory();
     const files = [];
-    for await (const [name, handle] of root.entries()) {
-      if (handle.kind === 'file') {
-        const f = await handle.getFile();
-        files.push({ name, size: f.size });
+    const scanDir = async (dir, prefix = '') => {
+      for await (const [name, handle] of dir.entries()) {
+        if (handle.kind === 'file') {
+          const f = await handle.getFile();
+          files.push({ name: prefix + name, size: f.size });
+        } else if (handle.kind === 'directory') {
+          await scanDir(handle, prefix + name + '/');
+        }
       }
-    }
+    };
+    await scanDir(root);
     const est = navigator.storage.estimate ? await navigator.storage.estimate() : {};
     return {
       supported: true,

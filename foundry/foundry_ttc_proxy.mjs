@@ -19,6 +19,25 @@ import { registerChildPid, killTrackedPid } from './child_pids.mjs';
 const DEFAULT_LLAMA_DIR = join(RUNTIME_ROOT, 'llama_bin');
 const DEFAULT_MODELS_DIR = join(RUNTIME_ROOT, 'models');
 const DEFAULT_CARTRIDGES_DIR = join(DEFAULT_MODELS_DIR, 'cartridges');
+const WSL2_LLAMA_BIN = '/opt/wishsmith/llama.cpp/build/bin/llama-server';
+
+export function hasWsl2LlguidanceServer() {
+  try {
+    const r = spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'test', '-x', WSL2_LLAMA_BIN], { timeout: 5000 });
+    return r.status === 0;
+  } catch {
+    return false;
+  }
+}
+
+export function clampAdapters(scaleMap = {}) {
+  const out = {};
+  for (const [k, v] of Object.entries(scaleMap || {})) {
+    const num = Number(v) || 0;
+    out[k] = num < 0.10 ? 0.0 : Number(num.toFixed(4));
+  }
+  return out;
+}
 
 export function findLlamaServerExe(dir = DEFAULT_LLAMA_DIR) {
   if (!existsSync(dir)) return null;
@@ -103,19 +122,27 @@ export async function startLlamaBackend({
   draftModelPath = null,
   specType = null,
   loadCartridges = true,
+  backend = 'win',
   ownerTag = 'foundry_ttc',
 } = {}) {
-  const exe = findLlamaServerExe();
+  const useWsl2 = backend === 'wsl2' || (backend === 'auto' && hasWsl2LlguidanceServer());
+  const exe = useWsl2 ? 'wsl' : findLlamaServerExe();
   if (!exe) throw new Error(`llama-server.exe not found under ${DEFAULT_LLAMA_DIR}`);
   if (!modelPath || !existsSync(modelPath)) throw new Error(`Model GGUF not found: ${modelPath}`);
 
   const lease = await acquireGpuLease('ModeA_LLM', ownerTag);
   const cartridges = loadCartridges ? discoverCartridges() : [];
-  const args = buildLlamaServerArgs({ modelPath, port, ctxSize, draftModelPath, specType, cartridges });
+  const rawArgs = buildLlamaServerArgs({ modelPath, port, ctxSize, draftModelPath, specType, cartridges });
+  const runtimeMnt = '/mnt/' + RUNTIME_ROOT[0].toLowerCase() + RUNTIME_ROOT.slice(2).replace(/\\/g, '/');
+  const spawnCmd = useWsl2 ? 'wsl' : exe;
+  const spawnArgs = useWsl2
+    ? ['-d', 'Ubuntu-24.04', '--', 'bash', '-lc', `cd '${runtimeMnt}' && exec ${WSL2_LLAMA_BIN} ${rawArgs.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(' ')}`]
+    : rawArgs;
+  const args = rawArgs;
   const serverUrl = `http://127.0.0.1:${port}`;
 
   let stderrTail = '';
-  const proc = spawn(exe, args, { cwd: RUNTIME_ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+  const proc = spawn(spawnCmd, spawnArgs, { cwd: RUNTIME_ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
   registerChildPid(proc.pid, ownerTag, 900000);
   proc.stderr?.on('data', (d) => {
     stderrTail = (stderrTail + d.toString()).slice(-4000);
@@ -173,15 +200,22 @@ export async function startLlamaBackend({
       llguidanceProbeDetail = String(err.message);
     }
 
-    let lastAdapterKey = 'none';
+    let lastAdapterKey = '[]';
+    let loraSwitches = 0;
+
+    function buildAdapterVec(scaleMap = {}) {
+      const clamped = clampAdapters(scaleMap);
+      return adapterList.map((ad, idx) => {
+        const fname = basename(ad.path || cartridges[idx]?.path || '', '.gguf');
+        const rawVal = clamped[ad.id] ?? clamped[fname] ?? clamped[idx] ?? 0.0;
+        const val = Number(rawVal) < 0.10 ? 0.0 : Number(rawVal);
+        return { id: ad.id, scale: val };
+      });
+    }
 
     async function setAdapters(scaleMap = {}) {
       if (!adapterList.length) return false;
-      const body = adapterList.map((ad, idx) => {
-        const fname = basename(ad.path || cartridges[idx]?.path || '', '.gguf');
-        const matched = scaleMap[ad.id] ?? scaleMap[fname] ?? scaleMap[idx] ?? 0.0;
-        return { id: ad.id, scale: Number(matched) };
-      });
+      const body = buildAdapterVec(scaleMap);
       const res = await fetch(`${serverUrl}/lora-adapters`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -199,14 +233,16 @@ export async function startLlamaBackend({
       gbnfGrammar = null,
       adapterScales = null,
     }) {
-      const adapterKey = adapterScales ? JSON.stringify(adapterScales) : 'none';
-      const adapterChanged = adapterKey !== lastAdapterKey;
-      if (adapterList.length > 0 && adapterChanged) {
-        // Scale-0 reset before transition + cache_prompt: false on adapter switch
+      const targetVec = buildAdapterVec(adapterScales || {});
+      const adapterKey = JSON.stringify(targetVec);
+      const adapterChanged = adapterList.length > 0 && adapterKey !== lastAdapterKey;
+      if (adapterChanged) {
+        // Scale-0 reset before transition + cache_prompt: false ONLY on actual clamped slot delta
         await setAdapters({});
-        if (adapterScales) await setAdapters(adapterScales);
+        if (targetVec.some((x) => x.scale > 0)) await setAdapters(adapterScales);
+        loraSwitches++;
+        lastAdapterKey = adapterKey;
       }
-      lastAdapterKey = adapterKey;
 
       const reqBody = {
         prompt,
@@ -238,6 +274,8 @@ export async function startLlamaBackend({
         tok_per_sec: Number(Number(predictedPerSec).toFixed(2)),
         prompt_tok_per_sec: Number(Number(json.timings?.prompt_per_second || 0).toFixed(2)),
         wall_ms: Math.round(wallMs),
+        lora_cache_hit: !adapterChanged,
+        lora_switches: loraSwitches,
         grammar_mode: (llguidanceSupported && larkGrammar) ? 'llguidance' : (gbnfGrammar ? 'gbnf' : 'free'),
         error: json.error || null,
       };
