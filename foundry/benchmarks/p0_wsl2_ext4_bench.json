@@ -1,0 +1,29 @@
+{
+  "schema": "wishsmith.p0_wsl2_ext4_bench/1",
+  "ts": "2026-12-07T16:37:34.178Z",
+  "modelStorage": "wsl2_ext4",
+  "args_sample": [
+    "/opt/wishsmith/models/wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf",
+    "/opt/wishsmith/models/cartridges/debugger_search_replace-f16.gguf:0.0,/opt/wishsmith/models/cartridges/godot4_pro-f16.gguf:0.0,/opt/wishsmith/models/cartridges/passport_director-f16.gguf:0.0,/opt/wishsmith/models/cartridges/recipe_remix-f16.gguf:0.0,/opt/wishsmith/models/cartridges/saboteur_chaos-f16.gguf:0.0,/opt/wishsmith/models/cartridges/web_unity-f16.gguf:0.0"
+  ],
+  "llguidanceSupported": true,
+  "wg_llguidance": {
+    "ok": true,
+    "tok_per_sec": 110.2,
+    "wall_ms": 3271,
+    "lora_cache_hit": false
+  },
+  "cached_slot_lora": {
+    "ok": true,
+    "tok_per_sec": 112.22,
+    "wall_ms": 3145,
+    "lora_switches": 1
+  },
+  "patch_llguidance": {
+    "ok": true,
+    "tok_per_sec": 105.86,
+    "wall_ms": 407,
+    "lora_switches": 2,
+    "sample": "FILE: player.gd\n<<<<<<< SEARCH\n    var body: KinematicBody3D\n=======\n    var body: CharacterBody3D\n>>>>>>> REPLACE\n"
+  }
+}

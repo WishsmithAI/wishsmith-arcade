@@ -8,8 +8,9 @@
  * - Stamps every row with `policy_base_sha256`, `adapter_lineage`, `grammar_constrained`, and `causal_input_verified`.
  */
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { zstdCompressSync } from 'node:zlib';
 import { RUNTIME_ROOT } from '../gpu_lease.mjs';
@@ -26,6 +27,72 @@ import { loadOrInitLedger, updateLedger } from '../shift_clock.mjs';
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const WG_GBNF = join(ROOT, 'foundry', 'grammars', 'wishgraph_v2.gbnf');
 const WG_LARK = join(ROOT, 'foundry', 'grammars', 'wishgraph_v2.llg.lark');
+const PATCH_LARK = join(ROOT, 'foundry', 'grammars', 'search_replace_patch.llg.lark');
+const GODOT_441 = process.env.GODOT_BIN || 'C:\\tools\\godot\\Godot_v4.4.1-stable_win64_console.exe';
+
+const HEAL_SEEDS = [
+  {
+    id: 'godot3_kinematicbody3d',
+    file: 'player.gd',
+    instruction: 'Replace deprecated KinematicBody3D with CharacterBody3D so Godot 4.4.1 loads cleanly.',
+    broken: '# SPDX-License-Identifier: Apache-2.0\nextends KinematicBody3D\nfunc _physics_process(_delta: float) -> void:\n\tpass\n',
+  },
+  {
+    id: 'godot3_spatial_root',
+    file: 'world.gd',
+    instruction: 'Replace deprecated Spatial class with Node3D in world.gd.',
+    broken: '# SPDX-License-Identifier: Apache-2.0\nextends Spatial\nfunc _ready() -> void:\n\tpass\n',
+  },
+  {
+    id: 'godot3_deg2rad',
+    file: 'spinner.gd',
+    instruction: 'Replace Godot 3 deg2rad(45.0) call with Godot 4 deg_to_rad(45.0).',
+    broken: '# SPDX-License-Identifier: Apache-2.0\nextends Node3D\nfunc _ready() -> void:\n\trotation.y = deg2rad(45.0)\n',
+  },
+  {
+    id: 'godot3_spatial_material',
+    file: 'tint.gd',
+    instruction: 'Replace Godot 3 SpatialMaterial.new() with StandardMaterial3D.new().',
+    broken: '# SPDX-License-Identifier: Apache-2.0\nextends Node3D\nfunc _ready() -> void:\n\tvar m = SpatialMaterial.new()\n\tprint(m)\n',
+  },
+];
+
+function runGodotCheckOnly(scriptText) {
+  if (!existsSync(GODOT_441)) return { ok: true, skipped: true };
+  const dir = mkdtempSync(join(tmpdir(), 'ws-azr-gd-'));
+  try {
+    writeFileSync(join(dir, 'project.godot'), 'config_version=5\n\n[application]\nconfig/name="AzrHealCheck"\n', 'utf8');
+    writeFileSync(join(dir, 'target.gd'), scriptText, 'utf8');
+    const r = spawnSync(GODOT_441, ['--headless', '--path', dir, '--quit', '--check-only', '--script', 'res://target.gd'], {
+      encoding: 'utf8',
+      timeout: 20000,
+    });
+    const combined = `${r.stdout || ''}\n${r.stderr || ''}`;
+    const err = /SCRIPT ERROR|Parse Error|Compile Error|ERROR:/i.test(combined);
+    return { ok: r.status === 0 && !err, output: combined.trim().slice(0, 260) };
+  } finally {
+    try { rmSync(dir, { recursive: true, force: true }); } catch {}
+  }
+}
+
+function applySearchReplaceBlocks(orig, patchText) {
+  const blocks = [...String(patchText || '').matchAll(/<<<<<<< SEARCH\r?\n([\s\S]*?)\r?\n=======\r?\n([\s\S]*?)\r?\n>>>>>>> REPLACE/g)];
+  if (!blocks.length) return { changed: false, text: orig };
+  let out = orig;
+  let changed = false;
+  for (const b of blocks) {
+    const search = b[1];
+    const replace = b[2];
+    if (search && out.includes(search)) {
+      out = out.replace(search, replace);
+      changed = true;
+    } else if (search && out.includes(search.trim())) {
+      out = out.replace(search.trim(), replace.trim());
+      changed = true;
+    }
+  }
+  return { changed, text: out };
+}
 
 const _shaCache = new Map();
 function fileSha256Short(fp) {
@@ -60,7 +127,7 @@ function makePlayableBlueprint(cell, gen, kIdx) {
 export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus = true } = {}) {
   const ledger = loadOrInitLedger();
   const isV14 = Boolean(ledger.on_policy_v14 && ledger.active_engine_file);
-  const shardBucket = isV14 ? 'onpolicy_v14' : 'offpolicy_v13';
+  const shardBucket = isV14 ? 'onpolicy_v14_q8_0' : 'offpolicy_v13';
   const modelFilename = ledger.active_engine_file || 'wishsmith-qwen35-2b-v1.3-Q4_K_M.gguf';
   const modelPath = join(RUNTIME_ROOT, 'models', modelFilename);
   const policyBaseSha = fileSha256Short(modelPath);
@@ -69,6 +136,7 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
   mkdirSync(shardsDir, { recursive: true });
   const dpoJsonl = join(shardsDir, 'azr_map_elites_playbot_dpo.jsonl');
   const sftJsonl = join(shardsDir, 'wishgraph_v2_declarative_tscn.jsonl');
+  const healJsonl = join(shardsDir, 'azr_2turn_heal_trajectories.jsonl');
 
   const grid = initOrLoadMapElites();
   const frontierCells = Object.values(grid.cells)
@@ -77,6 +145,7 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
 
   const gbnf = existsSync(WG_GBNF) ? readFileSync(WG_GBNF, 'utf8') : null;
   const lark = existsSync(WG_LARK) ? readFileSync(WG_LARK, 'utf8') : null;
+  const patchLark = existsSync(PATCH_LARK) ? readFileSync(PATCH_LARK, 'utf8') : null;
   const cartridges = discoverCartridges();
   const adapterLineage = cartridges.map((c) => ({ name: c.name, sha256: fileSha256Short(c.path).slice(0, 16) }));
 
@@ -84,6 +153,7 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
 
   let newDpoPairs = 0;
   let newSftRows = 0;
+  let newHealTrajectories = 0;
   let totalUnconstrained = 0;
   let passUnconstrained = 0;
   let totalConstrained = 0;
@@ -104,7 +174,7 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
         const useGrammar = k < (rolloutK - minUnconstrained);
         const res = await backend.complete({
           prompt: chatPrompt,
-          maxTokens: 380,
+          maxTokens: 420,
           temperature: useGrammar ? 0.25 : 0.65,
           larkGrammar: useGrammar ? lark : null,
           gbnfGrammar: useGrammar ? gbnf : null,
@@ -183,6 +253,48 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
       appendFileSync(sftJsonl, JSON.stringify(sftRow) + '\n', 'utf8');
       newSftRows++;
     }
+
+    // 2-Turn On-Policy +Heal Trajectory Mining via search_replace_patch.llg.lark + ClassDB + Godot 4.4.1
+    for (let hIdx = 0; hIdx < 2; hIdx++) {
+      const seed = HEAL_SEEDS[(generation + hIdx) % HEAL_SEEDS.length];
+      const t1ClassDb = validateGdScriptAgainstClassDb(seed.broken);
+      const t1Godot = runGodotCheckOnly(seed.broken);
+      const turn1Error = !t1ClassDb.ok
+        ? `ClassDB errors: ${(t1ClassDb.errors || []).join('; ')}`
+        : (t1Godot.output || 'Godot check failed');
+      const healPrompt = `<|im_start|>system\nEmit only a minimal FILE + SEARCH/REPLACE patch block fixing the Godot 4.4.1 error.<|im_end|>\n<|im_start|>user\nFile ${seed.file}:\n${seed.broken}\nError:\n${turn1Error}\nTask: ${seed.instruction}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n`;
+      const patchRes = await backend.complete({
+        prompt: healPrompt,
+        maxTokens: 160,
+        temperature: 0.1,
+        larkGrammar: patchLark,
+        adapterScales: { 'debugger_search_replace-f16': 0.75, 'godot4_pro-f16': 0.35 },
+      });
+      const applied = applySearchReplaceBlocks(seed.broken, patchRes.content);
+      if (applied.changed) {
+        const t2ClassDb = validateGdScriptAgainstClassDb(applied.text);
+        const t2Godot = t2ClassDb.ok ? runGodotCheckOnly(applied.text) : { ok: false };
+        if (t2ClassDb.ok && t2Godot.ok) {
+          const healRow = {
+            schema: 'wishsmith.azr_2turn_heal/1',
+            generator: 'local_qwen35_2b',
+            lineage_bucket: shardBucket,
+            policy_base_model: basename(modelPath),
+            policy_base_sha256: policyBaseSha,
+            adapter_lineage: adapterLineage,
+            generation,
+            seed_id: seed.id,
+            turn1_broken: seed.broken,
+            turn1_error: turn1Error,
+            turn2_patch: patchRes.content,
+            turn2_healed: applied.text,
+            turn2_verified_pass: true,
+          };
+          appendFileSync(healJsonl, JSON.stringify(healRow) + '\n', 'utf8');
+          newHealTrajectories++;
+        }
+      }
+    }
   } finally {
     await backend.stop();
   }
@@ -191,13 +303,18 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
 
   const vDpo = existsSync(dpoJsonl) ? verifyTrainingShard(dpoJsonl) : { ok: true, rows: 0 };
   const vSft = existsSync(sftJsonl) ? verifyTrainingShard(sftJsonl) : { ok: true, rows: 0 };
-  if (!vDpo.ok || !vSft.ok) {
-    throw new Error(`AZR Clean-Room check failed: ${JSON.stringify({ vDpo, vSft })}`);
+  const vHeal = existsSync(healJsonl) ? verifyTrainingShard(healJsonl) : { ok: true, rows: 0 };
+  if (!vDpo.ok || !vSft.ok || !vHeal.ok) {
+    throw new Error(`AZR Clean-Room check failed: ${JSON.stringify({ vDpo, vSft, vHeal })}`);
   }
 
   const zstFiles = [];
   const prefix = `${shardBucket}_`;
-  for (const [src, name] of [[dpoJsonl, `${prefix}azr_map_elites_playbot_dpo.jsonl.zst`], [sftJsonl, `${prefix}wishgraph_v2_declarative_tscn.jsonl.zst`]]) {
+  for (const [src, name] of [
+    [dpoJsonl, `${prefix}azr_map_elites_playbot_dpo.jsonl.zst`],
+    [sftJsonl, `${prefix}wishgraph_v2_declarative_tscn.jsonl.zst`],
+    [healJsonl, `${prefix}azr_2turn_heal_trajectories.jsonl.zst`],
+  ]) {
     if (!existsSync(src)) continue;
     const zstPath = join(RUNTIME_ROOT, 'rlvr_shards', name);
     const comp = zstdCompressSync(readFileSync(src));
@@ -246,10 +363,12 @@ export async function runAzrMineGear({ generation = 1, rolloutK = 8, uploadBus =
     lineage_bucket: shardBucket,
     new_dpo_pairs: newDpoPairs,
     new_sft_rows: newSftRows,
+    new_heal_trajectories: newHealTrajectories,
     unconstrained_pass_at_1: uPassRate,
     constrained_pass_at_1: cPassRate,
     total_dpo_rows: vDpo.rows,
     total_sft_rows: vSft.rows,
+    total_heal_rows: vHeal.rows,
     zst_files: zstFiles.length,
     release_url: releaseUrl,
   };

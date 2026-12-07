@@ -20,6 +20,7 @@ const DEFAULT_LLAMA_DIR = join(RUNTIME_ROOT, 'llama_bin');
 const DEFAULT_MODELS_DIR = join(RUNTIME_ROOT, 'models');
 const DEFAULT_CARTRIDGES_DIR = join(DEFAULT_MODELS_DIR, 'cartridges');
 const WSL2_LLAMA_BIN = '/opt/wishsmith/llama.cpp/build/bin/llama-server';
+const WSL2_EXT4_MODELS = '/opt/wishsmith/models';
 
 export function hasWsl2LlguidanceServer() {
   try {
@@ -27,6 +28,18 @@ export function hasWsl2LlguidanceServer() {
     return r.status === 0;
   } catch {
     return false;
+  }
+}
+
+function getWsl2Ext4ModelSet() {
+  try {
+    const r = spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `find ${WSL2_EXT4_MODELS} -maxdepth 2 -name '*.gguf' 2>/dev/null || true`], {
+      encoding: 'utf8',
+      timeout: 5000,
+    });
+    return new Set((r.stdout || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean));
+  } catch {
+    return new Set();
   }
 }
 
@@ -73,8 +86,20 @@ export function buildLlamaServerArgs({
   specType = null,
   cartridges = [],
   ngl = 99,
+  ext4ModelSet = null,
 }) {
-  const rel = (p) => relative(RUNTIME_ROOT, p).replace(/\\/g, '/');
+  const rel = (p) => {
+    if (ext4ModelSet && ext4ModelSet.size > 0) {
+      const bn = basename(p);
+      const direct = `${WSL2_EXT4_MODELS}/${bn}`;
+      if (ext4ModelSet.has(direct)) return direct;
+      const inCart = `${WSL2_EXT4_MODELS}/cartridges/${bn}`;
+      if (ext4ModelSet.has(inCart)) return inCart;
+      const inCartV14 = `${WSL2_EXT4_MODELS}/cartridges_v14/${bn}`;
+      if (ext4ModelSet.has(inCartV14)) return inCartV14;
+    }
+    return relative(RUNTIME_ROOT, p).replace(/\\/g, '/');
+  };
   const args = [
     '-m', rel(modelPath),
     '--host', '127.0.0.1',
@@ -132,14 +157,16 @@ export async function startLlamaBackend({
 
   const lease = await acquireGpuLease('ModeA_LLM', ownerTag);
   const cartridges = loadCartridges ? discoverCartridges() : [];
-  const rawArgs = buildLlamaServerArgs({ modelPath, port, ctxSize, draftModelPath, specType, cartridges });
+  const ext4ModelSet = useWsl2 ? getWsl2Ext4ModelSet() : null;
+  const args = buildLlamaServerArgs({ modelPath, port, ctxSize, draftModelPath, specType, cartridges, ext4ModelSet });
+  const rawArgs = args;
   const runtimeMnt = '/mnt/' + RUNTIME_ROOT[0].toLowerCase() + RUNTIME_ROOT.slice(2).replace(/\\/g, '/');
   const spawnCmd = useWsl2 ? 'wsl' : exe;
   const wslCmd = `export LD_LIBRARY_PATH="/opt/wishsmith/llama.cpp/build/bin:/usr/local/cuda-12.8/lib64:/usr/lib/wsl/lib:\${LD_LIBRARY_PATH:-}"; cd '${runtimeMnt}' && exec ${WSL2_LLAMA_BIN} ${rawArgs.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(' ')}`;
   const spawnArgs = useWsl2
     ? ['-d', 'Ubuntu-24.04', '--', 'bash', '-lc', wslCmd]
     : rawArgs;
-  const args = rawArgs;
+  const modelStorage = useWsl2 && ext4ModelSet?.has(`${WSL2_EXT4_MODELS}/${basename(modelPath)}`) ? 'wsl2_ext4' : 'win_host';
   const serverUrl = `http://127.0.0.1:${port}`;
 
   let stderrTail = '';
@@ -286,6 +313,7 @@ export async function startLlamaBackend({
       serverUrl,
       exe,
       args,
+      modelStorage,
       llguidanceSupported,
       llguidanceProbeDetail,
       cartridges: cartridges.map((c, idx) => ({ ...c, id: adapterList[idx]?.id ?? idx })),

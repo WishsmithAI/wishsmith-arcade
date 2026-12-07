@@ -67,7 +67,7 @@ export async function runOneRsiGeneration({ uploadBus = true } = {}) {
   });
 
   const bus = syncBus5050({
-    message: `RSI Gen ${nextGen} COMPLETE: Wake ${g1.passed}/${g1.cells_probed} (cov ${g1.coverage_pct}%), Crystallized +${g2.new_fixers.length} fixer/+${g2.new_primitives.length} prim, Ratchet=${g3.reason} (pass_rate=${g3.pass_rate}, uP@1=${goodhart.map_elites_and_rlvr_audit.unconstrained_pass_at_1}, cP@1=${goodhart.map_elites_and_rlvr_audit.constrained_pass_at_1}), AZR +${g4.new_dpo_pairs} DPO/+${g4.new_sft_rows} SFT, Staged ${stagedSlug}.`,
+    message: `RSI Gen ${nextGen} COMPLETE: Wake ${g1.passed}/${g1.cells_probed} (cov ${g1.coverage_pct}%), Crystallized +${g2.new_fixers.length} fixer/+${g2.new_primitives.length} prim, Ratchet=${g3.reason} (pass_rate=${g3.pass_rate}, uP@1=${goodhart.map_elites_and_rlvr_audit.unconstrained_pass_at_1}, cP@1=${goodhart.map_elites_and_rlvr_audit.constrained_pass_at_1}), AZR +${g4.new_dpo_pairs} DPO/+${g4.new_sft_rows} SFT/+${g4.new_heal_trajectories || 0} +Heal, Staged ${stagedSlug}.`,
   });
 
   const clock = getShiftClockStatus();

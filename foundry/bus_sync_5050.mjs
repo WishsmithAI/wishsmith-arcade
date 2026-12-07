@@ -41,23 +41,33 @@ function tryAutoUpgradeV14Engine(latestTag) {
     return { upgraded: false, reason: 'no_v14_release' };
   }
   const ledger = loadOrInitLedger();
-  if (ledger.active_engine_tag === latestTag && /Q8_0/i.test(ledger.active_engine_file || '')) {
+  if (ledger.active_engine_tag === latestTag && /Q8_0/i.test(ledger.active_engine_file || '') && ledger.on_policy_v14) {
     return { upgraded: false, reason: 'already_active' };
   }
   const modelsDir = join(RUNTIME_ROOT, 'models');
+  const cartDir = join(modelsDir, 'cartridges_v14');
   mkdirSync(modelsDir, { recursive: true });
+  mkdirSync(cartDir, { recursive: true });
   try {
     execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*Q8_0*.gguf', '-D', modelsDir, '--clobber'], {
       encoding: 'utf8',
       timeout: 600000,
     });
-    const q8File = readdirSync(modelsDir).find((f) => /v1\.4.*Q8_0.*\.gguf$/i.test(f) || /Q8_0.*\.gguf$/i.test(f));
+    const q8File = readdirSync(modelsDir).find((f) => (/v1\.4/i.test(f) && /Q8_0.*\.gguf$/i.test(f)) || /Q8_0.*\.gguf$/i.test(f));
     if (!q8File) return { upgraded: false, reason: 'q8_asset_missing_in_release' };
     try {
-      execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*v1.4*lora*.tar.gz', '-D', join(RUNTIME_ROOT, 'cartridges_v14'), '--clobber'], {
+      execFileSync('gh', ['release', 'download', latestTag, '-R', 'WishsmithAI/wishsmith-bus', '-p', '*v1.4*lora*.tar.gz', '-D', cartDir, '--clobber'], {
         encoding: 'utf8',
         timeout: 180000,
       });
+      for (const tgz of readdirSync(cartDir).filter((f) => f.endsWith('.tar.gz'))) {
+        execFileSync('tar', ['-xzf', join(cartDir, tgz), '-C', cartDir], { timeout: 60000 });
+      }
+    } catch {}
+    // Mirror active Q8_0 model + v1.4 rsLoRA cartridges onto native WSL2 ext4 to avoid /mnt/c 9P latency
+    try {
+      const mntModels = '/mnt/' + modelsDir[0].toLowerCase() + modelsDir.slice(2).replace(/\\/g, '/');
+      execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p /opt/wishsmith/models/cartridges_v14 && cp -f '${mntModels}/${q8File}' /opt/wishsmith/models/ && find '${mntModels}/cartridges_v14' -name '*.gguf' -exec cp -f {} /opt/wishsmith/models/cartridges_v14/ \\;`], { timeout: 120000 });
     } catch {}
     const fullPath = join(modelsDir, q8File);
     const sha = sha256File(fullPath);
@@ -66,11 +76,26 @@ function tryAutoUpgradeV14Engine(latestTag) {
       l.active_engine_file = q8File;
       l.active_engine_sha256 = sha;
       l.active_adapter_lineage = 'v1.4-rslora';
+      l.on_policy_v14 = true;
     });
-    return { upgraded: true, tag: latestTag, file: q8File, sha256: sha };
+    return { upgraded: true, tag: latestTag, file: q8File, sha256: sha, wsl2_ext4: true };
   } catch (err) {
     return { upgraded: false, reason: err.message };
   }
+}
+
+export function runCrossSiliconV14Gate() {
+  const ratchetOut = execFileSync(process.execPath, [join(ROOT, 'foundry', 'rsi', 'immutable_ratchet.mjs')], { encoding: 'utf8', timeout: 120000 });
+  const wbEvalScript = join(WISHSMITH_ROOT, 'wishsmith-doubt-kit', 'wishbench', 'run_llm_eval.mjs');
+  let wishbenchSummary = null;
+  if (existsSync(wbEvalScript)) {
+    try {
+      wishbenchSummary = execFileSync(process.execPath, [wbEvalScript, '--version', 'v2', '--limit', '21'], { encoding: 'utf8', timeout: 300000 }).slice(-400);
+    } catch (e) {
+      wishbenchSummary = `warn: ${e.message}`;
+    }
+  }
+  return { ok: ratchetOut.includes('JUDGE_LOCK_OK'), ratchet: ratchetOut.trim().split(/\r?\n/).slice(-2), wishbenchSummary };
 }
 
 export function syncBus5050({ message = null, learning = null, artifacts = [] } = {}) {

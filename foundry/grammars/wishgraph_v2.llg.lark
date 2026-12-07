@@ -1,11 +1,20 @@
 %llguidance {}
 
-start: "{" ws "\"schema\"" ws ":" ws "\"wishsmith.wishgraph/2\"" ws "," ws "\"id\"" ws ":" ws string ws "," ws "\"title\"" ws ":" ws string ws "," ws "\"genre\"" ws ":" ws string ws "," ws "\"entities\"" ws ":" ws array ws "," ws "\"objectives\"" ws ":" ws array ws "}" ws
-
-array: "[" ws "]" | "[" ws value (ws "," ws value)* ws "]"
-object: "{" ws "}" | "{" ws pair (ws "," ws pair)* ws "}"
-pair: string ws ":" ws value
-value: string | number | "true" | "false" | "null" | object | array
-string: /"([^"\\]|\\["\\bfnrt/]|\\u[0-9a-fA-F]{4})*"/
-number: /-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?/
-ws: /[ \t\n\r]*/
+start: "{" "\"schema\"" ":" "\"wishsmith.wishgraph/2\"" "," "\"id\"" ":" SLUG "," "\"title\"" ":" TITLE "," "\"genre\"" ":" GENRE "," "\"entities\"" ":" entities "," "\"objectives\"" ":" objectives "}"
+entities: "[" floor_ent "," player_ent "," extra_ent ("," extra_ent)? ("," extra_ent)? "]"
+floor_ent: "{" "\"id\"" ":" "\"Floor\"" "," "\"kind\"" ":" "\"arena_floor\"" "," "\"pos\"" ":" "[0,-0.25,0]" "," "\"size\"" ":" "[26,0.5,26]" "," "\"color\"" ":" HEX "}"
+player_ent: "{" "\"id\"" ":" "\"Player\"" "," "\"kind\"" ":" PLAYER_KIND "," "\"pos\"" ":" player_vec "," "\"color\"" ":" HEX "}"
+extra_ent: "{" "\"id\"" ":" SLUG "," "\"kind\"" ":" EXTRA_KIND "," "\"pos\"" ":" pos_vec "," "\"color\"" ":" HEX "}"
+player_vec: "[" SMALL_NUM ",0.8," SMALL_NUM "]"
+pos_vec: "[" SMALL_NUM "," POS_Y "," SMALL_NUM "]"
+objectives: "[" OBJ_STR ("," OBJ_STR)? "]"
+PLAYER_KIND: "\"player_walker\"" | "\"player_kart\"" | "\"player_hopper\""
+EXTRA_KIND: "\"collectible_orb\"" | "\"moving_hazard\"" | "\"bounce_pad\"" | "\"prop_crate\"" | "\"goal_pedestal\"" | "\"beacon_pillar\"" | "\"companion_npc\"" | "\"teleporter_pad\""
+OBJ_STR: "\"collect_all_orbs\"" | "\"reach_goal_pedestal\"" | "\"survive_timer\""
+GENRE: "\"platformer_3d\"" | "\"kart_racer\"" | "\"cozy_collect\"" | "\"beacon_quest\"" | "\"puzzle_physics\"" | "\"survival_arena\"" | "\"stealth_maze\"" | "\"rhythm_hop\""
+SMALL_NUM: /-?(0|[1-9])(\.[0-9])?/
+POS_Y: /(0\.[5-9]|[1-4]\.[0-9])/
+SLUG: /"[a-z][a-z0-9_]{2,31}"/
+TITLE: /"[A-Za-z0-9 ]{3,40}"/
+HEX: /"#[0-9a-fA-F]{6}"/
+%ignore /[ \t\n\r]+/
