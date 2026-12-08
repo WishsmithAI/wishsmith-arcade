@@ -349,7 +349,10 @@ ${mergedArtifacts.length ? mergedArtifacts.map((a) => `- \`${a.path}\` (${a.byte
 if (process.argv[1]?.endsWith('bus_sync_5050.mjs')) {
   const sIdx = process.argv.indexOf('--suite');
   const suite = sIdx !== -1 && process.argv[sIdx + 1] ? process.argv[sIdx + 1] : 'v2';
-  if (process.argv.includes('--bench-draft-mtp')) {
+  if (process.argv.includes('--harvest-mutate-fixup')) {
+    const { runMutateFixupHarvester } = await import('./harvest_mutate_fixup.mjs');
+    await runMutateFixupHarvester(process.argv);
+  } else if (process.argv.includes('--bench-draft-mtp')) {
     const { runDraftMtpBenchmark } = await import('./bench_draft_mtp.mjs');
     await runDraftMtpBenchmark(process.argv);
   } else if (process.argv.includes('--self-test')) {
