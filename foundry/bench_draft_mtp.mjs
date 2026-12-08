@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { acquireGpuLease, getFreeDiskGb, getGpuHealth, RUNTIME_ROOT } from './gpu_lease.mjs';
 import { killTrackedPid, registerChildPid } from './child_pids.mjs';
+import { splitQkvGateLoraGguf } from './split_qkv_gate_lora_gguf.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const WSL2_LLAMA_BIN = '/opt/wishsmith/llama.cpp/build/bin/llama-server';
@@ -34,42 +35,62 @@ function parseCliFlag(argv, name, fallback = null) {
   return idx !== -1 && idx + 1 < argv.length ? argv[idx + 1] : fallback;
 }
 
-function resolveWsl2LoraPath(loraName) {
+function resolveWsl2LoraPath(loraName, { splitForMtp = false } = {}) {
   const normalized = String(loraName || 'debugger_search_replace_r8')
     .replace(/_r8$/i, '')
     .replace(/-f16$/i, '');
-  const localPath = join(RUNTIME_ROOT, 'models', 'cartridges_v14', `${normalized}.gguf`);
-  if (!existsSync(localPath)) {
-    throw new Error(`v1.4 cartridge not found: ${localPath}`);
+  const origLocalPath = join(RUNTIME_ROOT, 'models', 'cartridges_v14', `${normalized}.gguf`);
+  if (!existsSync(origLocalPath)) {
+    throw new Error(`v1.4 cartridge not found: ${origLocalPath}`);
   }
-  const ext4Path = `${WSL2_EXT4_MODELS}/cartridges_v14/${normalized}.gguf`;
-  const mntSrc = '/mnt/' + localPath[0].toLowerCase() + localPath.slice(2).replace(/\\/g, '/');
-  execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p '${WSL2_EXT4_MODELS}/cartridges_v14' && cp -un '${mntSrc}' '${ext4Path}'`], { timeout: 30000 });
-  return { localPath, ext4Path, name: normalized };
+  if (!splitForMtp) {
+    const ext4Path = `${WSL2_EXT4_MODELS}/cartridges_v14/${normalized}.gguf`;
+    const mntSrc = '/mnt/' + origLocalPath[0].toLowerCase() + origLocalPath.slice(2).replace(/\\/g, '/');
+    execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p '${WSL2_EXT4_MODELS}/cartridges_v14' && if [ ! -f '${ext4Path}' ] || [ $(stat -c%s '${ext4Path}') -ne $(stat -c%s '${mntSrc}') ]; then cp -f '${mntSrc}' '${ext4Path}'; fi`], { timeout: 30000 });
+    return { localPath: origLocalPath, ext4Path, name: normalized, splitMeta: null };
+  }
+  const tmpDir = join(RUNTIME_ROOT, 'tmp');
+  mkdirSync(tmpDir, { recursive: true });
+  const splitLocalPath = join(tmpDir, `${normalized}_unsloth_split.gguf`);
+  const splitMeta = splitQkvGateLoraGguf(origLocalPath, splitLocalPath);
+  const ext4Path = `${WSL2_EXT4_MODELS}/tmp/${normalized}_unsloth_split.gguf`;
+  const mntSrc = '/mnt/' + splitLocalPath[0].toLowerCase() + splitLocalPath.slice(2).replace(/\\/g, '/');
+  execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p '${WSL2_EXT4_MODELS}/tmp' && cp -f '${mntSrc}' '${ext4Path}'`], { timeout: 30000 });
+  return { localPath: splitLocalPath, ext4Path, name: `${normalized}_unsloth_split`, splitMeta };
 }
 
-function mirrorMtpModelToWsl2(hfRepo) {
-  const modelsDir = join(RUNTIME_ROOT, 'models');
-  const candidates = [
-    join(modelsDir, 'Qwen3.5-2B-MTP-Q8_0.gguf'),
-    join(modelsDir, 'Qwen3.5-2B-Q8_0.gguf'),
-  ];
-  const localPath = candidates.find((p) => existsSync(p));
-  if (!localPath) {
-    throw new Error(`MTP model GGUF missing for ${hfRepo}. Expected Qwen3.5-2B-MTP-Q8_0.gguf under ${modelsDir}`);
-  }
+function mirrorModelToWsl2(fileName) {
+  const localPath = join(RUNTIME_ROOT, 'models', fileName);
+  if (!existsSync(localPath)) return null;
   const ext4Path = `${WSL2_EXT4_MODELS}/${basename(localPath)}`;
   const mntSrc = '/mnt/' + localPath[0].toLowerCase() + localPath.slice(2).replace(/\\/g, '/');
   execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p '${WSL2_EXT4_MODELS}' && if [ ! -f '${ext4Path}' ] || [ $(stat -c%s '${ext4Path}') -ne $(stat -c%s '${mntSrc}') ]; then cp -f '${mntSrc}' '${ext4Path}'; fi`], { timeout: 180000 });
   return { localPath, ext4Path };
 }
 
+function mirrorMtpModelToWsl2(hfRepo) {
+  for (const name of ['Qwen3.5-2B-MTP-Q8_0.gguf', 'Qwen3.5-2B-Q8_0.gguf']) {
+    const res = mirrorModelToWsl2(name);
+    if (res) return res;
+  }
+  throw new Error(`MTP model GGUF missing for ${hfRepo}. Expected Qwen3.5-2B-MTP-Q8_0.gguf under ${join(RUNTIME_ROOT, 'models')}`);
+}
+
 function parseDraftStatsFromLogs(logText) {
   let drafted = 0;
   let accepted = 0;
-  for (const m of String(logText || '').matchAll(/drafted\s*[=:]\s*(\d+)[^\n]*?accepted\s*[=:]\s*(\d+)/gi)) {
-    drafted += Number(m[1]) || 0;
+  let lenSum = 0;
+  let lenCnt = 0;
+  for (const m of String(logText || '').matchAll(/draft acceptance\s*=\s*([0-9.]+)\s*\(\s*(\d+)\s+accepted\s*\/\s*(\d+)\s+generated\)(?:,\s*mean len\s*=\s*([0-9.]+))?/gi)) {
     accepted += Number(m[2]) || 0;
+    drafted += Number(m[3]) || 0;
+    if (m[4]) { lenSum += Number(m[4]); lenCnt++; }
+  }
+  if (drafted === 0) {
+    for (const m of String(logText || '').matchAll(/drafted\s*[=:]\s*(\d+)[^\n]*?accepted\s*[=:]\s*(\d+)/gi)) {
+      drafted += Number(m[1]) || 0;
+      accepted += Number(m[2]) || 0;
+    }
   }
   if (drafted === 0) {
     for (const m of String(logText || '').matchAll(/n_drafted\s*[=:]\s*(\d+)[^\n]*?n_accept(?:ed)?\s*[=:]\s*(\d+)/gi)) {
@@ -77,7 +98,9 @@ function parseDraftStatsFromLogs(logText) {
       accepted += Number(m[2]) || 0;
     }
   }
-  return drafted > 0 ? { drafted, accepted, rate: Number((accepted / drafted).toFixed(4)) } : null;
+  return drafted > 0
+    ? { drafted, accepted, rate: Number((accepted / drafted).toFixed(4)), mean_draft_len: lenCnt ? Number((lenSum / lenCnt).toFixed(2)) : null }
+    : null;
 }
 
 async function stopWslLlama(proc, port) {
@@ -119,10 +142,11 @@ async function runSingleServerMatrix({ ext4ModelPath, ext4LoraPath, specType, sc
 
   const wslCmd = `export LD_LIBRARY_PATH="/opt/wishsmith/llama.cpp/build/bin:/usr/local/cuda-12.8/lib64:/usr/lib/wsl/lib:\${LD_LIBRARY_PATH:-}"; exec ${WSL2_LLAMA_BIN} ${args.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(' ')}`;
   let fullLog = '';
+  let activeLog = '';
   const proc = spawn('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-lc', wslCmd], { cwd: RUNTIME_ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
   registerChildPid(proc.pid, `bench-${specType}`, 600000);
-  proc.stdout?.on('data', (d) => { fullLog = (fullLog + d.toString()).slice(-32000); });
-  proc.stderr?.on('data', (d) => { fullLog = (fullLog + d.toString()).slice(-32000); });
+  proc.stdout?.on('data', (d) => { const s = d.toString(); fullLog = (fullLog + s).slice(-32000); activeLog += s; });
+  proc.stderr?.on('data', (d) => { const s = d.toString(); fullLog = (fullLog + s).slice(-32000); activeLog += s; });
 
   const serverUrl = `http://127.0.0.1:${port}`;
   const scaleResults = [];
@@ -143,7 +167,6 @@ async function runSingleServerMatrix({ ext4ModelPath, ext4LoraPath, specType, sc
     if (!ready) throw new Error(`Health timeout for spec-type=${specType}`);
 
     for (const scale of scales) {
-      const logCursor = fullLog.length;
       const lr = await fetch(`${serverUrl}/lora-adapters`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -155,13 +178,15 @@ async function runSingleServerMatrix({ ext4ModelPath, ext4LoraPath, specType, sc
         continue;
       }
 
-      // Warmup
+      // Warmup before resetting activeLog so warmup draft stats are excluded
       await fetch(`${serverUrl}/completion`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: BENCH_PROMPTS[0].prompt, n_predict: 32, temperature: 0.0, cache_prompt: false }),
         signal: AbortSignal.timeout(30000),
       });
+      await new Promise((r) => setTimeout(r, 100));
+      activeLog = '';
 
       const runs = [];
       let sumTokS = 0;
@@ -209,8 +234,8 @@ async function runSingleServerMatrix({ ext4ModelPath, ext4LoraPath, specType, sc
         });
       }
 
-      const logSlice = fullLog.slice(logCursor);
-      const logDraftStats = parseDraftStatsFromLogs(logSlice);
+      await new Promise((r) => setTimeout(r, 150));
+      const logDraftStats = parseDraftStatsFromLogs(activeLog);
       const totalDraftN = sumDraftN > 0 ? sumDraftN : (logDraftStats?.drafted || 0);
       const totalAcceptN = sumDraftN > 0 ? sumAcceptN : (logDraftStats?.accepted || 0);
       const acceptanceRate = totalDraftN > 0 ? Number((totalAcceptN / totalDraftN).toFixed(4)) : null;
@@ -226,6 +251,7 @@ async function runSingleServerMatrix({ ext4ModelPath, ext4LoraPath, specType, sc
         draft_n: totalDraftN,
         draft_n_accepted: totalAcceptN,
         acceptance_rate: acceptanceRate,
+        mean_draft_len: logDraftStats?.mean_draft_len ?? null,
         vram_used_mib: gpu.vram_used_mib,
         gpu_temp_c: gpu.temp_c,
         free_disk_gb: freeDiskGb,
@@ -257,14 +283,14 @@ export async function runDraftMtpBenchmark(argv = process.argv) {
   const lease = await acquireGpuLease('ModeA_LLM', 'p2_1_bench_draft_mtp');
   try {
     const { localPath, ext4Path } = mirrorMtpModelToWsl2(hfRepo);
-    const loraInfo = resolveWsl2LoraPath(loraName);
+    const loraMtpInfo = resolveWsl2LoraPath(loraName, { splitForMtp: true });
 
     const matrix = [];
     let port = 18094;
     for (const specType of specTypes) {
       const res = await runSingleServerMatrix({
         ext4ModelPath: ext4Path,
-        ext4LoraPath: loraInfo.ext4Path,
+        ext4LoraPath: loraMtpInfo.ext4Path,
         specType,
         scales,
         np,
@@ -274,6 +300,25 @@ export async function runDraftMtpBenchmark(argv = process.argv) {
       matrix.push(...res.results);
     }
 
+    // Also benchmark shipped wishsmith-qwen35-2b-v1.4-Q8_0.gguf with original fused LoRA for apples-to-apples baseline
+    const v14Ref = [];
+    const v14Model = mirrorModelToWsl2('wishsmith-qwen35-2b-v1.4-Q8_0.gguf');
+    if (v14Model) {
+      const loraV14Info = resolveWsl2LoraPath(loraName, { splitForMtp: false });
+      for (const specType of ['none', 'ngram-map-k']) {
+        const res = await runSingleServerMatrix({
+          ext4ModelPath: v14Model.ext4Path,
+          ext4LoraPath: loraV14Info.ext4Path,
+          specType,
+          scales,
+          np,
+          draftNMax,
+          port: port++,
+        });
+        v14Ref.push(...res.results);
+      }
+    }
+
     const diskAfter = getFreeDiskGb();
     const report = {
       schema: 'wishsmith.p2_1_draft_mtp_rslora_bench/1',
@@ -281,12 +326,14 @@ export async function runDraftMtpBenchmark(argv = process.argv) {
       hf_repo: hfRepo,
       local_model_file: basename(localPath),
       wsl2_ext4_model: ext4Path,
-      lora_adapter: loraInfo.ext4Path,
+      lora_adapter: loraMtpInfo.ext4Path,
+      lora_layout_note: `v1.4 cartridges fuse blk.<L>.attn_qkv_gate (299-tensor Qwen3.5 export), while unsloth/Qwen3.5-2B-MTP-GGUF (335 tensors) keeps blk.<L>.attn_qkv + blk.<L>.attn_gate split. Split lossless via split_qkv_gate_lora_gguf.mjs (${loraMtpInfo.splitMeta.in_tensors}->${loraMtpInfo.splitMeta.out_tensors} tensors, max_offdiag_err=${loraMtpInfo.splitMeta.max_offdiag_err}).`,
       worker_profile: { np, no_mmproj: noMmproj, kv_cache: 'f16', reasoning_budget: 0, spec_draft_n_max: draftNMax },
       c_free_gb_before: diskBefore,
       c_free_gb_after: diskAfter,
       c_free_gt_14gb: diskAfter > 14.0,
       results: matrix,
+      v14_gold_reference: v14Ref,
     };
     mkdirSync(resolve(ROOT, 'foundry', 'benchmarks'), { recursive: true });
     writeFileSync(DEFAULT_BENCH_OUT, JSON.stringify(report, null, 2) + '\n', 'utf8');
