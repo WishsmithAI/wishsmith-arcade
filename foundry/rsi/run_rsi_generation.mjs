@@ -6,6 +6,7 @@
  * -> Gear 3 (OpenEvolve/DGM Pareto Ratchet) -> Gear 4 (AZR Frontier DPO/SFT Mine + Bus Upload)
  * -> Gear 5 (Claude Swarm Auto-Ingest + Stage Next Targeted 20-Shard Drop + Bus Sync).
  */
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { runWakeGear } from './gear1_wake.mjs';
@@ -17,6 +18,7 @@ import { runAntiGoodhartGate } from './anti_goodhart_gate.mjs';
 import { integrateClaudeSwarms } from '../integrate_claude_swarms.mjs';
 import { stageSwarmFolder } from '../stage_claude_swarm.mjs';
 import { syncBus5050 } from '../bus_sync_5050.mjs';
+import { getFreeDiskGb } from '../gpu_lease.mjs';
 import { getShiftClockStatus, loadOrInitLedger, updateLedger } from '../shift_clock.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -85,8 +87,21 @@ if (process.argv[1]?.endsWith('run_rsi_generation.mjs')) {
       console.log('RSI_STOP_WRAPUP_DUE', JSON.stringify(clock));
       break;
     }
-    const r = await runOneRsiGeneration({ uploadBus: true });
-    results.push(r);
-    console.log(`RSI_GEN_${r.generation}_OK`, JSON.stringify(r));
+    const freeGb = getFreeDiskGb();
+    if (freeGb > 0 && freeGb <= 14.0) {
+      console.log('RSI_STOP_DISK_FLOOR', JSON.stringify({ free_gb: freeGb }));
+      break;
+    }
+    try {
+      spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', "pkill -9 -f '[l]lama-server' || true"], { timeout: 10000 });
+    } catch {}
+    try {
+      const r = await runOneRsiGeneration({ uploadBus: true });
+      results.push(r);
+      console.log(`RSI_GEN_${r.generation}_OK`, JSON.stringify(r));
+    } catch (err) {
+      console.warn('[rsi] generation transient error:', err?.message);
+      await new Promise((r) => setTimeout(r, 15_000));
+    }
   }
 }

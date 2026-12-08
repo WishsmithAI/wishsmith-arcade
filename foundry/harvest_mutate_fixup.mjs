@@ -1148,18 +1148,24 @@ export async function runMutateFixupHarvester(argv = process.argv) {
       console.warn('[p1_2] lease completion warn:', e.message);
     }
 
-    // Guardrail #4: Tail-resume into onpolicy_v14_q8_0/ Gen 87+ only if time & disk remain
+    // Guardrail #4: Tail-resume into onpolicy_v14_q8_0/ Gen 87+ via clean child process (avoids ESM circular top-level-await with bus_sync_5050.mjs)
     const clock = getShiftClockStatus();
     if (!clock.should_wrapup && (clock.remaining_min || 0) > 20 && getFreeDiskGb() > 14.5) {
       console.log(`[p1_2] Tail-resuming into onpolicy_v14_q8_0/ Gen 87+ (${clock.remaining_min}m remaining)`);
-      const { runOneRsiGeneration } = await import('./rsi/run_rsi_generation.mjs');
       while (true) {
         const c = getShiftClockStatus();
         if (c.should_wrapup || getFreeDiskGb() <= 14.0) break;
         try {
           killAllWslLlamaAndGodot();
-          const r = await runOneRsiGeneration({ uploadBus: true });
-          console.log(`RSI_GEN_${r.generation}_OK`, JSON.stringify(r));
+          const res = spawnSync(
+            process.execPath,
+            [join(import.meta.dirname, 'rsi', 'run_rsi_generation.mjs'), '--loops', '1'],
+            { cwd: ROOT, stdio: 'inherit', timeout: 1_800_000 },
+          );
+          if (res.status !== 0) {
+            console.warn('[p1_2] tail-resume child exited', res.status, res.error?.message || '');
+            await new Promise((r) => setTimeout(r, 15_000));
+          }
         } catch (err) {
           console.warn('[p1_2] tail-resume gen warn:', err.message);
           await new Promise((r) => setTimeout(r, 15_000));
