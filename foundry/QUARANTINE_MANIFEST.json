@@ -1,39 +1,39 @@
 {
   "schema": "wishsmith.quarantine_manifest/1",
   "x-wishsmith-corpus": "quarantine-no-train",
-  "updated_ts": "2026-12-08T13:54:09.274Z",
+  "updated_ts": "2026-12-08T14:20:37.859Z",
   "entries": {
     "foundry/build_held_out_hashes.mjs": {
-      "sha256": "0de18c29e84d8bd38819e561895fc9c15d450dc220823bd3578641470158fc1c",
-      "bytes": 3836,
-      "spdx": "Apache-2.0",
+      "sha256": "648e97b49ed9e0eb3a1d78e5d7f7e082161044f300615a308bdfdafc0a3ea8d6",
+      "bytes": 3936,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.924Z"
+      "stamped_ts": "2026-12-08T14:20:37.716Z"
     },
     "foundry/bus_sync_5050.mjs": {
-      "sha256": "5da627c98b977c034b52c2ae8993792c75566aceae6bae9962b5bbcd3ae47427",
-      "bytes": 18110,
-      "spdx": "Apache-2.0",
+      "sha256": "5469361fe8a9c7eebd09d04b03642ea816f05ecf8a38b9071502817f4b01b062",
+      "bytes": 18227,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.925Z"
+      "stamped_ts": "2026-12-08T14:20:37.716Z"
     },
     "foundry/child_pids.mjs": {
-      "sha256": "9fe4f6c6656b627a306d2aefcdb3fcbffda6cb036f98f2f6b28b1db4e37868d2",
-      "bytes": 2389,
-      "spdx": "Apache-2.0",
+      "sha256": "b0f307c703b92c1b2d43a2e7eeede4635567e135ed0a3b19fd7d2bdc57d49efb",
+      "bytes": 2489,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.927Z"
+      "stamped_ts": "2026-12-08T14:20:37.716Z"
     },
     "foundry/gpu_lease.mjs": {
-      "sha256": "927841a8435e79d097b4c00c3f691179f624050949618f48f93a046842e47af5",
-      "bytes": 5272,
-      "spdx": "Apache-2.0",
+      "sha256": "10e4bb60e782cb5c13106de99dcbccc5a26a55cce265331df4d8c0119179a0d9",
+      "bytes": 5372,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.974Z"
+      "stamped_ts": "2026-12-08T14:20:37.742Z"
     },
     "foundry/held_out_hashes.json": {
       "sha256": "0925dcac6ad2a135457268c2614fc0af8858c930c98f03389961f719293637a1",
@@ -41,207 +41,207 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.979Z"
+      "stamped_ts": "2026-12-08T14:20:37.745Z"
     },
     "foundry/integrate_claude_swarms.mjs": {
-      "sha256": "8cd09d013cb377f25e28d3e1aee962ac1fe7ff8245436df8fd2518d65077d485",
-      "bytes": 12661,
-      "spdx": "Apache-2.0",
+      "sha256": "149302c35f82d90eef5289aa9baf201cea7b37452ae475dd6953f695be50723a",
+      "bytes": 12761,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.980Z"
+      "stamped_ts": "2026-12-08T14:20:37.745Z"
     },
     "foundry/quarantine_stamp.mjs": {
-      "sha256": "29448bbb3c41452b49b0a03bbc239ba6f704cdd54d5e728a5743573155271b37",
-      "bytes": 3035,
-      "spdx": "Apache-2.0",
+      "sha256": "d1cd702598279ad0685ce5b38f3795d2d46b8f1b9f3d38c6047fcc5e4246e74d",
+      "bytes": 3135,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.982Z"
+      "stamped_ts": "2026-12-08T14:20:37.747Z"
     },
     "foundry/shift_clock.mjs": {
-      "sha256": "1924508b228fdb6cec901ee3c34254fc3e3b3d955bce3c2d31c32595d319204d",
-      "bytes": 2958,
-      "spdx": "Apache-2.0",
+      "sha256": "375e079a7b1bd88055c081244b47c7e0d7854de263ecb01f85a0ff4c76803bf9",
+      "bytes": 3058,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.983Z"
+      "stamped_ts": "2026-12-08T14:20:37.748Z"
     },
     "foundry/stage_claude_swarm.mjs": {
-      "sha256": "3fb88f35da9bb1634ea75841b4e0fa523df74491e873e922779c234206424c2c",
-      "bytes": 12760,
-      "spdx": "Apache-2.0",
+      "sha256": "3868b4edd9ba07b777186d3aab9a60013df88fcd4cdcef0e856ec7c74ae9b473",
+      "bytes": 12860,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.985Z"
+      "stamped_ts": "2026-12-08T14:20:37.749Z"
     },
     "foundry/verify_rlvr_cleanroom.mjs": {
-      "sha256": "ce1f6e310baa727930ae57a5ccfce85dc96e03417430aad6776f220aaefe94c0",
-      "bytes": 6857,
-      "spdx": "Apache-2.0",
+      "sha256": "795fa217ac06e654c6d0b832062edc1ae19241bb4f0d4492301c98b00c8da19a",
+      "bytes": 6957,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.989Z"
+      "stamped_ts": "2026-12-08T14:20:37.750Z"
     },
     "kits/breakout_paddle.mjs": {
-      "sha256": "86c0191a0a92cf450f9c2918ba49c3269d9465aed71d914750f0c7070763ce46",
-      "bytes": 13235,
+      "sha256": "ad1ed40d71016b27daf67c9d53dd6092946c57419229f9e947986168fdbbeb3d",
+      "bytes": 13019,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.079Z"
+      "stamped_ts": "2026-12-08T14:20:37.790Z"
     },
     "kits/cozy_animal_farm.mjs": {
-      "sha256": "6e1ebba918569fc163796757d9aad7bcc296ff7225a12404e921f351381e6506",
-      "bytes": 17327,
+      "sha256": "95654a321dc9b5f9f0e3b039f253923043513286f9df18add023f6d94dfcfc08",
+      "bytes": 16991,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.080Z"
+      "stamped_ts": "2026-12-08T14:20:37.790Z"
     },
     "kits/dodge_meteor.mjs": {
-      "sha256": "16524c74149870e1b7ad52dec77ab9426e1f83447b3a7bc89d622dab5c6e67fb",
-      "bytes": 12643,
+      "sha256": "ad72857ccd52a42753a158cc0de1e03f1e2fdb7fe77d874ed2a635f57ca0de13",
+      "bytes": 12434,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.081Z"
+      "stamped_ts": "2026-12-08T14:20:37.791Z"
     },
     "kits/fishing_pond.mjs": {
-      "sha256": "59370d0bf2bc522c320fb4261338d20e6b153961444fd7a0f6759b4ae39e0e80",
-      "bytes": 10722,
+      "sha256": "e70566d2bde8f99f647811966a14a7659ef197c67ca3585658069e435ada383d",
+      "bytes": 10550,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.082Z"
+      "stamped_ts": "2026-12-08T14:20:37.791Z"
     },
     "kits/glider_rings.mjs": {
-      "sha256": "f146200164ba440e8dbd0a9510fbf8582c519861f80c97b8558b97165eaf441e",
-      "bytes": 11597,
+      "sha256": "68c9896f4082d5f8905dc4f911685d1e6c883c67a557e08d0da0aebd8b37d645",
+      "bytes": 11423,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.082Z"
+      "stamped_ts": "2026-12-08T14:20:37.791Z"
     },
     "kits/homeschool_portal.mjs": {
-      "sha256": "331d60d54df1b3b15aa01d01d54c20775c1bdd7fd4ea301bcc8db5c9f59231ca",
-      "bytes": 10043,
+      "sha256": "27c29331e3ce1840553f934442454963882433a4cb16d472929fa8c5d9bb0c0b",
+      "bytes": 9894,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.083Z"
+      "stamped_ts": "2026-12-08T14:20:37.792Z"
     },
     "kits/kart_racer.mjs": {
-      "sha256": "2030c3874a2fc55cf066da291b78e6fb3457e0a33c766bee76ae0ce3aafcefa9",
-      "bytes": 18895,
+      "sha256": "595ecbc45c8231decc0a501c7dc3e1035df41ba8fd9b2cf8e7b766b94b040580",
+      "bytes": 18509,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.084Z"
+      "stamped_ts": "2026-12-08T14:20:37.792Z"
     },
     "kits/maze_adventure.mjs": {
-      "sha256": "ae0343fd9bb80fe32cab15ddf04c231a38224a1bc48dcc2fd46ea2be0f710ce6",
-      "bytes": 11429,
+      "sha256": "cca2dfd9b517ef249ef8e15c73b0b5d6b95a685ce9abf83e92156e1e4508c9c2",
+      "bytes": 11235,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.085Z"
+      "stamped_ts": "2026-12-08T14:20:37.792Z"
     },
     "kits/memory_match.mjs": {
-      "sha256": "22411ae73726acf18b3915c3bc8d5ea24ff9af1c654a4e5b0f4e9f45320c3940",
-      "bytes": 9751,
+      "sha256": "58b72982d34519b63887f29442ea778508210b4747f7203ff0b460b3a588ffef",
+      "bytes": 9613,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.086Z"
+      "stamped_ts": "2026-12-08T14:20:37.793Z"
     },
     "kits/mini_golf.mjs": {
-      "sha256": "be8b97a25eb514ac79109a2d938660fbb59af3601e60a2754d1473ca4d140a6c",
-      "bytes": 24305,
+      "sha256": "e2227dc7e60edb02e0c57fe39faf25f4defac5a5f519c05daa9d47e91237c852",
+      "bytes": 23753,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.087Z"
+      "stamped_ts": "2026-12-08T14:20:37.793Z"
     },
     "kits/party_minigame.mjs": {
-      "sha256": "16e74b9c41b98eda7bf447bce8c0a118bdda5ad8ab022bb4933ff016f14e72d5",
-      "bytes": 21348,
+      "sha256": "4a035059f5435ab4c7df2e4c9f836e65df23f7ac880806ec880ccbf4f7f1343e",
+      "bytes": 20875,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.087Z"
+      "stamped_ts": "2026-12-08T14:20:37.794Z"
     },
     "kits/physics_bowling.mjs": {
-      "sha256": "d3a01676366b49f58beb7b6da1ef6bcb2db8559cbff0f30734b74eaa781f23c1",
-      "bytes": 11450,
+      "sha256": "600d5529e46866db144f94654f6550fee7dc7e4644b4a96164a1b4e502590383",
+      "bytes": 11247,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.088Z"
+      "stamped_ts": "2026-12-08T14:20:37.794Z"
     },
     "kits/platformer_3d.mjs": {
-      "sha256": "3bc9cf32a80836d2f7bb7766ee385b64508791f4d5c8f5458550c518830cb7f1",
-      "bytes": 21725,
+      "sha256": "b611b9842cedb33b2a6531a3851c3a856d3a50731dcafaf74cfddc4e59353960",
+      "bytes": 21267,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.089Z"
+      "stamped_ts": "2026-12-08T14:20:37.795Z"
     },
     "kits/puzzle_sokoban.mjs": {
-      "sha256": "55487f6bc1c2c6afa2b05139c6edf83260e8a99b9536d08efd0042421bccde7f",
-      "bytes": 10336,
+      "sha256": "fe1daa75dad3db6a01c7bef7a68a314b585e54869d6fdfe8839090b5a5999ff3",
+      "bytes": 10181,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.090Z"
+      "stamped_ts": "2026-12-08T14:20:37.795Z"
     },
     "kits/rhythm_beat.mjs": {
-      "sha256": "20766eaca6c97c0458d7cbf7032fcb6e87113e9fd031faedf8b591e078dd7ab6",
-      "bytes": 8854,
+      "sha256": "0a5321df81a6f6961c374acbcd8c231738869e2a880009aaf6c3c87f15965ddd",
+      "bytes": 8731,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.090Z"
+      "stamped_ts": "2026-12-08T14:20:37.796Z"
     },
     "kits/snake_garden.mjs": {
-      "sha256": "0b1154fc066ac18efc2486f27265b6d4c094821a55a443c38e02d0d1b06832f0",
-      "bytes": 8492,
+      "sha256": "2afedd2ebb05abeef3ad7ca0fa480bc001445cbcf3cb06226262b895322ce467",
+      "bytes": 8390,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.091Z"
+      "stamped_ts": "2026-12-08T14:20:37.796Z"
     },
     "kits/soccer_brawl.mjs": {
-      "sha256": "457cfcbd148df20bc93577af00ba2f674285cefe43dfaed70d5b1e6b43c9a5fa",
-      "bytes": 13168,
+      "sha256": "ffbc2bc5967d4276b9346e4e24861a9809305c63b1eb7df0c628bc72f595aae2",
+      "bytes": 12951,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.092Z"
+      "stamped_ts": "2026-12-08T14:20:37.797Z"
     },
     "kits/space_shooter.mjs": {
-      "sha256": "94f4087f601de69d63a11b44d798933f1879ed615017cc669657736ad099699f",
-      "bytes": 13827,
+      "sha256": "eeb0c7114bd0a88d30497b73c9e181edb3da338161181379f5ffff91d07129f8",
+      "bytes": 13589,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.093Z"
+      "stamped_ts": "2026-12-08T14:20:37.797Z"
     },
     "kits/tower_defense.mjs": {
-      "sha256": "1396d8563e34ec03c396869cae6bd16eeff8c8e0856c093315ea1465d2d52b34",
-      "bytes": 12989,
+      "sha256": "95e4522a4b4f6338273996c461eb1369b46c9c503f0ef87e6565ee0bb4b71779",
+      "bytes": 12744,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.094Z"
+      "stamped_ts": "2026-12-08T14:20:37.797Z"
     },
     "kits/toybox_coop/chained_players/godot/godot.mjs": {
-      "sha256": "33a38a9187c3526b700732f049a373ea35650a046a9ee97eacddb1696303fac1",
-      "bytes": 28130,
+      "sha256": "0776185621f5ee9632aa473e7055df0bfc42608c5e3b5ae4d6b8100b6d7c3236",
+      "bytes": 28266,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.095Z"
+      "stamped_ts": "2026-12-08T14:20:37.798Z"
     },
     "kits/toybox_coop/chained_players/web/recipe.json": {
       "sha256": "4d5ddd6b2e218425b402488e6c147ed6ffee7d38586851a9f9190fdf843a0072",
@@ -249,23 +249,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.095Z"
+      "stamped_ts": "2026-12-08T14:20:37.798Z"
     },
     "kits/toybox_coop/chained_players/web/web.mjs": {
-      "sha256": "a58efa5dca97d8537787f2441e62531faa800d73036e2fdf95e8276aaf903380",
-      "bytes": 37446,
+      "sha256": "f2202b07c7494f7c56bc013d9f0023ee0f77c73039a8ab11a42434bac1d8d18f",
+      "bytes": 37582,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.096Z"
+      "stamped_ts": "2026-12-08T14:20:37.798Z"
     },
     "kits/toybox_coop/familiar_p2/godot/godot.mjs": {
-      "sha256": "1353277ce3a9512164b1ea8dab420e8476a9199eb859ecac955b1ca1dbeba1b0",
-      "bytes": 25088,
+      "sha256": "b8d28bdb432a6cb013f2fd445163edf98a030efcc773d64cbc1b5512c232bbac",
+      "bytes": 25224,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.097Z"
+      "stamped_ts": "2026-12-08T14:20:37.799Z"
     },
     "kits/toybox_coop/familiar_p2/web/recipe.json": {
       "sha256": "588e5a34414b3f9cc5b4562336856a83c951a77fc9abd97dfd646716fb9affe5",
@@ -273,23 +273,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.098Z"
+      "stamped_ts": "2026-12-08T14:20:37.799Z"
     },
     "kits/toybox_coop/familiar_p2/web/web.mjs": {
-      "sha256": "3c21778ec83db6e6139b1eab67d078d490938af8c0ae1ec47318a75ce14bbcb5",
-      "bytes": 32706,
+      "sha256": "2e8f257ac08b36e21fd8d2bf656b8188cf7c06722c2f2c4c1d9aef0ba7268e82",
+      "bytes": 32842,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.099Z"
+      "stamped_ts": "2026-12-08T14:20:37.799Z"
     },
     "kits/toybox_coop/one_input_many_players/godot/godot.mjs": {
-      "sha256": "5ea06b5f24ac06a86c87f85c2e5f36b1a215d3081808c264079b73d8fbfb6b0a",
-      "bytes": 38562,
+      "sha256": "9ad4ca228acc0e53a6384a77f9fe8205c7f15e49589e35c7adbba2490e3380ee",
+      "bytes": 38698,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.100Z"
+      "stamped_ts": "2026-12-08T14:20:37.800Z"
     },
     "kits/toybox_coop/one_input_many_players/web/recipe.json": {
       "sha256": "1332f589dfb1db8ab7166bc71c2372134138576a85d726598b75940bb4d3a9f7",
@@ -297,23 +297,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.101Z"
+      "stamped_ts": "2026-12-08T14:20:37.800Z"
     },
     "kits/toybox_coop/one_input_many_players/web/web.mjs": {
-      "sha256": "e657f2e6e62f548ffc1e48e99f2bbab4326dcce007778f1088d5e8b1d4df2858",
-      "bytes": 41117,
+      "sha256": "c8b5044c1ecbf2ac21664b10854283f67b182bbfeee2afea9e4a8d9cd0e6b24c",
+      "bytes": 41253,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.102Z"
+      "stamped_ts": "2026-12-08T14:20:37.801Z"
     },
     "kits/toybox_coop/physics_ball_sport/godot/godot.mjs": {
-      "sha256": "83eaac69dae6ba69e51f5d553abe044219e5e19d3e41d8c5054a3f42ccea263c",
-      "bytes": 34409,
+      "sha256": "8748f5900f34eaf9f761669c8d8e608237c3cbd89d61fc2c83d711d0a2d8c7d1",
+      "bytes": 34545,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.103Z"
+      "stamped_ts": "2026-12-08T14:20:37.801Z"
     },
     "kits/toybox_coop/physics_ball_sport/web/recipe.json": {
       "sha256": "6d50e5cf21e8a9093071c983cc39ebc91694f04417dbdab4758968557b14550a",
@@ -321,23 +321,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.104Z"
+      "stamped_ts": "2026-12-08T14:20:37.802Z"
     },
     "kits/toybox_coop/physics_ball_sport/web/web.mjs": {
-      "sha256": "a7b490597fb106f393e265c793ea11633434bd2f3e8812347a35ebe517d43ef6",
-      "bytes": 38313,
+      "sha256": "fed6a5756dbcaff8d38fd2aa32a978a374897fa8a15378eb0c6ef01b6dbef5c3",
+      "bytes": 38449,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.105Z"
+      "stamped_ts": "2026-12-08T14:20:37.802Z"
     },
     "kits/toybox_coop/seek_and_scan/godot/godot.mjs": {
-      "sha256": "5b44b4bec11aa24d3d0821eefb8bd11f06cb65656b481e4d0e49dd993a13fb60",
-      "bytes": 26711,
+      "sha256": "a2c1c3bb1c1a2517d885315842c5a92dc0d99132621d224f755269b3b7522497",
+      "bytes": 26847,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.106Z"
+      "stamped_ts": "2026-12-08T14:20:37.803Z"
     },
     "kits/toybox_coop/seek_and_scan/web/recipe.json": {
       "sha256": "7cf5cfb1d9176c13e3196b1d3703699fe08472826ae78fadc26a5f8ef24c7cca",
@@ -345,23 +345,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.106Z"
+      "stamped_ts": "2026-12-08T14:20:37.803Z"
     },
     "kits/toybox_coop/seek_and_scan/web/web.mjs": {
-      "sha256": "e36e72a9ec75860fc6a3b150f9d004efc5e1f9ff318cc90518968c7ad983f4e1",
-      "bytes": 29519,
+      "sha256": "c5a13c47db3ccd5adca7c4bdfa6f42368fc9e894407db58d1d060c06d039584e",
+      "bytes": 29655,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.108Z"
+      "stamped_ts": "2026-12-08T14:20:37.804Z"
     },
     "kits/toybox_coop/shared_body/godot/godot.mjs": {
-      "sha256": "f953c9470e233005195897977ee826b702cdea5c915b5ec1ea7ffe7f139a2450",
-      "bytes": 37274,
+      "sha256": "74c63ff23c5841eead747907d5b5af6c17ba9c1dc506c5e9e9704ef0dfcff15c",
+      "bytes": 37410,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.109Z"
+      "stamped_ts": "2026-12-08T14:20:37.804Z"
     },
     "kits/toybox_coop/shared_body/web/recipe.json": {
       "sha256": "b6ecc93f1df110bf6a79076974dd31bab545078d2a4dd4569d24b7330f712569",
@@ -369,31 +369,31 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.110Z"
+      "stamped_ts": "2026-12-08T14:20:37.804Z"
     },
     "kits/toybox_coop/shared_body/web/web.mjs": {
-      "sha256": "2226380f20c49a3e048a758e3e58a868f47f57504331680f3f9a5da08253d6ec",
-      "bytes": 51565,
+      "sha256": "cf7b509cbf95079bff4649f03d959cab94eb1d6f031ec9484e81db817bbef948",
+      "bytes": 51701,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.111Z"
+      "stamped_ts": "2026-12-08T14:20:37.805Z"
     },
     "kits/voxel_builder_mini.mjs": {
-      "sha256": "fff7a43c2979b461ea65def928e746e309e3ed7833198458b4ef306d7b51b3ca",
-      "bytes": 8931,
+      "sha256": "740de9487f97faf92d3a3ad5133a2c964e151503b5f2adcbf2d5859ff0efd03e",
+      "bytes": 8826,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.112Z"
+      "stamped_ts": "2026-12-08T14:20:37.805Z"
     },
     "kits/wave10/bungee_rescue_crew/bungee_rescue_crew.mjs": {
-      "sha256": "1d19c4693eb6d3914280a6efa17a106ca1dc0fae35300135cb2c682011883559",
-      "bytes": 98334,
+      "sha256": "71802df0535d7b6c1888a603dbca7baab92887a99d9572e13b6d07efaa97db24",
+      "bytes": 98470,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.113Z"
+      "stamped_ts": "2026-12-08T14:20:37.806Z"
     },
     "kits/wave10/bungee_rescue_crew/bungee_rescue_crew.recipe.json": {
       "sha256": "89bd33a5cc1cf61d3ec366836bb73aad6ee9969a4cb98bb7a9d182786a32bf7c",
@@ -401,15 +401,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.114Z"
+      "stamped_ts": "2026-12-08T14:20:37.806Z"
     },
     "kits/wave10/cloud_glider_coop/cloud_glider_coop.mjs": {
-      "sha256": "cced5794635aeac221bd14353cdbe256bbf64ae88831d36e9383b9c75fdfc108",
-      "bytes": 119028,
+      "sha256": "4c93b3b6b4a8ce25e5713189b08ee29b1363e00eb822b4d34ac35d94f17dc1e9",
+      "bytes": 119164,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.116Z"
+      "stamped_ts": "2026-12-08T14:20:37.806Z"
     },
     "kits/wave10/cloud_glider_coop/cloud_glider_coop.recipe.json": {
       "sha256": "a9ca00273740527da3f5e6e779ae7b3ce8273d2d8738ec9798adc0f89a37e04f",
@@ -417,15 +417,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.117Z"
+      "stamped_ts": "2026-12-08T14:20:37.807Z"
     },
     "kits/wave10/fossil_dig_expedition/fossil_dig_expedition.mjs": {
-      "sha256": "402a6483c1fd13e91961d3529a812ae13b3a2225ac522214ea1d6937f495b8ed",
-      "bytes": 121947,
+      "sha256": "675f8563dbd0013b6e6505e4c81d9aede02b3f381764c25b286403a7499e2c59",
+      "bytes": 122083,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.117Z"
+      "stamped_ts": "2026-12-08T14:20:37.808Z"
     },
     "kits/wave10/fossil_dig_expedition/fossil_dig_expedition.recipe.json": {
       "sha256": "8bd144a318e5c0b74821f86f82860f3757eb9ee5aed179ec14f451fab3aa40b4",
@@ -433,15 +433,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.118Z"
+      "stamped_ts": "2026-12-08T14:20:37.808Z"
     },
     "kits/wave10/laser_mirror_vault/laser_mirror_vault.mjs": {
-      "sha256": "7d85bd564f748d67849b8ab521528b563c4f0e0c0bf16189550ccd8687b2396b",
-      "bytes": 136558,
+      "sha256": "3c98b8cdf20a70d45e836471829ce4432789abd43aa3941e74a3059cbea1fc25",
+      "bytes": 136694,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.120Z"
+      "stamped_ts": "2026-12-08T14:20:37.809Z"
     },
     "kits/wave10/laser_mirror_vault/laser_mirror_vault.recipe.json": {
       "sha256": "009a99911f08ef07e6bc501280e893d3a35fccf5563259c12a7626a9fee708be",
@@ -449,15 +449,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.121Z"
+      "stamped_ts": "2026-12-08T14:20:37.809Z"
     },
     "kits/wave10/music_loop_factory/music_loop_factory.mjs": {
-      "sha256": "52c3867b890a44a346c6e274b41a0779f1ea5a562f9f9e567413cb45b854a52d",
-      "bytes": 108569,
+      "sha256": "bcaaa4c79dd86f531d46407db2c75ef6548632a886640e6912c94a7889025dd5",
+      "bytes": 108705,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.122Z"
+      "stamped_ts": "2026-12-08T14:20:37.810Z"
     },
     "kits/wave10/music_loop_factory/music_loop_factory.recipe.json": {
       "sha256": "ccba9be7089be1448e9da3eb0377abcb3747e0dbd8cbe681a4f56ebe05d13886",
@@ -465,15 +465,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.123Z"
+      "stamped_ts": "2026-12-08T14:20:37.810Z"
     },
     "kits/wave10/potion_alchemy_relay/potion_alchemy_relay.mjs": {
-      "sha256": "6d8660a89418d216bb9e873b11c1bf340b5852029470ae46f8c06fa382966e92",
-      "bytes": 147177,
+      "sha256": "73a7c8d7c4c134ffb586ce2fc592903a950ec62257bb8c6f1902f6870b759a3b",
+      "bytes": 147313,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.125Z"
+      "stamped_ts": "2026-12-08T14:20:37.810Z"
     },
     "kits/wave10/potion_alchemy_relay/potion_alchemy_relay.recipe.json": {
       "sha256": "abbe326a2746f98336fa2f004cd7dd18bbcef703a2daae4a88da0f58f2ecafcd",
@@ -481,15 +481,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.125Z"
+      "stamped_ts": "2026-12-08T14:20:37.811Z"
     },
     "kits/wave10/submarine_sonar_duo/submarine_sonar_duo.mjs": {
-      "sha256": "428faa025526e626d77929ca69ff6ffaae34981164a60a710270ec8912783694",
-      "bytes": 114719,
+      "sha256": "7253405b2de1f903ce550b3f85178d004546a831f76820932aa21b167ebd5ce9",
+      "bytes": 114855,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.127Z"
+      "stamped_ts": "2026-12-08T14:20:37.811Z"
     },
     "kits/wave10/submarine_sonar_duo/submarine_sonar_duo.recipe.json": {
       "sha256": "a3cf41405cf6d7efe53c8e59db663a040ca502abdd8c0d5b42567e6f4cbc2dd0",
@@ -497,15 +497,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.128Z"
+      "stamped_ts": "2026-12-08T14:20:37.811Z"
     },
     "kits/wave10/train_track_blitz/train_track_blitz.mjs": {
-      "sha256": "6398152073f0671207788dd5c72663b645821850c5fd6e58a5ad466cfff7e1a6",
-      "bytes": 149797,
+      "sha256": "7de1e88fd6ccd0daea2c42d6dbdb5e7d108fbb95911f3bf6b4efbda4cf6e220a",
+      "bytes": 149933,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.129Z"
+      "stamped_ts": "2026-12-08T14:20:37.812Z"
     },
     "kits/wave10/train_track_blitz/train_track_blitz.recipe.json": {
       "sha256": "b3491eb40aa8779daf77193f31f8ce2a98268907907d38ed1a5724e705b7a627",
@@ -513,15 +513,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.129Z"
+      "stamped_ts": "2026-12-08T14:20:37.812Z"
     },
     "kits/wave11/bakery_conveyor_rush/bakery_conveyor_rush.mjs": {
-      "sha256": "bffabf3d1e68461dc56d0201b998a7440b02ba3f0c6a255129b682462eccd36b",
-      "bytes": 100521,
+      "sha256": "b0dbc8bc60cad92adcc65cdef18e37de3f575c4d3a6a8984ff4b5b4c8635d2da",
+      "bytes": 100657,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.130Z"
+      "stamped_ts": "2026-12-08T14:20:37.813Z"
     },
     "kits/wave11/bakery_conveyor_rush/bakery_conveyor_rush.recipe.json": {
       "sha256": "542ca604b5047c17ba7678ae7ca852716680a09c8061d4a17662e2bf8f2f60ee",
@@ -529,15 +529,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.131Z"
+      "stamped_ts": "2026-12-08T14:20:37.813Z"
     },
     "kits/wave11/barn_harvest_tractor/barn_harvest_tractor.mjs": {
-      "sha256": "80d115d35829c10b674d68f20d14b39d9f907b2e7d03285915bfcbbc0116841b",
-      "bytes": 123153,
+      "sha256": "d0d54cf539c54a1c23194770d8cb76a49930147356a25a3a10fbcec83705cada",
+      "bytes": 123289,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.132Z"
+      "stamped_ts": "2026-12-08T14:20:37.813Z"
     },
     "kits/wave11/barn_harvest_tractor/barn_harvest_tractor.recipe.json": {
       "sha256": "eee1265ccd6a545740e743a383491782f47535d0677e4cd9551ef6d239e517d9",
@@ -545,15 +545,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.133Z"
+      "stamped_ts": "2026-12-08T14:20:37.814Z"
     },
     "kits/wave11/castle_catapult_coop/castle_catapult_coop.mjs": {
-      "sha256": "98cce6073a45226fe063894b5d6ed31512d0b4b3ddb6ed713501ab0b3474b81a",
-      "bytes": 103037,
+      "sha256": "9ad72406108954ca34803ca2eb4e8cb55aef3093e27c2ec90b25aa5310681c11",
+      "bytes": 103173,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.134Z"
+      "stamped_ts": "2026-12-08T14:20:37.814Z"
     },
     "kits/wave11/castle_catapult_coop/castle_catapult_coop.recipe.json": {
       "sha256": "2f20ddf443e4636fe29fcf905e00b49d84c92f62080bfb7b000675532fba14a6",
@@ -561,15 +561,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.135Z"
+      "stamped_ts": "2026-12-08T14:20:37.815Z"
     },
     "kits/wave11/coral_garden_ecosystem/coral_garden_ecosystem.mjs": {
-      "sha256": "f05d0c3c417121302a3e391d8d1b3c5b3029876ee8fa1c7b4135a75f1a7625c8",
-      "bytes": 108752,
+      "sha256": "b3dcf9680a89b81670d5c9233a6cf7bd8234df2047dc4595891cd66d2e62f5f5",
+      "bytes": 108888,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.136Z"
+      "stamped_ts": "2026-12-08T14:20:37.815Z"
     },
     "kits/wave11/coral_garden_ecosystem/coral_garden_ecosystem.recipe.json": {
       "sha256": "25bdc06f95018d64ce854be6f70e224ac1cc10ddf83b3cdf856ad96a11767e41",
@@ -577,15 +577,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.137Z"
+      "stamped_ts": "2026-12-08T14:20:37.816Z"
     },
     "kits/wave11/firefly_lantern_maze/firefly_lantern_maze.mjs": {
-      "sha256": "0dc3de0b7e6f2753d69068635ed4672cfc7d82b2bbae32c95336d2da0926443c",
-      "bytes": 104974,
+      "sha256": "8d86a14a5f40438d466f28b59201429d1b6a1a9e6372f17a2065a28c33fdff07",
+      "bytes": 105110,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.138Z"
+      "stamped_ts": "2026-12-08T14:20:37.816Z"
     },
     "kits/wave11/firefly_lantern_maze/firefly_lantern_maze.recipe.json": {
       "sha256": "f661e5f35d7eb5afbe8020362962aaf8fd9dc5b3a471fb3b26590a338d10c11d",
@@ -593,15 +593,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.139Z"
+      "stamped_ts": "2026-12-08T14:20:37.817Z"
     },
     "kits/wave11/kite_festival_duel/kite_festival_duel.mjs": {
-      "sha256": "dc6977f7df4b9bf43916e7c7df8b12862050e1df90f11249d2ae38844a61a707",
-      "bytes": 109776,
+      "sha256": "965cf88611245a5acdd63b54b76d80cd757ef69f4703e305d5da947e1065380a",
+      "bytes": 109912,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.140Z"
+      "stamped_ts": "2026-12-08T14:20:37.817Z"
     },
     "kits/wave11/kite_festival_duel/kite_festival_duel.recipe.json": {
       "sha256": "75b6121c9a61e84cda6043e49f56fd7eb6bd76dd832d7b67a64d2c9741025163",
@@ -609,15 +609,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.141Z"
+      "stamped_ts": "2026-12-08T14:20:37.818Z"
     },
     "kits/wave11/lighthouse_harbor_guide/lighthouse_harbor_guide.mjs": {
-      "sha256": "b6ba1e9a4ff0bdf69c760c699ea8817507d0767a6d9f7fe79d5b5e72863a17d8",
-      "bytes": 114736,
+      "sha256": "b27b2b95a606ebbe86bef7ccb44e8ba72153304d3d5bbb57afb2e4af00a02cb9",
+      "bytes": 114872,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.142Z"
+      "stamped_ts": "2026-12-08T14:20:37.818Z"
     },
     "kits/wave11/lighthouse_harbor_guide/lighthouse_harbor_guide.recipe.json": {
       "sha256": "bb120e7d8bf786219ab80ad72d71024f2c733bf59899f36968dfdfa5df4f32a0",
@@ -625,15 +625,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.143Z"
+      "stamped_ts": "2026-12-08T14:20:37.819Z"
     },
     "kits/wave11/orbital_planet_slingshot/orbital_planet_slingshot.mjs": {
-      "sha256": "b11e503feb95e83772731b58cb9d6909d0a63280b322a13395917b0fb27710b5",
-      "bytes": 123675,
+      "sha256": "16104fd0c9c45116eb85665316f521be96310bda4224f753c47e271a9043ea4b",
+      "bytes": 123811,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.144Z"
+      "stamped_ts": "2026-12-08T14:20:37.819Z"
     },
     "kits/wave11/orbital_planet_slingshot/orbital_planet_slingshot.recipe.json": {
       "sha256": "43ccbe4e9b48d4ccc1650374574db71cda55e4d8fcdf54266f257d927232ba69",
@@ -641,55 +641,55 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.145Z"
+      "stamped_ts": "2026-12-08T14:20:37.819Z"
     },
     "kits/wave8/critter_band_parade/critter_band_parade.mjs": {
-      "sha256": "cd1f385c901d8ffcf74071b04af98b683263288259474a838e9cfeaec3762771",
-      "bytes": 159108,
+      "sha256": "cc87e6dafb9cbca9eb884729f39a43e293e089513fd7197babd80d21533f91ef",
+      "bytes": 159244,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.146Z"
+      "stamped_ts": "2026-12-08T14:20:37.820Z"
     },
     "kits/wave8/domino_rube_sandbox/domino_rube_sandbox.mjs": {
-      "sha256": "f94d94f262dea11d01f9f64d460c0587586496e01bbb50ed7618a192871e8185",
-      "bytes": 149516,
+      "sha256": "f6ce7d38da68d5b8a0aeb7f186306a2545193a61c08b424904cdea3da3d45398",
+      "bytes": 149652,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.148Z"
+      "stamped_ts": "2026-12-08T14:20:37.820Z"
     },
     "kits/wave8/gravity_flip_relay/gravity_flip_relay.mjs": {
-      "sha256": "6caf4205fd8c6ce7fdc8695c82506737ee9cbbbb976823e0ea4ad9d370150f40",
-      "bytes": 147392,
+      "sha256": "2b7afa86894673b947701c88b7b4efabc69a48c2e7f3afc3d903437828c92ee5",
+      "bytes": 147528,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.150Z"
+      "stamped_ts": "2026-12-08T14:20:37.821Z"
     },
     "kits/wave8/magnet_heist_duo/magnet_heist_duo.mjs": {
-      "sha256": "64920642207669d5012f5959ec0bfd88d6f7256dec711370ff2a7d9a9f25ac8e",
-      "bytes": 144249,
+      "sha256": "84f603a5add61b6e9ae0805016ea2bff08c4f2c3871f1cddc7c6a502fc1a062e",
+      "bytes": 144385,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.151Z"
+      "stamped_ts": "2026-12-08T14:20:37.822Z"
     },
     "kits/wave8/rhythm_cooking_chaos/rhythm_cooking_chaos.mjs": {
-      "sha256": "7061a1440d74ca9958eb69338bc338589c9ff5925bef6a6d3c82414e18280dda",
-      "bytes": 147232,
+      "sha256": "432c54298e5a3eabe0638d4fc301bc3507c14f83a60e486e064798604017a7bb",
+      "bytes": 147368,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.152Z"
+      "stamped_ts": "2026-12-08T14:20:37.822Z"
     },
     "kits/wave8/stack_and_balance/stack_and_balance.mjs": {
-      "sha256": "1b0dd5c7e42e9b53ebd13a9f2699db2b00a5aa9be98b2d924e3c423036adf4af",
-      "bytes": 133961,
+      "sha256": "f27c7edf678539f62f54c70ff7140c93b6e33a38dd66501d862a8494a6efb15a",
+      "bytes": 134097,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.153Z"
+      "stamped_ts": "2026-12-08T14:20:37.823Z"
     },
     "shaders/aurora_sky_dome/aurora_sky_dome.gdshader": {
       "sha256": "7b5e0017a6f12a6859cb0ba26f5552e1bf437f94c204d26c31a7ca091a85a3c6",
@@ -697,15 +697,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.162Z"
+      "stamped_ts": "2026-12-08T14:20:37.825Z"
     },
     "shaders/aurora_sky_dome/aurora_sky_dome.web.mjs": {
-      "sha256": "5813ae551f3c2010d6a8f8df58e0bc376f8219626a07115bbff25fd700490407",
-      "bytes": 8324,
+      "sha256": "033a2f4624dd639033218087dcf4c866aade1fc68b0197b22e7cae12e3f35b28",
+      "bytes": 8463,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.163Z"
+      "stamped_ts": "2026-12-08T14:20:37.825Z"
     },
     "shaders/aurora_sky_dome/demo_snippet.md": {
       "sha256": "2cd882b33bd4dcb85bd88834f4075cd814b22e126edc82813011b9bfc738b911",
@@ -713,7 +713,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.163Z"
+      "stamped_ts": "2026-12-08T14:20:37.826Z"
     },
     "shaders/aurora_sky_dome/README.md": {
       "sha256": "17cea03085d9ab93f107d749dec8f73d8e624214c47791173e70cb7d88c16438",
@@ -721,7 +721,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.164Z"
+      "stamped_ts": "2026-12-08T14:20:37.826Z"
     },
     "shaders/cozy_water_caustics/cozy_water_caustics.gdshader": {
       "sha256": "2d308423ccef640a5869685d59437a9aa8e40977dc2e16830d7559a2fcf9dfd4",
@@ -729,15 +729,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.165Z"
+      "stamped_ts": "2026-12-08T14:20:37.826Z"
     },
     "shaders/cozy_water_caustics/cozy_water_caustics.web.mjs": {
-      "sha256": "9163a01f53fa344bb95ef203d20c705e5170b24af1bb91933773f2f389f40206",
-      "bytes": 28862,
+      "sha256": "ff4186eb4e13007e1e39c91f7029bebbb038c95dc63d4a5f9d02790cbaecc8c3",
+      "bytes": 29001,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.166Z"
+      "stamped_ts": "2026-12-08T14:20:37.827Z"
     },
     "shaders/cozy_water_caustics/demo_snippet.md": {
       "sha256": "3767a5b7e30b74bdad4cadf47205c7a0773026de1a45255ae9d02deb1b14b921",
@@ -745,7 +745,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.167Z"
+      "stamped_ts": "2026-12-08T14:20:37.827Z"
     },
     "shaders/cozy_water_caustics/README.md": {
       "sha256": "b23afbf7ce411c78f5ec4f782786d6161f4906972baed49b3a75370350970249",
@@ -753,7 +753,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.168Z"
+      "stamped_ts": "2026-12-08T14:20:37.827Z"
     },
     "shaders/crt_arcade_bezel/crt_arcade_bezel.gdshader": {
       "sha256": "686b9983203d3476bb9ebf67c1aa790d87d8b7bc7dcdd6a7af9936c5d743d814",
@@ -761,15 +761,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.169Z"
+      "stamped_ts": "2026-12-08T14:20:37.828Z"
     },
     "shaders/crt_arcade_bezel/crt_arcade_bezel.web.mjs": {
-      "sha256": "271fde76a248863a93edd1b9d3f948e90a25028e19f38807eb9e4b9d726bac6a",
-      "bytes": 7748,
+      "sha256": "ed9140bc69a19893477fab54c9f5dc5f6ec443e7535001dff7908ca346cfccb2",
+      "bytes": 7887,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.170Z"
+      "stamped_ts": "2026-12-08T14:20:37.828Z"
     },
     "shaders/crt_arcade_bezel/demo_snippet.md": {
       "sha256": "8774f225e29889f937d6549e797f111cee9fd4a36090d6aabaecda915c391316",
@@ -777,7 +777,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.171Z"
+      "stamped_ts": "2026-12-08T14:20:37.829Z"
     },
     "shaders/crt_arcade_bezel/README.md": {
       "sha256": "2587351cc63775d2ddfb51968e7d728dbb3e61e4cfbc6294c431210eae4f71aa",
@@ -785,7 +785,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.171Z"
+      "stamped_ts": "2026-12-08T14:20:37.829Z"
     },
     "shaders/hologram_scanline/demo_snippet.md": {
       "sha256": "b1b2cbcf8680c096d75483c8c19c59abb34091d855f48470661c634c72fb6e36",
@@ -793,7 +793,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.172Z"
+      "stamped_ts": "2026-12-08T14:20:37.830Z"
     },
     "shaders/hologram_scanline/hologram_scanline.gdshader": {
       "sha256": "c0465b3da39e11570c9e9bb97bb50615792b02ab065552a73c54a2dba9eccad6",
@@ -801,15 +801,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.173Z"
+      "stamped_ts": "2026-12-08T14:20:37.830Z"
     },
     "shaders/hologram_scanline/hologram_scanline.web.mjs": {
-      "sha256": "5cc32f10ad9d5c01254e18c6ab6e6550bb4e1eaed5582de0d16009eeba1f2c05",
-      "bytes": 8173,
+      "sha256": "ee573fa20a18795086ffc38067f8f91457f8c12123a7ea7c499ff7cc8681cfa3",
+      "bytes": 8312,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.174Z"
+      "stamped_ts": "2026-12-08T14:20:37.830Z"
     },
     "shaders/hologram_scanline/README.md": {
       "sha256": "553fcbfc25a79ddec956afc6dc10e0a09bbb0f48f518adb3d9bfdae7a075e069",
@@ -817,7 +817,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.175Z"
+      "stamped_ts": "2026-12-08T14:20:37.831Z"
     },
     "shaders/lava_magma_flow/demo_snippet.md": {
       "sha256": "055c6eb347b588a713009bc553dcda542af936f3e836b8d415ecf683077121b2",
@@ -825,7 +825,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.176Z"
+      "stamped_ts": "2026-12-08T14:20:37.831Z"
     },
     "shaders/lava_magma_flow/lava_magma_flow.gdshader": {
       "sha256": "863ae6695e2def59d6e851da3d42a4fd8ff20e255ef72bd24a3351717354c74f",
@@ -833,15 +833,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.176Z"
+      "stamped_ts": "2026-12-08T14:20:37.832Z"
     },
     "shaders/lava_magma_flow/lava_magma_flow.web.mjs": {
-      "sha256": "160ab61aae7f5f98c2ffe5f82cc64d360150ab169a50e5d042d9b3da74b7425f",
-      "bytes": 10091,
+      "sha256": "e05f2a6b5568ab3f9e44d07561668b35a75a5192ef3ccaa4a0d3d57544444395",
+      "bytes": 10230,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.177Z"
+      "stamped_ts": "2026-12-08T14:20:37.832Z"
     },
     "shaders/lava_magma_flow/README.md": {
       "sha256": "4adb7a252602740154c249129dfd5e8c50e08d5989bfd69db08987eb7afaed65",
@@ -849,7 +849,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.178Z"
+      "stamped_ts": "2026-12-08T14:20:37.832Z"
     },
     "shaders/paper_craft_fold/demo_snippet.md": {
       "sha256": "e74c600f2cd12316347312f8dfa2a318c2a2baaa2d3f6151b838787483be8b9d",
@@ -857,7 +857,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.179Z"
+      "stamped_ts": "2026-12-08T14:20:37.833Z"
     },
     "shaders/paper_craft_fold/paper_craft_fold.gdshader": {
       "sha256": "837562d7ccb04ba5527a5e0dd6659654e07ff492deb6cb1d82df6721b1e1aadb",
@@ -865,15 +865,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.180Z"
+      "stamped_ts": "2026-12-08T14:20:37.833Z"
     },
     "shaders/paper_craft_fold/paper_craft_fold.web.mjs": {
-      "sha256": "efab28dd0b1f99c20efb076d5d3b5e0266c96d5dfb6437e4d9366d5894fb21ed",
-      "bytes": 11332,
+      "sha256": "25084484ceda83ef021a5b56943301787f79046b8d8c55786c80ca1386bbc417",
+      "bytes": 11471,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.181Z"
+      "stamped_ts": "2026-12-08T14:20:37.833Z"
     },
     "shaders/paper_craft_fold/README.md": {
       "sha256": "97fb99892176b607ab04a861c919840611fe1f659a9cddd11e83fe7d4d561e3d",
@@ -881,7 +881,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.182Z"
+      "stamped_ts": "2026-12-08T14:20:37.834Z"
     },
     "shaders/portal_vortex_swirl/demo_snippet.md": {
       "sha256": "99db0155b0607c2ccfaa7247dc221b883404425cdd8da77cb1ec6a41e1b63752",
@@ -889,7 +889,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.183Z"
+      "stamped_ts": "2026-12-08T14:20:37.834Z"
     },
     "shaders/portal_vortex_swirl/portal_vortex_swirl.gdshader": {
       "sha256": "9a1745085eafbf22a6019320a999b0cb3b231e50395b42e98312e684fb08af86",
@@ -897,15 +897,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.185Z"
+      "stamped_ts": "2026-12-08T14:20:37.834Z"
     },
     "shaders/portal_vortex_swirl/portal_vortex_swirl.web.mjs": {
-      "sha256": "b639b0c9036de1a37e93d34dfc05839e9bf111e0fe0f1755c888ea627501a6b8",
-      "bytes": 9531,
+      "sha256": "ae7e85d84fa32f4b833ed87d28006263b98c03840b3146c32a5c10f98e18e6c0",
+      "bytes": 9670,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.186Z"
+      "stamped_ts": "2026-12-08T14:20:37.835Z"
     },
     "shaders/portal_vortex_swirl/README.md": {
       "sha256": "3a54217d6216a6c0c32e563c4875db29d358a7fd4567f8dd6d31a43be25c0a34",
@@ -913,7 +913,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.186Z"
+      "stamped_ts": "2026-12-08T14:20:37.835Z"
     },
     "shaders/rainbow_iridescent/demo_snippet.md": {
       "sha256": "a57c47ce497bca2322d0c3f79ade0a406bbb5381557e5e650afaa2256c434877",
@@ -921,7 +921,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.187Z"
+      "stamped_ts": "2026-12-08T14:20:37.836Z"
     },
     "shaders/rainbow_iridescent/rainbow_iridescent.gdshader": {
       "sha256": "f9fc399f5b85bf0d8049c691a7bb9f73fbb9cdb4bf235c6d23e4658796635f5f",
@@ -929,15 +929,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.188Z"
+      "stamped_ts": "2026-12-08T14:20:37.836Z"
     },
     "shaders/rainbow_iridescent/rainbow_iridescent.web.mjs": {
-      "sha256": "2342bab4dfd25dc444070fa3e5011655f00a7e6b757daf33cc8dbac78abcf318",
-      "bytes": 12857,
+      "sha256": "89670bbcd32a901f3b101b638a6c3d73e45a241caa065fa84ef90c875cbc8461",
+      "bytes": 12996,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.189Z"
+      "stamped_ts": "2026-12-08T14:20:37.836Z"
     },
     "shaders/rainbow_iridescent/README.md": {
       "sha256": "13200c7d3a7869a394c38a2aecc1bc5877f91c8f41e0735b56b0847828fa5865",
@@ -945,7 +945,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.189Z"
+      "stamped_ts": "2026-12-08T14:20:37.837Z"
     },
     "shaders/snow_sparkle_glint/demo_snippet.md": {
       "sha256": "e310f6e7c3f0503e73ea2e40b8a11263a14858ed2e3a0d3309bd24bc001b46de",
@@ -953,7 +953,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.190Z"
+      "stamped_ts": "2026-12-08T14:20:37.837Z"
     },
     "shaders/snow_sparkle_glint/README.md": {
       "sha256": "171e369d80f3605f593e724bb820fd930794f745610700932c389dfe5b3500f9",
@@ -961,7 +961,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.191Z"
+      "stamped_ts": "2026-12-08T14:20:37.838Z"
     },
     "shaders/snow_sparkle_glint/snow_sparkle_glint.gdshader": {
       "sha256": "3374b2209795d74cce414190246343f53c87b087c1793037bab83030d9b32530",
@@ -969,15 +969,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.192Z"
+      "stamped_ts": "2026-12-08T14:20:37.838Z"
     },
     "shaders/snow_sparkle_glint/snow_sparkle_glint.web.mjs": {
-      "sha256": "4dfd19a02e2c18ba981b4b1870d9adcfaa6219bb7b7714a3e3ecb67c9f8ae685",
-      "bytes": 11854,
+      "sha256": "2ba305e5a4d2fca206875e36e92fcc7da946af308eab50878118351145410023",
+      "bytes": 11993,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.193Z"
+      "stamped_ts": "2026-12-08T14:20:37.838Z"
     },
     "shaders/stylized_wind_foliage/demo_snippet.md": {
       "sha256": "003516018559d646268d229a823c7a66662e4e404466eb2f5abb1dc051424bb5",
@@ -985,7 +985,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.194Z"
+      "stamped_ts": "2026-12-08T14:20:37.839Z"
     },
     "shaders/stylized_wind_foliage/README.md": {
       "sha256": "1246de786458ab8c72c2692cf3e1b5c0860f3e186b6f9148a5a095510af8dd6a",
@@ -993,7 +993,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.194Z"
+      "stamped_ts": "2026-12-08T14:20:37.839Z"
     },
     "shaders/stylized_wind_foliage/stylized_wind_foliage.gdshader": {
       "sha256": "540034f650d7290ab9e1f4d66309293069c610b96c4316dbcec69b3362802deb",
@@ -1001,15 +1001,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.195Z"
+      "stamped_ts": "2026-12-08T14:20:37.839Z"
     },
     "shaders/stylized_wind_foliage/stylized_wind_foliage.web.mjs": {
-      "sha256": "a46a01d585492765c0dd8af9fb39f8d154a6c80e1c6f4213491d5514b725fea6",
-      "bytes": 32186,
+      "sha256": "9305001af76e42ac30dcd50fb2dc0be4f5cc3e4ff74d6972e9f2c302b22e9b25",
+      "bytes": 32325,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.197Z"
+      "stamped_ts": "2026-12-08T14:20:37.840Z"
     },
     "shaders/toon_cel_outline/demo_snippet.md": {
       "sha256": "44347b2211f1a2535914aba28439f4eed13c0e4dd43d2c4198a3827f727f69d9",
@@ -1017,7 +1017,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.198Z"
+      "stamped_ts": "2026-12-08T14:20:37.840Z"
     },
     "shaders/toon_cel_outline/README.md": {
       "sha256": "ba59b33e1c542559534fe8d1def466dab9a7ea4b2154dd1a9633584339836a00",
@@ -1025,7 +1025,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.198Z"
+      "stamped_ts": "2026-12-08T14:20:37.840Z"
     },
     "shaders/toon_cel_outline/toon_cel_outline.gdshader": {
       "sha256": "570b8bb0fd26b9286c86a31c0494198d0bc4cb382f4b06c7bc2090f205730413",
@@ -1033,15 +1033,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.199Z"
+      "stamped_ts": "2026-12-08T14:20:37.840Z"
     },
     "shaders/toon_cel_outline/toon_cel_outline.web.mjs": {
-      "sha256": "67c5d7241df6fe0df71ab99aaba8da94d38f24f0b2e2bbea7ce1b350a5af1cce",
-      "bytes": 25613,
+      "sha256": "766beb7ac29f0b2153685dffe18ca7397cdb1803fb3cb4b20c4164404a3c2bae",
+      "bytes": 25752,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.200Z"
+      "stamped_ts": "2026-12-08T14:20:37.841Z"
     },
     "shaders/toon_cel_outline/toon_cel_outline_hull.gdshader": {
       "sha256": "0e8cf2bf2443d96d13fb65bb01f9a405bea8ea43275c220e3945aa804a7a2859",
@@ -1049,7 +1049,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.201Z"
+      "stamped_ts": "2026-12-08T14:20:37.841Z"
     },
     "shaders/toybox_vfx_bursts/demo_snippet.md": {
       "sha256": "5df3268a0e02a8f37e31be1b7fdae743655772b644cea56eff33df3932d02755",
@@ -1057,7 +1057,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.201Z"
+      "stamped_ts": "2026-12-08T14:20:37.842Z"
     },
     "shaders/toybox_vfx_bursts/README.md": {
       "sha256": "ab3ac0e545de242cbff628a55e3ad4ee32d51ecb24e0219fe08daac678b158df",
@@ -1065,7 +1065,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.202Z"
+      "stamped_ts": "2026-12-08T14:20:37.842Z"
     },
     "shaders/toybox_vfx_bursts/toybox_vfx_bursts.gdshader": {
       "sha256": "92f6a5a54239f992cecdc80d2366f3883803fc99a7205fe7a76a3e83755959cd",
@@ -1073,31 +1073,31 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.203Z"
+      "stamped_ts": "2026-12-08T14:20:37.842Z"
     },
     "shaders/toybox_vfx_bursts/toybox_vfx_bursts.web.mjs": {
-      "sha256": "f3dd0cf8932d3e1917b98eb5e33ced82a6272f9935c31176b2ad424a888748cc",
-      "bytes": 25417,
+      "sha256": "c8fa36c39b697121ca5ce5029e7e933866d42954a1adad61375a70ecc474af3d",
+      "bytes": 25556,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.204Z"
+      "stamped_ts": "2026-12-08T14:20:37.843Z"
     },
     "packs/accessibility_assist_kit/assist_kit.gd": {
-      "sha256": "303462d56ba1e400c7102a7aa6046e2bbb90b7ce33041a5d9457081afe3eeae0",
-      "bytes": 11266,
+      "sha256": "961e481ac6557973dd7f34a8877b8d8f4bbda1ad8f5f9d77edaf773ddbe7c87f",
+      "bytes": 11403,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.210Z"
+      "stamped_ts": "2026-12-08T14:20:37.845Z"
     },
     "packs/accessibility_assist_kit/assist_kit.mjs": {
-      "sha256": "b50cfb3973b1b6337850471dd9baa4638df19934aaea120ba72048d651d563c8",
-      "bytes": 24181,
+      "sha256": "8282a48fae2f139e282b35e6610aa9516fcd05cf23042626ebfcb2664c10d379",
+      "bytes": 24320,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.211Z"
+      "stamped_ts": "2026-12-08T14:20:37.846Z"
     },
     "packs/accessibility_assist_kit/README.md": {
       "sha256": "3affea04fdde54fb553b1095260cd654bb4a7ffda0767ba3f1a4a4ae59798408",
@@ -1105,7 +1105,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.212Z"
+      "stamped_ts": "2026-12-08T14:20:37.846Z"
     },
     "packs/arcade_remix_presets/README.md": {
       "sha256": "11a27502723ace713f72db45d51b9b1d436e3d376be49b639e84f0098f9ca361",
@@ -1113,15 +1113,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.213Z"
+      "stamped_ts": "2026-12-08T14:20:37.846Z"
     },
     "packs/arcade_remix_presets/remix_mutators.mjs": {
-      "sha256": "17eb5e232c8b1e77cb73926602b8da092a8193de9dae0ad6ff66c53e8200e258",
-      "bytes": 41880,
+      "sha256": "3926e6f5f2e3491ec96e8f8a6cf72d24434dd8b9cc0ed017fd692edcd7be349c",
+      "bytes": 42019,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.214Z"
+      "stamped_ts": "2026-12-08T14:20:37.847Z"
     },
     "packs/arcade_remix_presets/remix_presets.json": {
       "sha256": "1499a3fc1b65a50696f4b254c3b13291073d4b88c0672ddf7144062b03415a6f",
@@ -1129,23 +1129,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.215Z"
+      "stamped_ts": "2026-12-08T14:20:37.847Z"
     },
     "packs/daily_challenge_seed/daily_seed.gd": {
-      "sha256": "9a509a2dfdd28c49e6a293be4e79bc11c54895c7816ecddbbc346e7787d6ae95",
-      "bytes": 4903,
+      "sha256": "c555f3da0e6f1439311c16b136c482b98906194d90ce386dee2e7b50abcad937",
+      "bytes": 5040,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.216Z"
+      "stamped_ts": "2026-12-08T14:20:37.847Z"
     },
     "packs/daily_challenge_seed/daily_seed.mjs": {
-      "sha256": "e9a277f0480a4282c180e9cb2b97645daf9aeb76fcecd74d2135565dd1d8241d",
-      "bytes": 11755,
+      "sha256": "444d187673fd6241053d090bcbdee5e97b8bf781d2142f7afe5b2b45dc6d59f1",
+      "bytes": 11894,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.217Z"
+      "stamped_ts": "2026-12-08T14:20:37.848Z"
     },
     "packs/daily_challenge_seed/README.md": {
       "sha256": "9af5cd1d799af3ca28716df9c102ff1b3c9329170c8fea76724ec130664a72b7",
@@ -1153,23 +1153,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.218Z"
+      "stamped_ts": "2026-12-08T14:20:37.848Z"
     },
     "packs/gamepad_couch_kit/gamepad_lobby.gd": {
-      "sha256": "97f8fe945d17bc480e0ecaacbffe3268154367c4dd82b6ba37af131e7d6c8726",
-      "bytes": 21519,
+      "sha256": "9a68f2411090e356e5206a453953c012c805922b6985d99d0834dc76615259a8",
+      "bytes": 21656,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.219Z"
+      "stamped_ts": "2026-12-08T14:20:37.849Z"
     },
     "packs/gamepad_couch_kit/gamepad_lobby.mjs": {
-      "sha256": "d449d08246f575a823b980872282c95366947a075e141aed7014f7ea4b216695",
-      "bytes": 38115,
+      "sha256": "7f01e2f4b765d6243a801e0db2962efca6d0b04ab94003c11602b16f93e189f5",
+      "bytes": 38254,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.220Z"
+      "stamped_ts": "2026-12-08T14:20:37.849Z"
     },
     "packs/gamepad_couch_kit/README.md": {
       "sha256": "89277bb34a179f61c88520d5b06bf9e60214ebcd0bfb7a37ce275f61575068e0",
@@ -1177,23 +1177,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.221Z"
+      "stamped_ts": "2026-12-08T14:20:37.850Z"
     },
     "packs/ghost_replay_recorder/ghost_replay.gd": {
-      "sha256": "4d938b287b504397229dcbabfb1765d600af8f0f7246a7e9564b148bb4410835",
-      "bytes": 10015,
+      "sha256": "6aed287254d4ccde72061d9d1eca99941b864369c618c0225b55469c17ddfcfe",
+      "bytes": 10152,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.221Z"
+      "stamped_ts": "2026-12-08T14:20:37.850Z"
     },
     "packs/ghost_replay_recorder/ghost_replay.mjs": {
-      "sha256": "6b56fd76fbe0fd42aa6a790820f36ff88b021fdfe7a9ad6351a3a459242f613e",
-      "bytes": 18301,
+      "sha256": "ffed4ebb84f1b1fe108316dc58f737f52dee4f32d2b759c25b0da4235e303ac6",
+      "bytes": 18440,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.222Z"
+      "stamped_ts": "2026-12-08T14:20:37.851Z"
     },
     "packs/ghost_replay_recorder/README.md": {
       "sha256": "fc93ba057ab64add18185640d5e80accd0723c091beda8b22e1f5fdaed69a16c",
@@ -1201,23 +1201,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.223Z"
+      "stamped_ts": "2026-12-08T14:20:37.851Z"
     },
     "packs/music_themes/music_themes.mjs": {
-      "sha256": "8a43a85f83bc29b425c8a7e9c3bd5b9459948f980dd077800a837147f029475c",
-      "bytes": 36009,
+      "sha256": "eefbf2e378aa0a7b9fec3743d4087fe7b51e7566f48114df38137eef7485616c",
+      "bytes": 36148,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.224Z"
+      "stamped_ts": "2026-12-08T14:20:37.852Z"
     },
     "packs/music_themes/music_themes_godot.gd": {
-      "sha256": "820e90c1e3fc650c67dbc1bbc2709d5a9ef6bef8be6548ce26bb79b176574dc3",
-      "bytes": 37765,
+      "sha256": "935f5ffcc4383a59055f2c1f5e5a7c4e593374237c7ea37b9f715754070b8176",
+      "bytes": 37902,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.225Z"
+      "stamped_ts": "2026-12-08T14:20:37.852Z"
     },
     "packs/music_themes/README.md": {
       "sha256": "7857ad7503a29a7f460ec3575880658e3200a3857c040b1d9b709e39b2b0ca76",
@@ -1225,23 +1225,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.226Z"
+      "stamped_ts": "2026-12-08T14:20:37.852Z"
     },
     "packs/photo_mode_studio/photo_mode.gd": {
-      "sha256": "e2e839a6508e8c9957fbdf4de3ee70ba833d52cf59b66bff6b9e936c9ee072b4",
-      "bytes": 9221,
+      "sha256": "504939a83c6af544362c32cb13d7dc847a325677d4c2025b74b720d72cc0e8a1",
+      "bytes": 9358,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.227Z"
+      "stamped_ts": "2026-12-08T14:20:37.853Z"
     },
     "packs/photo_mode_studio/photo_mode.mjs": {
-      "sha256": "fc5b536fb2301b2d1e78c5373bd91afd218764b476d8f92d0e669b6b44e0a361",
-      "bytes": 36579,
+      "sha256": "bc187c4860b6ecb85e7f21806f9381de4aeae479c65b2c59fab237636cac4e63",
+      "bytes": 36718,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.228Z"
+      "stamped_ts": "2026-12-08T14:20:37.853Z"
     },
     "packs/photo_mode_studio/README.md": {
       "sha256": "d9c4a1696a2e442273c9ce9d8506e0be74fa893671d3b5d7da86e7032716738a",
@@ -1249,23 +1249,23 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.228Z"
+      "stamped_ts": "2026-12-08T14:20:37.853Z"
     },
     "packs/splitscreen_camera_rig/coop_camera.gd": {
-      "sha256": "d02c770a30ac3818d3e4643d10258cb90fd07670bca500c8b95f2b38826bc215",
-      "bytes": 17130,
+      "sha256": "50fe2818001da238852a747d3a2eb6bd534ab9d8494e6d54f2bb33799ac715b9",
+      "bytes": 17267,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.229Z"
+      "stamped_ts": "2026-12-08T14:20:37.854Z"
     },
     "packs/splitscreen_camera_rig/coop_camera.mjs": {
-      "sha256": "1f2e5a8c697bb897b20f5f5280b2322345d7d883b7b7457404d51bd883184f4b",
-      "bytes": 16102,
+      "sha256": "1ec8da6adfc8905f06fbd6f1487c8ec86451dc4594ec78902c52fe36f94e68fa",
+      "bytes": 16241,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.230Z"
+      "stamped_ts": "2026-12-08T14:20:37.854Z"
     },
     "packs/splitscreen_camera_rig/README.md": {
       "sha256": "c3b3769c5f000fb7e0ac2b48263346b625c41b1f5dab21f2a023027a3d677e25",
@@ -1273,15 +1273,15 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.231Z"
+      "stamped_ts": "2026-12-08T14:20:37.854Z"
     },
     "packs/tournament_party_mode/party_cup.mjs": {
-      "sha256": "1a433cc19a32f7fb02a017b622fbc248d8c5e8a4a554fbd14a15817517f298fe",
-      "bytes": 21213,
+      "sha256": "fdbb4f37e2d985f2af57d401bc75fdc7721974400ca16c3f82ca7c1e76e7912e",
+      "bytes": 21352,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.232Z"
+      "stamped_ts": "2026-12-08T14:20:37.855Z"
     },
     "packs/tournament_party_mode/README.md": {
       "sha256": "8cdfc660d2cf89118f5b1882382e39530f98f559df9d3c128b356efc6fe8ec84",
@@ -1289,55 +1289,55 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.233Z"
+      "stamped_ts": "2026-12-08T14:20:37.855Z"
     },
     "foundry/doubt_v2/build_classdb_index.mjs": {
-      "sha256": "380058f9a2db9fbe744975df0b954f6495a51214423e7962d5f56b801e892d84",
-      "bytes": 2654,
-      "spdx": "Apache-2.0",
+      "sha256": "ac1bf30dcdbbb01e7a78d8d99f599e2c5539135e452d5abd589f17a7ca43faa7",
+      "bytes": 2754,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.964Z"
+      "stamped_ts": "2026-12-08T14:20:37.738Z"
     },
     "foundry/doubt_v2/classdb_oracle_441.mjs": {
-      "sha256": "cfbe47144ce6b6c18c6b995d8b954ad750debc4f07e2b8e43b4c779f202c2a67",
-      "bytes": 6737,
-      "spdx": "Apache-2.0",
+      "sha256": "1ce2f9e8a47e84ce4d0ddc0dcebffc46bc538bc7d8f36317ef50e81c4ce75c22",
+      "bytes": 6837,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.966Z"
+      "stamped_ts": "2026-12-08T14:20:37.740Z"
     },
     "foundry/doubt_v2/doubt_playbot.gd": {
-      "sha256": "1fcd2e4476bc3bd7d4a1db8d6dd7894c92ee8c43467155823e2907d639f4efef",
-      "bytes": 5349,
-      "spdx": "Apache-2.0",
+      "sha256": "f2ac06a176858f49b7fff9e8458d8493a52d1a13196641908b0ec3d3da3c488a",
+      "bytes": 5448,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.967Z"
+      "stamped_ts": "2026-12-08T14:20:37.740Z"
     },
     "foundry/doubt_v2/doubt_playbot.mjs": {
-      "sha256": "6d4c1f574a08e60e6cbe85b9e5f21aced25f684e4785305b86a367a793ed0f07",
-      "bytes": 12735,
-      "spdx": "Apache-2.0",
+      "sha256": "7db6b0febe83269444a189c651940ed0380e96067adf624b18f7a428c463e880",
+      "bytes": 12835,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.967Z"
+      "stamped_ts": "2026-12-08T14:20:37.740Z"
     },
     "foundry/doubt_v2/test_classdb_oracle.mjs": {
-      "sha256": "23926c1691165f173f95c333982f2a525335cad46ffa60272383330f28dc1561",
-      "bytes": 1665,
-      "spdx": "Apache-2.0",
+      "sha256": "33c1f8e0365c99862c042580ec476fb7d19e979f97db9e8951da74a086228ed6",
+      "bytes": 1765,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.969Z"
+      "stamped_ts": "2026-12-08T14:20:37.741Z"
     },
     "foundry/foundry_ttc_proxy.mjs": {
-      "sha256": "6b80604b00085e04899efcab5a75583443f7fe9b0c4205e30c5ca9ccc61aff38",
-      "bytes": 15780,
-      "spdx": "Apache-2.0",
+      "sha256": "d3808e97721312acc435712460391bced924bee8e2d297cb6cc4661ddb094345",
+      "bytes": 15880,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.971Z"
+      "stamped_ts": "2026-12-08T14:20:37.741Z"
     },
     "foundry/grammars/search_replace_patch.gbnf": {
       "sha256": "0302a47be6a4966288a9d6f90e091797f66c89efde5a724d31e1781c7c3daafb",
@@ -1345,7 +1345,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.975Z"
+      "stamped_ts": "2026-12-08T14:20:37.743Z"
     },
     "foundry/grammars/search_replace_patch.llg.lark": {
       "sha256": "79fd77bfd137386141c905ea59ac456d78e73223ceedd1ba941c0d63c3e1a5fb",
@@ -1353,7 +1353,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.976Z"
+      "stamped_ts": "2026-12-08T14:20:37.743Z"
     },
     "foundry/grammars/wishgraph_v2.gbnf": {
       "sha256": "69b52ddeae41e4fb623f93364bfe7b8a230809019c78a14c4bf44b065be09774",
@@ -1361,7 +1361,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.977Z"
+      "stamped_ts": "2026-12-08T14:20:37.743Z"
     },
     "foundry/grammars/wishgraph_v2.llg.lark": {
       "sha256": "19f70271e7a8f2fae846edbff9526fa130b1a01fe182e30ef3a11e8d06af58b5",
@@ -1369,55 +1369,55 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.978Z"
+      "stamped_ts": "2026-12-08T14:20:37.744Z"
     },
     "foundry/speed_bench.mjs": {
-      "sha256": "1f76d3f4079e632aaff549fe40b70c09544945591f1a170dd16c150daa39eadd",
-      "bytes": 5647,
-      "spdx": "Apache-2.0",
+      "sha256": "06608fdc2a959b37fe6291aa2440376e6f35ba05d88c486d83d390c9ead6b038",
+      "bytes": 5747,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.984Z"
+      "stamped_ts": "2026-12-08T14:20:37.749Z"
     },
     "foundry/verify_models_sha256.mjs": {
-      "sha256": "4b5f20051ae16d0688dbde3e7939960410098384d7ffb2629adb319648c6330c",
-      "bytes": 1495,
-      "spdx": "Apache-2.0",
+      "sha256": "1fa57e76f297c19316a111ae014a7209080c83d10486ad8618998c80b69e29b4",
+      "bytes": 1595,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.988Z"
+      "stamped_ts": "2026-12-08T14:20:37.750Z"
     },
     "foundry/wishgraph_v2/schema.mjs": {
-      "sha256": "e6508b482634f852d31393e8186d5200f2343203b83c8968f090181289ea9533",
-      "bytes": 5207,
-      "spdx": "Apache-2.0",
+      "sha256": "fcdbe3b59cfe0ac331ec2a414c20f2c234a5793afa75644a9068af50e440bb83",
+      "bytes": 5307,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.993Z"
+      "stamped_ts": "2026-12-08T14:20:37.752Z"
     },
     "foundry/wishgraph_v2/stdlib.mjs": {
-      "sha256": "cfd9615eab7629729c9554c48ca7f8e4c15ff5dbf5bdc1ff9f39791022ba7c8e",
-      "bytes": 6169,
-      "spdx": "Apache-2.0",
+      "sha256": "d348565b44bb525886031fa6f621621e454d7f575bc2976eba6738b36295013e",
+      "bytes": 6269,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.993Z"
+      "stamped_ts": "2026-12-08T14:20:37.753Z"
     },
     "foundry/wishgraph_v2/compile_godot.mjs": {
-      "sha256": "0e072396f7dc01d429158b72bd0b7f36e2f5d62b14a9b2f4f737e091d91903e7",
-      "bytes": 12978,
-      "spdx": "Apache-2.0",
+      "sha256": "ef189fb160fb0ae3e7b0b9f2ac5b6236159cf50c2017041f4013c415e068155a",
+      "bytes": 13078,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.991Z"
+      "stamped_ts": "2026-12-08T14:20:37.751Z"
     },
     "foundry/wishgraph_v2/compile_web.mjs": {
-      "sha256": "37f5a9d14e42e5841f26450a0a2ae391f2880528baf51c2066c26d9d8bcdc9fe",
-      "bytes": 18383,
-      "spdx": "Apache-2.0",
+      "sha256": "9626999c6d2c91fb522c45cd8c9eb8dc714580c6986ed31c2ddffa77ef5b7243",
+      "bytes": 18483,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.991Z"
+      "stamped_ts": "2026-12-08T14:20:37.752Z"
     },
     "foundry/doubt_v2/classdb_441_index.json": {
       "sha256": "7d09183cd0e668ec6bd70ebfbea5f3c556b795e5c930c1258bf0db88b01aa486",
@@ -1425,7 +1425,7 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.965Z"
+      "stamped_ts": "2026-12-08T14:20:37.739Z"
     },
     "foundry/doubt_v2/lorahub_scales.json": {
       "sha256": "333ca5107844c95a2a6469215f4ccd5f081c4f1bbbbad4822b1d8ba9dfa54555",
@@ -1433,55 +1433,55 @@
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.968Z"
+      "stamped_ts": "2026-12-08T14:20:37.741Z"
     },
     "foundry/wishgraph_v2/cli.mjs": {
-      "sha256": "671690d7f292b3293d80ed27ff1890f6a2c4e472743d061672140f4e2d5ddfab",
-      "bytes": 1355,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.990Z"
-    },
-    "foundry/wishgraph_v2/diff_fuzzer.mjs": {
-      "sha256": "b31e53d3c6ab43a0c36f69a76c25765acfd3c2b39934b7ab4a4e6a8b6d0d29da",
-      "bytes": 7364,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.992Z"
-    },
-    "foundry/capture_visual_counterfactuals.mjs": {
-      "sha256": "eb93b8271080f309bf31e4c077e0dbea05677d3bc253516c516b9249ee609771",
-      "bytes": 23254,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.926Z"
-    },
-    "foundry/juice_foundry/audio_juice_v2.mjs": {
-      "sha256": "59b58080ddc60e235055bc1558f15de3ac3b3371c476c586f0d16da72d80df84",
-      "bytes": 2390,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.981Z"
-    },
-    "foundry/verify_studio_v4.mjs": {
-      "sha256": "304b575449d60aa44573c065ae8a548fb88ff2c765573b1319aabd5734c655b0",
-      "bytes": 11553,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.990Z"
-    },
-    "site/studio_v4/coi-serviceworker.js": {
-      "sha256": "df92b2962c219d142bfe66b331d285a46da6c4ed3138dca93250930874f8a3ed",
-      "bytes": 1621,
+      "sha256": "a7436c53af15eac8552311c815f3b95c88b2eb398a573fc85f4c580df56cbaeb",
+      "bytes": 1455,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.235Z"
+      "stamped_ts": "2026-12-08T14:20:37.751Z"
+    },
+    "foundry/wishgraph_v2/diff_fuzzer.mjs": {
+      "sha256": "056b73376190777c42b920e9c920ba3dcd00b65e6bd5e0198d518daa85887a58",
+      "bytes": 7464,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.752Z"
+    },
+    "foundry/capture_visual_counterfactuals.mjs": {
+      "sha256": "5d82016e4f37b5cdc7922d768dbefd7b99d55cea13353a10ef65d76fbdde69b9",
+      "bytes": 23354,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.716Z"
+    },
+    "foundry/juice_foundry/audio_juice_v2.mjs": {
+      "sha256": "5e7a27f099b915a076552ae3ee84aeaead050e19216ca7ea88088bff40e888ad",
+      "bytes": 2490,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.746Z"
+    },
+    "foundry/verify_studio_v4.mjs": {
+      "sha256": "127d0f12b52b269644a0b822c7f6e0d7305b0246da34c8d8d717d64b88c796b2",
+      "bytes": 11653,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.750Z"
+    },
+    "site/studio_v4/coi-serviceworker.js": {
+      "sha256": "02da6334281cfae71b8f3215f4f95fe1f611fababa4959dab9e9e36d4e8ab1e5",
+      "bytes": 1727,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.856Z"
     },
     "site/studio_v4/index.html": {
       "sha256": "182d13fcbb15c17e44364e00f4e6877f1b0a4170c933bc727d2fb5c74000bb04",
@@ -1489,495 +1489,495 @@
       "spdx": "Apache-2.0",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.236Z"
+      "stamped_ts": "2026-12-08T14:20:37.857Z"
     },
     "site/studio_v4/opfs_cache.js": {
-      "sha256": "84ab8db392774fecac9f689b78024f93cbddb16e6b800d627a843e43de6beca6",
-      "bytes": 2994,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.237Z"
-    },
-    "site/studio_v4/studio_v4.js": {
-      "sha256": "44dfb4103743eac696fa44119684c9a7a26843551701f8d815db3496c256d401",
-      "bytes": 12295,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.238Z"
-    },
-    "site/studio_v4/wllama_bridge.js": {
-      "sha256": "1beb16e6ebd12a60ae83d29a049b19d8f1491dca3f6cfdd1e073ded989c3a3f1",
-      "bytes": 5598,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.274Z"
-    },
-    "foundry/doubt_v2/autofixers/fix_rsi_001_signal_connect.mjs": {
-      "sha256": "1b9d6053c2aa344282b02ee4643dbb9d7ca1794f855ae8a9307e214565e4df12",
-      "bytes": 542,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.927Z"
-    },
-    "foundry/doubt_v2/autofixers/fix_rsi_002_deg2rad.mjs": {
-      "sha256": "05d44c56bb61b548388dcdc92b2983673d345654110761ca2304abf1f5aa985d",
-      "bytes": 495,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.928Z"
-    },
-    "foundry/doubt_v2/autofixers/fix_rsi_003_window_size.mjs": {
-      "sha256": "b83c6c328076e5950ce108c01e09c5993b2d7944603833ace42a7cb302991b58",
-      "bytes": 481,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.929Z"
-    },
-    "foundry/doubt_v2/autofixers/fix_rsi_004_rand_range.mjs": {
-      "sha256": "0f79f17886299e5bea2f5cf7c97e81f0d7aded574572357ffd524c2715143faa",
-      "bytes": 458,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.930Z"
-    },
-    "foundry/doubt_v2/autofixers/fix_rsi_005_spatial_material.mjs": {
-      "sha256": "b04fcc28c81b79044aa4c4c15653e9157cf6ef55848892390d9abd7846610660",
-      "bytes": 478,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.930Z"
-    },
-    "foundry/doubt_v2/autofixers/fix_rsi_006_file_open.mjs": {
-      "sha256": "560a9e85dc8a2bd28a592d83cc76ed448c88c1ab631c794ae23e654de926fc2c",
-      "bytes": 454,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.931Z"
-    },
-    "foundry/doubt_v2/autofixers/fix_rsi_007_dir_access.mjs": {
-      "sha256": "7a456c2509b76d396b42ceee4d6e3b8aa60f49152d0f3d6a06b9412296a8d22c",
-      "bytes": 458,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.932Z"
-    },
-    "foundry/doubt_v2/autofixers/test_fix_rsi_001_signal_connect.mjs": {
-      "sha256": "8cdb0cbe1e593f51dfd2958bed979b77405875bb1c3e5e38bfc2307446340321",
-      "bytes": 463,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.946Z"
-    },
-    "foundry/doubt_v2/autofixers/test_fix_rsi_002_deg2rad.mjs": {
-      "sha256": "1892eefc5dc51243250b41c1e9093d011da6e305efb2bc13345e92f0334663ce",
-      "bytes": 401,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.947Z"
-    },
-    "foundry/doubt_v2/autofixers/test_fix_rsi_003_window_size.mjs": {
-      "sha256": "dfbc9483976d80dcdacf74f6eebfb7a8bbad115081e98b0a9a3eaf216a347642",
-      "bytes": 440,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.948Z"
-    },
-    "foundry/doubt_v2/autofixers/test_fix_rsi_004_rand_range.mjs": {
-      "sha256": "39c02d49fa164b70026c3a8d5ead7f987b5b96fef115a65bb0b6f71cb68c721e",
-      "bytes": 427,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.949Z"
-    },
-    "foundry/doubt_v2/autofixers/test_fix_rsi_005_spatial_material.mjs": {
-      "sha256": "496cf4b9846b9700738e1ea1bafd8d26041ed8478c9cb8285ad6e489c12891dd",
-      "bytes": 446,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.950Z"
-    },
-    "foundry/doubt_v2/autofixers/test_fix_rsi_006_file_open.mjs": {
-      "sha256": "4700fe9b1d040895057db7d13df7ced67842f4a6bc1f07cd50ffaacb996907c6",
-      "bytes": 390,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.950Z"
-    },
-    "foundry/doubt_v2/autofixers/test_fix_rsi_007_dir_access.mjs": {
-      "sha256": "b8dbfb78e4c6db49f82080da42a1ba3a5899a66f0190de79208cc8d4682708f9",
-      "bytes": 395,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.951Z"
-    },
-    "foundry/juice_foundry/test_juice_foundry.mjs": {
-      "sha256": "0cab377cf52d25dbc2018da08d2c79fb397763ce2cf4fb1654f04081aa069ba6",
-      "bytes": 1444,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.981Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/bounce_pad_launcher.mjs": {
-      "sha256": "7bdf2c2c0b7cca2d279f30de3c40513587e938eb677aa22090a332f87ea69f73",
-      "bytes": 14021,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.994Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/breakable_ice_bridge.mjs": {
-      "sha256": "29affef71e182dbec40036c8d50999917e83da80c0a0f37a972c87a190ddfa51",
-      "bytes": 17227,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.995Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/checkpoint_respawn_beacon.mjs": {
-      "sha256": "1082013575e8df0dcc2a1d1f3d3612fe9818a2948be497e0f6a7151e0f435472",
-      "bytes": 15611,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.996Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/coin_collector_ring.mjs": {
-      "sha256": "aadbfd3c7947360805c6eb1ba3e612fd8288384abdc9e39e5800d67100c884e2",
-      "bytes": 11026,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.997Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/collectible_magnet_aura.mjs": {
-      "sha256": "b14b73cf7e7983b552b4298fde3f0ce6ee8ae5acd9068c496049af8ff65902ca",
-      "bytes": 12043,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.998Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/companion_follow_pet.mjs": {
-      "sha256": "38e0bd9146bdea651e6475186b39606b41797f2a00feda86550bd47b0848e1d1",
-      "bytes": 13875,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.999Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/confetti_victory_pedestal.mjs": {
-      "sha256": "5867ba79d5e1e81373c5176b42419bf1cd99523371f15d52263556df3b4a7f99",
-      "bytes": 17687,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.000Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/conveyor_belt_carrier.mjs": {
-      "sha256": "1df4621adb89fa0c4ac71c66f1ed45bc3901a12329e75ae762ab1ac7d117babe",
-      "bytes": 13603,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.001Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/countdown_race_ring.mjs": {
-      "sha256": "1b557c188846a781c7b5821f7585a2cccd4117fc2c63fa7d7bf71c6ed81d65d7",
-      "bytes": 15581,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.002Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/day_night_sky_rig.mjs": {
-      "sha256": "301b04e450ed35f80676d5db259b3b31bf4cb722d55ce1fc11eb697eefa24f13",
-      "bytes": 13417,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.003Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/destructible_crate_burst.mjs": {
-      "sha256": "1224e42db7986a9c2f40299ed3858f0405779d697195c59f8caa732b39966b83",
-      "bytes": 18149,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.004Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/laser_beam_reflector.mjs": {
-      "sha256": "f4887d350fba121a2d0e9ec561fe7404073d191dc1291f0f6c9f1455f87dfc9e",
-      "bytes": 19897,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.006Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/moving_platform_patrol.mjs": {
-      "sha256": "04942e07069d44e2919f2b40af7ce245be971bf1849260c103257593328ffb27",
-      "bytes": 13762,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.008Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/orbit_hazard_spinner.mjs": {
-      "sha256": "c07fa2981bcda24465c5671f75031f7f3e839242096c9328d875ca62b5e9810f",
-      "bytes": 16266,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.009Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/pushable_sokoban_block.mjs": {
-      "sha256": "7ab5885ac194e72f0edf16ddb24eda2d30b688cc0d8570ab8bd8ae55628256c9",
-      "bytes": 17889,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.011Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/rsi_prim_platformer_3d_kart_drift.mjs": {
-      "sha256": "a5c342a0c0679a30fe5e0a2849c2689f01e2139fb89953ea60c78223c91995e5",
-      "bytes": 1607,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.031Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/rsi_prim_platformer_3d_orbit_hazard.mjs": {
-      "sha256": "114499062c08ced1068e45c828c5f659cd1a9c8dda0acf29cb83e32eefca8f6c",
-      "bytes": 1610,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.032Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/teleporter_pair_portal.mjs": {
-      "sha256": "bea714c13184a9cbdb8cefea8bc0c7203061e09e3a53208255337c21ae405504",
-      "bytes": 16010,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.038Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_bounce_pad_launcher.mjs": {
-      "sha256": "29c155d9e0105fb0be92d693882d9bea589dfef4a7b3d251ad49e23a16e2f4c9",
-      "bytes": 5082,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.039Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_breakable_ice_bridge.mjs": {
-      "sha256": "3095ead211954caf45c1f2d818a6751a9abaf8e5f41198a28f6d41cccdaa1cc8",
-      "bytes": 5694,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.040Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_checkpoint_respawn_beacon.mjs": {
-      "sha256": "7207a78bb9483df0c3ba4dc21564b1fdb4775d751743e4ebac7b4eb3f83512cf",
-      "bytes": 6487,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.041Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_coin_collector_ring.mjs": {
-      "sha256": "7c43846c8f2dad889a94dd601868ea937ed4b51cdfb7757dc0fc3d09c87b85e9",
-      "bytes": 5090,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.042Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_collectible_magnet_aura.mjs": {
-      "sha256": "8891ccdcc2d4845208e7003334c8744d29a48b48b5831c7b003753300a1957a7",
-      "bytes": 5036,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.043Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_companion_follow_pet.mjs": {
-      "sha256": "661790377deaa18db55bb6f73bbf977b93f53e3194a1195e2ac969c3a8fab0c5",
-      "bytes": 5339,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.044Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_confetti_victory_pedestal.mjs": {
-      "sha256": "354adfdcfe9148059e8743db78672e60552b1215dc4a48a18ea4d2d78f9e9c72",
-      "bytes": 6337,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.044Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_conveyor_belt_carrier.mjs": {
-      "sha256": "8d1fea83e4de6e3fc707e83c61d2aead2fba982cff18496411f189515010cf52",
-      "bytes": 6951,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.045Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_countdown_race_ring.mjs": {
-      "sha256": "922fd19ecddaae5203a711c6a9f07308c8960ab47000f4932b0c87768a8f4aa6",
-      "bytes": 5418,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.046Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_day_night_sky_rig.mjs": {
-      "sha256": "133e89353e470ae565f6f440d18abcd51adbcd90f100e580d13eeb292fb14c48",
-      "bytes": 6145,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.046Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_destructible_crate_burst.mjs": {
-      "sha256": "27bb09d16d088d9e7f945fef9768afe429fe377f5efb4425c5bdbe06fd31b352",
-      "bytes": 5568,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.047Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_laser_beam_reflector.mjs": {
-      "sha256": "cb9d579507b5edf58b07cc5a4a3264e9e373101d3b8635b842a0234984bdd7ce",
-      "bytes": 5767,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.048Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_moving_platform_patrol.mjs": {
-      "sha256": "fefdbc0f66128742e2d26ce80595f8b67da72f0f19fc359d7cbe62f05164444e",
-      "bytes": 5041,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.050Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_orbit_hazard_spinner.mjs": {
-      "sha256": "78c972c64d99fd7d80b924b588fecdcb1ddd69a61ebcb8c5bf581eafa790b1f5",
-      "bytes": 6267,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.050Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_pushable_sokoban_block.mjs": {
-      "sha256": "c9c3d96de6ed05a333f6a60c10b6e576a10f3d24d302d24c102831c34c3bc39f",
-      "bytes": 5738,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.051Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_teleporter_pair_portal.mjs": {
-      "sha256": "3e63cec1866d02f79505480272a054e813325aba97aa972f497e74018231edc4",
-      "bytes": 6132,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.052Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_timed_gate_pressure_plate.mjs": {
-      "sha256": "7765c5e2f26164d37ad55527bc6f6f15933132ca646575c9089a2cbbcc8debc0",
-      "bytes": 5353,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.052Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_turret_aim_projectile.mjs": {
-      "sha256": "745ada1f7602eee666bcaf5dcd76a5ae40aada934cada5e4818d6daf6498e64d",
-      "bytes": 5227,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.053Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_water_buoyancy_zone.mjs": {
-      "sha256": "d6dc8abbfc955f544ce064a9329a0a89787878463e26aa20ef6cbff48052fffb",
-      "bytes": 5849,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.056Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/test_wind_tunnel_updraft.mjs": {
-      "sha256": "48130f401afd05ce77720c6d28b3823e6cbae3fcb6dec39ace7c1c61cc29e771",
-      "bytes": 6754,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.056Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/timed_gate_pressure_plate.mjs": {
-      "sha256": "d1aa146c374d3a52c84f90926ada8ba2d63aafa9a089adcd3b55cba901b14a00",
-      "bytes": 14387,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.057Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/turret_aim_projectile.mjs": {
-      "sha256": "ebeaeec97f63d863de13034206a165c43a9587247901fee40293561bde4bb76d",
-      "bytes": 16041,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.058Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/water_buoyancy_zone.mjs": {
-      "sha256": "4a5d633476325fd49a2e6edd158c3bea9c319c404b2c03e344b06552d83dd9db",
-      "bytes": 13044,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.060Z"
-    },
-    "foundry/wishgraph_v2/stdlib_addons/wind_tunnel_updraft.mjs": {
-      "sha256": "0406c1a83f616189a5ea63da1672f13a2c08b577009ef3f9f3d526aed6f5f235",
-      "bytes": 16584,
-      "spdx": "Apache-2.0",
-      "origin": "antigravity_or_claude_swarm",
-      "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.061Z"
-    },
-    "site/studio_v4/vendor/wllama/index.min.js": {
-      "sha256": "f022676cfcef2f631c86746f0dc5ba422f33cdc3f734286d6d23b492f904e5bf",
-      "bytes": 119399,
+      "sha256": "4c73975af8155bebfa03d9851ebfc99ed6b862af3d8b4207e66e6eab497916d1",
+      "bytes": 3094,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.273Z"
+      "stamped_ts": "2026-12-08T14:20:37.857Z"
+    },
+    "site/studio_v4/studio_v4.js": {
+      "sha256": "25893350965890cc8b1c3cec400cec6306dd19858fd89804adf8788bee03d694",
+      "bytes": 12395,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.858Z"
+    },
+    "site/studio_v4/wllama_bridge.js": {
+      "sha256": "9fe13bd203b9811e4808b418087e94ba0c27e371d70fb8c10719d468ce9b832f",
+      "bytes": 5698,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.859Z"
+    },
+    "foundry/doubt_v2/autofixers/fix_rsi_001_signal_connect.mjs": {
+      "sha256": "f7955e3c85c757cd2fb5c9510d50024c559190bc80be126d807935891b94f66f",
+      "bytes": 642,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.718Z"
+    },
+    "foundry/doubt_v2/autofixers/fix_rsi_002_deg2rad.mjs": {
+      "sha256": "2be609abfd5551ad9e7cc7577d565ae9a29d5d66e984cf889e8ba4f9bb0be1ec",
+      "bytes": 595,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.719Z"
+    },
+    "foundry/doubt_v2/autofixers/fix_rsi_003_window_size.mjs": {
+      "sha256": "d7800f156f7d68d1174756d197c9f8fcfe5a9041d8faff4dbe4a948dff686ed7",
+      "bytes": 581,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.720Z"
+    },
+    "foundry/doubt_v2/autofixers/fix_rsi_004_rand_range.mjs": {
+      "sha256": "31f7a6c7dd6df4384222bd01ee7f48fc4ec1485d3f9b5453b54ec4426c971e32",
+      "bytes": 558,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.720Z"
+    },
+    "foundry/doubt_v2/autofixers/fix_rsi_005_spatial_material.mjs": {
+      "sha256": "c3cba7650961fa7f9b53a7cbe23a82259f310d0b99e7699bc2fa5ef334417231",
+      "bytes": 578,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.721Z"
+    },
+    "foundry/doubt_v2/autofixers/fix_rsi_006_file_open.mjs": {
+      "sha256": "a84fcb5585c4aef10b16f902c4efa7cfb128c17fb5d02cacbdca92eaf582b938",
+      "bytes": 554,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.721Z"
+    },
+    "foundry/doubt_v2/autofixers/fix_rsi_007_dir_access.mjs": {
+      "sha256": "8fcacb9414ee856fe6ed5062eb3fb450bbfcdd901e20f0edbadef93adec81d38",
+      "bytes": 558,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.721Z"
+    },
+    "foundry/doubt_v2/autofixers/test_fix_rsi_001_signal_connect.mjs": {
+      "sha256": "4e5797f1cfa7421d26be917161553e3acf181835133f0dd1abd9e6599c7e06e0",
+      "bytes": 563,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.729Z"
+    },
+    "foundry/doubt_v2/autofixers/test_fix_rsi_002_deg2rad.mjs": {
+      "sha256": "6fd68a9b9c6dddda6666fe89a7ce3b8823c0a66d313806e22a7c23a497e08192",
+      "bytes": 501,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.729Z"
+    },
+    "foundry/doubt_v2/autofixers/test_fix_rsi_003_window_size.mjs": {
+      "sha256": "70271b1a6fc7a2ec5e8ff44af6ca455316a40037fd712726c9d8eb3eeee9b1f0",
+      "bytes": 540,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.730Z"
+    },
+    "foundry/doubt_v2/autofixers/test_fix_rsi_004_rand_range.mjs": {
+      "sha256": "3135fd6089aeab05c0d6d6d163b11fcfd8c20c700be6910769cd2e0eddccd409",
+      "bytes": 527,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.730Z"
+    },
+    "foundry/doubt_v2/autofixers/test_fix_rsi_005_spatial_material.mjs": {
+      "sha256": "044967bb252672eb82e450e349c824dffd7ff6197622a1fbea00df467e1ff65f",
+      "bytes": 546,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.731Z"
+    },
+    "foundry/doubt_v2/autofixers/test_fix_rsi_006_file_open.mjs": {
+      "sha256": "5d6ad27577daf9e918e4a5437052cc37823e46dc575e7bd9a072846fe9c64000",
+      "bytes": 490,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.731Z"
+    },
+    "foundry/doubt_v2/autofixers/test_fix_rsi_007_dir_access.mjs": {
+      "sha256": "185f504aed779247839e1156d54d39ae6e8deaa9bb136eb0c76b8c23c260d10c",
+      "bytes": 495,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.732Z"
+    },
+    "foundry/juice_foundry/test_juice_foundry.mjs": {
+      "sha256": "9b121aaed4e4ce7d2d220c8618863ca73922b751a2eb442ff9e3e521054dc927",
+      "bytes": 1544,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.747Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/bounce_pad_launcher.mjs": {
+      "sha256": "9ad2da95f85d796c1b1219ca57938ab434f0bc5dc7dfeb405c4d6c56e3ae4d84",
+      "bytes": 14121,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.753Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/breakable_ice_bridge.mjs": {
+      "sha256": "9190174c5a4cad3e96559ca4ec446fee73df1c491c5244a2e3da2660bc5f9bc4",
+      "bytes": 17327,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.754Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/checkpoint_respawn_beacon.mjs": {
+      "sha256": "8f177eb1ce44ff4b6c61d72d466f5c723b6724a0578986e04e4a1500dd56030b",
+      "bytes": 15711,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.754Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/coin_collector_ring.mjs": {
+      "sha256": "611c1bf5dde10b7486f4cdda4fd0aaa85760f501943c97b4db84c872c807a9ee",
+      "bytes": 11126,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.755Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/collectible_magnet_aura.mjs": {
+      "sha256": "1f24a07af8a2f388de705c7002d9fdc3b88ad01ef5ec52dfe6cfd422d3d732bd",
+      "bytes": 12143,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.755Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/companion_follow_pet.mjs": {
+      "sha256": "e098340ef5292afa202f31677720a4131a3850d177cf91aaf974058d10611291",
+      "bytes": 13975,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.755Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/confetti_victory_pedestal.mjs": {
+      "sha256": "2ed2ebb19033cf297f2377bb7fa8706a8ca3fb76a5bffd60632a08ff19d5853f",
+      "bytes": 17787,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.756Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/conveyor_belt_carrier.mjs": {
+      "sha256": "f4857a83f06b06565eef611e9380ffd7aa95906481e4390e6ca58d129dcdfdba",
+      "bytes": 13703,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.756Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/countdown_race_ring.mjs": {
+      "sha256": "016c8b88332e29cfb664424f850d8c6526e4e49eebec46892e9dc8855059df08",
+      "bytes": 15681,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.756Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/day_night_sky_rig.mjs": {
+      "sha256": "44bfa81c6590c86e5a36f09f58e96e60f2283d76e2884c57bdbb9032019fca52",
+      "bytes": 13517,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.757Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/destructible_crate_burst.mjs": {
+      "sha256": "c21d32cbc1a8e4fab69732bccd97f479147d1754efc54359226f474b41426be5",
+      "bytes": 18249,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.757Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/laser_beam_reflector.mjs": {
+      "sha256": "17bd283f13b14a49389ec7a98d5f5fe40fe9903ccdb6ac267ab16bc98cd566be",
+      "bytes": 19997,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.758Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/moving_platform_patrol.mjs": {
+      "sha256": "05d9dba7aa63481f126f2c8d8986210fd0bd2ae01588460423a0b284abd26ae8",
+      "bytes": 13862,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.759Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/orbit_hazard_spinner.mjs": {
+      "sha256": "f93a81d8e362ddb011dfd7c33572b4926c0a8fe0f91cb35eee60ee9842094345",
+      "bytes": 16366,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.759Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/pushable_sokoban_block.mjs": {
+      "sha256": "4c59a20c43843c757b471c405cc9f8288f46fc7b99fcb2de5094b08251b4676c",
+      "bytes": 17989,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.760Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/rsi_prim_platformer_3d_kart_drift.mjs": {
+      "sha256": "a99aaca9816317725918dcca47d09986af8a3261114e67aeb79f2b5f8d272931",
+      "bytes": 1707,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.769Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/rsi_prim_platformer_3d_orbit_hazard.mjs": {
+      "sha256": "db25172defb562b1cb67deea39da27b2dc2e41508ad4fca1dfb7f3b80c0763fb",
+      "bytes": 1710,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.769Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/teleporter_pair_portal.mjs": {
+      "sha256": "dade395233d3337c6691eba8f4b0b62366da1c7d6b36b86422f20f91addcbc0c",
+      "bytes": 16110,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.772Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_bounce_pad_launcher.mjs": {
+      "sha256": "06d374155a1d5701ee90ac8e0655b4b695801e1917a3f15e9bdad98a7bf173ac",
+      "bytes": 5182,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.772Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_breakable_ice_bridge.mjs": {
+      "sha256": "cb8ec3ffb7fed5de1c6bfb7e4c5e99f0c351fed71c3316a922ec085da13d970a",
+      "bytes": 5794,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.773Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_checkpoint_respawn_beacon.mjs": {
+      "sha256": "08490d322203d9b3472b1b49569accf2f15dc21c6849d154b19dcb5d201cc714",
+      "bytes": 6587,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.773Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_coin_collector_ring.mjs": {
+      "sha256": "bce9f976a0ba0f303d1df786645a6ab0409dd61c8abd1ca8410c9d5e930a65b0",
+      "bytes": 5190,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.773Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_collectible_magnet_aura.mjs": {
+      "sha256": "2d67ebd7e953377f9a4b08bff6ee154e7f8ed033b48948f2a81831a8c15a1f7e",
+      "bytes": 5136,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.774Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_companion_follow_pet.mjs": {
+      "sha256": "d2741b5e85ee789cf604c225c12c090213383f2430aeefc386a39cff4e78c18a",
+      "bytes": 5439,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.775Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_confetti_victory_pedestal.mjs": {
+      "sha256": "3f071df8c04e94f2032028e0efd7b739f6a00870d70e38ad4264ed15fb6eab11",
+      "bytes": 6437,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.775Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_conveyor_belt_carrier.mjs": {
+      "sha256": "edf5b816f0614de108709c190a43ca44e8c230d3c9ccdde1bf137d312099d7e6",
+      "bytes": 7051,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.775Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_countdown_race_ring.mjs": {
+      "sha256": "a4b8f95862c7ec4b3c447ca8fa886d7509e011ffc04d5bd8a5c134410f1d954c",
+      "bytes": 5518,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.776Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_day_night_sky_rig.mjs": {
+      "sha256": "c79ae7eb5fb93634b92108e2f3dab67b1383dab4bd64842c04f9bb9c2f503ac3",
+      "bytes": 6245,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.776Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_destructible_crate_burst.mjs": {
+      "sha256": "dc3885cb61e1f925cd95da973a389ab195e95fde4e795a503cb92a94f0d6299b",
+      "bytes": 5668,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.776Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_laser_beam_reflector.mjs": {
+      "sha256": "c8831830e867e579745c874c220736d8c7e4276dfb2863da3b1cd9783f31876a",
+      "bytes": 5867,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.777Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_moving_platform_patrol.mjs": {
+      "sha256": "069bf9524cdc6c0e810fc2b4c8a9c3c41d6192f833a9a880487c0bc2c2f45d51",
+      "bytes": 5141,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.777Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_orbit_hazard_spinner.mjs": {
+      "sha256": "7cf58f8fc6718e64d7f1358da0878902d88872ca836d77e48f38965ae09c624e",
+      "bytes": 6367,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.778Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_pushable_sokoban_block.mjs": {
+      "sha256": "fba56c29f883fdb8fd1321a7e441f363f595fbb400ec2ba6370bf80553a47bba",
+      "bytes": 5838,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.778Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_teleporter_pair_portal.mjs": {
+      "sha256": "18dd919f3f16688bf99ed9db653170d2cc51580f2ef568b226b5bf697e28a9fb",
+      "bytes": 6232,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.778Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_timed_gate_pressure_plate.mjs": {
+      "sha256": "a263520d94c16282a9d557ae8dd8dced3d8abba3770c8af97a3a52ee10349917",
+      "bytes": 5453,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.779Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_turret_aim_projectile.mjs": {
+      "sha256": "1aeabff5d4d8cf74991766f80e0d27a5a10695e65cce38f19a8923b05da69c93",
+      "bytes": 5327,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.779Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_water_buoyancy_zone.mjs": {
+      "sha256": "64eb85530c80cb720785e7347fbb710a0ca149172f67147f7b6a5237958e3fbf",
+      "bytes": 5949,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.780Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/test_wind_tunnel_updraft.mjs": {
+      "sha256": "c57d9efd690685250a6921c6c84523d1e00f6bf79fa677bd8e615c1ea691c577",
+      "bytes": 6854,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.780Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/timed_gate_pressure_plate.mjs": {
+      "sha256": "4c74adcaeb70bc9fb0ddcb3cb693e56e0790033e90ec1ead0f72e563983ae527",
+      "bytes": 14487,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.781Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/turret_aim_projectile.mjs": {
+      "sha256": "7b8406f7990735efb09c2f8d24547ce23f4827f24febdfc3d08cb511c3693b24",
+      "bytes": 16141,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.782Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/water_buoyancy_zone.mjs": {
+      "sha256": "fa5e85fa061e3397a5fafd2ab2aba2ed1773054142ed690f3c218479bebbf488",
+      "bytes": 13144,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.783Z"
+    },
+    "foundry/wishgraph_v2/stdlib_addons/wind_tunnel_updraft.mjs": {
+      "sha256": "94dea1b1f8456268d8ea1debdc0e835b4983ccb01c0a66723057b8eef693df3e",
+      "bytes": 16684,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.784Z"
+    },
+    "site/studio_v4/vendor/wllama/index.min.js": {
+      "sha256": "181ae145579689ed0aaf2669b7d112a205fc1f48501408d92794b60d8ed1f6ee",
+      "bytes": 119538,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.858Z"
     },
     "site/studio_v4/vendor/wllama/wllama.wasm": {
       "sha256": "b012436a101ede8c877f2d26644c3181429d4fb8da4fd90c356110d86bfd74a6",
@@ -1996,653 +1996,725 @@
       "stamped_ts": "2026-12-07T16:12:59.993Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_008_set_as_top_level.mjs": {
-      "sha256": "5556081c493253b902c575fa534d33228e083f92771d0aa28e46e470408ba446",
-      "bytes": 473,
-      "spdx": "Apache-2.0",
+      "sha256": "d63a11d23316fb46c81652100989e10e19355774e57ba081ee2d133f306d011d",
+      "bytes": 573,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.933Z"
+      "stamped_ts": "2026-12-08T14:20:37.722Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_009_three_geometry.mjs": {
-      "sha256": "ea26ede340e1d529f8c2b5a7b012d9432559bb17b64fc6f3c18fdbf9cd65b62d",
-      "bytes": 471,
-      "spdx": "Apache-2.0",
+      "sha256": "b0b17e60d7a907bafb0ad90918e40e7eb8e7aab04ba7e69219ab476c499a2162",
+      "bytes": 571,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.933Z"
+      "stamped_ts": "2026-12-08T14:20:37.722Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_010_output_colorspace.mjs": {
-      "sha256": "bed932370827a7e6257fcba3df6ee639d0164d4bba69d60b180ce631ff62593c",
-      "bytes": 471,
-      "spdx": "Apache-2.0",
+      "sha256": "8e1326eb1e393a80de37311e957a91868e6cd66dfe69076be60aa7364ac84f12",
+      "bytes": 571,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.934Z"
+      "stamped_ts": "2026-12-08T14:20:37.723Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_011_kinematic_collision3d.mjs": {
-      "sha256": "533870e2cf9c9c566142610d62a6c679b6a6e84fa2800860d4fcf3cb692d60b6",
-      "bytes": 489,
-      "spdx": "Apache-2.0",
+      "sha256": "7b8a1eef6fe60b5447e4752b99299e20e7312fbbbac80a9d289e5dce4d6b93f2",
+      "bytes": 589,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.935Z"
+      "stamped_ts": "2026-12-08T14:20:37.723Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_012_empty_method_check.mjs": {
-      "sha256": "460f0e831fa7855b9145b0a7b8730978f4898416fd77cc3014a216b8f036df26",
-      "bytes": 464,
-      "spdx": "Apache-2.0",
+      "sha256": "d7cf8b0fe5cb543a3994bfe41070d174fb6bffd1cc94a11905d81578fd86431c",
+      "bytes": 564,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.936Z"
+      "stamped_ts": "2026-12-08T14:20:37.723Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_008_set_as_top_level.mjs": {
-      "sha256": "296c32ebf96de419c9091c87d81c8a13a233c1f8045b6f49cd21428bac890edc",
-      "bytes": 427,
-      "spdx": "Apache-2.0",
+      "sha256": "3e6a2bfe5dbc4de9342a7f14648c2034e2effba64114055a93d34158851a7b09",
+      "bytes": 527,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.952Z"
+      "stamped_ts": "2026-12-08T14:20:37.732Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_009_three_geometry.mjs": {
-      "sha256": "332c5b525b6eec9a0d6e7580184289537e81c6977ad08b5c8bec705bb663ff13",
-      "bytes": 451,
-      "spdx": "Apache-2.0",
+      "sha256": "9a291e180b9d07dc379d0e836d34d4df47e8f36794e3e21ed842741167cd49d6",
+      "bytes": 551,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.952Z"
+      "stamped_ts": "2026-12-08T14:20:37.733Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_010_output_colorspace.mjs": {
-      "sha256": "42fa9ab353b800e2e01711be6a357a0c90c84497a4f5fddfa672e09066ddb02c",
-      "bytes": 449,
-      "spdx": "Apache-2.0",
+      "sha256": "f298d7d190a56798c5d4dc80c1596716c5639f6477b468a630512e0e6ffcca3a",
+      "bytes": 549,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.953Z"
+      "stamped_ts": "2026-12-08T14:20:37.733Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_011_kinematic_collision3d.mjs": {
-      "sha256": "39cfd686b06e2c11c06399260f9dfa0e8b7f62490964109e19070a7e58c5a292",
-      "bytes": 520,
-      "spdx": "Apache-2.0",
+      "sha256": "a32be2f8a65df60ee30c957eb3446d77cd493b9e4ce65a97c6420648d3d2fdea",
+      "bytes": 620,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.954Z"
+      "stamped_ts": "2026-12-08T14:20:37.733Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_012_empty_method_check.mjs": {
-      "sha256": "79d41d9192c9c44b451e8e2acd4c0f6d37e48c33566683a592f10e4071a41dcc",
-      "bytes": 405,
-      "spdx": "Apache-2.0",
+      "sha256": "36d5ab83c25328e0ddb2aacdd328089c473dc5dbff60ad6b2f65af893c9268c1",
+      "bytes": 505,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.955Z"
+      "stamped_ts": "2026-12-08T14:20:37.734Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_kart_racer_orbit_hazard.mjs": {
-      "sha256": "8093cb32dca72e71aa7b2e2dd225b258f2c4b5384f629a0d175838f11f85ab7d",
-      "bytes": 1601,
-      "spdx": "Apache-2.0",
+      "sha256": "7f14c261152792e2167db14175906e1b2a402b82470553c73815cc1d9ee8bb96",
+      "bytes": 1701,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.019Z"
+      "stamped_ts": "2026-12-08T14:20:37.764Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_kart_racer_portal_relay.mjs": {
-      "sha256": "d1faf5537b37811d4cfd8ebcb0e7a6cbc5bcd209bc29dfcaa8edb0d6ff65b827",
-      "bytes": 1603,
-      "spdx": "Apache-2.0",
+      "sha256": "87906a5ffb49a3073f207b049a7072a8054e88da571042b48f21b80b2d728154",
+      "bytes": 1703,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.020Z"
+      "stamped_ts": "2026-12-08T14:20:37.764Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_kart_racer_walker_flat.mjs": {
-      "sha256": "863ba890022679986c7a30f079502b23f2772bbb5e4c4c0f3b1d81eb162c3413",
-      "bytes": 1585,
-      "spdx": "Apache-2.0",
+      "sha256": "0221f5db1ef98e6a78549825f06f549a530a0fe6558b5efc1d11b53b74677c5a",
+      "bytes": 1685,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.021Z"
+      "stamped_ts": "2026-12-08T14:20:37.764Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_platformer_3d_portal_relay.mjs": {
-      "sha256": "7a76d3cb360b15f22e5b2dead98fa908b51b12593caa0e1dfd1280acde4fee50",
-      "bytes": 1621,
-      "spdx": "Apache-2.0",
+      "sha256": "87c0335ab96bf78a61ed923154624b8ff3818620a79b176c88888148b511fb15",
+      "bytes": 1721,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.033Z"
+      "stamped_ts": "2026-12-08T14:20:37.770Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_mini_golf_hopper_bounce.mjs": {
-      "sha256": "f39c8577b1b295a61257090233691d266f3e07490cba3b2dc495ceadc8de76e2",
-      "bytes": 1586,
-      "spdx": "Apache-2.0",
+      "sha256": "0a97dbdb73f0ca992b1d015f2667cefed02f7a20781792557f2f9632db816a8b",
+      "bytes": 1686,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.024Z"
+      "stamped_ts": "2026-12-08T14:20:37.765Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_mini_golf_kart_drift.mjs": {
-      "sha256": "7f47147b5d9f1cdfa6cfe3fcbdf5beb2d28d3c6a6b6583a88c0ade9d80d049d8",
-      "bytes": 1578,
-      "spdx": "Apache-2.0",
+      "sha256": "77834cd03be1d358a93b74ed6833a57aee6d9320972730da04a52f67d547c4b8",
+      "bytes": 1678,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.025Z"
+      "stamped_ts": "2026-12-08T14:20:37.766Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_mini_golf_walker_flat.mjs": {
-      "sha256": "ebaa55b679d00b6a7cdaea4c950329777fa75055764e43c252d931be2f5e9a6f",
-      "bytes": 1607,
-      "spdx": "Apache-2.0",
+      "sha256": "06926415aea9d34d031c85402c680709920d4c25e8839b0474cb2f4877476826",
+      "bytes": 1707,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.027Z"
+      "stamped_ts": "2026-12-08T14:20:37.767Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_cozy_collect_hopper_bounce.mjs": {
-      "sha256": "0b2c8d603adfab6f5f1716b0843c70759f04f8e08ab19c4e196f7fdcdfe9647c",
-      "bytes": 1617,
-      "spdx": "Apache-2.0",
+      "sha256": "4fbdac35a121908f94c7e0aef46d97d3f36d84639f079e6a3d926033eba7136f",
+      "bytes": 1717,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.015Z"
+      "stamped_ts": "2026-12-08T14:20:37.762Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_cozy_collect_kart_drift.mjs": {
-      "sha256": "4f5bb8adfd02b7e13e739b1f090c713853667e7398abba0ce0674347a29b71c0",
-      "bytes": 1600,
-      "spdx": "Apache-2.0",
+      "sha256": "f1893162efdaa10541d10217e985e3dd5991064c3146d2c9869e6fe689947159",
+      "bytes": 1700,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.016Z"
+      "stamped_ts": "2026-12-08T14:20:37.762Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_cozy_collect_orbit_hazard.mjs": {
-      "sha256": "306f234a78ea04ca0eeb5596ae665bcef91e1fd2c16031c04019d2087d4c72e3",
-      "bytes": 1617,
-      "spdx": "Apache-2.0",
+      "sha256": "774c96f80b45f083d25de4787ec59c1ca5d4fff001330e2559697f6a450874f7",
+      "bytes": 1717,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.017Z"
+      "stamped_ts": "2026-12-08T14:20:37.763Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_cozy_collect_walker_flat.mjs": {
-      "sha256": "05d7711bc4abe6335badcdc1554eb0b6b77cbe6c51adab5ba92b16a3857f2d28",
-      "bytes": 1602,
-      "spdx": "Apache-2.0",
+      "sha256": "a40c4321222cc9f11e6f75194b193b8ee79aaf2b695039b49ad2e6761d842014",
+      "bytes": 1702,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.019Z"
+      "stamped_ts": "2026-12-08T14:20:37.763Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_mini_golf_orbit_hazard.mjs": {
-      "sha256": "5e12f09125490efd44f8164f2e54526802533ee9a0733606130a57049eb7605c",
-      "bytes": 1603,
-      "spdx": "Apache-2.0",
+      "sha256": "f02202bb77b34e42d3cf88f7c98c070935e873f6c92fe90e49e900653343d377",
+      "bytes": 1703,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.025Z"
+      "stamped_ts": "2026-12-08T14:20:37.766Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_mini_golf_portal_relay.mjs": {
-      "sha256": "f1e022c350d6348e5261f47f517adb3347311cda0de118e576a5795ca41a88e4",
-      "bytes": 1587,
-      "spdx": "Apache-2.0",
+      "sha256": "65042915563a49fff98ecf8502bbd26552724bd946f4e6a6baf06a48ad7befa7",
+      "bytes": 1687,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.026Z"
+      "stamped_ts": "2026-12-08T14:20:37.767Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_013_instantiate.mjs": {
-      "sha256": "1fe6ab898c2673fb3ec7be2e2631c9a5e4a7e064abea1e0984da41fd76faefeb",
-      "bytes": 457,
-      "spdx": "Apache-2.0",
+      "sha256": "f1bcb6d243844c3955340c7d91d993d56af0eb2e243e419210413a8679b5b62f",
+      "bytes": 557,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.937Z"
+      "stamped_ts": "2026-12-08T14:20:37.724Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_014_packed_vec3.mjs": {
-      "sha256": "947cce5c73122166bd64341966a3465b870130732979727df4f3d91ee13c39a2",
-      "bytes": 467,
-      "spdx": "Apache-2.0",
+      "sha256": "9792b9dda6573df6352b73b5567b323172008bbf023758b7601be07893a38302",
+      "bytes": 567,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.937Z"
+      "stamped_ts": "2026-12-08T14:20:37.724Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_015_packed_str.mjs": {
-      "sha256": "5182e17c1e8a6b79a247d65ff09a4c2d0ccf13d28d9157966b7ca44f02eb35b2",
-      "bytes": 463,
-      "spdx": "Apache-2.0",
+      "sha256": "c9943198d73022554128cd5cd398615fc498afb222894e99fdfc598b7b7c2edc",
+      "bytes": 563,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.938Z"
+      "stamped_ts": "2026-12-08T14:20:37.724Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_016_fast_noise.mjs": {
-      "sha256": "4ab86d54838787e44ecf36925b79af9c0dfee1e76ae3b994e6867efaf36f729b",
-      "bytes": 460,
-      "spdx": "Apache-2.0",
+      "sha256": "e08503dca0c1e0c8cb7bc65f6ea6084ce5ce4beefb11caa4805586d165058868",
+      "bytes": 560,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.939Z"
+      "stamped_ts": "2026-12-08T14:20:37.725Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_017_box_mesh.mjs": {
-      "sha256": "cefc833444f792b2c7297165f0e8b5082fa7e6f6f81b3856abe3603433a19806",
-      "bytes": 442,
-      "spdx": "Apache-2.0",
+      "sha256": "21202e369fac3d04008d2401697f5fe3e63dec6d0c16568657127dda14b61cda",
+      "bytes": 542,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.940Z"
+      "stamped_ts": "2026-12-08T14:20:37.725Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_018_export_annotation.mjs": {
-      "sha256": "db66a4d3c0ca81200e66610d8dfde38d03f41e95253f154e9214423724ecc5d2",
-      "bytes": 458,
-      "spdx": "Apache-2.0",
+      "sha256": "6b4870a12e26b177f411fa15c4449f4922332cfe452fbf222dd284b3663d5974",
+      "bytes": 558,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.940Z"
+      "stamped_ts": "2026-12-08T14:20:37.726Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_019_onready_annotation.mjs": {
-      "sha256": "d9d8968d0986a806bf80605cdd90bfbb765bfd141f04b118f8441b3b4cdaed3f",
-      "bytes": 462,
-      "spdx": "Apache-2.0",
+      "sha256": "ad261d44ff713ea7256120da1afb8fbe2c999cc2f521d7876a2e2894bd4cbc23",
+      "bytes": 562,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.941Z"
+      "stamped_ts": "2026-12-08T14:20:37.726Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_020_three_srgb.mjs": {
-      "sha256": "13ab338ef7b585b49915a81d14db39ef3975518e3302841fe8f03b78cb27f6bb",
-      "bytes": 477,
-      "spdx": "Apache-2.0",
+      "sha256": "4309bc3e2cfc59c9fe7c2eee90ffc2d9a9ad2ccddf989e8f4c440daa3facc6f2",
+      "bytes": 577,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.942Z"
+      "stamped_ts": "2026-12-08T14:20:37.727Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_021_three_box_geo.mjs": {
-      "sha256": "55d878b9ed3e100f7a95a1924f0491ce72f750c0839cf2a4f0d7466bebb67cf7",
-      "bytes": 474,
-      "spdx": "Apache-2.0",
+      "sha256": "022593e781bfe7feff7923064014b1bcf2974acd6e7df680d381a9bb3857567a",
+      "bytes": 574,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.943Z"
+      "stamped_ts": "2026-12-08T14:20:37.727Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_022_three_plane_geo.mjs": {
-      "sha256": "c8a59a07c90e873247f401d5ba2ee310574c252d857793e7312c7caaf0b3990b",
-      "bytes": 482,
-      "spdx": "Apache-2.0",
+      "sha256": "1521ee5cbc0eadea9bcf4645844e86603adf3cff9debf8f059e5b73cd0c9a21a",
+      "bytes": 582,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.944Z"
+      "stamped_ts": "2026-12-08T14:20:37.728Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_013_instantiate.mjs": {
-      "sha256": "b901db881958b0c8d3a063b2424dacd20c9c9dfffce10841721f5691855223df",
-      "bytes": 427,
-      "spdx": "Apache-2.0",
+      "sha256": "2c13a0c9498a57efe1d0e44837a8b4ceab5465152d4d6c53708ddacc958fbfc1",
+      "bytes": 527,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.955Z"
+      "stamped_ts": "2026-12-08T14:20:37.734Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_014_packed_vec3.mjs": {
-      "sha256": "4c78bbf515e0d06f9425af2cada9f39a74eaa425bd7083d50d06a1ff671b7e9f",
-      "bytes": 431,
-      "spdx": "Apache-2.0",
+      "sha256": "ca5f440a2f39a028c23a1595877a8722fc684b2e854a309c544ee034f6001063",
+      "bytes": 531,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.956Z"
+      "stamped_ts": "2026-12-08T14:20:37.735Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_015_packed_str.mjs": {
-      "sha256": "57817f22759875cd14a60fb25f050565f8380f6004fd91d8f4cbf4a55f1eff7c",
-      "bytes": 432,
-      "spdx": "Apache-2.0",
+      "sha256": "611bdeb397430c6983a81c6436bc72f4f832ef1f8a8965852284e098e228df35",
+      "bytes": 532,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.957Z"
+      "stamped_ts": "2026-12-08T14:20:37.735Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_016_fast_noise.mjs": {
-      "sha256": "49d6c52f0be10a7ad2cebc358c9c1a01d205752839816d2c0e1e5225c1760077",
-      "bytes": 437,
-      "spdx": "Apache-2.0",
+      "sha256": "88fb713a1ef06d53891ce9598d91d9ea1f1078f77bd8b015aba737bd86c4485c",
+      "bytes": 537,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.958Z"
+      "stamped_ts": "2026-12-08T14:20:37.735Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_017_box_mesh.mjs": {
-      "sha256": "327fa1873bb1c01f7e67e97f83de1128d1f72f4561a092cec34b0a8cedfccb5c",
-      "bytes": 401,
-      "spdx": "Apache-2.0",
+      "sha256": "39bf4dab66e917d3e5249734d23439a4635c9412b4916635bf83b7b3eeee4f7f",
+      "bytes": 501,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.958Z"
+      "stamped_ts": "2026-12-08T14:20:37.736Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_018_export_annotation.mjs": {
-      "sha256": "18dbb38b82cd96c8430507773877263255d8fa63fc108f6d3580ec077b997e44",
-      "bytes": 423,
-      "spdx": "Apache-2.0",
+      "sha256": "08ae1428ec718a16f896a2691da405e80520817f72e3fe67d4c65bfe0d2051c6",
+      "bytes": 523,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.959Z"
+      "stamped_ts": "2026-12-08T14:20:37.736Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_019_onready_annotation.mjs": {
-      "sha256": "2b171cad400a2e237b4cc109a0ff0b1eede254b9ee22ffa69c31472cb11c703d",
-      "bytes": 428,
-      "spdx": "Apache-2.0",
+      "sha256": "258e587fda4e80adc8827fd4667fa8eab884db1739dd8eebc7f932b496293a0f",
+      "bytes": 528,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.960Z"
+      "stamped_ts": "2026-12-08T14:20:37.736Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_020_three_srgb.mjs": {
-      "sha256": "f153edabb1fc9f923ee1fd4090e491651686e283b097f015483e1eed157dea78",
-      "bytes": 483,
-      "spdx": "Apache-2.0",
+      "sha256": "c67cfec02dd4492a78dac64d822996da801a6417c09f2c97189e0c8b7d78d1a8",
+      "bytes": 583,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.960Z"
+      "stamped_ts": "2026-12-08T14:20:37.736Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_021_three_box_geo.mjs": {
-      "sha256": "cc67e83298a98d41e0709efcf6a36b0129205b9b31cff2eb445d538bb1e2588e",
-      "bytes": 473,
-      "spdx": "Apache-2.0",
+      "sha256": "d03cb11bd290df3f4e77fd1f410a05da2fc4bd43dc64887eed332210f419f793",
+      "bytes": 573,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.961Z"
+      "stamped_ts": "2026-12-08T14:20:37.737Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_022_three_plane_geo.mjs": {
-      "sha256": "04782ce6f7ea11671f335b1b514b88311cbb3d173439e4d43c590176ae66105b",
-      "bytes": 474,
-      "spdx": "Apache-2.0",
+      "sha256": "9f9826713835fccf7d3636380061acf8b38ff7407ec14eed509c66220b03d909",
+      "bytes": 574,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.962Z"
+      "stamped_ts": "2026-12-08T14:20:37.737Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_cozy_collect_portal_relay.mjs": {
-      "sha256": "fa2da741146901457faaff5cb69d8b0a07b9fdd75234be26a56f11c0f16a6d40",
-      "bytes": 1632,
-      "spdx": "Apache-2.0",
+      "sha256": "167143fd9e99d62d7d4532d4ceef2d2bff9ca1426a7c8e28be7bb3db01443205",
+      "bytes": 1732,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.018Z"
+      "stamped_ts": "2026-12-08T14:20:37.763Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_maze_explorer_walker_flat.mjs": {
-      "sha256": "03fa50ea15eeea95f19913630b112f63af9aafbba1535d7a5be0cc19483c2c96",
-      "bytes": 1639,
-      "spdx": "Apache-2.0",
+      "sha256": "f911ddaa57a35cc4a8c083bb0fabf3f57c96bb9334813321380feac5222d24c6",
+      "bytes": 1739,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.023Z"
+      "stamped_ts": "2026-12-08T14:20:37.765Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_platformer_3d_walker_flat.mjs": {
-      "sha256": "f4610550e2924af2df8cc0865215e91576274707670116f31a97bf702f40eb10",
-      "bytes": 1619,
-      "spdx": "Apache-2.0",
+      "sha256": "d3b0bf71d4b999876f8c6670d5edfeb795d2f76715f8f970f73f52c0c78c7325",
+      "bytes": 1719,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.033Z"
+      "stamped_ts": "2026-12-08T14:20:37.770Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_tower_defense_hopper_bounce.mjs": {
-      "sha256": "44eafa4a23a1044d9da7ea190acd91fe6815743708979fb3603a8978426045fe",
-      "bytes": 1624,
-      "spdx": "Apache-2.0",
+      "sha256": "57272240e0a6e64c276cac3566e609cbb250a44bcb830d828d195553ff90e000",
+      "bytes": 1724,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.034Z"
+      "stamped_ts": "2026-12-08T14:20:37.770Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_tower_defense_orbit_hazard.mjs": {
-      "sha256": "742fe2d472e57c8d3000d20d4752d85b7789710f846ea216a9dd17651d14962f",
-      "bytes": 1629,
-      "spdx": "Apache-2.0",
+      "sha256": "b727c2ed1e0ece0bae2e7b8ee47eae02cfbb3947da2c0e9e88c2f5b03706d608",
+      "bytes": 1729,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.035Z"
+      "stamped_ts": "2026-12-08T14:20:37.771Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_tower_defense_portal_relay.mjs": {
-      "sha256": "ecf8374580ef83f1495d8387b032b1a8fd1b0494cb03a312f4f2fd0c0e4c776f",
-      "bytes": 1633,
-      "spdx": "Apache-2.0",
+      "sha256": "93ed54b5c8a0a92df8f83f4354a403fc2454544636d20a64c0e0a79dde91eff8",
+      "bytes": 1733,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.036Z"
+      "stamped_ts": "2026-12-08T14:20:37.771Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_tower_defense_walker_flat.mjs": {
-      "sha256": "e93d7eab988bd98139c9619b069cce3cb4c7dc9fb428f9fd97d5be45f4442fbd",
-      "bytes": 1626,
-      "spdx": "Apache-2.0",
+      "sha256": "2204b430ee3d5a5898c059f0f15070e1c7141d4bb8a89e6e0ba30e6c82bff567",
+      "bytes": 1726,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.037Z"
+      "stamped_ts": "2026-12-08T14:20:37.771Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_023_shader_source_color.mjs": {
-      "sha256": "eb7f8122b4fe93c5682f359ddd3a3d8ae1610035cd832a2d70fd6dcd2d5390d2",
-      "bytes": 472,
-      "spdx": "Apache-2.0",
+      "sha256": "0907234b866b2c2fab8d030cbe653bc766068c208b5c4507b9fcd4c553c64b1e",
+      "bytes": 572,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.944Z"
+      "stamped_ts": "2026-12-08T14:20:37.728Z"
     },
     "foundry/doubt_v2/autofixers/fix_rsi_024_camera3d_extends.mjs": {
-      "sha256": "acdf7dc6b5611bc80067e9427df05b9d09e58bc9cf69e816d040e57e680d1760",
-      "bytes": 471,
-      "spdx": "Apache-2.0",
+      "sha256": "66c7833c1a46dd7cbea3aa09c2df8a6b7d3dbfc2d88323fbc0a9e1f198c50f09",
+      "bytes": 571,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.945Z"
+      "stamped_ts": "2026-12-08T14:20:37.728Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_023_shader_source_color.mjs": {
-      "sha256": "2c2b57ab6f94bc6b53d0d0b5e158fa2f4237d8e3771aa2a6cbace84b10df455e",
-      "bytes": 454,
-      "spdx": "Apache-2.0",
+      "sha256": "e05e360afff04a6da60b3ac6229e1eb5f5897ec0ccaf2c8e4cc1fd603ebfe4bd",
+      "bytes": 554,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.963Z"
+      "stamped_ts": "2026-12-08T14:20:37.738Z"
     },
     "foundry/doubt_v2/autofixers/test_fix_rsi_024_camera3d_extends.mjs": {
-      "sha256": "306a15d36a892e040bdd2b18de7a04e3916f8c1db727cdd1db7239ffda1bb263",
-      "bytes": 459,
-      "spdx": "Apache-2.0",
+      "sha256": "5c8ea898c5c7309be8e56baa4d686915722d518b100aed99515c0e7663b9633d",
+      "bytes": 559,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.963Z"
+      "stamped_ts": "2026-12-08T14:20:37.738Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_beacon_quest_orbit_hazard.mjs": {
-      "sha256": "64473125fdd5f98f6b22d76fdff146015b53ce71d35bddecce3a3da77f6bce66",
-      "bytes": 1618,
-      "spdx": "Apache-2.0",
+      "sha256": "e3d9cf5a60f86b43dbdcc05172065afe0c003d5e4deda652a19c4672a8c3609b",
+      "bytes": 1718,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.013Z"
+      "stamped_ts": "2026-12-08T14:20:37.761Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_physics_arena_hopper_bounce.mjs": {
-      "sha256": "0aaccaefe918481c60647d91aadffc44385671f36186e1852279c15c3d7e2cb3",
-      "bytes": 1631,
-      "spdx": "Apache-2.0",
+      "sha256": "aca580024595fc1e21a32ccd4409e4909e896f503825d9df861b23f94a963a49",
+      "bytes": 1731,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.028Z"
+      "stamped_ts": "2026-12-08T14:20:37.768Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_physics_arena_orbit_hazard.mjs": {
-      "sha256": "fe745c14e02b96056e63f584b90ae8051452c3f9818e2b5ad150856c4dacbced",
-      "bytes": 1624,
-      "spdx": "Apache-2.0",
+      "sha256": "b0700a59919df4321fa30fb139a6e65218cf1e5c740131e0d2402335b5e38ce1",
+      "bytes": 1724,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.029Z"
+      "stamped_ts": "2026-12-08T14:20:37.768Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_physics_arena_portal_relay.mjs": {
-      "sha256": "7a20465591fbe9f90ac6ce1d5a231454a3bf07c6dd683cb440dbf113849ecfe6",
-      "bytes": 1625,
-      "spdx": "Apache-2.0",
+      "sha256": "0c255dbb9afc18091c7e384d6e8a49b9ea30ca34c315c393207912df6385e69c",
+      "bytes": 1725,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.030Z"
+      "stamped_ts": "2026-12-08T14:20:37.768Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_physics_arena_walker_flat.mjs": {
-      "sha256": "aed4d3bf66fec1b3f83a96707e78c3914b2fb192e6a3064c58f5dda85cc466db",
-      "bytes": 1625,
-      "spdx": "Apache-2.0",
+      "sha256": "a1e9bb76f08b5161d63881f5f317e357f50396e0b0f62d6440ec4580a0ac8933",
+      "bytes": 1725,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.030Z"
+      "stamped_ts": "2026-12-08T14:20:37.769Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_beacon_quest_hopper_bounce.mjs": {
-      "sha256": "0ec9908dc992711e393ecd8dc96ef290bc7be86c8f90d785c2209e194cc0644b",
-      "bytes": 1642,
-      "spdx": "Apache-2.0",
+      "sha256": "f94d0491ba5abb5dbed8981393f4422cc50a6a4148eb11fe6572747cc193ce00",
+      "bytes": 1742,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.012Z"
+      "stamped_ts": "2026-12-08T14:20:37.760Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_beacon_quest_kart_drift.mjs": {
-      "sha256": "93d8cb134af1375aed33ec3c2511ae04ce256db3574cd9525244d0173d6fd509",
-      "bytes": 1608,
-      "spdx": "Apache-2.0",
+      "sha256": "c11a0779ede1753ae6d88ffd91a5416dd180d5dd9267bc9fe6190a55521c7417",
+      "bytes": 1708,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.013Z"
+      "stamped_ts": "2026-12-08T14:20:37.761Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_beacon_quest_walker_flat.mjs": {
-      "sha256": "1b7d291646158e9aa086b3d29ce4ea42b6617200679002d8501d7da41fde0aac",
-      "bytes": 1624,
-      "spdx": "Apache-2.0",
+      "sha256": "9a6447c2d2b4d1d910c74ceafd3de2e68dc5a73c118c7fec40f9c5fb6ad4da99",
+      "bytes": 1724,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.014Z"
+      "stamped_ts": "2026-12-08T14:20:37.762Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/rsi_prim_maze_explorer_portal_relay.mjs": {
-      "sha256": "3c913b0895fa03df98274ef059e869cb27e773d37d2cc0f162204e3b87832cc9",
-      "bytes": 1487,
-      "spdx": "Apache-2.0",
+      "sha256": "82feade6d46408209588e0ac1f31d43ea1f66d9e97e5b361ac5aa052851b7f0d",
+      "bytes": 1587,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.022Z"
+      "stamped_ts": "2026-12-08T14:20:37.765Z"
     },
     "foundry/download_release_resumable.mjs": {
-      "sha256": "d530d1cb0fa63e6f833921dfe96c61e100e14dca0129b0376a2ddfa62aca413a",
-      "bytes": 7544,
-      "spdx": "Apache-2.0",
+      "sha256": "e6eae8a42dc20335ffa0a2b3e7a878260c06a3e6758280489678f266908aec02",
+      "bytes": 7644,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.970Z"
+      "stamped_ts": "2026-12-08T14:20:37.741Z"
     },
     "foundry/bench_draft_mtp.mjs": {
-      "sha256": "25e84b7f37e5c531e13ed6da7d98f4ba48b1edac19f204e874a03d810cf4fa17",
-      "bytes": 16239,
-      "spdx": "Apache-2.0",
+      "sha256": "4d656e212892bf7a0c752939270d0b6e696fceb2b9e247ea034ff5c927bf2766",
+      "bytes": 16339,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.921Z"
+      "stamped_ts": "2026-12-08T14:20:37.715Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/metastream_director_rig.mjs": {
-      "sha256": "c3da28106eab0c0fdecb01504e7a34c17f9aabac5ab38d53808fa9d11d51df9f",
-      "bytes": 18715,
-      "spdx": "Apache-2.0",
+      "sha256": "036224da8db61065c73eb78b3fe222774f887779daf51c205117569e61655c4d",
+      "bytes": 18815,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.007Z"
+      "stamped_ts": "2026-12-08T14:20:37.758Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/test_metastream_director_rig.mjs": {
-      "sha256": "1eba3eed54611184804ca242aa5464792ca447379d61f20a7d33044808bfda24",
-      "bytes": 8513,
-      "spdx": "Apache-2.0",
+      "sha256": "f92c952efdccdac8350487136d5952e2434c008c49efcf5c2a946ddc346349ed",
+      "bytes": 8613,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.049Z"
+      "stamped_ts": "2026-12-08T14:20:37.777Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/test_urban_openworld_chassis.mjs": {
-      "sha256": "0fa63f8be772b1db30bf9e2c33ce05d5a267eaa13edca3ef80ddc75c8d1b6e43",
-      "bytes": 9600,
-      "spdx": "Apache-2.0",
+      "sha256": "bf01de3c745cb9c35e512a263ca549d44f931bd36ef744d9d8c3b96252c97f76",
+      "bytes": 9700,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.054Z"
+      "stamped_ts": "2026-12-08T14:20:37.780Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/test_voxel_survival_chassis.mjs": {
-      "sha256": "1e13dd5678dbf9d1f12abc9a30e3b38950eeef87cd5842a2c5bc6d0ed72768d7",
-      "bytes": 6217,
-      "spdx": "Apache-2.0",
+      "sha256": "b39059b4c279a12d73dc2ee7d36b745fdb3f454608e08f9e5e1bd53be0629442",
+      "bytes": 6317,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.055Z"
+      "stamped_ts": "2026-12-08T14:20:37.780Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/urban_openworld_chassis.mjs": {
-      "sha256": "27b9bfd0a0efb7c7a820172c9e10e3e4104fc065c6dff3699e83ac7e7dcee958",
-      "bytes": 28481,
-      "spdx": "Apache-2.0",
+      "sha256": "e23e0242b5aa530b45cf89a18a649e3093763b55d5de6743a4ddbab95d8fdd51",
+      "bytes": 28581,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.059Z"
+      "stamped_ts": "2026-12-08T14:20:37.782Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/voxel_survival_chassis.mjs": {
-      "sha256": "09b034cc45b0be917c59a910ab6a494e9b08afdf695325397991cdda4949b2ed",
-      "bytes": 12639,
-      "spdx": "Apache-2.0",
+      "sha256": "9b28fa5c22cf819268edd60755f27ce08df06d5575ac65d2620516aede6d7329",
+      "bytes": 12739,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.059Z"
+      "stamped_ts": "2026-12-08T14:20:37.783Z"
     },
     "foundry/split_qkv_gate_lora_gguf.mjs": {
-      "sha256": "8edc71f11f3bf3f2c67c4bd7efb3c03c8417f06c0c8054091c8a98afb13bf00b",
-      "bytes": 9636,
-      "spdx": "Apache-2.0",
+      "sha256": "2ba9e3fe45fb5b80a770ccfac2dd6ae12aa4ab901bda6e050af21af43535ae81",
+      "bytes": 9736,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.985Z"
+      "stamped_ts": "2026-12-08T14:20:37.749Z"
     },
     "foundry/harvest_mutate_fixup.mjs": {
-      "sha256": "63032ccd35badc7b267212a8c0335765f0c935a47ca5fcef0001498f5fdf1d40",
-      "bytes": 49412,
-      "spdx": "Apache-2.0",
+      "sha256": "e27000a00e51852eb06a4bc289b211ceded5e5fb5a868dcc90e74220052ff97e",
+      "bytes": 49529,
+      "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.978Z"
+      "stamped_ts": "2026-12-08T14:20:37.744Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/procedural_modal_foley_and_rd.mjs": {
-      "sha256": "35a44fd081ae9f324c6e491dd46ed9fdadb2f5ba2a1c470d65f92bb2ab26b044",
-      "bytes": 31803,
+      "sha256": "a2d8bc91bc87feb9a537941cfa2b32c9682ab28821c8f6e2944d024ba2b1e6cb",
+      "bytes": 31910,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.010Z"
+      "stamped_ts": "2026-12-08T14:20:37.760Z"
     },
     "foundry/wishgraph_v2/test_tr08_procedural_foley_rd.mjs": {
-      "sha256": "4cd0f0a53662402e10940ba1fb3bc1855e916ad8b0733d8aaf6d4eeb736c70b3",
-      "bytes": 12162,
+      "sha256": "f9c6eb2992a5cfc1b7c97ae73e1efa80203bb72a2e661ed6f6143e3e6c0a314c",
+      "bytes": 12269,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.063Z"
+      "stamped_ts": "2026-12-08T14:20:37.784Z"
     },
     "foundry/wishgraph_v2/stdlib_addons/ik_spring_taffy_glicko.mjs": {
-      "sha256": "9d88057d6f180ce924526e4cbc6ea93b2ac7557035c7c24b4fb09a22711d6545",
-      "bytes": 56780,
+      "sha256": "f5196c0ca8560b453b4852de057e998eaf414f7260a2f85b533748dd1d365d4a",
+      "bytes": 56887,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.005Z"
+      "stamped_ts": "2026-12-08T14:20:37.757Z"
     },
     "foundry/wishgraph_v2/test_sweep5_ik_taffy_glicko.mjs": {
-      "sha256": "14a190f126cb87691bae8d3144c2b3f2becdc9df7876a46421dcb17511cb43ea",
-      "bytes": 21141,
+      "sha256": "f150e1fe6322708d77164c190fa60a74c19584c0cd95f63f8893a5fae8813515",
+      "bytes": 21248,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:09.062Z"
+      "stamped_ts": "2026-12-08T14:20:37.784Z"
     },
     "foundry/frontier_game_factory.mjs": {
-      "sha256": "36762453e8b69778103ed66e48ca2c01b097854c91f2eccea98a684eb030808e",
-      "bytes": 136101,
+      "sha256": "2fd4e88f61cf23d9d927f23f00abbf0f784901ac76a4eb3d9ddc08c8cf31190c",
+      "bytes": 192473,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.973Z"
+      "stamped_ts": "2026-12-08T14:20:37.742Z"
     },
     "foundry/godot4_frontier_factory.mjs": {
-      "sha256": "7c76f0d973a57d914b31cff3b22baecf84ad1b7ebd448553ac920264f7aed2cc",
-      "bytes": 110149,
+      "sha256": "688a0411cb0dea6b745bb9ebd9394e28ef080aeacda2dd39b5b58c24053a8ff8",
+      "bytes": 177965,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.974Z"
+      "stamped_ts": "2026-12-08T14:20:37.742Z"
     },
     "foundry/test_frontier_game_factory.mjs": {
-      "sha256": "577cb5a3a3bd8b0f1b44ac9cec17bbb7b078f13ed53cfaeca362dae064aac7a2",
-      "bytes": 27190,
+      "sha256": "39f656fcccc6676cccddadc713aefcd1481f5e056a78cac522f9434934d99f91",
+      "bytes": 28739,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.986Z"
+      "stamped_ts": "2026-12-08T14:20:37.749Z"
     },
     "foundry/test_godot4_frontier_factory.mjs": {
-      "sha256": "320e6ade656d84f64d008f245bc0d62bd1c32c962b5c2cd35d6056b69c0a9897",
-      "bytes": 11822,
+      "sha256": "434b74ecd0bb3e5f7c3483495d3a93e889d778a54613f0091111bc38cfccef56",
+      "bytes": 11998,
       "spdx": "MIT",
       "origin": "antigravity_or_claude_swarm",
       "x-wishsmith-corpus": "quarantine-no-train",
-      "stamped_ts": "2026-12-08T13:54:08.987Z"
+      "stamped_ts": "2026-12-08T14:20:37.750Z"
+    },
+    "foundry/curate_tr03_tr05_coreset.mjs": {
+      "sha256": "2b954e3419b0390484a0693090a8bb40d96d971637055cdde4145238f2c0d0bb",
+      "bytes": 20339,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.717Z"
+    },
+    "foundry/diversify_tr03_tr05_ast_aliases.mjs": {
+      "sha256": "23af79fc83e01980ccd975479b1758ba35b74a73a96976e474d0cea0955c1a90",
+      "bytes": 23620,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.718Z"
+    },
+    "foundry/harvest_overnight_27slot.mjs": {
+      "sha256": "c12e27a369584e1b867776e2648f8083e34acbe63f3b31e872aee339792a0efc",
+      "bytes": 4015,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.744Z"
+    },
+    "foundry/mine_v4gd_4world_1200.mjs": {
+      "sha256": "561edefe251e430b0dea58e7c6b4b5f1ab95d2fb90780ed23b21be56e1b0702d",
+      "bytes": 25287,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.747Z"
+    },
+    "foundry/render_bilingual_av1_showcases.mjs": {
+      "sha256": "2eb2d4a224c6c639621d78ca84045e6b5bd1a26ded42b3054a13ad5ec401ca7b",
+      "bytes": 28475,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.748Z"
+    },
+    "foundry/spanish_cleanroom_g2p.mjs": {
+      "sha256": "df46edbc808e4e50466f460ecc1e0d6e76c0b8d5375a3e131c553f2353e6dcbf",
+      "bytes": 7276,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.749Z"
+    },
+    "foundry/unfuse_fleet_loras.mjs": {
+      "sha256": "628db239a57a292fe92b6b59a1aea53025a9eeb9035b24e6988baa9749c493e9",
+      "bytes": 6483,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.750Z"
+    },
+    "foundry/show_and_genre_worlds_factory.mjs": {
+      "sha256": "22c9bb59c163b5146cf4d71a7f5829bbf5bad55afaff549f18941cf201b323f0",
+      "bytes": 93543,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.749Z"
+    },
+    "foundry/test_show_and_genre_worlds.mjs": {
+      "sha256": "2cd99c3bac1a2acb12a0d2bb42276f9889cbcfa9c7b5cc0d51aaa53114cefccc",
+      "bytes": 14644,
+      "spdx": "MIT",
+      "origin": "antigravity_or_claude_swarm",
+      "x-wishsmith-corpus": "quarantine-no-train",
+      "stamped_ts": "2026-12-08T14:20:37.750Z"
     }
   },
-  "total_entries": 330
+  "total_entries": 339
 }
