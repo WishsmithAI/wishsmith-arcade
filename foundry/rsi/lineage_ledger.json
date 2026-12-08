@@ -1,7 +1,7 @@
 {
   "schema": "wishsmith.lineage_ledger/1",
   "created_ts": "2026-12-07T15:30:53.946Z",
-  "updated_ts": "2026-12-07T23:35:57.968Z",
+  "updated_ts": "2026-12-08T00:52:41.860Z",
   "generation": 86,
   "active_engine_tag": "wishsmith-engine-v1.4-gold",
   "active_engine_file": "wishsmith-qwen35-2b-v1.4-Q8_0.gguf",
@@ -80,7 +80,7 @@
   "total_visual_counterfactuals": 1000,
   "speculative_tok_per_sec": 166.79,
   "avg_game_fps": 144,
-  "last_bus_sync_ts": "2026-12-07T23:35:35.671Z",
+  "last_bus_sync_ts": "2026-12-08T00:52:39.774Z",
   "unconstrained_pass_at_1": 0,
   "constrained_pass_at_1": 0.9393,
   "prompt_token_cap_ok": true,
