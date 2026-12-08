@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/dungeon_battlemage.gd" id="2_mage"]
+[ext_resource type="PackedScene" path="res://scenes/rune_sigil.tscn" id="3_rune"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_dng"]
+sky_top_color = Color(0.14, 0.05, 0.16, 1)
+sky_horizon_color = Color(0.42, 0.14, 0.26, 1)
+
+[sub_resource type="Sky" id="Sky_dng"]
+sky_material = SubResource("SkyMat_dng")
+
+[sub_resource type="Environment" id="Env_dng"]
+background_mode = 2
+sky = SubResource("Sky_dng")
+ambient_light_source = 2
+ambient_light_color = Color(0.92, 0.74, 0.82, 1)
+ambient_light_energy = 0.78
+
+[sub_resource type="BoxShape3D" id="Shape_arena_span"]
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_arena"]
+albedo_color = Color(0.18, 0.13, 0.22, 1)
+metallic = 0.28
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_arena_span"]
+material = SubResource("Mat_arena")
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="CapsuleShape3D" id="Shape_mage"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_mage"]
+albedo_color = Color(0.92, 0.28, 0.44, 1)
+roughness = 0.3
+
+[sub_resource type="CapsuleMesh" id="Mesh_mage"]
+material = SubResource("Mat_mage")
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_guardian"]
+albedo_color = Color(0.42, 0.28, 0.54, 1)
+emission_enabled = true
+emission = Color(0.32, 0.12, 0.26, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_guardian"]
+material = SubResource("Mat_guardian")
+size = Vector3(1.05, 1.5, 1.05)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_dng")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(7.5, 13.5, 6.0)
+rotation = Vector3(-0.82, 0.35, 0.0)
+light_energy = 1.25
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 10.5)
+rotation = Vector3(-0.4, 0.0, 0.0)
+
+[node name="DungeonSpanA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonSpanA"]
+shape = SubResource("Shape_arena_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonSpanA"]
+mesh = SubResource("Mesh_arena_span")
+
+[node name="DungeonSpanB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonSpanB"]
+shape = SubResource("Shape_arena_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonSpanB"]
+mesh = SubResource("Mesh_arena_span")
+
+[node name="DungeonSpanC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonSpanC"]
+shape = SubResource("Shape_arena_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonSpanC"]
+mesh = SubResource("Mesh_arena_span")
+
+[node name="ConstructGuardian" type="MeshInstance3D" parent="."]
+position = Vector3(15.0, 0.75, -1.5)
+mesh = SubResource("Mesh_guardian")
+
+[node name="DungeonBattlemage" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_mage")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonBattlemage"]
+shape = SubResource("Shape_mage")
+
+[node name="MageVisual" type="MeshInstance3D" parent="DungeonBattlemage"]
+mesh = SubResource("Mesh_mage")
+
+[node name="RuneSigil1" parent="." instance=ExtResource("3_rune")]
+position = Vector3(3.75, 0.9, 0.0)
+
+[node name="RuneSigil2" parent="." instance=ExtResource("3_rune")]
+position = Vector3(8.25, 0.9, 0.0)
+
+[node name="RuneSigil3" parent="." instance=ExtResource("3_rune")]
+position = Vector3(12.75, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 38.0
+offset_top = 22.0
+offset_right = 1242.0
+offset_bottom = 66.0
+text = "ROARING DECKBUILDER DUNGEON 3D | Roaring16 AND: 0 | Glicko-2: 1500 | Score: 0"
+
+[connection signal="body_entered" from="RuneSigil1" to="." method="_on_rune_sigil_body_entered"]
+[connection signal="body_entered" from="RuneSigil2" to="." method="_on_rune_sigil_body_entered"]
+[connection signal="body_entered" from="RuneSigil3" to="." method="_on_rune_sigil_body_entered"]

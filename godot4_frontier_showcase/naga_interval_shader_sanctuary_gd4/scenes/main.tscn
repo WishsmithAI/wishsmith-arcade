@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/sanctuary_keeper.gd" id="2_keeper"]
+[ext_resource type="PackedScene" path="res://scenes/resonance_crystal.tscn" id="3_crys"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_sanc"]
+sky_top_color = Color(0.03, 0.13, 0.28, 1)
+sky_horizon_color = Color(0.1, 0.46, 0.58, 1)
+
+[sub_resource type="Sky" id="Sky_sanc"]
+sky_material = SubResource("SkyMat_sanc")
+
+[sub_resource type="Environment" id="Env_sanc"]
+background_mode = 2
+sky = SubResource("Sky_sanc")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.92, 0.9, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_causeway"]
+size = Vector3(7.5, 0.75, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_causeway"]
+albedo_color = Color(0.14, 0.28, 0.38, 1)
+metallic = 0.3
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_causeway"]
+material = SubResource("Mat_causeway")
+size = Vector3(7.5, 0.75, 4.5)
+
+[sub_resource type="Shader" id="Shader_naga_water"]
+code = "shader_type spatial;
+render_mode blend_mix, cull_disabled;
+varying float v_wave;
+void vertex() {
+	float w1 = sin(VERTEX.x * 0.85 + TIME * 2.1) * 0.14;
+	float w2 = cos(VERTEX.z * 0.95 - TIME * 1.7) * 0.12;
+	v_wave = clamp(w1 + w2, -0.32, 0.32);
+	VERTEX.y += v_wave;
+}
+void fragment() {
+	float safe_den = max(0.25, 1.0 + abs(v_wave) * 1.5);
+	float rad = max(0.0, 0.5 + 0.5 * sin(UV.x * 18.0 + TIME * 2.0) * cos(UV.y * 18.0 - TIME * 1.6));
+	float caus = clamp(sqrt(rad) / safe_den, 0.0, 1.0);
+	vec3 base_col = mix(vec3(0.04, 0.22, 0.36), vec3(0.16, 0.92, 0.86), caus);
+	ALBEDO = clamp(base_col, vec3(0.0), vec3(1.0));
+	EMISSION = clamp(base_col * 0.35, vec3(0.0), vec3(0.65));
+	ALPHA = 0.85;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_naga_water"]
+render_priority = 0
+shader = SubResource("Shader_naga_water")
+
+[sub_resource type="PlaneMesh" id="Mesh_water_basin"]
+material = SubResource("Mat_naga_water")
+size = Vector2(28.5, 18.0)
+subdivide_width = 18
+subdivide_depth = 12
+
+[sub_resource type="CapsuleShape3D" id="Shape_keeper"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_keeper"]
+albedo_color = Color(0.18, 0.88, 0.84, 1)
+emission_enabled = true
+emission = Color(0.08, 0.42, 0.4, 1)
+roughness = 0.28
+
+[sub_resource type="CapsuleMesh" id="Mesh_keeper"]
+material = SubResource("Mat_keeper")
+radius = 0.375
+height = 1.5
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_sanc")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(7.5, 12.0, 6.0)
+rotation = Vector3(-0.82, 0.38, 0.0)
+light_energy = 1.25
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 9.75)
+rotation = Vector3(-0.42, 0.0, 0.0)
+
+[node name="BioluminescentWaterBasin" type="MeshInstance3D" parent="."]
+position = Vector3(9.75, -0.3, 0.0)
+mesh = SubResource("Mesh_water_basin")
+
+[node name="CausewaySpanA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CausewaySpanA"]
+shape = SubResource("Shape_causeway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CausewaySpanA"]
+mesh = SubResource("Mesh_causeway")
+
+[node name="CausewaySpanB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CausewaySpanB"]
+shape = SubResource("Shape_causeway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CausewaySpanB"]
+mesh = SubResource("Mesh_causeway")
+
+[node name="CausewaySpanC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CausewaySpanC"]
+shape = SubResource("Shape_causeway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CausewaySpanC"]
+mesh = SubResource("Mesh_causeway")
+
+[node name="SanctuaryKeeper" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_keeper")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SanctuaryKeeper"]
+shape = SubResource("Shape_keeper")
+
+[node name="KeeperVisual" type="MeshInstance3D" parent="SanctuaryKeeper"]
+mesh = SubResource("Mesh_keeper")
+
+[node name="ResonanceCrystal1" parent="." instance=ExtResource("3_crys")]
+position = Vector3(3.75, 0.9, 0.0)
+
+[node name="ResonanceCrystal2" parent="." instance=ExtResource("3_crys")]
+position = Vector3(8.25, 0.9, 0.0)
+
+[node name="ResonanceCrystal3" parent="." instance=ExtResource("3_crys")]
+position = Vector3(12.75, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 880.0
+offset_bottom = 92.0
+text = "NAGA INTERVAL SHADER SANCTUARY | Crystals: 0/3 | Wave: [-0.26,0.26]m | NaN/Inf: 0 | Score: 0"
+
+[connection signal="body_entered" from="ResonanceCrystal1" to="." method="_on_resonance_crystal_body_entered"]
+[connection signal="body_entered" from="ResonanceCrystal2" to="." method="_on_resonance_crystal_body_entered"]
+[connection signal="body_entered" from="ResonanceCrystal3" to="." method="_on_resonance_crystal_body_entered"]

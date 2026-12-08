@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/observatory_agent.gd" id="2_agent"]
+[ext_resource type="PackedScene" path="res://scenes/telescope_mirror.tscn" id="3_mir"]
+[ext_resource type="PackedScene" path="res://scenes/sentinel_drone.tscn" id="4_drone"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_obs"]
+sky_top_color = Color(0.04, 0.08, 0.24, 1)
+sky_horizon_color = Color(0.14, 0.28, 0.56, 1)
+
+[sub_resource type="Sky" id="Sky_obs"]
+sky_material = SubResource("SkyMat_obs")
+
+[sub_resource type="Environment" id="Env_obs"]
+background_mode = 2
+sky = SubResource("Sky_obs")
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.82, 0.98, 1)
+ambient_light_energy = 0.78
+
+[sub_resource type="BoxShape3D" id="Shape_obs_deck"]
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_obs_deck"]
+albedo_color = Color(0.16, 0.2, 0.34, 1)
+metallic = 0.3
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_obs_deck"]
+material = SubResource("Mat_obs_deck")
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="CapsuleShape3D" id="Shape_agent"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_agent"]
+albedo_color = Color(0.28, 0.7, 0.98, 1)
+roughness = 0.3
+
+[sub_resource type="CapsuleMesh" id="Mesh_agent"]
+material = SubResource("Mat_agent")
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_dome"]
+albedo_color = Color(0.88, 0.72, 0.26, 1)
+metallic = 0.65
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="Mesh_dome"]
+material = SubResource("Mat_dome")
+radius = 1.35
+height = 2.7
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_obs")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(7.5, 13.5, 6.0)
+rotation = Vector3(-0.82, 0.36, 0.0)
+light_energy = 1.22
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 10.5)
+rotation = Vector3(-0.4, 0.0, 0.0)
+
+[node name="ObsDeckA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObsDeckA"]
+shape = SubResource("Shape_obs_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObsDeckA"]
+mesh = SubResource("Mesh_obs_deck")
+
+[node name="ObsDeckB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObsDeckB"]
+shape = SubResource("Shape_obs_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObsDeckB"]
+mesh = SubResource("Mesh_obs_deck")
+
+[node name="ObsDeckC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObsDeckC"]
+shape = SubResource("Shape_obs_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObsDeckC"]
+mesh = SubResource("Mesh_obs_deck")
+
+[node name="ObservatoryDome" type="MeshInstance3D" parent="."]
+position = Vector3(18.0, 1.5, 0.0)
+mesh = SubResource("Mesh_dome")
+
+[node name="ObservatoryAgent" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_agent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObservatoryAgent"]
+shape = SubResource("Shape_agent")
+
+[node name="AgentVisual" type="MeshInstance3D" parent="ObservatoryAgent"]
+mesh = SubResource("Mesh_agent")
+
+[node name="SentinelAlpha" parent="." instance=ExtResource("4_drone")]
+position = Vector3(6.0, 2.25, -1.8)
+
+[node name="SentinelBeta" parent="." instance=ExtResource("4_drone")]
+position = Vector3(10.5, 2.25, 1.8)
+
+[node name="TelescopeMirror1" parent="." instance=ExtResource("3_mir")]
+position = Vector3(3.75, 0.9, 0.0)
+
+[node name="TelescopeMirror2" parent="." instance=ExtResource("3_mir")]
+position = Vector3(8.25, 0.9, 0.0)
+
+[node name="TelescopeMirror3" parent="." instance=ExtResource("3_mir")]
+position = Vector3(12.75, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 920.0
+offset_bottom = 92.0
+text = "HTN BUDDY STEALTH OBSERVATORY | Mirrors: 0/3 | Dome: SEALED | HTN: PATROL | Score: 0"
+
+[connection signal="body_entered" from="TelescopeMirror1" to="." method="_on_telescope_mirror_body_entered"]
+[connection signal="body_entered" from="TelescopeMirror2" to="." method="_on_telescope_mirror_body_entered"]
+[connection signal="body_entered" from="TelescopeMirror3" to="." method="_on_telescope_mirror_body_entered"]

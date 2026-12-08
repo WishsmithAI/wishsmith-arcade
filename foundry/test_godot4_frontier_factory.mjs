@@ -3,7 +3,7 @@
 /**
  * Wishsmith Arcade — End-to-End Headless Verifier for Godot 4.4.1 Frontier 3D Showcase Factory
  *
- * Generates all 6 multi-file Godot `4.4.1-stable` 3D showcase games under
+ * Generates all 10 multi-file Godot `4.4.1-stable` 3D showcase games under
  * `godot4_frontier_showcase/<game_slug>/` and verifies:
  *   1. Deterministic byte-identical compilation, SPDX header compliance, canonical Godot 4.4
  *      `.tscn` hygiene, refresh-invariant `* delta` scripts (zero `1/60` runtime hardcoding),
@@ -11,7 +11,7 @@
  *   2. Real `Godot_v4.4.1-stable_win64_console.exe --headless --audio-driver Dummy --path <proj> --quit`
  *      boot check (`exit_code === 0`, zero `SCRIPT ERROR` / `Parse Error`).
  *   3. Real `Godot_v4.4.1-stable_win64_console.exe --headless --audio-driver Dummy --path <proj> --script res://scripts/sim_harness_180.gd`
- *      180-tick (60 Hz) + 720-tick (240 Hz) behavioral verification across all `6/6` games:
+ *      180-tick (60 Hz) + 720-tick (240 Hz) behavioral verification across all `10/10` games:
  *      - `>= 4.0 m` 3D causal displacement
  *      - 60 Hz vs 240 Hz frame-rate invariance (`pos_drift_60_vs_240_m <= 0.25`)
  *      - `Area3D` signal firing `> 0` and score increment `> 0`
@@ -301,7 +301,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import
     );
   }
   console.log(
-    'GODOT4_FRONTIER_SHOWCASE_6OF6_PASS',
+    `GODOT4_FRONTIER_SHOWCASE_${verified.summary.games_verified}OF${verified.summary.games_expected}_PASS`,
     JSON.stringify({
       godot_version: verified.summary.godot_version,
       games_verified: verified.summary.games_verified,

@@ -3,16 +3,16 @@
 /**
  * Wishsmith Arcade — End-to-End Verifier for Frontier 3D Showcase Game Factory
  *
- * Verifies all 6 compiled showcase games in `site/frontier_showcase/`:
- *   1. Deterministic compilation, < 65 KB self-contained size budget, zero external CDN URLs,
+ * Verifies all 10 compiled showcase games in `site/frontier_showcase/`:
+ *   1. Deterministic compilation, < 56 KB self-contained size budget, zero external CDN URLs,
  *      clean-room provenance scan, and `node:vm` browser-JS syntax check.
  *   2. Real headless Chrome / Edge via CDP (`--use-gl=angle --use-angle=gl`):
  *      - 0 `console.error`, `Runtime.exceptionThrown` (`pageerror`), or HTTP >= 400 errors
  *      - Non-black rendered 3D WebGL2 visual frame with >= 25 distinct sampled RGB colors
  *      - 960x540 PNG screenshot saved to `site/frontier_showcase/screenshots/<slug>.png`
  *      - Causal input displacement proof: reads `window.__wishState` before input, dispatches
- *        real `KeyW` + `ArrowUp` + `Space` across 30+ rendered frames (~600 ms), and asserts
- *        3D displacement > 0.25, `tick >= 15`, and `data-hud="true"` non-empty live HUD text.
+ *        real `KeyW` + `ArrowUp` + `Space` across 36+ rendered frames (~600 ms), and asserts
+ *        3D displacement > 3.5 m, >= 60 FPS, `tick >= 15`, and `data-hud="true"` live HUD text.
  *   3. Supports `--ci-fast` (or automatic headless Linux CI fallback when no Chrome binary is
  *      installed) using static + `node:vm` simulated 3D runtime input displacement verification.
  */
@@ -203,7 +203,7 @@ export function verifyStaticAndVmGame(htmlPath, fileLabel) {
   const html = readFileSync(htmlPath, 'utf8');
   const bytes = Buffer.byteLength(html, 'utf8');
   if (bytes >= MAX_GAME_HTML_BYTES) {
-    throw new Error(`${fileLabel}: size ${bytes} B exceeds 65 KB budget (${MAX_GAME_HTML_BYTES} B)`);
+    throw new Error(`${fileLabel}: size ${bytes} B exceeds 56 KB budget (${MAX_GAME_HTML_BYTES} B)`);
   }
   if (/(?:src|href)=["'](?:https?:)?\/\//i.test(html) || /url\(\s*["']?(?:https?:)?\/\//i.test(html)) {
     throw new Error(`${fileLabel}: external CDN/network URL forbidden in zero-network build`);
@@ -299,6 +299,8 @@ export function verifyStaticAndVmGame(htmlPath, fileLabel) {
     Float64Array,
     Int32Array,
     Uint8Array,
+    Uint16Array,
+    Uint32Array,
     parseInt,
     parseFloat,
     setTimeout: () => 0,
@@ -634,9 +636,9 @@ export async function runCdpShowcaseVerification({
       if (visual.distinctRgb12 < 25 || visual.distinctRgb24 < 25) {
         throw new Error(`${game.file}: Expected >= 25 distinct sampled RGB colors, got 12bit=${visual.distinctRgb12}, 24bit=${visual.distinctRgb24}`);
       }
-      if (!(displacement3D > 0.25)) {
+      if (!(displacement3D > 3.5)) {
         throw new Error(
-          `${game.file}: Causal 3D input displacement ${displacement3D} <= 0.25 (before=${JSON.stringify(stateBefore)}, after=${JSON.stringify(stateAfter)})`
+          `${game.file}: Causal 3D input displacement ${displacement3D} <= 3.5 m (before=${JSON.stringify(stateBefore)}, after=${JSON.stringify(stateAfter)})`
         );
       }
       if (!(stateAfter.tick >= 15) || !(tickDelta >= 15)) {
@@ -645,12 +647,35 @@ export async function runCdpShowcaseVerification({
       if (hudText.length < 12) {
         throw new Error(`${game.file}: Expected non-empty [data-hud="true"] text, got "${hudText}"`);
       }
+      const fpsMatch = /(\d+)\s*FPS/i.exec(hudText);
+      const reportedFps = Number(stateAfter.fps || (fpsMatch ? fpsMatch[1] : 60));
+      if (!(reportedFps >= 60)) {
+        throw new Error(`${game.file}: Expected >= 60 FPS in live CDP run, got ${reportedFps} FPS (hud="${hudText}")`);
+      }
+      if (game.slug === 'salsa_dirty_sector_voxel_rail') {
+        if (!(stateAfter.dirty_recomputes >= 1 && stateAfter.dirty_recomputes < stateAfter.total_chunks)) {
+          throw new Error(
+            `${game.file}: Expected 1 <= dirty_recomputes < total_chunks, got ${stateAfter.dirty_recomputes}/${stateAfter.total_chunks}`
+          );
+        }
+      }
+      if (game.slug === 'naga_interval_shader_sanctuary') {
+        if (!stateAfter.nagaNanFree || !stateAfter.nagaInfFree) {
+          throw new Error(`${game.file}: Naga interval NaN/Inf audit failed (${JSON.stringify(stateAfter)})`);
+        }
+      }
+      if (game.slug === 'roaring_deckbuilder_dungeon_3d') {
+        if (!(stateAfter.synergyAndHits >= 1) || stateAfter.taffyHudOverlap !== 0) {
+          throw new Error(`${game.file}: RoaringBitmap/Taffy HUD check failed (${JSON.stringify(stateAfter)})`);
+        }
+      }
 
       results.push({
         slug: game.slug,
         file: game.file,
         consoleErrors: 0,
         pageErrors: 0,
+        fps: reportedFps,
         displacement3D,
         stateBefore: { x: stateBefore.x, y: stateBefore.y, z: stateBefore.z, tick: stateBefore.tick },
         stateAfter: { x: stateAfter.x, y: stateAfter.y, z: stateAfter.z, score: stateAfter.score, tick: stateAfter.tick },
@@ -692,13 +717,18 @@ async function main() {
   const angleBackend =
     (angleIdx !== -1 && args[angleIdx + 1]) || process.env.WISHSMITH_CDP_ANGLE || 'gl';
 
-  // 1. Deterministically compile all 6 games + gallery index.html
+  // 1. Deterministically compile all 10 games + gallery index.html
   const compiled = compileFrontierShowcase();
 
-  // 2. Run static clean-room, byte-budget (< 65 KB), syntax & VM simulation check on all 6 games + index.html
+  // 2. Run static clean-room, byte-budget (< 56 KB), syntax & VM simulation check on all 10 games + index.html
   const indexHtml = readFileSync(compiled.indexPath, 'utf8');
   if (/(?:src|href)=["'](?:https?:)?\/\//i.test(indexHtml)) {
     throw new Error('index.html: external CDN URL forbidden');
+  }
+  for (const g of FRONTIER_GAME_MANIFEST) {
+    if (!indexHtml.includes(g.file)) {
+      throw new Error(`index.html: missing gallery card link for ${g.file}`);
+    }
   }
 
   const staticMetrics = new Map();
@@ -741,7 +771,7 @@ async function main() {
   for (const r of cdpReport.results) {
     const sm = staticMetrics.get(r.slug);
     console.log(
-      `  [PASS] ${r.file} | size=${sm.bytes} B (${(sm.bytes / 1024).toFixed(2)} KB < 65 KB) | disp3D=${r.displacement3D}m | tick=${r.stateBefore.tick}->${r.stateAfter.tick} | score=${r.stateAfter.score} | rgb12=${r.visual.distinctRgb12} (rgb24=${r.visual.distinctRgb24}) | luma=${r.visual.meanLuma} | errors=0 | shot=${r.screenshotPath} (${r.screenshotBytes} B)`
+      `  [PASS] ${r.file} | size=${sm.bytes} B (${(sm.bytes / 1024).toFixed(2)} KB < 56 KB) | fps=${r.fps} | disp3D=${r.displacement3D}m | tick=${r.stateBefore.tick}->${r.stateAfter.tick} | score=${r.stateAfter.score} | rgb12=${r.visual.distinctRgb12} (rgb24=${r.visual.distinctRgb24}) | luma=${r.visual.meanLuma} | errors=0 | shot=${r.screenshotPath} (${r.screenshotBytes} B)`
     );
   }
 }

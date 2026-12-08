@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/minecart_rider.gd" id="2_cart"]
+[ext_resource type="PackedScene" path="res://scenes/ore_pickup.tscn" id="3_ore"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_rail"]
+sky_top_color = Color(0.12, 0.09, 0.22, 1)
+sky_horizon_color = Color(0.46, 0.28, 0.18, 1)
+
+[sub_resource type="Sky" id="Sky_rail"]
+sky_material = SubResource("SkyMat_rail")
+
+[sub_resource type="Environment" id="Env_rail"]
+background_mode = 2
+sky = SubResource("Sky_rail")
+ambient_light_source = 2
+ambient_light_color = Color(0.94, 0.82, 0.68, 1)
+ambient_light_energy = 0.78
+
+[sub_resource type="BoxShape3D" id="Shape_rail_span"]
+size = Vector3(7.5, 0.75, 3.75)
+
+[sub_resource type="StandardMaterial3D" id="Mat_rail_bed"]
+albedo_color = Color(0.26, 0.2, 0.18, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="Mesh_rail_span"]
+material = SubResource("Mat_rail_bed")
+size = Vector3(7.5, 0.75, 3.75)
+
+[sub_resource type="CapsuleShape3D" id="Shape_cart"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_cart"]
+albedo_color = Color(0.24, 0.64, 0.94, 1)
+metallic = 0.45
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_cart"]
+material = SubResource("Mat_cart")
+size = Vector3(1.2, 0.65, 0.9)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_rail")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(9.0, 13.5, 7.5)
+rotation = Vector3(-0.82, 0.34, 0.0)
+light_energy = 1.28
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 9.75)
+rotation = Vector3(-0.42, 0.0, 0.0)
+
+[node name="RailBedSpanA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanA"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanA"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="RailBedSpanB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanB"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanB"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="RailBedSpanC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanC"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanC"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="RailBedSpanD" type="StaticBody3D" parent="."]
+position = Vector3(24.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanD"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanD"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="MinecartRider" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_cart")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MinecartRider"]
+shape = SubResource("Shape_cart")
+
+[node name="CartVisual" type="MeshInstance3D" parent="MinecartRider"]
+mesh = SubResource("Mesh_cart")
+
+[node name="OrePickup1" parent="." instance=ExtResource("3_ore")]
+position = Vector3(4.5, 0.9, 0.0)
+
+[node name="OrePickup2" parent="." instance=ExtResource("3_ore")]
+position = Vector3(9.75, 0.9, 0.0)
+
+[node name="OrePickup3" parent="." instance=ExtResource("3_ore")]
+position = Vector3(14.25, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 920.0
+offset_bottom = 92.0
+text = "SALSA DIRTY-SECTOR VOXEL RAIL | Dirty: 0/8 | RFC-6902: 0 | CCD Ores: 0/3 | Score: 0"
+
+[connection signal="body_entered" from="OrePickup1" to="." method="_on_ore_pickup_body_entered"]
+[connection signal="body_entered" from="OrePickup2" to="." method="_on_ore_pickup_body_entered"]
+[connection signal="body_entered" from="OrePickup3" to="." method="_on_ore_pickup_body_entered"]

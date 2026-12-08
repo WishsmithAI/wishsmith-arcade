@@ -4,7 +4,7 @@
   "engine_target": "Godot 4.4.1-stable",
   "grid_snap_meters": 0.75,
   "grid_snap_millimeters": 750,
-  "total_games": 6,
+  "total_games": 10,
   "projects": [
     {
       "slug": "skybridge_ik_mech_arena_gd4",
@@ -167,6 +167,119 @@
       "tscnCount": 2,
       "gdScriptCount": 4,
       "totalSourceBytes": 25643
+    },
+    {
+      "slug": "naga_interval_shader_sanctuary_gd4",
+      "webCounterpart": "naga_interval_shader_sanctuary",
+      "title": "Naga Interval Shader Sanctuary (Godot 4.4.1)",
+      "subtitle": "Bioluminescent 3D Crystal & Water Sanctuary + Interval-Clamped NaN/Inf-Free Spatial Shader + 3 Crystal Area3Ds",
+      "controls": "WASD / Arrows: Glide Sanctuary Causeway | Space: Chime Leap | E: Harmonic Pulse",
+      "primitives": [
+        "Naga Interval Verifier",
+        "Clamped Spatial Water Shader",
+        "Modal Chime Diagnostics",
+        "3 ResonanceCrystal Area3Ds"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/naga_interval_shader_sanctuary_gd4",
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/resonance_crystal.tscn",
+        "scripts/game_controller.gd",
+        "scripts/naga_interval_verifier.gd",
+        "scripts/resonance_crystal.gd",
+        "scripts/sanctuary_keeper.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 5,
+      "totalSourceBytes": 24332
+    },
+    {
+      "slug": "salsa_dirty_sector_voxel_rail_gd4",
+      "webCounterpart": "salsa_dirty_sector_voxel_rail",
+      "title": "Salsa Dirty-Sector Voxel Rail (Godot 4.4.1)",
+      "subtitle": "0.75m-Snapped High-Speed 3D Minecart Rail + Salsa Dirty-Sector Memoization + RFC-6902 Patch + Swept-Box3D CCD",
+      "controls": "WASD / Arrows: Drive Rocket-Minecart | Space / E: Apply RFC-6902 Boost-Sector Patch",
+      "primitives": [
+        "Salsa Dirty-Sector Memo",
+        "RFC-6902 Sector Patch",
+        "Swept-Box3D Ore CCD",
+        "0.75m Sector Seams"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/salsa_dirty_sector_voxel_rail_gd4",
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/ore_pickup.tscn",
+        "scripts/game_controller.gd",
+        "scripts/minecart_rider.gd",
+        "scripts/ore_pickup.gd",
+        "scripts/salsa_sector_memo.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/swept_box3d_ccd.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 6,
+      "totalSourceBytes": 24336
+    },
+    {
+      "slug": "htn_buddy_stealth_observatory_gd4",
+      "webCounterpart": "htn_buddy_stealth_observatory",
+      "title": "HTN Buddy Stealth Observatory (Godot 4.4.1)",
+      "subtitle": "3D Starlight Observatory Heist + HTN Task Decomposition Sentinels + 3-Mirror Area3D Beam Chain Dome Unlock",
+      "controls": "WASD / Arrows: Sneak Starlight Deck | Space / E: Emit Decoy Chime & Align Mirrors",
+      "primitives": [
+        "HTN Task Decomposition",
+        "PATROL->INVESTIGATE->GUARD",
+        "3 TelescopeMirror Area3Ds",
+        "Observatory Dome Unlock"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/htn_buddy_stealth_observatory_gd4",
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/sentinel_drone.tscn",
+        "scenes/telescope_mirror.tscn",
+        "scripts/game_controller.gd",
+        "scripts/htn_planner.gd",
+        "scripts/observatory_agent.gd",
+        "scripts/sentinel_drone.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/telescope_mirror.gd"
+      ],
+      "tscnCount": 3,
+      "gdScriptCount": 6,
+      "totalSourceBytes": 24154
+    },
+    {
+      "slug": "roaring_deckbuilder_dungeon_3d_gd4",
+      "webCounterpart": "roaring_deckbuilder_dungeon_3d",
+      "title": "Roaring Deckbuilder Dungeon 3D (Godot 4.4.1)",
+      "subtitle": "3D Tactical Spell-Rune Dungeon + 16-Bit Chunked RoaringBitmap Bitwise-AND Synergy + Taffy Safe-Zone HUD & Glicko-2",
+      "controls": "WASD / Arrows: Stride Rune Arena | Space / E: Cast Roaring Synergy Nova",
+      "primitives": [
+        "16-Bit RoaringBitmap AND",
+        "Taffy Safe-Zone HUD Solver",
+        "Glicko-2 Encounter Director",
+        "3 RuneSigil Area3Ds"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/roaring_deckbuilder_dungeon_3d_gd4",
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/rune_sigil.tscn",
+        "scripts/dungeon_battlemage.gd",
+        "scripts/game_controller.gd",
+        "scripts/glicko2_encounter_director.gd",
+        "scripts/roaring_bitmap_16.gd",
+        "scripts/rune_sigil.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/taffy_hud_solver.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 7,
+      "totalSourceBytes": 28557
     }
   ]
 }

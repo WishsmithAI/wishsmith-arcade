@@ -3,11 +3,11 @@
   "spdx_license": "MIT",
   "godot_version": "4.4.1.stable.official.49a5bc7b6",
   "showcase_dir": "godot4_frontier_showcase",
-  "games_verified": 6,
-  "games_expected": 6,
+  "games_verified": 10,
+  "games_expected": 10,
   "all_passed": true,
   "deterministic_compile_verified": true,
-  "total_duration_ms": 39225,
+  "total_duration_ms": 65223,
   "results": [
     {
       "slug": "skybridge_ik_mech_arena_gd4",
@@ -30,12 +30,12 @@
       "boot_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 281
+        "duration_ms": 290
       },
       "sim_180_720_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 6297,
+        "duration_ms": 6291,
         "displacement_240_m": 15.75,
         "displacement_60_m": 15.75,
         "domain_details": {
@@ -89,12 +89,12 @@
       "boot_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 197
+        "duration_ms": 193
       },
       "sim_180_720_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 6294,
+        "duration_ms": 6286,
         "displacement_240_m": 21.8974,
         "displacement_60_m": 21.8888,
         "domain_details": {
@@ -150,12 +150,12 @@
       "boot_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 292
+        "duration_ms": 279
       },
       "sim_180_720_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 6275,
+        "duration_ms": 6202,
         "displacement_240_m": 22.2376,
         "displacement_60_m": 22.1793,
         "domain_details": {
@@ -208,12 +208,12 @@
       "boot_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 296
+        "duration_ms": 291
       },
       "sim_180_720_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 6293,
+        "duration_ms": 6283,
         "displacement_240_m": 13.5,
         "displacement_60_m": 13.5001,
         "domain_details": {
@@ -271,12 +271,12 @@
       "boot_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 200
+        "duration_ms": 294
       },
       "sim_180_720_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 6296,
+        "duration_ms": 6274,
         "displacement_240_m": 13.5,
         "displacement_60_m": 13.5,
         "domain_details": {
@@ -334,12 +334,12 @@
       "boot_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 200
+        "duration_ms": 196
       },
       "sim_180_720_check": {
         "ok": true,
         "exit_code": 0,
-        "duration_ms": 6292,
+        "duration_ms": 6270,
         "displacement_240_m": 17.68,
         "displacement_60_m": 17.64,
         "domain_details": {
@@ -370,6 +370,258 @@
         "signals_fired_240": 5,
         "signals_fired_60": 5,
         "slug": "couch_coop_starlight_joust_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "naga_interval_shader_sanctuary_gd4",
+      "web_counterpart": "naga_interval_shader_sanctuary",
+      "title": "Naga Interval Shader Sanctuary (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/naga_interval_shader_sanctuary_gd4",
+      "deterministic_sha256": "24dd91162cfa7e0a82a1ee1688d3debf1dd8ef06fadbe7ef87cc9139e5f748ce",
+      "file_count": 8,
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/resonance_crystal.tscn",
+        "scripts/game_controller.gd",
+        "scripts/naga_interval_verifier.gd",
+        "scripts/resonance_crystal.gd",
+        "scripts/sanctuary_keeper.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "total_source_bytes": 24332,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 183
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6267,
+        "displacement_240_m": 15.75,
+        "displacement_60_m": 15.75,
+        "domain_details": {
+          "crystals_collected": 3,
+          "modal_chimes_synthesized": 3,
+          "naga_interval_nan_free": true,
+          "wave_bounds_m": [
+            -0.26,
+            0.26
+          ]
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "final_pos_60": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0,
+        "score_240": 90,
+        "score_60": 90,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 3,
+        "signals_fired_60": 3,
+        "slug": "naga_interval_shader_sanctuary_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "salsa_dirty_sector_voxel_rail_gd4",
+      "web_counterpart": "salsa_dirty_sector_voxel_rail",
+      "title": "Salsa Dirty-Sector Voxel Rail (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/salsa_dirty_sector_voxel_rail_gd4",
+      "deterministic_sha256": "5d5d272eff8c0ba1e10477f5af752a747917768f3a48b80ff47ccc131e6b0065",
+      "file_count": 9,
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/ore_pickup.tscn",
+        "scripts/game_controller.gd",
+        "scripts/minecart_rider.gd",
+        "scripts/ore_pickup.gd",
+        "scripts/salsa_sector_memo.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/swept_box3d_ccd.gd"
+      ],
+      "total_source_bytes": 24336,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 195
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6277,
+        "displacement_240_m": 18,
+        "displacement_60_m": 18,
+        "domain_details": {
+          "ccd_swept_ore_hits": 3,
+          "dirty_recomputes": 2,
+          "memo_cache_hits": 14,
+          "rfc6902_patches_applied": 2,
+          "seams_075m_snapped": true,
+          "total_chunks": 8
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          18,
+          0.7508,
+          0
+        ],
+        "final_pos_60": [
+          18,
+          0.7508,
+          0
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0,
+        "score_240": 120,
+        "score_60": 120,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 3,
+        "signals_fired_60": 3,
+        "slug": "salsa_dirty_sector_voxel_rail_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "htn_buddy_stealth_observatory_gd4",
+      "web_counterpart": "htn_buddy_stealth_observatory",
+      "title": "HTN Buddy Stealth Observatory (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/htn_buddy_stealth_observatory_gd4",
+      "deterministic_sha256": "ee30881ad3ec9ab83eda3ebc19a3356b9e74b893bd51f59c05423546b1863b07",
+      "file_count": 10,
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/sentinel_drone.tscn",
+        "scenes/telescope_mirror.tscn",
+        "scripts/game_controller.gd",
+        "scripts/htn_planner.gd",
+        "scripts/observatory_agent.gd",
+        "scripts/sentinel_drone.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/telescope_mirror.gd"
+      ],
+      "total_source_bytes": 24154,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 281
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6293,
+        "displacement_240_m": 15.75,
+        "displacement_60_m": 15.75,
+        "domain_details": {
+          "dome_unlocked": true,
+          "final_htn_macro": "GUARD_MIRROR",
+          "htn_macro_states_mask": 7,
+          "mirrors_aligned": 3
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "final_pos_60": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0,
+        "score_240": 200,
+        "score_60": 200,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 3,
+        "signals_fired_60": 3,
+        "slug": "htn_buddy_stealth_observatory_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "roaring_deckbuilder_dungeon_3d_gd4",
+      "web_counterpart": "roaring_deckbuilder_dungeon_3d",
+      "title": "Roaring Deckbuilder Dungeon 3D (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/roaring_deckbuilder_dungeon_3d_gd4",
+      "deterministic_sha256": "b678693117d227762d3948a6f8de949b8e70db766bce061bba82eb33ddd2c8e5",
+      "file_count": 10,
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/rune_sigil.tscn",
+        "scripts/dungeon_battlemage.gd",
+        "scripts/game_controller.gd",
+        "scripts/glicko2_encounter_director.gd",
+        "scripts/roaring_bitmap_16.gd",
+        "scripts/rune_sigil.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/taffy_hud_solver.gd"
+      ],
+      "total_source_bytes": 28557,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 278
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6285,
+        "displacement_240_m": 15.75,
+        "displacement_60_m": 15.75,
+        "domain_details": {
+          "glicko2_flow_prob": 0.62,
+          "glicko2_rating": 1618.01,
+          "roaring_16bit_chunks": 3,
+          "roaring_and_synergy_hits": 6,
+          "taffy_hud_overlap_area": 0,
+          "taffy_safe_zone_ok": true
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "final_pos_60": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0,
+        "score_240": 195,
+        "score_60": 195,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 3,
+        "signals_fired_60": 3,
+        "slug": "roaring_deckbuilder_dungeon_3d_gd4",
         "swept_collision_ok": true,
         "ticks_240hz": 720,
         "ticks_60hz": 180

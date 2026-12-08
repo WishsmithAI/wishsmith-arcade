@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rune_sigil.gd" id="1_rune"]
+
+[sub_resource type="SphereShape3D" id="Shape_rune"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_rune"]
+albedo_color = Color(0.96, 0.32, 0.48, 1)
+emission_enabled = true
+emission = Color(0.84, 0.2, 0.36, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="Mesh_rune"]
+material = SubResource("Mat_rune")
+size = Vector3(0.45, 0.72, 0.18)
+
+[node name="RuneSigil" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_rune")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_rune")
+
+[node name="RuneTablet" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_rune")

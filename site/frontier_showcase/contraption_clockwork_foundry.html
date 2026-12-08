@@ -597,6 +597,7 @@ function createEngine3D(canvas, theme) {
         if (p) queue.push({ d: p.depth, p, r: Math.max(5, (r * 410) / p.depth), col, ring: true });
       },
       shadow() {},
+      useLit() {},
       endFrame() {
         queue.sort((a, b) => b.d - a.d);
         for (const it of queue) {
@@ -798,8 +799,15 @@ function createEngine3D(canvas, theme) {
 
   return {
     isWebGL2: true,
+    gl,
+    vpM,
+    compileProgram,
     spawnBurst,
     stepParticles,
+    useLit() {
+      gl.useProgram(litProg);
+      activeMesh = null;
+    },
     beginFrame(eye, target, timeSec) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.disable(gl.DEPTH_TEST);
@@ -859,6 +867,7 @@ function createEngine3D(canvas, theme) {
       drawMesh(meshes.cyl, modelM, [0.03, 0.05, 0.09, alpha], null, 0);
     },
     endFrame() {
+      gl.useProgram(litProg);
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         const s = p.size * Math.max(0.2, p.life / p.maxLife);

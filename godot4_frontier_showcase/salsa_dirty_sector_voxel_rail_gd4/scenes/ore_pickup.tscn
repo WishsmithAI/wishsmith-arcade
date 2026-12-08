@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ore_pickup.gd" id="1_ore"]
+
+[sub_resource type="SphereShape3D" id="Shape_ore"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_ore"]
+albedo_color = Color(0.98, 0.8, 0.2, 1)
+emission_enabled = true
+emission = Color(0.85, 0.62, 0.1, 1)
+metallic = 0.45
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="Mesh_ore"]
+material = SubResource("Mat_ore")
+size = Vector3(0.52, 0.52, 0.52)
+
+[node name="OrePickup" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ore")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_ore")
+
+[node name="OreMesh" type="MeshInstance3D" parent="."]
+rotation = Vector3(0.4, 0.6, 0.3)
+mesh = SubResource("Mesh_ore")

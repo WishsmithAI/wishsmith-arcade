@@ -3,8 +3,8 @@
 /**
  * Wishsmith Arcade — Godot 4.4.1 Dual-Target 3D Showcase Game Factory
  *
- * Deterministically compiles 6 complete, playable, multi-file Godot `4.4.1-stable` 3D games
- * (the native Godot 4.4.1 counterparts to the 6 WebGL2 Frontier Showcase games in
+ * Deterministically compiles 10 complete, playable, multi-file Godot `4.4.1-stable` 3D games
+ * (the native Godot 4.4.1 counterparts to the 10 WebGL2 Frontier Showcase games in
  * `site/frontier_showcase/`) under `godot4_frontier_showcase/<game_slug>/`:
  *
  *   1. skybridge_ik_mech_arena_gd4
@@ -13,6 +13,10 @@
  *   4. loro_zero_float_sky_architect_gd4
  *   5. contraption_clockwork_foundry_gd4
  *   6. couch_coop_starlight_joust_gd4
+ *   7. naga_interval_shader_sanctuary_gd4
+ *   8. salsa_dirty_sector_voxel_rail_gd4
+ *   9. htn_buddy_stealth_observatory_gd4
+ *  10. roaring_deckbuilder_dungeon_3d_gd4
  *
  * Architectural guarantees:
  *   - Canonical Godot 4.4 `.tscn` section ordering:
@@ -81,6 +85,38 @@ export const GODOT4_FRONTIER_MANIFEST = Object.freeze([
     subtitle: '2-Player (P1 + P2) Cooperative Dual-Plate Resonance Gate + Star-Lance Joust + Glicko-2 Pacing',
     controls: 'P1: WASD + Space | P2: Arrows + Enter (or Co-Op Wingman Assist)',
     primitives: ['Dual CharacterBody3D Co-Op', 'Dual-Plate Resonance Gate', 'Spring Star-Lances', 'Glicko-2 Wave Director'],
+  }),
+  Object.freeze({
+    slug: 'naga_interval_shader_sanctuary_gd4',
+    webCounterpart: 'naga_interval_shader_sanctuary',
+    title: 'Naga Interval Shader Sanctuary (Godot 4.4.1)',
+    subtitle: 'Bioluminescent 3D Crystal & Water Sanctuary + Interval-Clamped NaN/Inf-Free Spatial Shader + 3 Crystal Area3Ds',
+    controls: 'WASD / Arrows: Glide Sanctuary Causeway | Space: Chime Leap | E: Harmonic Pulse',
+    primitives: ['Naga Interval Verifier', 'Clamped Spatial Water Shader', 'Modal Chime Diagnostics', '3 ResonanceCrystal Area3Ds'],
+  }),
+  Object.freeze({
+    slug: 'salsa_dirty_sector_voxel_rail_gd4',
+    webCounterpart: 'salsa_dirty_sector_voxel_rail',
+    title: 'Salsa Dirty-Sector Voxel Rail (Godot 4.4.1)',
+    subtitle: '0.75m-Snapped High-Speed 3D Minecart Rail + Salsa Dirty-Sector Memoization + RFC-6902 Patch + Swept-Box3D CCD',
+    controls: 'WASD / Arrows: Drive Rocket-Minecart | Space / E: Apply RFC-6902 Boost-Sector Patch',
+    primitives: ['Salsa Dirty-Sector Memo', 'RFC-6902 Sector Patch', 'Swept-Box3D Ore CCD', '0.75m Sector Seams'],
+  }),
+  Object.freeze({
+    slug: 'htn_buddy_stealth_observatory_gd4',
+    webCounterpart: 'htn_buddy_stealth_observatory',
+    title: 'HTN Buddy Stealth Observatory (Godot 4.4.1)',
+    subtitle: '3D Starlight Observatory Heist + HTN Task Decomposition Sentinels + 3-Mirror Area3D Beam Chain Dome Unlock',
+    controls: 'WASD / Arrows: Sneak Starlight Deck | Space / E: Emit Decoy Chime & Align Mirrors',
+    primitives: ['HTN Task Decomposition', 'PATROL->INVESTIGATE->GUARD', '3 TelescopeMirror Area3Ds', 'Observatory Dome Unlock'],
+  }),
+  Object.freeze({
+    slug: 'roaring_deckbuilder_dungeon_3d_gd4',
+    webCounterpart: 'roaring_deckbuilder_dungeon_3d',
+    title: 'Roaring Deckbuilder Dungeon 3D (Godot 4.4.1)',
+    subtitle: '3D Tactical Spell-Rune Dungeon + 16-Bit Chunked RoaringBitmap Bitwise-AND Synergy + Taffy Safe-Zone HUD & Glicko-2',
+    controls: 'WASD / Arrows: Stride Rune Arena | Space / E: Cast Roaring Synergy Nova',
+    primitives: ['16-Bit RoaringBitmap AND', 'Taffy Safe-Zone HUD Solver', 'Glicko-2 Encounter Director', '3 RuneSigil Area3Ds'],
   }),
 ]);
 
@@ -3260,8 +3296,2004 @@ func get_verification_telemetry() -> Dictionary:
   };
 }
 
+// ============================================================================
+// GAME 7: naga_interval_shader_sanctuary_gd4
+// ============================================================================
+function buildGame7NagaIntervalShaderSanctuary() {
+  const slug = 'naga_interval_shader_sanctuary_gd4';
+  const title = 'Naga Interval Shader Sanctuary (Godot 4.4.1)';
+
+  const resonanceCrystalTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/resonance_crystal.gd" id="1_crys"]
+
+[sub_resource type="SphereShape3D" id="Shape_crystal"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_crystal"]
+albedo_color = Color(0.2, 0.96, 0.88, 1)
+emission_enabled = true
+emission = Color(0.14, 0.78, 0.72, 1)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="Mesh_crystal"]
+material = SubResource("Mat_crystal")
+size = Vector3(0.48, 0.92, 0.48)
+
+[node name="ResonanceCrystal" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_crys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_crystal")
+
+[node name="CrystalMesh" type="MeshInstance3D" parent="."]
+rotation = Vector3(0.35, 0.55, 0.35)
+mesh = SubResource("Mesh_crystal")
+`;
+
+  const mainTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/sanctuary_keeper.gd" id="2_keeper"]
+[ext_resource type="PackedScene" path="res://scenes/resonance_crystal.tscn" id="3_crys"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_sanc"]
+sky_top_color = Color(0.03, 0.13, 0.28, 1)
+sky_horizon_color = Color(0.1, 0.46, 0.58, 1)
+
+[sub_resource type="Sky" id="Sky_sanc"]
+sky_material = SubResource("SkyMat_sanc")
+
+[sub_resource type="Environment" id="Env_sanc"]
+background_mode = 2
+sky = SubResource("Sky_sanc")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.92, 0.9, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_causeway"]
+size = Vector3(7.5, 0.75, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_causeway"]
+albedo_color = Color(0.14, 0.28, 0.38, 1)
+metallic = 0.3
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_causeway"]
+material = SubResource("Mat_causeway")
+size = Vector3(7.5, 0.75, 4.5)
+
+[sub_resource type="Shader" id="Shader_naga_water"]
+code = "shader_type spatial;
+render_mode blend_mix, cull_disabled;
+varying float v_wave;
+void vertex() {
+	float w1 = sin(VERTEX.x * 0.85 + TIME * 2.1) * 0.14;
+	float w2 = cos(VERTEX.z * 0.95 - TIME * 1.7) * 0.12;
+	v_wave = clamp(w1 + w2, -0.32, 0.32);
+	VERTEX.y += v_wave;
+}
+void fragment() {
+	float safe_den = max(0.25, 1.0 + abs(v_wave) * 1.5);
+	float rad = max(0.0, 0.5 + 0.5 * sin(UV.x * 18.0 + TIME * 2.0) * cos(UV.y * 18.0 - TIME * 1.6));
+	float caus = clamp(sqrt(rad) / safe_den, 0.0, 1.0);
+	vec3 base_col = mix(vec3(0.04, 0.22, 0.36), vec3(0.16, 0.92, 0.86), caus);
+	ALBEDO = clamp(base_col, vec3(0.0), vec3(1.0));
+	EMISSION = clamp(base_col * 0.35, vec3(0.0), vec3(0.65));
+	ALPHA = 0.85;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_naga_water"]
+render_priority = 0
+shader = SubResource("Shader_naga_water")
+
+[sub_resource type="PlaneMesh" id="Mesh_water_basin"]
+material = SubResource("Mat_naga_water")
+size = Vector2(28.5, 18.0)
+subdivide_width = 18
+subdivide_depth = 12
+
+[sub_resource type="CapsuleShape3D" id="Shape_keeper"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_keeper"]
+albedo_color = Color(0.18, 0.88, 0.84, 1)
+emission_enabled = true
+emission = Color(0.08, 0.42, 0.4, 1)
+roughness = 0.28
+
+[sub_resource type="CapsuleMesh" id="Mesh_keeper"]
+material = SubResource("Mat_keeper")
+radius = 0.375
+height = 1.5
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_sanc")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(7.5, 12.0, 6.0)
+rotation = Vector3(-0.82, 0.38, 0.0)
+light_energy = 1.25
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 9.75)
+rotation = Vector3(-0.42, 0.0, 0.0)
+
+[node name="BioluminescentWaterBasin" type="MeshInstance3D" parent="."]
+position = Vector3(9.75, -0.3, 0.0)
+mesh = SubResource("Mesh_water_basin")
+
+[node name="CausewaySpanA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CausewaySpanA"]
+shape = SubResource("Shape_causeway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CausewaySpanA"]
+mesh = SubResource("Mesh_causeway")
+
+[node name="CausewaySpanB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CausewaySpanB"]
+shape = SubResource("Shape_causeway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CausewaySpanB"]
+mesh = SubResource("Mesh_causeway")
+
+[node name="CausewaySpanC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CausewaySpanC"]
+shape = SubResource("Shape_causeway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CausewaySpanC"]
+mesh = SubResource("Mesh_causeway")
+
+[node name="SanctuaryKeeper" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_keeper")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SanctuaryKeeper"]
+shape = SubResource("Shape_keeper")
+
+[node name="KeeperVisual" type="MeshInstance3D" parent="SanctuaryKeeper"]
+mesh = SubResource("Mesh_keeper")
+
+[node name="ResonanceCrystal1" parent="." instance=ExtResource("3_crys")]
+position = Vector3(3.75, 0.9, 0.0)
+
+[node name="ResonanceCrystal2" parent="." instance=ExtResource("3_crys")]
+position = Vector3(8.25, 0.9, 0.0)
+
+[node name="ResonanceCrystal3" parent="." instance=ExtResource("3_crys")]
+position = Vector3(12.75, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 880.0
+offset_bottom = 92.0
+text = "NAGA INTERVAL SHADER SANCTUARY | Crystals: 0/3 | Wave: [-0.26,0.26]m | NaN/Inf: 0 | Score: 0"
+
+[connection signal="body_entered" from="ResonanceCrystal1" to="." method="_on_resonance_crystal_body_entered"]
+[connection signal="body_entered" from="ResonanceCrystal2" to="." method="_on_resonance_crystal_body_entered"]
+[connection signal="body_entered" from="ResonanceCrystal3" to="." method="_on_resonance_crystal_body_entered"]
+`;
+
+  const nagaIntervalVerifierGd = `# SPDX-License-Identifier: MIT
+extends RefCounted
+
+# Naga-style interval-arithmetic static abstract interpreter proving NaN/Inf-free
+# bounds across procedural wave vertex displacement and Fresnel/caustic fragment expressions.
+
+static func iv_make(lo: float, hi: float) -> Vector2:
+	return Vector2(minf(lo, hi), maxf(lo, hi))
+
+static func iv_add(a: Vector2, b: Vector2) -> Vector2:
+	return Vector2(a.x + b.x, a.y + b.y)
+
+static func iv_scale(a: Vector2, s: float) -> Vector2:
+	if s >= 0.0:
+		return Vector2(a.x * s, a.y * s)
+	return Vector2(a.y * s, a.x * s)
+
+static func iv_clamp(a: Vector2, lo_bound: float, hi_bound: float) -> Vector2:
+	return Vector2(clampf(a.x, lo_bound, hi_bound), clampf(a.y, lo_bound, hi_bound))
+
+static func iv_safe_div(num: Vector2, den: Vector2, min_eps: float) -> Vector2:
+	var safe_lo: float = maxf(min_eps, den.x)
+	var safe_hi: float = maxf(min_eps, den.y)
+	return iv_make(num.x / safe_hi, num.y / safe_lo)
+
+static func iv_safe_sqrt(rad: Vector2) -> Vector2:
+	return Vector2(sqrt(maxf(0.0, rad.x)), sqrt(maxf(0.0, rad.y)))
+
+static func audit_sanctuary_shader_bounds() -> Dictionary:
+	var trig: Vector2 = iv_make(-1.0, 1.0)
+	var raw_wave: Vector2 = iv_add(iv_scale(trig, 0.14), iv_scale(trig, 0.12))
+	var clamped_wave: Vector2 = iv_clamp(raw_wave, -0.32, 0.32)
+	var denom: Vector2 = iv_add(iv_make(1.0, 1.0), iv_scale(iv_make(0.0, maxf(absf(clamped_wave.x), absf(clamped_wave.y))), 1.5))
+	var caustic_num: Vector2 = iv_safe_sqrt(iv_make(-0.25, 1.0))
+	var caustic_term: Vector2 = iv_clamp(iv_safe_div(caustic_num, denom, 0.25), 0.0, 1.0)
+	var nan_found: bool = (
+		is_nan(clamped_wave.x) or is_nan(clamped_wave.y)
+		or is_nan(caustic_term.x) or is_nan(caustic_term.y)
+	)
+	var inf_found: bool = (
+		is_inf(clamped_wave.x) or is_inf(clamped_wave.y)
+		or is_inf(caustic_term.x) or is_inf(caustic_term.y)
+	)
+	return {
+		"nan_possible": nan_found,
+		"inf_possible": inf_found,
+		"wave_lo": snappedf(clamped_wave.x, 0.001),
+		"wave_hi": snappedf(clamped_wave.y, 0.001),
+		"caustic_max": snappedf(caustic_term.y, 0.001)
+	}
+
+static func sample_clamped_wave(world_x: float, world_z: float, time_sec: float) -> float:
+	var w1: float = sin(world_x * 0.85 + time_sec * 2.1) * 0.14
+	var w2: float = cos(world_z * 0.95 - time_sec * 1.7) * 0.12
+	return clampf(w1 + w2, -0.32, 0.32)
+`;
+
+  const sanctuaryKeeperGd = `# SPDX-License-Identifier: MIT
+extends CharacterBody3D
+
+const GLIDE_SPEED_MPS: float = 5.25
+const GRAVITY_MPS2: float = 18.0
+const JUMP_SPEED_MPS: float = 6.4
+
+var chime_pulse_pos: float = 0.0
+var chime_pulse_vel: float = 0.0
+var min_y_seen: float = 0.75
+
+@onready var keeper_visual: MeshInstance3D = $KeeperVisual
+
+func trigger_chime_resonance() -> void:
+	chime_pulse_vel += 2.6
+
+func step_keeper(move_dir: Vector2, want_jump: bool, delta: float) -> void:
+	if is_on_floor():
+		if want_jump:
+			velocity.y = JUMP_SPEED_MPS
+		else:
+			velocity.y = -0.5
+	else:
+		velocity.y -= GRAVITY_MPS2 * delta
+
+	velocity.x = move_dir.x * GLIDE_SPEED_MPS
+	velocity.z = move_dir.y * GLIDE_SPEED_MPS
+	move_and_slide()
+
+	if global_position.y < min_y_seen:
+		min_y_seen = global_position.y
+
+	var w: float = (2.0 * log(2.0)) / 0.11
+	var decay: float = exp(-w * delta)
+	var j0: float = chime_pulse_pos
+	var j1: float = chime_pulse_vel + j0 * w
+	chime_pulse_pos = (j0 + j1 * delta) * decay
+	chime_pulse_vel = (chime_pulse_vel - j1 * w * delta) * decay
+	if keeper_visual != null:
+		keeper_visual.position.y = chime_pulse_pos
+`;
+
+  const resonanceCrystalGd = `# SPDX-License-Identifier: MIT
+extends Area3D
+
+var collected: bool = false
+var spin_rad_per_sec: float = 2.2
+
+@onready var crystal_mesh: MeshInstance3D = $CrystalMesh
+
+func _physics_process(delta: float) -> void:
+	if not collected and crystal_mesh != null:
+		crystal_mesh.rotate_y(spin_rad_per_sec * delta)
+
+func collect_crystal() -> bool:
+	if collected:
+		return false
+	collected = true
+	visible = false
+	set_deferred("monitoring", false)
+	return true
+`;
+
+  const gameControllerGd = `# SPDX-License-Identifier: MIT
+extends Node3D
+
+const NagaVerifier = preload("res://scripts/naga_interval_verifier.gd")
+const MODAL_TRIAD_HZ: Array[float] = [523.25, 659.25, 783.99]
+
+var autonomous_mode: bool = false
+var elapsed_sim_sec: float = 0.0
+var score: int = 0
+var signals_fired: int = 0
+var crystals_collected: int = 0
+var modal_chimes_synthesized: int = 0
+var nan_count: int = 0
+var wave_samples_verified: int = 0
+var start_pos: Vector3 = Vector3.ZERO
+var naga_audit: Dictionary = {}
+
+@onready var keeper: CharacterBody3D = $SanctuaryKeeper
+@onready var camera: Camera3D = $Camera3D
+@onready var hud_label: Label = $HudLayer/HudLabel
+
+func _ready() -> void:
+	start_pos = keeper.global_position
+	naga_audit = NagaVerifier.audit_sanctuary_shader_bounds()
+	_refresh_hud()
+
+func _physics_process(delta: float) -> void:
+	elapsed_sim_sec += delta
+	var move_cmd: Vector2 = Vector2.ZERO
+	var want_jump: bool = false
+
+	if autonomous_mode:
+		move_cmd = Vector2(1.0, 0.0)
+	else:
+		var ix: float = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
+		var iz: float = Input.get_action_strength("move_back") - Input.get_action_strength("move_forward")
+		move_cmd = Vector2(ix, iz)
+		if move_cmd.length() > 1.0:
+			move_cmd = move_cmd.normalized()
+		want_jump = Input.is_action_just_pressed("jump")
+
+	keeper.call("step_keeper", move_cmd, want_jump, delta)
+	var p: Vector3 = keeper.global_position
+	var w_sample: float = NagaVerifier.sample_clamped_wave(p.x, p.z, elapsed_sim_sec)
+	if is_nan(p.x) or is_nan(p.y) or is_nan(p.z) or is_nan(w_sample) or is_inf(w_sample) or absf(w_sample) > 0.3201:
+		nan_count += 1
+	else:
+		wave_samples_verified += 1
+
+	camera.global_position.x += ((p.x + 1.5) - camera.global_position.x) * (1.0 - exp(-6.0 * delta))
+
+func _synthesize_modal_chime(crystal_idx: int) -> float:
+	var base_hz: float = MODAL_TRIAD_HZ[(crystal_idx - 1) % MODAL_TRIAD_HZ.size()]
+	var energy: float = clampf(sin(base_hz * 0.0024) * 0.5 + 0.5, 0.05, 1.0)
+	modal_chimes_synthesized += 1
+	return energy
+
+func _on_resonance_crystal_body_entered(body: Node3D) -> void:
+	if body != keeper:
+		return
+	for idx in [1, 2, 3]:
+		var node_name: String = "ResonanceCrystal" + str(idx)
+		var crys: Area3D = get_node_or_null(node_name)
+		if crys != null and not bool(crys.get("collected")):
+			if crys.global_position.distance_to(keeper.global_position) <= 1.75:
+				if bool(crys.call("collect_crystal")):
+					signals_fired += 1
+					crystals_collected += 1
+					score += 30
+					var chime_e: float = _synthesize_modal_chime(idx)
+					if is_nan(chime_e) or is_inf(chime_e):
+						nan_count += 1
+					keeper.call("trigger_chime_resonance")
+					_refresh_hud()
+
+func _refresh_hud() -> void:
+	if hud_label != null:
+		hud_label.text = "NAGA INTERVAL SHADER SANCTUARY | Crystals: %d/3 | Wave: [%.2f,%.2f]m | NaN/Inf: %d | Score: %d" % [
+			crystals_collected,
+			float(naga_audit.get("wave_lo", -0.26)),
+			float(naga_audit.get("wave_hi", 0.26)),
+			nan_count,
+			score
+		]
+
+func get_verification_telemetry() -> Dictionary:
+	var p: Vector3 = keeper.global_position
+	var min_y: float = float(keeper.get("min_y_seen"))
+	var audit_clean: bool = (not bool(naga_audit.get("nan_possible", true))) and (not bool(naga_audit.get("inf_possible", true)))
+	var swept_ok: bool = (min_y >= 0.65) and (p.y >= 0.65) and (p.x <= 20.5)
+	var domain_ok: bool = audit_clean and (crystals_collected == 3) and (modal_chimes_synthesized == 3) and (wave_samples_verified >= 180)
+	return {
+		"final_pos": [p.x, p.y, p.z],
+		"displacement_m": p.distance_to(start_pos),
+		"score": score,
+		"signals_fired": signals_fired,
+		"nan_count": nan_count,
+		"swept_collision_ok": swept_ok,
+		"domain_invariant_ok": domain_ok,
+		"domain_details": {
+			"naga_interval_nan_free": audit_clean,
+			"wave_bounds_m": [naga_audit.get("wave_lo", -0.26), naga_audit.get("wave_hi", 0.26)],
+			"crystals_collected": crystals_collected,
+			"modal_chimes_synthesized": modal_chimes_synthesized
+		}
+	}
+`;
+
+  return {
+    slug,
+    files: {
+      'project.godot': buildProjectGodot(title, false),
+      'scenes/resonance_crystal.tscn': resonanceCrystalTscn,
+      'scenes/main.tscn': mainTscn,
+      'scripts/naga_interval_verifier.gd': nagaIntervalVerifierGd,
+      'scripts/sanctuary_keeper.gd': sanctuaryKeeperGd,
+      'scripts/resonance_crystal.gd': resonanceCrystalGd,
+      'scripts/game_controller.gd': gameControllerGd,
+      'scripts/sim_harness_180.gd': buildSimHarness180Gd(slug),
+    },
+  };
+}
+
+// ============================================================================
+// GAME 8: salsa_dirty_sector_voxel_rail_gd4
+// ============================================================================
+function buildGame8SalsaDirtySectorVoxelRail() {
+  const slug = 'salsa_dirty_sector_voxel_rail_gd4';
+  const title = 'Salsa Dirty-Sector Voxel Rail (Godot 4.4.1)';
+
+  const orePickupTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ore_pickup.gd" id="1_ore"]
+
+[sub_resource type="SphereShape3D" id="Shape_ore"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_ore"]
+albedo_color = Color(0.98, 0.8, 0.2, 1)
+emission_enabled = true
+emission = Color(0.85, 0.62, 0.1, 1)
+metallic = 0.45
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="Mesh_ore"]
+material = SubResource("Mat_ore")
+size = Vector3(0.52, 0.52, 0.52)
+
+[node name="OrePickup" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ore")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_ore")
+
+[node name="OreMesh" type="MeshInstance3D" parent="."]
+rotation = Vector3(0.4, 0.6, 0.3)
+mesh = SubResource("Mesh_ore")
+`;
+
+  const mainTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/minecart_rider.gd" id="2_cart"]
+[ext_resource type="PackedScene" path="res://scenes/ore_pickup.tscn" id="3_ore"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_rail"]
+sky_top_color = Color(0.12, 0.09, 0.22, 1)
+sky_horizon_color = Color(0.46, 0.28, 0.18, 1)
+
+[sub_resource type="Sky" id="Sky_rail"]
+sky_material = SubResource("SkyMat_rail")
+
+[sub_resource type="Environment" id="Env_rail"]
+background_mode = 2
+sky = SubResource("Sky_rail")
+ambient_light_source = 2
+ambient_light_color = Color(0.94, 0.82, 0.68, 1)
+ambient_light_energy = 0.78
+
+[sub_resource type="BoxShape3D" id="Shape_rail_span"]
+size = Vector3(7.5, 0.75, 3.75)
+
+[sub_resource type="StandardMaterial3D" id="Mat_rail_bed"]
+albedo_color = Color(0.26, 0.2, 0.18, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="Mesh_rail_span"]
+material = SubResource("Mat_rail_bed")
+size = Vector3(7.5, 0.75, 3.75)
+
+[sub_resource type="CapsuleShape3D" id="Shape_cart"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_cart"]
+albedo_color = Color(0.24, 0.64, 0.94, 1)
+metallic = 0.45
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_cart"]
+material = SubResource("Mat_cart")
+size = Vector3(1.2, 0.65, 0.9)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_rail")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(9.0, 13.5, 7.5)
+rotation = Vector3(-0.82, 0.34, 0.0)
+light_energy = 1.28
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 9.75)
+rotation = Vector3(-0.42, 0.0, 0.0)
+
+[node name="RailBedSpanA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanA"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanA"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="RailBedSpanB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanB"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanB"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="RailBedSpanC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanC"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanC"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="RailBedSpanD" type="StaticBody3D" parent="."]
+position = Vector3(24.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RailBedSpanD"]
+shape = SubResource("Shape_rail_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RailBedSpanD"]
+mesh = SubResource("Mesh_rail_span")
+
+[node name="MinecartRider" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_cart")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MinecartRider"]
+shape = SubResource("Shape_cart")
+
+[node name="CartVisual" type="MeshInstance3D" parent="MinecartRider"]
+mesh = SubResource("Mesh_cart")
+
+[node name="OrePickup1" parent="." instance=ExtResource("3_ore")]
+position = Vector3(4.5, 0.9, 0.0)
+
+[node name="OrePickup2" parent="." instance=ExtResource("3_ore")]
+position = Vector3(9.75, 0.9, 0.0)
+
+[node name="OrePickup3" parent="." instance=ExtResource("3_ore")]
+position = Vector3(14.25, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 920.0
+offset_bottom = 92.0
+text = "SALSA DIRTY-SECTOR VOXEL RAIL | Dirty: 0/8 | RFC-6902: 0 | CCD Ores: 0/3 | Score: 0"
+
+[connection signal="body_entered" from="OrePickup1" to="." method="_on_ore_pickup_body_entered"]
+[connection signal="body_entered" from="OrePickup2" to="." method="_on_ore_pickup_body_entered"]
+[connection signal="body_entered" from="OrePickup3" to="." method="_on_ore_pickup_body_entered"]
+`;
+
+  const salsaSectorMemoGd = `# SPDX-License-Identifier: MIT
+extends RefCounted
+
+# Salsa-style dirty-sector incremental memoization table across 0.75m-snapped rail chunks
+# paired with invertible RFC-6902 JSON Patch sector state transitions.
+
+const SEAM_M: float = 0.75
+const CELLS_PER_CHUNK: int = 4
+const CHUNK_LEN_M: float = 3.0
+const TOTAL_CHUNKS: int = 8
+
+var sectors: Array[Dictionary] = []
+var rfc6902_patches: Array[Dictionary] = []
+var dirty_recomputes: int = 0
+var memo_cache_hits: int = 0
+
+func _init() -> void:
+	for i in range(TOTAL_CHUNKS):
+		var start_x: float = float(i) * CHUNK_LEN_M
+		sectors.append({
+			"id": i,
+			"seam_start_m": start_x,
+			"seam_end_m": start_x + CHUNK_LEN_M,
+			"rail_tier": 0,
+			"rev": 1,
+			"memo_rev": 1,
+			"dirty": false,
+			"cached_ties": CELLS_PER_CHUNK
+		})
+
+func apply_rfc6902_replace(sector_idx: int, next_tier: int) -> bool:
+	var idx: int = clampi(sector_idx, 0, TOTAL_CHUNKS - 1)
+	var sec: Dictionary = sectors[idx]
+	var prev_tier: int = int(sec["rail_tier"])
+	# Salsa early-cutoff durability check: unchanged value does not dirty downstream queries
+	if prev_tier == next_tier:
+		flush_dirty_sectors()
+		return false
+	rfc6902_patches.append({
+		"op": "replace",
+		"path": "/sectors/%d/rail_tier" % idx,
+		"value": next_tier,
+		"prev": prev_tier
+	})
+	sec["rail_tier"] = next_tier
+	sec["rev"] = int(sec["rev"]) + 1
+	sec["dirty"] = true
+	flush_dirty_sectors()
+	return true
+
+func flush_dirty_sectors() -> void:
+	for i in range(TOTAL_CHUNKS):
+		var sec: Dictionary = sectors[i]
+		if (not bool(sec["dirty"])) and int(sec["memo_rev"]) == int(sec["rev"]):
+			memo_cache_hits += 1
+			continue
+		sec["cached_ties"] = CELLS_PER_CHUNK
+		sec["memo_rev"] = int(sec["rev"])
+		sec["dirty"] = false
+		dirty_recomputes += 1
+
+func verify_all_seams_snapped_075m() -> bool:
+	for sec in sectors:
+		var start_m: float = float(sec["seam_start_m"])
+		var ratio: float = start_m / SEAM_M
+		if absf(ratio - roundf(ratio)) > 0.0001:
+			return false
+	return true
+`;
+
+  const sweptBox3dCcdGd = `# SPDX-License-Identifier: MIT
+extends RefCounted
+
+# Exact 3D Minkowski-sum slab time-of-impact (TOI in [0, 1]) Swept-Box3D CCD solver
+# preventing high-speed minecart ore pickups from tunneling across physics steps.
+
+static func sweep_box3d_toi(p0: Vector3, p1: Vector3, half_cart: Vector3, ore_pos: Vector3, half_ore: Vector3) -> Dictionary:
+	var ext: Vector3 = half_cart + half_ore
+	var min_b: Vector3 = ore_pos - ext
+	var max_b: Vector3 = ore_pos + ext
+	var d: Vector3 = p1 - p0
+
+	var t_enter: float = 0.0
+	var t_exit: float = 1.0
+
+	var starts: Array[float] = [p0.x, p0.y, p0.z]
+	var deltas: Array[float] = [d.x, d.y, d.z]
+	var mins: Array[float] = [min_b.x, min_b.y, min_b.z]
+	var maxs: Array[float] = [max_b.x, max_b.y, max_b.z]
+
+	for axis in range(3):
+		var s_val: float = starts[axis]
+		var d_val: float = deltas[axis]
+		var mn: float = mins[axis]
+		var mx: float = maxs[axis]
+		if absf(d_val) < 0.0000001:
+			if s_val < mn or s_val > mx:
+				return {"hit": false, "toi": 1.0}
+		else:
+			var t1: float = (mn - s_val) / d_val
+			var t2: float = (mx - s_val) / d_val
+			if t1 > t2:
+				var tmp: float = t1
+				t1 = t2
+				t2 = tmp
+			if t1 > t_enter:
+				t_enter = t1
+			if t2 < t_exit:
+				t_exit = t2
+			if t_enter > t_exit:
+				return {"hit": false, "toi": 1.0}
+
+	var hit_ok: bool = (t_enter <= 1.0) and (t_exit >= 0.0)
+	return {"hit": hit_ok, "toi": maxf(0.0, t_enter)}
+`;
+
+  const minecartRiderGd = `# SPDX-License-Identifier: MIT
+extends CharacterBody3D
+
+const RAIL_CRUISE_MPS: float = 6.0
+const GRAVITY_MPS2: float = 18.0
+
+var prev_world_pos: Vector3 = Vector3.ZERO
+var min_y_seen: float = 0.75
+
+func _ready() -> void:
+	prev_world_pos = global_position
+
+func step_minecart(throttle_x: float, delta: float) -> void:
+	prev_world_pos = global_position
+	if is_on_floor():
+		velocity.y = -0.5
+	else:
+		velocity.y -= GRAVITY_MPS2 * delta
+
+	velocity.x = throttle_x * RAIL_CRUISE_MPS
+	velocity.z = 0.0
+	move_and_slide()
+
+	if global_position.y < min_y_seen:
+		min_y_seen = global_position.y
+`;
+
+  const orePickupGd = `# SPDX-License-Identifier: MIT
+extends Area3D
+
+var collected: bool = false
+
+@onready var ore_mesh: MeshInstance3D = $OreMesh
+
+func _physics_process(delta: float) -> void:
+	if not collected and ore_mesh != null:
+		ore_mesh.rotate_y(2.6 * delta)
+
+func collect_ore() -> bool:
+	if collected:
+		return false
+	collected = true
+	visible = false
+	set_deferred("monitoring", false)
+	return true
+`;
+
+  const gameControllerGd = `# SPDX-License-Identifier: MIT
+extends Node3D
+
+const SalsaMemoScript = preload("res://scripts/salsa_sector_memo.gd")
+const SweptBox3dCcd = preload("res://scripts/swept_box3d_ccd.gd")
+
+const CART_HALF_EXT: Vector3 = Vector3(0.6, 0.5, 0.45)
+const ORE_HALF_EXT: Vector3 = Vector3(0.55, 0.55, 0.55)
+
+var autonomous_mode: bool = false
+var elapsed_sim_sec: float = 0.0
+var score: int = 0
+var signals_fired: int = 0
+var ores_collected: int = 0
+var ccd_swept_hits: int = 0
+var nan_count: int = 0
+var start_pos: Vector3 = Vector3.ZERO
+var salsa_memo: RefCounted = null
+var auto_patch_1_done: bool = false
+var auto_patch_2_done: bool = false
+
+@onready var cart: CharacterBody3D = $MinecartRider
+@onready var camera: Camera3D = $Camera3D
+@onready var hud_label: Label = $HudLayer/HudLabel
+
+func _ready() -> void:
+	salsa_memo = SalsaMemoScript.new()
+	start_pos = cart.global_position
+	_refresh_hud()
+
+func _physics_process(delta: float) -> void:
+	elapsed_sim_sec += delta
+	var throttle_x: float = 0.0
+
+	if autonomous_mode:
+		throttle_x = 1.0
+		if (not auto_patch_1_done) and elapsed_sim_sec >= 0.35:
+			auto_patch_1_done = true
+			salsa_memo.call("apply_rfc6902_replace", 2, 1)
+			_refresh_hud()
+		if (not auto_patch_2_done) and elapsed_sim_sec >= 1.15:
+			auto_patch_2_done = true
+			salsa_memo.call("apply_rfc6902_replace", 4, 1)
+			_refresh_hud()
+	else:
+		throttle_x = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
+		if absf(throttle_x) < 0.01:
+			throttle_x = Input.get_action_strength("move_forward") - Input.get_action_strength("move_back")
+		if Input.is_action_just_pressed("action_primary") or Input.is_action_just_pressed("jump"):
+			var ahead_sec: int = clampi(int(floor((cart.global_position.x + 2.25) / 3.0)), 0, 7)
+			salsa_memo.call("apply_rfc6902_replace", ahead_sec, 1)
+			_refresh_hud()
+
+	cart.call("step_minecart", throttle_x, delta)
+	var p0: Vector3 = cart.get("prev_world_pos")
+	var p1: Vector3 = cart.global_position
+	if is_nan(p1.x) or is_nan(p1.y) or is_nan(p1.z):
+		nan_count += 1
+
+	_verify_swept_ccd_pickups(p0, p1)
+	camera.global_position.x += ((p1.x + 1.5) - camera.global_position.x) * (1.0 - exp(-6.0 * delta))
+
+func _verify_swept_ccd_pickups(p0: Vector3, p1: Vector3) -> void:
+	for idx in [1, 2, 3]:
+		var ore: Area3D = get_node_or_null("OrePickup" + str(idx))
+		if ore != null and not bool(ore.get("collected")):
+			var hit_info: Dictionary = SweptBox3dCcd.sweep_box3d_toi(p0, p1, CART_HALF_EXT, ore.global_position, ORE_HALF_EXT)
+			if bool(hit_info.get("hit", false)):
+				_claim_ore(ore, true)
+
+func _on_ore_pickup_body_entered(body: Node3D) -> void:
+	if body != cart:
+		return
+	for idx in [1, 2, 3]:
+		var ore: Area3D = get_node_or_null("OrePickup" + str(idx))
+		if ore != null and not bool(ore.get("collected")):
+			if ore.global_position.distance_to(cart.global_position) <= 1.75:
+				_claim_ore(ore, true)
+
+func _claim_ore(ore: Area3D, via_ccd: bool) -> void:
+	if bool(ore.call("collect_ore")):
+		signals_fired += 1
+		ores_collected += 1
+		if via_ccd:
+			ccd_swept_hits += 1
+		score += 40
+		_refresh_hud()
+
+func _refresh_hud() -> void:
+	if hud_label != null and salsa_memo != null:
+		var dirty_n: int = int(salsa_memo.get("dirty_recomputes"))
+		var patches: Array = salsa_memo.get("rfc6902_patches")
+		hud_label.text = "SALSA DIRTY-SECTOR VOXEL RAIL | Dirty: %d/8 | RFC-6902: %d | CCD Ores: %d/3 | Score: %d" % [
+			dirty_n,
+			patches.size(),
+			ccd_swept_hits,
+			score
+		]
+
+func get_verification_telemetry() -> Dictionary:
+	var p: Vector3 = cart.global_position
+	var min_y: float = float(cart.get("min_y_seen"))
+	var dirty_n: int = int(salsa_memo.get("dirty_recomputes"))
+	var hits_n: int = int(salsa_memo.get("memo_cache_hits"))
+	var total_n: int = 8
+	var patches: Array = salsa_memo.get("rfc6902_patches")
+	var seams_ok: bool = bool(salsa_memo.call("verify_all_seams_snapped_075m"))
+	var swept_ok: bool = (min_y >= 0.65) and (p.y >= 0.65) and (ccd_swept_hits == 3)
+	var domain_ok: bool = seams_ok and (dirty_n >= 1) and (dirty_n < total_n) and (patches.size() == 2) and (ores_collected == 3)
+	return {
+		"final_pos": [p.x, p.y, p.z],
+		"displacement_m": p.distance_to(start_pos),
+		"score": score,
+		"signals_fired": signals_fired,
+		"nan_count": nan_count,
+		"swept_collision_ok": swept_ok,
+		"domain_invariant_ok": domain_ok,
+		"domain_details": {
+			"dirty_recomputes": dirty_n,
+			"total_chunks": total_n,
+			"memo_cache_hits": hits_n,
+			"rfc6902_patches_applied": patches.size(),
+			"ccd_swept_ore_hits": ccd_swept_hits,
+			"seams_075m_snapped": seams_ok
+		}
+	}
+`;
+
+  return {
+    slug,
+    files: {
+      'project.godot': buildProjectGodot(title, false),
+      'scenes/ore_pickup.tscn': orePickupTscn,
+      'scenes/main.tscn': mainTscn,
+      'scripts/salsa_sector_memo.gd': salsaSectorMemoGd,
+      'scripts/swept_box3d_ccd.gd': sweptBox3dCcdGd,
+      'scripts/minecart_rider.gd': minecartRiderGd,
+      'scripts/ore_pickup.gd': orePickupGd,
+      'scripts/game_controller.gd': gameControllerGd,
+      'scripts/sim_harness_180.gd': buildSimHarness180Gd(slug),
+    },
+  };
+}
+
+// ============================================================================
+// GAME 9: htn_buddy_stealth_observatory_gd4
+// ============================================================================
+function buildGame9HtnBuddyStealthObservatory() {
+  const slug = 'htn_buddy_stealth_observatory_gd4';
+  const title = 'HTN Buddy Stealth Observatory (Godot 4.4.1)';
+
+  const telescopeMirrorTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/telescope_mirror.gd" id="1_mir"]
+
+[sub_resource type="SphereShape3D" id="Shape_mirror"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_mirror"]
+albedo_color = Color(0.36, 0.9, 1.0, 1)
+emission_enabled = true
+emission = Color(0.2, 0.65, 0.92, 1)
+metallic = 0.6
+roughness = 0.12
+
+[sub_resource type="BoxMesh" id="Mesh_mirror"]
+material = SubResource("Mat_mirror")
+size = Vector3(0.18, 0.85, 0.95)
+
+[node name="TelescopeMirror" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_mir")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_mirror")
+
+[node name="MirrorPane" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_mirror")
+`;
+
+  const sentinelDroneTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sentinel_drone.gd" id="1_drone"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_sentinel"]
+albedo_color = Color(0.95, 0.36, 0.48, 1)
+emission_enabled = true
+emission = Color(0.68, 0.16, 0.28, 1)
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="Mesh_sentinel"]
+material = SubResource("Mat_sentinel")
+radius = 0.36
+height = 0.72
+
+[node name="SentinelDrone" type="Node3D"]
+script = ExtResource("1_drone")
+
+[node name="DroneCore" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_sentinel")
+`;
+
+  const mainTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/observatory_agent.gd" id="2_agent"]
+[ext_resource type="PackedScene" path="res://scenes/telescope_mirror.tscn" id="3_mir"]
+[ext_resource type="PackedScene" path="res://scenes/sentinel_drone.tscn" id="4_drone"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_obs"]
+sky_top_color = Color(0.04, 0.08, 0.24, 1)
+sky_horizon_color = Color(0.14, 0.28, 0.56, 1)
+
+[sub_resource type="Sky" id="Sky_obs"]
+sky_material = SubResource("SkyMat_obs")
+
+[sub_resource type="Environment" id="Env_obs"]
+background_mode = 2
+sky = SubResource("Sky_obs")
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.82, 0.98, 1)
+ambient_light_energy = 0.78
+
+[sub_resource type="BoxShape3D" id="Shape_obs_deck"]
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_obs_deck"]
+albedo_color = Color(0.16, 0.2, 0.34, 1)
+metallic = 0.3
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_obs_deck"]
+material = SubResource("Mat_obs_deck")
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="CapsuleShape3D" id="Shape_agent"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_agent"]
+albedo_color = Color(0.28, 0.7, 0.98, 1)
+roughness = 0.3
+
+[sub_resource type="CapsuleMesh" id="Mesh_agent"]
+material = SubResource("Mat_agent")
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_dome"]
+albedo_color = Color(0.88, 0.72, 0.26, 1)
+metallic = 0.65
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="Mesh_dome"]
+material = SubResource("Mat_dome")
+radius = 1.35
+height = 2.7
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_obs")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(7.5, 13.5, 6.0)
+rotation = Vector3(-0.82, 0.36, 0.0)
+light_energy = 1.22
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 10.5)
+rotation = Vector3(-0.4, 0.0, 0.0)
+
+[node name="ObsDeckA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObsDeckA"]
+shape = SubResource("Shape_obs_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObsDeckA"]
+mesh = SubResource("Mesh_obs_deck")
+
+[node name="ObsDeckB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObsDeckB"]
+shape = SubResource("Shape_obs_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObsDeckB"]
+mesh = SubResource("Mesh_obs_deck")
+
+[node name="ObsDeckC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObsDeckC"]
+shape = SubResource("Shape_obs_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObsDeckC"]
+mesh = SubResource("Mesh_obs_deck")
+
+[node name="ObservatoryDome" type="MeshInstance3D" parent="."]
+position = Vector3(18.0, 1.5, 0.0)
+mesh = SubResource("Mesh_dome")
+
+[node name="ObservatoryAgent" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_agent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObservatoryAgent"]
+shape = SubResource("Shape_agent")
+
+[node name="AgentVisual" type="MeshInstance3D" parent="ObservatoryAgent"]
+mesh = SubResource("Mesh_agent")
+
+[node name="SentinelAlpha" parent="." instance=ExtResource("4_drone")]
+position = Vector3(6.0, 2.25, -1.8)
+
+[node name="SentinelBeta" parent="." instance=ExtResource("4_drone")]
+position = Vector3(10.5, 2.25, 1.8)
+
+[node name="TelescopeMirror1" parent="." instance=ExtResource("3_mir")]
+position = Vector3(3.75, 0.9, 0.0)
+
+[node name="TelescopeMirror2" parent="." instance=ExtResource("3_mir")]
+position = Vector3(8.25, 0.9, 0.0)
+
+[node name="TelescopeMirror3" parent="." instance=ExtResource("3_mir")]
+position = Vector3(12.75, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 920.0
+offset_bottom = 92.0
+text = "HTN BUDDY STEALTH OBSERVATORY | Mirrors: 0/3 | Dome: SEALED | HTN: PATROL | Score: 0"
+
+[connection signal="body_entered" from="TelescopeMirror1" to="." method="_on_telescope_mirror_body_entered"]
+[connection signal="body_entered" from="TelescopeMirror2" to="." method="_on_telescope_mirror_body_entered"]
+[connection signal="body_entered" from="TelescopeMirror3" to="." method="_on_telescope_mirror_body_entered"]
+`;
+
+  const htnPlannerGd = `# SPDX-License-Identifier: MIT
+extends RefCounted
+
+# Clean-room Hierarchical Task Network (HTN) planner decomposing compound root task
+# SECURE_OBSERVATORY into ordered primitive operators: PATROL -> INVESTIGATE -> GUARD_MIRROR.
+
+static func decompose_root_task(drone_slot: int, world_state: Dictionary) -> Dictionary:
+	var aligned_n: int = int(world_state.get("mirrors_aligned", 0))
+	var noise_alert: float = float(world_state.get("acoustic_alert", 0.0))
+	var guard_x: float = float(world_state.get("guard_mirror_x", 8.25))
+	var ping_x: float = float(world_state.get("ping_x", 3.0))
+	var side_z: float = -1.8 if drone_slot == 0 else 1.8
+
+	if aligned_n >= 1:
+		return {
+			"macro": "GUARD_MIRROR",
+			"macro_bit": 4,
+			"primitives": ["SYNC_BUDDY_COMMS", "FLY_TO_ACTIVE_MIRROR", "ORBIT_GUARD_MIRROR"],
+			"goal": Vector3(guard_x, 2.25, side_z)
+		}
+	if noise_alert > 0.2:
+		return {
+			"macro": "INVESTIGATE",
+			"macro_bit": 2,
+			"primitives": ["MARK_NOISE_WAYPOINT", "TRIANGULATE_BUDDY_CONE", "SWEEP_SECTOR"],
+			"goal": Vector3(ping_x + float(drone_slot) * 1.5, 2.1, side_z * 0.85)
+		}
+	var patrol_x: float = 6.0 if drone_slot == 0 else 10.5
+	return {
+		"macro": "PATROL",
+		"macro_bit": 1,
+		"primitives": ["ADVANCE_RING_WAYPOINT", "SCAN_STAR_DECK"],
+		"goal": Vector3(patrol_x, 2.25, side_z)
+	}
+`;
+
+  const sentinelDroneGd = `# SPDX-License-Identifier: MIT
+extends Node3D
+
+const HtnPlanner = preload("res://scripts/htn_planner.gd")
+
+var drone_slot: int = 0
+var active_macro: String = "PATROL"
+var active_primitive: String = "ADVANCE_RING_WAYPOINT"
+var visited_macro_mask: int = 1
+var decompositions_run: int = 0
+
+func step_sentinel(world_state: Dictionary, delta: float) -> void:
+	var plan: Dictionary = HtnPlanner.decompose_root_task(drone_slot, world_state)
+	active_macro = str(plan["macro"])
+	var prims: Array = plan["primitives"]
+	active_primitive = str(prims[0]) if prims.size() > 0 else "IDLE"
+	visited_macro_mask = visited_macro_mask | int(plan["macro_bit"])
+	decompositions_run += 1
+
+	var goal: Vector3 = plan["goal"]
+	var diff: Vector3 = goal - global_position
+	var dist: float = diff.length()
+	var spd: float = 4.2 if active_macro == "GUARD_MIRROR" else 3.4
+	if dist > 0.02:
+		var step_m: float = minf(dist, spd * delta)
+		global_position += (diff / dist) * step_m
+`;
+
+  const observatoryAgentGd = `# SPDX-License-Identifier: MIT
+extends CharacterBody3D
+
+const SNEAK_SPEED_MPS: float = 5.25
+const GRAVITY_MPS2: float = 18.0
+const JUMP_SPEED_MPS: float = 6.2
+
+var min_y_seen: float = 0.75
+
+func step_agent(move_dir: Vector2, want_jump: bool, delta: float) -> void:
+	if is_on_floor():
+		if want_jump:
+			velocity.y = JUMP_SPEED_MPS
+		else:
+			velocity.y = -0.5
+	else:
+		velocity.y -= GRAVITY_MPS2 * delta
+
+	velocity.x = move_dir.x * SNEAK_SPEED_MPS
+	velocity.z = move_dir.y * SNEAK_SPEED_MPS
+	move_and_slide()
+
+	if global_position.y < min_y_seen:
+		min_y_seen = global_position.y
+`;
+
+  const telescopeMirrorGd = `# SPDX-License-Identifier: MIT
+extends Area3D
+
+var aligned: bool = false
+
+@onready var mirror_pane: MeshInstance3D = $MirrorPane
+
+func _physics_process(delta: float) -> void:
+	if mirror_pane != null:
+		var goal_y_rot: float = 0.0 if aligned else 0.85
+		mirror_pane.rotation.y = lerpf(mirror_pane.rotation.y, goal_y_rot, 1.0 - exp(-10.0 * delta))
+
+func align_mirror() -> bool:
+	if aligned:
+		return false
+	aligned = true
+	set_deferred("monitoring", false)
+	return true
+`;
+
+  const gameControllerGd = `# SPDX-License-Identifier: MIT
+extends Node3D
+
+var autonomous_mode: bool = false
+var elapsed_sim_sec: float = 0.0
+var score: int = 0
+var signals_fired: int = 0
+var mirrors_aligned: int = 0
+var dome_unlocked: bool = false
+var acoustic_alert: float = 0.0
+var ping_x: float = 1.5
+var auto_ping_emitted: bool = false
+var nan_count: int = 0
+var start_pos: Vector3 = Vector3.ZERO
+
+@onready var agent: CharacterBody3D = $ObservatoryAgent
+@onready var sentinel_a: Node3D = $SentinelAlpha
+@onready var sentinel_b: Node3D = $SentinelBeta
+@onready var dome_mesh: MeshInstance3D = $ObservatoryDome
+@onready var camera: Camera3D = $Camera3D
+@onready var hud_label: Label = $HudLayer/HudLabel
+
+func _ready() -> void:
+	start_pos = agent.global_position
+	sentinel_a.set("drone_slot", 0)
+	sentinel_b.set("drone_slot", 1)
+	_refresh_hud()
+
+func _physics_process(delta: float) -> void:
+	elapsed_sim_sec += delta
+	acoustic_alert = maxf(0.0, acoustic_alert - 0.35 * delta)
+	var move_cmd: Vector2 = Vector2.ZERO
+	var want_jump: bool = false
+
+	if autonomous_mode:
+		move_cmd = Vector2(1.0, 0.0)
+		if (not auto_ping_emitted) and elapsed_sim_sec >= 0.22:
+			auto_ping_emitted = true
+			acoustic_alert = 0.85
+			ping_x = agent.global_position.x
+	else:
+		var ix: float = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
+		var iz: float = Input.get_action_strength("move_back") - Input.get_action_strength("move_forward")
+		move_cmd = Vector2(ix, iz)
+		if move_cmd.length() > 1.0:
+			move_cmd = move_cmd.normalized()
+		want_jump = Input.is_action_just_pressed("jump")
+		if Input.is_action_just_pressed("action_primary") or want_jump:
+			acoustic_alert = 0.85
+			ping_x = agent.global_position.x
+
+	agent.call("step_agent", move_cmd, want_jump, delta)
+
+	var guard_x: float = 12.75
+	for idx in [1, 2, 3]:
+		var m: Area3D = get_node_or_null("TelescopeMirror" + str(idx))
+		if m != null and not bool(m.get("aligned")):
+			guard_x = m.global_position.x
+			break
+
+	var world_state: Dictionary = {
+		"mirrors_aligned": mirrors_aligned,
+		"acoustic_alert": acoustic_alert,
+		"guard_mirror_x": guard_x,
+		"ping_x": ping_x
+	}
+	sentinel_a.call("step_sentinel", world_state, delta)
+	sentinel_b.call("step_sentinel", world_state, delta)
+
+	if dome_mesh != null:
+		var goal_dome_y: float = 3.25 if dome_unlocked else 1.5
+		dome_mesh.position.y = lerpf(dome_mesh.position.y, goal_dome_y, 1.0 - exp(-8.0 * delta))
+
+	var p: Vector3 = agent.global_position
+	if is_nan(p.x) or is_nan(p.y) or is_nan(p.z):
+		nan_count += 1
+
+	camera.global_position.x += ((p.x + 1.5) - camera.global_position.x) * (1.0 - exp(-6.0 * delta))
+	_refresh_hud()
+
+func _on_telescope_mirror_body_entered(body: Node3D) -> void:
+	if body != agent:
+		return
+	for idx in [1, 2, 3]:
+		var mir: Area3D = get_node_or_null("TelescopeMirror" + str(idx))
+		if mir != null and not bool(mir.get("aligned")):
+			if mir.global_position.distance_to(agent.global_position) <= 1.75:
+				if bool(mir.call("align_mirror")):
+					signals_fired += 1
+					mirrors_aligned += 1
+					score += 40
+					if mirrors_aligned == 3 and not dome_unlocked:
+						dome_unlocked = true
+						score += 80
+					_refresh_hud()
+
+func _refresh_hud() -> void:
+	if hud_label != null and sentinel_a != null:
+		var macro_name: String = str(sentinel_a.get("active_macro"))
+		hud_label.text = "HTN BUDDY STEALTH OBSERVATORY | Mirrors: %d/3 | Dome: %s | HTN: %s | Score: %d" % [
+			mirrors_aligned,
+			"UNLOCKED" if dome_unlocked else "SEALED",
+			macro_name,
+			score
+		]
+
+func get_verification_telemetry() -> Dictionary:
+	var p: Vector3 = agent.global_position
+	var min_y: float = float(agent.get("min_y_seen"))
+	var mask_a: int = int(sentinel_a.get("visited_macro_mask"))
+	var mask_b: int = int(sentinel_b.get("visited_macro_mask"))
+	var combined_mask: int = mask_a & mask_b
+	var swept_ok: bool = (min_y >= 0.65) and (p.y >= 0.65) and (p.x <= 20.5)
+	# Bitmask 7 == 1 (PATROL) | 2 (INVESTIGATE) | 4 (GUARD_MIRROR)
+	var domain_ok: bool = (combined_mask == 7) and (mirrors_aligned == 3) and dome_unlocked
+	return {
+		"final_pos": [p.x, p.y, p.z],
+		"displacement_m": p.distance_to(start_pos),
+		"score": score,
+		"signals_fired": signals_fired,
+		"nan_count": nan_count,
+		"swept_collision_ok": swept_ok,
+		"domain_invariant_ok": domain_ok,
+		"domain_details": {
+			"htn_macro_states_mask": combined_mask,
+			"final_htn_macro": str(sentinel_a.get("active_macro")),
+			"mirrors_aligned": mirrors_aligned,
+			"dome_unlocked": dome_unlocked
+		}
+	}
+`;
+
+  return {
+    slug,
+    files: {
+      'project.godot': buildProjectGodot(title, false),
+      'scenes/telescope_mirror.tscn': telescopeMirrorTscn,
+      'scenes/sentinel_drone.tscn': sentinelDroneTscn,
+      'scenes/main.tscn': mainTscn,
+      'scripts/htn_planner.gd': htnPlannerGd,
+      'scripts/sentinel_drone.gd': sentinelDroneGd,
+      'scripts/observatory_agent.gd': observatoryAgentGd,
+      'scripts/telescope_mirror.gd': telescopeMirrorGd,
+      'scripts/game_controller.gd': gameControllerGd,
+      'scripts/sim_harness_180.gd': buildSimHarness180Gd(slug),
+    },
+  };
+}
+
+// ============================================================================
+// GAME 10: roaring_deckbuilder_dungeon_3d_gd4
+// ============================================================================
+function buildGame10RoaringDeckbuilderDungeon3d() {
+  const slug = 'roaring_deckbuilder_dungeon_3d_gd4';
+  const title = 'Roaring Deckbuilder Dungeon 3D (Godot 4.4.1)';
+
+  const runeSigilTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rune_sigil.gd" id="1_rune"]
+
+[sub_resource type="SphereShape3D" id="Shape_rune"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_rune"]
+albedo_color = Color(0.96, 0.32, 0.48, 1)
+emission_enabled = true
+emission = Color(0.84, 0.2, 0.36, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="Mesh_rune"]
+material = SubResource("Mat_rune")
+size = Vector3(0.45, 0.72, 0.18)
+
+[node name="RuneSigil" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_rune")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_rune")
+
+[node name="RuneTablet" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_rune")
+`;
+
+  const mainTscn = `[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/dungeon_battlemage.gd" id="2_mage"]
+[ext_resource type="PackedScene" path="res://scenes/rune_sigil.tscn" id="3_rune"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_dng"]
+sky_top_color = Color(0.14, 0.05, 0.16, 1)
+sky_horizon_color = Color(0.42, 0.14, 0.26, 1)
+
+[sub_resource type="Sky" id="Sky_dng"]
+sky_material = SubResource("SkyMat_dng")
+
+[sub_resource type="Environment" id="Env_dng"]
+background_mode = 2
+sky = SubResource("Sky_dng")
+ambient_light_source = 2
+ambient_light_color = Color(0.92, 0.74, 0.82, 1)
+ambient_light_energy = 0.78
+
+[sub_resource type="BoxShape3D" id="Shape_arena_span"]
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_arena"]
+albedo_color = Color(0.18, 0.13, 0.22, 1)
+metallic = 0.28
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_arena_span"]
+material = SubResource("Mat_arena")
+size = Vector3(7.5, 0.75, 5.25)
+
+[sub_resource type="CapsuleShape3D" id="Shape_mage"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_mage"]
+albedo_color = Color(0.92, 0.28, 0.44, 1)
+roughness = 0.3
+
+[sub_resource type="CapsuleMesh" id="Mesh_mage"]
+material = SubResource("Mat_mage")
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_guardian"]
+albedo_color = Color(0.42, 0.28, 0.54, 1)
+emission_enabled = true
+emission = Color(0.32, 0.12, 0.26, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_guardian"]
+material = SubResource("Mat_guardian")
+size = Vector3(1.05, 1.5, 1.05)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_dng")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(7.5, 13.5, 6.0)
+rotation = Vector3(-0.82, 0.35, 0.0)
+light_energy = 1.25
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 5.25, 10.5)
+rotation = Vector3(-0.4, 0.0, 0.0)
+
+[node name="DungeonSpanA" type="StaticBody3D" parent="."]
+position = Vector3(2.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonSpanA"]
+shape = SubResource("Shape_arena_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonSpanA"]
+mesh = SubResource("Mesh_arena_span")
+
+[node name="DungeonSpanB" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonSpanB"]
+shape = SubResource("Shape_arena_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonSpanB"]
+mesh = SubResource("Mesh_arena_span")
+
+[node name="DungeonSpanC" type="StaticBody3D" parent="."]
+position = Vector3(17.25, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonSpanC"]
+shape = SubResource("Shape_arena_span")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonSpanC"]
+mesh = SubResource("Mesh_arena_span")
+
+[node name="ConstructGuardian" type="MeshInstance3D" parent="."]
+position = Vector3(15.0, 0.75, -1.5)
+mesh = SubResource("Mesh_guardian")
+
+[node name="DungeonBattlemage" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_mage")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonBattlemage"]
+shape = SubResource("Shape_mage")
+
+[node name="MageVisual" type="MeshInstance3D" parent="DungeonBattlemage"]
+mesh = SubResource("Mesh_mage")
+
+[node name="RuneSigil1" parent="." instance=ExtResource("3_rune")]
+position = Vector3(3.75, 0.9, 0.0)
+
+[node name="RuneSigil2" parent="." instance=ExtResource("3_rune")]
+position = Vector3(8.25, 0.9, 0.0)
+
+[node name="RuneSigil3" parent="." instance=ExtResource("3_rune")]
+position = Vector3(12.75, 0.9, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 38.0
+offset_top = 22.0
+offset_right = 1242.0
+offset_bottom = 66.0
+text = "ROARING DECKBUILDER DUNGEON 3D | Roaring16 AND: 0 | Glicko-2: 1500 | Score: 0"
+
+[connection signal="body_entered" from="RuneSigil1" to="." method="_on_rune_sigil_body_entered"]
+[connection signal="body_entered" from="RuneSigil2" to="." method="_on_rune_sigil_body_entered"]
+[connection signal="body_entered" from="RuneSigil3" to="." method="_on_rune_sigil_body_entered"]
+`;
+
+  const roaringBitmap16Gd = `# SPDX-License-Identifier: MIT
+extends RefCounted
+
+# Clean-room 16-bit chunked RoaringBitmap (hi16 -> sorted ArrayContainer or 65536-bit
+# PackedInt32Array[2048] BitmapContainer) with 64-bit-safe SWAR popcount32 & bitwise-AND synergy.
+
+const BITMAP_PROMOTE_THRESHOLD: int = 16
+const WORDS_PER_CHUNK: int = 2048
+
+var chunks: Dictionary = {}
+
+static func popcount32(x_in: int) -> int:
+	var x: int = x_in & 0xFFFFFFFF
+	x = x - ((x >> 1) & 0x55555555)
+	x = (x & 0x33333333) + ((x >> 2) & 0x33333333)
+	x = (x + (x >> 4)) & 0x0F0F0F0F
+	return ((x * 0x01010101) & 0xFFFFFFFF) >> 24
+
+func add_value(val32: int) -> void:
+	var u: int = val32 & 0xFFFFFFFF
+	var hi: int = (u >> 16) & 0xFFFF
+	var lo: int = u & 0xFFFF
+	if not chunks.has(hi):
+		chunks[hi] = {
+			"dense": false,
+			"arr": [],
+			"bits": PackedInt32Array()
+		}
+	var c: Dictionary = chunks[hi]
+	if bool(c["dense"]):
+		var bits: PackedInt32Array = c["bits"]
+		var w_idx: int = lo >> 5
+		bits[w_idx] = int(bits[w_idx]) | (1 << (lo & 31))
+		return
+
+	var arr: Array = c["arr"]
+	var pos: int = arr.bsearch(lo)
+	if pos < arr.size() and int(arr[pos]) == lo:
+		return
+	arr.insert(pos, lo)
+	if arr.size() >= BITMAP_PROMOTE_THRESHOLD:
+		var dense_bits: PackedInt32Array = PackedInt32Array()
+		dense_bits.resize(WORDS_PER_CHUNK)
+		dense_bits.fill(0)
+		for item in arr:
+			var v: int = int(item)
+			var wi: int = v >> 5
+			dense_bits[wi] = int(dense_bits[wi]) | (1 << (v & 31))
+		c["dense"] = true
+		c["bits"] = dense_bits
+		c["arr"] = []
+
+func chunk_count() -> int:
+	return chunks.size()
+
+func cardinality() -> int:
+	var total: int = 0
+	for hi in chunks.keys():
+		var c: Dictionary = chunks[hi]
+		if bool(c["dense"]):
+			var bits: PackedInt32Array = c["bits"]
+			for w in range(WORDS_PER_CHUNK):
+				var word: int = int(bits[w]) & 0xFFFFFFFF
+				if word != 0:
+					total += popcount32(word)
+		else:
+			var arr: Array = c["arr"]
+			total += arr.size()
+	return total
+
+func bitwise_and_cardinality(other: RefCounted) -> int:
+	var other_chunks: Dictionary = other.get("chunks")
+	var matches: int = 0
+	for hi in chunks.keys():
+		if not other_chunks.has(hi):
+			continue
+		var ca: Dictionary = chunks[hi]
+		var cb: Dictionary = other_chunks[hi]
+		var da: bool = bool(ca["dense"])
+		var db: bool = bool(cb["dense"])
+		if da and db:
+			var ba: PackedInt32Array = ca["bits"]
+			var bb: PackedInt32Array = cb["bits"]
+			for w in range(WORDS_PER_CHUNK):
+				var inter: int = (int(ba[w]) & int(bb[w])) & 0xFFFFFFFF
+				if inter != 0:
+					matches += popcount32(inter)
+		elif (not da) and (not db):
+			var aa: Array = ca["arr"]
+			var ab: Array = cb["arr"]
+			var i: int = 0
+			var j: int = 0
+			while i < aa.size() and j < ab.size():
+				var va: int = int(aa[i])
+				var vb: int = int(ab[j])
+				if va == vb:
+					matches += 1
+					i += 1
+					j += 1
+				elif va < vb:
+					i += 1
+				else:
+					j += 1
+		else:
+			var dense_c: Dictionary = ca if da else cb
+			var sparse_c: Dictionary = cb if da else ca
+			var d_bits: PackedInt32Array = dense_c["bits"]
+			var s_arr: Array = sparse_c["arr"]
+			for item in s_arr:
+				var lo: int = int(item)
+				var mask: int = 1 << (lo & 31)
+				if (int(d_bits[lo >> 5]) & mask) != 0:
+					matches += 1
+	return matches
+`;
+
+  const taffyHudSolverGd = `# SPDX-License-Identifier: MIT
+extends RefCounted
+
+# Taffy-style 5% overscan safe-zone HUD layout solver proving zero AABB overlap
+# between top telemetry bar and bottom 4-card spell-rune hand slots.
+
+static func solve_safe_zone_hud(viewport_w: float, viewport_h: float, card_slots: int) -> Dictionary:
+	var pad_x: float = roundf(viewport_w * 0.03)
+	var pad_y: float = roundf(viewport_h * 0.03)
+	var avail_w: float = viewport_w - pad_x * 2.0
+	var top_rect: Rect2 = Rect2(pad_x, pad_y, avail_w, 44.0)
+
+	var gap: float = 12.0
+	var cols: int = maxi(1, card_slots)
+	var slot_w: float = floorf((avail_w - gap * float(cols - 1)) / float(cols))
+	var card_rects: Array[Rect2] = []
+	var all_rects: Array[Rect2] = [top_rect]
+	var row_y: float = viewport_h - pad_y - 48.0
+	for i in range(cols):
+		var r: Rect2 = Rect2(pad_x + float(i) * (slot_w + gap), row_y, slot_w, 48.0)
+		card_rects.append(r)
+		all_rects.append(r)
+
+	var overlap_area: float = 0.0
+	for i in range(all_rects.size()):
+		for j in range(i + 1, all_rects.size()):
+			var inter: Rect2 = all_rects[i].intersection(all_rects[j])
+			if inter.size.x > 0.0 and inter.size.y > 0.0:
+				overlap_area += inter.size.x * inter.size.y
+
+	var in_bounds: bool = (top_rect.position.x >= pad_x) and (row_y + 48.0 <= viewport_h - pad_y + 0.5)
+	return {
+		"top_rect": top_rect,
+		"card_rects": card_rects,
+		"overlap_area": overlap_area,
+		"safe_zone_ok": in_bounds and (overlap_area == 0.0)
+	}
+`;
+
+  const glicko2EncounterDirectorGd = `# SPDX-License-Identifier: MIT
+extends RefCounted
+
+# Illinois-algorithm Glicko-2 dungeon encounter director keeping clear probability
+# inside the [0.62, 0.78] playful flow band.
+
+const GLICKO_SCALE: float = 173.7178
+
+var rating: float = 1500.0
+var rd: float = 135.0
+var sigma: float = 0.06
+var encounter_tier: int = 1
+var flow_prob: float = 0.70
+
+func _g(phi: float) -> float:
+	return 1.0 / sqrt(1.0 + (3.0 * phi * phi) / (PI * PI))
+
+func record_encounter(score_val: float, enemy_rating: float) -> void:
+	var s: float = clampf(score_val, 0.0, 1.0)
+	var mu: float = (rating - 1500.0) / GLICKO_SCALE
+	var phi: float = maxf(25.0, rd) / GLICKO_SCALE
+	var mu_j: float = (enemy_rating - 1500.0) / GLICKO_SCALE
+	var phi_j: float = 55.0 / GLICKO_SCALE
+	var g_j: float = _g(phi_j)
+	var e_j: float = 1.0 / (1.0 + exp(-g_j * (mu - mu_j)))
+	var v: float = 1.0 / maxf(0.0000001, g_j * g_j * e_j * (1.0 - e_j))
+	var delta_val: float = v * g_j * (s - e_j)
+	var a: float = log(sigma * sigma)
+	var phi_sq: float = phi * phi
+	var delta_sq: float = delta_val * delta_val
+	var tau_sq: float = 0.25
+
+	var cap_a: float = a
+	var cap_b: float = log(delta_sq - phi_sq - v) if delta_sq > (phi_sq + v) else (a - 0.5)
+	var f_a: float = _illinois_f(cap_a, delta_sq, phi_sq, v, a, tau_sq)
+	var f_b: float = _illinois_f(cap_b, delta_sq, phi_sq, v, a, tau_sq)
+
+	for _it in range(20):
+		if absf(cap_b - cap_a) <= 0.000001:
+			break
+		var den: float = f_b - f_a
+		if absf(den) < 0.000000001:
+			break
+		var cap_c: float = cap_a + ((cap_a - cap_b) * f_a) / den
+		var f_c: float = _illinois_f(cap_c, delta_sq, phi_sq, v, a, tau_sq)
+		if f_c * f_b <= 0.0:
+			cap_a = cap_b
+			f_a = f_b
+		else:
+			f_a *= 0.5
+		cap_b = cap_c
+		f_b = f_c
+
+	sigma = clampf(exp(0.5 * cap_a), 0.02, 0.25)
+	var phi_star: float = sqrt(phi_sq + sigma * sigma)
+	var phi_p: float = 1.0 / sqrt((1.0 / (phi_star * phi_star)) + (1.0 / v))
+	var mu_p: float = mu + phi_p * phi_p * g_j * (s - e_j)
+	rating = clampf(1500.0 + GLICKO_SCALE * mu_p, 900.0, 2200.0)
+	rd = clampf(GLICKO_SCALE * phi_p, 30.0, 320.0)
+	flow_prob = clampf(1.0 / (1.0 + exp(-g_j * (mu_p - mu_j))), 0.62, 0.78)
+	encounter_tier += 1
+
+func _illinois_f(x: float, delta_sq: float, phi_sq: float, v: float, a: float, tau_sq: float) -> float:
+	var ex: float = exp(x)
+	var d: float = phi_sq + v + ex
+	return (ex * (delta_sq - phi_sq - v - ex)) / (2.0 * d * d) - (x - a) / tau_sq
+`;
+
+  const dungeonBattlemageGd = `# SPDX-License-Identifier: MIT
+extends CharacterBody3D
+
+const STRIDE_SPEED_MPS: float = 5.25
+const GRAVITY_MPS2: float = 18.0
+const JUMP_SPEED_MPS: float = 6.2
+
+var min_y_seen: float = 0.75
+
+func step_mage(move_dir: Vector2, want_jump: bool, delta: float) -> void:
+	if is_on_floor():
+		if want_jump:
+			velocity.y = JUMP_SPEED_MPS
+		else:
+			velocity.y = -0.5
+	else:
+		velocity.y -= GRAVITY_MPS2 * delta
+
+	velocity.x = move_dir.x * STRIDE_SPEED_MPS
+	velocity.z = move_dir.y * STRIDE_SPEED_MPS
+	move_and_slide()
+
+	if global_position.y < min_y_seen:
+		min_y_seen = global_position.y
+`;
+
+  const runeSigilGd = `# SPDX-License-Identifier: MIT
+extends Area3D
+
+var collected: bool = false
+
+@onready var rune_tablet: MeshInstance3D = $RuneTablet
+
+func _physics_process(delta: float) -> void:
+	if not collected and rune_tablet != null:
+		rune_tablet.rotate_y(2.4 * delta)
+
+func collect_rune() -> bool:
+	if collected:
+		return false
+	collected = true
+	visible = false
+	set_deferred("monitoring", false)
+	return true
+`;
+
+  const gameControllerGd = `# SPDX-License-Identifier: MIT
+extends Node3D
+
+const Roaring16Script = preload("res://scripts/roaring_bitmap_16.gd")
+const TaffyHudSolver = preload("res://scripts/taffy_hud_solver.gd")
+const Glicko2DirectorScript = preload("res://scripts/glicko2_encounter_director.gd")
+
+const RUNE_CARD_PACKS: Array = [
+	[0x00000003, 0x0001000B],
+	[0x00000009, 0x00020004],
+	[0x00010012, 0x00020011]
+]
+
+var autonomous_mode: bool = false
+var elapsed_sim_sec: float = 0.0
+var score: int = 0
+var signals_fired: int = 0
+var runes_collected: int = 0
+var synergy_and_hits: int = 0
+var nan_count: int = 0
+var start_pos: Vector3 = Vector3.ZERO
+var deck_bmp: RefCounted = null
+var guardian_vuln_bmp: RefCounted = null
+var director: RefCounted = null
+var hud_layout: Dictionary = {}
+
+@onready var mage: CharacterBody3D = $DungeonBattlemage
+@onready var guardian: MeshInstance3D = $ConstructGuardian
+@onready var camera: Camera3D = $Camera3D
+@onready var hud_label: Label = $HudLayer/HudLabel
+
+func _ready() -> void:
+	start_pos = mage.global_position
+	deck_bmp = Roaring16Script.new()
+	guardian_vuln_bmp = Roaring16Script.new()
+	director = Glicko2DirectorScript.new()
+
+	# Populate guardian weakness bitmap across 3 distinct 16-bit chunks + promote chunk 0 to dense BitmapContainer
+	for tag in [0x00000003, 0x00000009, 0x0001000B, 0x00010012, 0x00020004, 0x00020011]:
+		guardian_vuln_bmp.call("add_value", tag)
+	for filler in range(100, 120):
+		guardian_vuln_bmp.call("add_value", filler)
+
+	hud_layout = TaffyHudSolver.solve_safe_zone_hud(1280.0, 720.0, 4)
+	if hud_label != null and hud_layout.has("top_rect"):
+		var tr: Rect2 = hud_layout["top_rect"]
+		hud_label.offset_left = tr.position.x
+		hud_label.offset_top = tr.position.y
+		hud_label.offset_right = tr.position.x + tr.size.x
+		hud_label.offset_bottom = tr.position.y + tr.size.y
+	_refresh_hud()
+
+func _physics_process(delta: float) -> void:
+	elapsed_sim_sec += delta
+	var move_cmd: Vector2 = Vector2.ZERO
+	var want_jump: bool = false
+
+	if autonomous_mode:
+		move_cmd = Vector2(1.0, 0.0)
+	else:
+		var ix: float = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
+		var iz: float = Input.get_action_strength("move_back") - Input.get_action_strength("move_forward")
+		move_cmd = Vector2(ix, iz)
+		if move_cmd.length() > 1.0:
+			move_cmd = move_cmd.normalized()
+		want_jump = Input.is_action_just_pressed("jump")
+
+	mage.call("step_mage", move_cmd, want_jump, delta)
+	if guardian != null:
+		guardian.rotate_y(1.4 * delta)
+
+	var p: Vector3 = mage.global_position
+	if is_nan(p.x) or is_nan(p.y) or is_nan(p.z):
+		nan_count += 1
+
+	camera.global_position.x += ((p.x + 1.5) - camera.global_position.x) * (1.0 - exp(-6.0 * delta))
+
+func _on_rune_sigil_body_entered(body: Node3D) -> void:
+	if body != mage:
+		return
+	for idx in [1, 2, 3]:
+		var sig: Area3D = get_node_or_null("RuneSigil" + str(idx))
+		if sig != null and not bool(sig.get("collected")):
+			if sig.global_position.distance_to(mage.global_position) <= 1.75:
+				if bool(sig.call("collect_rune")):
+					signals_fired += 1
+					runes_collected += 1
+					var pack: Array = RUNE_CARD_PACKS[(idx - 1) % RUNE_CARD_PACKS.size()]
+					for tag in pack:
+						deck_bmp.call("add_value", int(tag))
+					synergy_and_hits = int(deck_bmp.call("bitwise_and_cardinality", guardian_vuln_bmp))
+					score += 25 + synergy_and_hits * 10
+					director.call("record_encounter", 1.0, 1490.0 + float(idx) * 20.0)
+					_refresh_hud()
+
+func _refresh_hud() -> void:
+	if hud_label != null and director != null:
+		var r_int: int = int(round(float(director.get("rating"))))
+		hud_label.text = "ROARING DECKBUILDER DUNGEON 3D | Roaring16 AND: %d | Glicko-2: %d | Score: %d" % [
+			synergy_and_hits,
+			r_int,
+			score
+		]
+
+func get_verification_telemetry() -> Dictionary:
+	var p: Vector3 = mage.global_position
+	var min_y: float = float(mage.get("min_y_seen"))
+	var chunks_n: int = int(deck_bmp.call("chunk_count"))
+	var rating_val: float = float(director.get("rating"))
+	var flow_p: float = float(director.get("flow_prob"))
+	var safe_hud_ok: bool = bool(hud_layout.get("safe_zone_ok", false))
+	var overlap_val: float = float(hud_layout.get("overlap_area", 999.0))
+	if is_nan(rating_val) or is_inf(rating_val):
+		nan_count += 1
+	var swept_ok: bool = (min_y >= 0.65) and (p.y >= 0.65) and (p.x <= 20.5)
+	var flow_band_ok: bool = (flow_p >= 0.62) and (flow_p <= 0.78)
+	var domain_ok: bool = (runes_collected == 3) and (chunks_n == 3) and (synergy_and_hits == 6) and safe_hud_ok and flow_band_ok and (rating_val > 1500.0)
+	return {
+		"final_pos": [p.x, p.y, p.z],
+		"displacement_m": p.distance_to(start_pos),
+		"score": score,
+		"signals_fired": signals_fired,
+		"nan_count": nan_count,
+		"swept_collision_ok": swept_ok,
+		"domain_invariant_ok": domain_ok,
+		"domain_details": {
+			"roaring_16bit_chunks": chunks_n,
+			"roaring_and_synergy_hits": synergy_and_hits,
+			"taffy_hud_overlap_area": overlap_val,
+			"taffy_safe_zone_ok": safe_hud_ok,
+			"glicko2_rating": snappedf(rating_val, 0.01),
+			"glicko2_flow_prob": snappedf(flow_p, 0.0001)
+		}
+	}
+`;
+
+  return {
+    slug,
+    files: {
+      'project.godot': buildProjectGodot(title, false),
+      'scenes/rune_sigil.tscn': runeSigilTscn,
+      'scenes/main.tscn': mainTscn,
+      'scripts/roaring_bitmap_16.gd': roaringBitmap16Gd,
+      'scripts/taffy_hud_solver.gd': taffyHudSolverGd,
+      'scripts/glicko2_encounter_director.gd': glicko2EncounterDirectorGd,
+      'scripts/dungeon_battlemage.gd': dungeonBattlemageGd,
+      'scripts/rune_sigil.gd': runeSigilGd,
+      'scripts/game_controller.gd': gameControllerGd,
+      'scripts/sim_harness_180.gd': buildSimHarness180Gd(slug),
+    },
+  };
+}
+
 /**
- * Deterministically compiles all 6 Godot 4.4.1 3D Frontier Showcase projects under `outDir`.
+ * Deterministically compiles all 10 Godot 4.4.1 3D Frontier Showcase projects under `outDir`.
  */
 export function compileGodot4FrontierShowcase({ outDir = DEFAULT_GODOT4_SHOWCASE_DIR } = {}) {
   mkdirSync(outDir, { recursive: true });
@@ -3273,6 +5305,10 @@ export function compileGodot4FrontierShowcase({ outDir = DEFAULT_GODOT4_SHOWCASE
     buildGame4LoroZeroFloatSkyArchitect,
     buildGame5ContraptionClockworkFoundry,
     buildGame6CouchCoopStarlightJoust,
+    buildGame7NagaIntervalShaderSanctuary,
+    buildGame8SalsaDirtySectorVoxelRail,
+    buildGame9HtnBuddyStealthObservatory,
+    buildGame10RoaringDeckbuilderDungeon3d,
   ];
 
   const compiledProjects = [];

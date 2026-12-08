@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+extends CharacterBody3D
+
+const SNEAK_SPEED_MPS: float = 5.25
+const GRAVITY_MPS2: float = 18.0
+const JUMP_SPEED_MPS: float = 6.2
+
+var min_y_seen: float = 0.75
+
+func step_agent(move_dir: Vector2, want_jump: bool, delta: float) -> void:
+	if is_on_floor():
+		if want_jump:
+			velocity.y = JUMP_SPEED_MPS
+		else:
+			velocity.y = -0.5
+	else:
+		velocity.y -= GRAVITY_MPS2 * delta
+
+	velocity.x = move_dir.x * SNEAK_SPEED_MPS
+	velocity.z = move_dir.y * SNEAK_SPEED_MPS
+	move_and_slide()
+
+	if global_position.y < min_y_seen:
+		min_y_seen = global_position.y
