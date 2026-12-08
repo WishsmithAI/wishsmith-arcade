@@ -46,6 +46,7 @@ const SHM_DAEMON_DIR = '/dev/shm/ws_mine_v4gd_daemon';
 const GCS_OUTBOX_SHARDS = join(RUNTIME_ROOT, 'gcs_outbox', 'shards');
 const SMOKE_OUT_DIR = join(RUNTIME_ROOT, 'paper_shards_tr03_tr05_smoke');
 const HARD_TIMEOUT_MS = 90_000;
+let socketGuardInstalled = false;
 
 export const MINING_TRACKS = Object.freeze([
   'v4_gd',
@@ -221,6 +222,10 @@ class MineGodotDaemon {
     let logs = '';
     let ready = false;
     this.proc = spawn('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-s'], { stdio: ['pipe', 'pipe', 'pipe'] });
+    this.proc.on('error', () => {});
+    this.proc.stdin.on('error', () => {});
+    this.proc.stdout?.on('error', () => {});
+    this.proc.stderr?.on('error', () => {});
     this.proc.stdin.end(script);
     registerChildPid(this.proc.pid, 'wsl-mine-godot', 3_600_000);
     this.proc.stdout?.on('data', (d) => {
@@ -311,6 +316,10 @@ class DraftMtpMinerServer {
 
     this.stderrTail = '';
     this.proc = spawn('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-ls'], { cwd: RUNTIME_ROOT, stdio: ['pipe', 'pipe', 'pipe'] });
+    this.proc.on('error', () => {});
+    this.proc.stdin.on('error', () => {});
+    this.proc.stdout?.on('error', () => {});
+    this.proc.stderr?.on('error', () => {});
     this.proc.stdin.end(script);
     registerChildPid(this.proc.pid, 'wsl-mine-llama-18080', 14_400_000);
     this.proc.stderr?.on('data', (d) => { this.stderrTail = (this.stderrTail + d.toString()).slice(-6000); });
@@ -319,7 +328,7 @@ class DraftMtpMinerServer {
     while (Date.now() < deadline) {
       if (this.proc.exitCode !== null) throw new Error(`llama-server exited (${this.proc.exitCode}): ${this.stderrTail.slice(-500)}`);
       try {
-        const r = await fetch(`http://127.0.0.1:${this.port}/health`, { signal: AbortSignal.timeout(1500) });
+        const r = await fetch(`http://127.0.0.1:${this.port}/health`, { headers: { Connection: 'close' }, signal: AbortSignal.timeout(1500) });
         if (r.ok && (await r.json()).status === 'ok') return;
       } catch {}
       await new Promise((r) => setTimeout(r, 400));
@@ -331,7 +340,7 @@ class DraftMtpMinerServer {
     // useGbnf = false, think = false, max_tokens <= 2048, hard 90s timeout
     const resp = await fetch(`http://127.0.0.1:${this.port}/v1/chat/completions`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Connection: 'close' },
       body: JSON.stringify({
         model: 'wishsmith-qwen35-2b-mtp',
         messages: [
@@ -466,6 +475,16 @@ function buildTrackTaskPrompt(track, iter) {
 }
 
 export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16, smokeVerify = false } = {}) {
+  if (!socketGuardInstalled) {
+    socketGuardInstalled = true;
+    process.on('uncaughtException', (err) => {
+      if (err && (err.code === 'ECONNRESET' || err.code === 'EPIPE' || err.code === 'ECONNABORTED')) {
+        console.warn(`[mine_v4gd] suppressed transient wslrelay socket reset (${err.code})`);
+        return;
+      }
+      throw err;
+    });
+  }
   const freeStart = getFreeDiskGb();
   assert.ok(freeStart <= 0 || freeStart > 20.0, `DISK_FLOOR_ABORT: C: free ${freeStart} GB <= 20.0 GB`);
 
@@ -537,12 +556,24 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
         minedSinceCheck++;
 
         const spec = buildTrackTaskPrompt(item.track, item.i);
-        const gen = await server.complete({
-          system: spec.system,
-          user: spec.user,
-          maxTokens: smokeVerify ? 192 : 320,
-          temperature: 0.25,
-        });
+        let gen = null;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            gen = await server.complete({
+              system: spec.system,
+              user: spec.user,
+              maxTokens: smokeVerify ? 192 : 320,
+              temperature: 0.25,
+            });
+            break;
+          } catch (err) {
+            if (attempt === 3) throw err;
+            console.warn(`[mine_v4gd] llama retry ${attempt}/3 on ${item.rowId}: ${err?.code || err?.message}`);
+            await server.stop();
+            await new Promise((r) => setTimeout(r, 1500));
+            await server.start(slotFilename);
+          }
+        }
 
         const brandChk = checkThirdPartyBrandTokens(`${spec.user}\n${gen.content}`);
         if (!brandChk.clean) {
@@ -553,7 +584,19 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
         let godotReceipt = null;
         if (item.track === 'v4_gd') {
           const files = buildCanonicalV4GdBundle(item.i, item.i);
-          const gRes = await godot.verifyProject(files);
+          let gRes = null;
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+              gRes = await godot.verifyProject(files);
+              break;
+            } catch (err) {
+              if (attempt === 3) throw err;
+              console.warn(`[mine_v4gd] godot retry ${attempt}/3 on ${item.rowId}: ${err?.code || err?.message}`);
+              await godot.stop();
+              await new Promise((r) => setTimeout(r, 1000));
+              await godot.ensureStarted();
+            }
+          }
           godotVerified++;
           if (!gRes.boot_ok || gRes.orphan_node_count !== 0) {
             orphanLeaks++;
