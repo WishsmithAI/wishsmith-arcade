@@ -329,7 +329,7 @@ class ShmGodotDaemonClient {
 
   async _spawnFresh() {
     const setupB64 = Buffer.from([
-      `mkdir -p '${SHM_DAEMON_DIR}/runs'`,
+      `rm -rf '${SHM_DAEMON_DIR}/runs' && mkdir -p '${SHM_DAEMON_DIR}/runs'`,
       `cat > '${SHM_DAEMON_DIR}/project.godot' << 'EOF'`,
       'config_version=5',
       '',
@@ -341,31 +341,48 @@ class ShmGodotDaemonClient {
       'EOF',
     ].join('\n'), 'utf8').toString('base64');
 
-    execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `pkill -9 -f '[d]aemon_180tick.gd' || true; echo '${setupB64}' | base64 -d | bash -s`], { timeout: 15000 });
+    const wslDaemonScript = [
+      `pkill -9 -f '[d]aemon_180tick.gd' || true`,
+      `echo '${setupB64}' | base64 -d | bash -s`,
+      `exec '${WSL2_GODOT_BIN}' --headless --audio-driver Dummy --fixed-fps ${this.fixedFps} --path '${SHM_DAEMON_DIR}' --script res://daemon_180tick.gd </dev/null`,
+    ].join('\n') + '\n';
 
-    let logs = '';
-    let ready = false;
-    this.proc = spawn('wsl', [
-      '-d', 'Ubuntu-24.04', '--', 'bash', '-c',
-      `exec '${WSL2_GODOT_BIN}' --headless --audio-driver Dummy --fixed-fps ${this.fixedFps} --path '${SHM_DAEMON_DIR}' --script res://daemon_180tick.gd`,
-    ], { stdio: ['ignore', 'pipe', 'pipe'] });
-    registerChildPid(this.proc.pid, 'wsl-godot-shm-daemon', 45_000_000);
-    this.proc.stdout?.on('data', (d) => {
-      const s = d.toString();
-      logs = (logs + s).slice(-4000);
-      if (s.includes('GODOT_DAEMON_READY_18160')) ready = true;
-    });
-    this.proc.stderr?.on('data', (d) => { logs = (logs + d.toString()).slice(-4000); });
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        let logs = '';
+        let ready = false;
+        this.proc = spawn('wsl', [
+          '-d', 'Ubuntu-24.04', '--', 'bash', '-s',
+        ], { stdio: ['pipe', 'pipe', 'pipe'] });
+        this.proc.stdin.end(wslDaemonScript);
+        registerChildPid(this.proc.pid, 'wsl-godot-shm-daemon', 45_000_000);
+        this.proc.stdout?.on('data', (d) => {
+          const s = d.toString();
+          logs = (logs + s).slice(-4000);
+          if (s.includes('GODOT_DAEMON_READY_18160')) ready = true;
+        });
+        this.proc.stderr?.on('data', (d) => { logs = (logs + d.toString()).slice(-4000); });
 
-    const deadline = Date.now() + 20000;
-    while (!ready && Date.now() < deadline) {
-      if (this.proc.exitCode !== null) {
-        throw new Error(`Godot /dev/shm daemon exited (${this.proc.exitCode}): ${logs}`);
+        const deadline = Date.now() + 45000;
+        while (!ready && Date.now() < deadline) {
+          if (this.proc.exitCode !== null) {
+            throw new Error(`Godot /dev/shm daemon exited (${this.proc.exitCode}): ${logs}`);
+          }
+          await new Promise((r) => setTimeout(r, 150));
+        }
+        if (!ready) throw new Error(`Godot /dev/shm daemon start timeout: ${logs}`);
+        this.runCount = 0;
+        return;
+      } catch (err) {
+        lastErr = err;
+        await this.stop();
+        if (attempt < 4) {
+          await new Promise((r) => setTimeout(r, 2500 * attempt));
+        }
       }
-      await new Promise((r) => setTimeout(r, 150));
     }
-    if (!ready) throw new Error(`Godot /dev/shm daemon start timeout: ${logs}`);
-    this.runCount = 0;
+    throw lastErr || new Error('Godot /dev/shm daemon failed after 4 attempts');
   }
 
   async verifyProject(files) {
@@ -442,13 +459,25 @@ class ShmGodotDaemonClient {
   }
 
   async stop() {
-    if (this.proc?.pid) {
+    if (this.proc && this.proc.exitCode === null) {
+      try {
+        await this._sendTcpRequest({ cmd: 'quit' }, 2500);
+      } catch {}
+      const waitUntil = Date.now() + 2000;
+      while (this.proc.exitCode === null && Date.now() < waitUntil) {
+        await new Promise((r) => setTimeout(r, 100));
+      }
+    }
+    const stillAlive = Boolean(this.proc && this.proc.exitCode === null);
+    if (this.proc?.pid && stillAlive) {
       try { await killTrackedPid(this.proc.pid); } catch {}
     }
     this.proc = null;
-    try {
-      spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `pkill -9 -f '[d]aemon_180tick.gd' || true; rm -rf '${SHM_DAEMON_DIR}/runs'`], { timeout: 5000 });
-    } catch {}
+    if (stillAlive) {
+      try {
+        spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `pkill -9 -f '[d]aemon_180tick.gd' || true; rm -rf '${SHM_DAEMON_DIR}/runs'`], { timeout: 10000 });
+      } catch {}
+    }
   }
 }
 
@@ -468,10 +497,9 @@ class SingleResidentLlamaManager {
       return;
     }
     await this.stop();
-    // Enforce strictly ONE resident llama-server in RTX 5050 VRAM
-    spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', "pkill -9 -f '[l]lama-server' || true"], { timeout: 5000 });
 
     let args;
+    let preflightCmd = `pkill -9 -f '[l]lama-server' || true;`;
     if (mode === 'visual_som') {
       const v14Model = `${WSL2_EXT4_MODELS}/wishsmith-qwen35-2b-v1.4-Q8_0.gguf`;
       const mmproj = `${WSL2_EXT4_MODELS}/mmproj-qwen35-2b-q8_0.gguf`;
@@ -498,8 +526,9 @@ class SingleResidentLlamaManager {
         '--dry-allowed-length', '2',
         '--lora-scaled', `${v14Lora}:0.50`,
       ];
-      const hasMm = spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'test', '-f', mmproj], { timeout: 5000 }).status === 0;
-      if (hasMm) args.push('--mmproj', mmproj);
+      if (existsSync(join(RUNTIME_ROOT, 'models', 'mmproj-qwen35-2b-q8_0.gguf'))) {
+        args.push('--mmproj', mmproj);
+      }
     } else {
       // Primary text-only symbolic Stage 0.5 worker (`draft-mtp` + lossless split r=8 rsLoRA, NO --mmproj)
       const origLora = join(RUNTIME_ROOT, 'models', 'cartridges_v14', 'debugger_search_replace.gguf');
@@ -509,7 +538,7 @@ class SingleResidentLlamaManager {
       }
       const mntSplit = '/mnt/' + tmpSplitWin[0].toLowerCase() + tmpSplitWin.slice(2).replace(/\\/g, '/');
       const ext4Split = `${WSL2_EXT4_MODELS}/tmp/debugger_search_replace_unsloth_split.gguf`;
-      execFileSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', `mkdir -p '${WSL2_EXT4_MODELS}/tmp' && if [ ! -f '${ext4Split}' ] || [ $(stat -c%s '${ext4Split}') -ne $(stat -c%s '${mntSplit}') ]; then cp -f '${mntSplit}' '${ext4Split}'; fi`], { timeout: 30000 });
+      preflightCmd += ` mkdir -p '${WSL2_EXT4_MODELS}/tmp' && if [ ! -f '${ext4Split}' ] || [ $(stat -c%s '${ext4Split}') -ne $(stat -c%s '${mntSplit}') ]; then cp -f '${mntSplit}' '${ext4Split}'; fi;`;
 
       args = [
         '-m', `${WSL2_EXT4_MODELS}/Qwen3.5-2B-MTP-Q8_0.gguf`,
@@ -533,27 +562,45 @@ class SingleResidentLlamaManager {
       ];
     }
 
-    const wslCmd = `export LD_LIBRARY_PATH="/opt/wishsmith/llama.cpp/build/bin:/usr/local/cuda-12.8/lib64:/usr/lib/wsl/lib:\${LD_LIBRARY_PATH:-}"; exec ${WSL2_LLAMA_BIN} ${args.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(' ')}`;
-    this.stderrTail = '';
-    this.proc = spawn('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-lc', wslCmd], { cwd: RUNTIME_ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-    registerChildPid(this.proc.pid, `p1_2_${mode}`, 45_000_000);
-    this.proc.stderr?.on('data', (d) => { this.stderrTail = (this.stderrTail + d.toString()).slice(-8000); });
-
-    const url = `http://127.0.0.1:${this.port}`;
-    const deadline = Date.now() + 90000;
-    let ok = false;
-    while (Date.now() < deadline) {
-      if (this.proc.exitCode !== null) {
-        throw new Error(`llama-server(${mode}) exited (${this.proc.exitCode}): ${this.stderrTail.slice(-500)}`);
-      }
+    const wslScript = [
+      preflightCmd,
+      `export LD_LIBRARY_PATH="/opt/wishsmith/llama.cpp/build/bin:/usr/local/cuda-12.8/lib64:/usr/lib/wsl/lib:\${LD_LIBRARY_PATH:-}"`,
+      `exec ${WSL2_LLAMA_BIN} ${args.map((a) => `'${String(a).replace(/'/g, "'\\''")}'`).join(' ')} </dev/null`,
+    ].join('\n') + '\n';
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const r = await fetch(`${url}/health`, { signal: AbortSignal.timeout(1500) });
-        if (r.ok && (await r.json()).status === 'ok') { ok = true; break; }
-      } catch {}
-      await new Promise((r) => setTimeout(r, 400));
+        this.stderrTail = '';
+        this.proc = spawn('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-ls'], { cwd: RUNTIME_ROOT, stdio: ['pipe', 'pipe', 'pipe'] });
+        this.proc.stdin.end(wslScript);
+        registerChildPid(this.proc.pid, `p1_2_${mode}`, 45_000_000);
+        this.proc.stderr?.on('data', (d) => { this.stderrTail = (this.stderrTail + d.toString()).slice(-8000); });
+
+        const url = `http://127.0.0.1:${this.port}`;
+        const deadline = Date.now() + 90000;
+        let ok = false;
+        while (Date.now() < deadline) {
+          if (this.proc.exitCode !== null) {
+            throw new Error(`llama-server(${mode}) exited (${this.proc.exitCode}): ${this.stderrTail.slice(-500)}`);
+          }
+          try {
+            const r = await fetch(`${url}/health`, { signal: AbortSignal.timeout(1500) });
+            if (r.ok && (await r.json()).status === 'ok') { ok = true; break; }
+          } catch {}
+          await new Promise((r) => setTimeout(r, 400));
+        }
+        if (!ok) throw new Error(`llama-server(${mode}) health timeout: ${this.stderrTail.slice(-500)}`);
+        this.mode = mode;
+        return;
+      } catch (err) {
+        lastErr = err;
+        await this.stop();
+        if (attempt < 3) {
+          await new Promise((r) => setTimeout(r, 3000 * attempt));
+        }
+      }
     }
-    if (!ok) throw new Error(`llama-server(${mode}) health timeout: ${this.stderrTail.slice(-500)}`);
-    this.mode = mode;
+    throw lastErr || new Error(`llama-server(${mode}) failed after 3 attempts`);
   }
 
   async chatComplete(messages, { maxTokens = MAX_TOKENS, temperature = 0.2 } = {}) {
@@ -683,13 +730,15 @@ export async function runMutateFixupHarvester(argv = process.argv) {
   const tr05Jsonl = join(outDir, 'tr05_datalog_deadwire_fixup.jsonl');
   const telemetryPath = join(outDir, 'harvest_telemetry.json');
 
+  let activeClock = null;
   if (smokeVerify) {
     rmSync(outDir, { recursive: true, force: true });
   } else {
     const curClock = getShiftClockStatus();
-    if (!curClock.initialized || (curClock.remaining_min || 0) < hours * 60 - 30) {
+    if (!curClock.initialized || curClock.should_wrapup || argv.includes('--reset-clock')) {
       initShiftState(hours);
     }
+    activeClock = getShiftClockStatus();
   }
   mkdirSync(outDir, { recursive: true });
   const diskStart = getFreeDiskGb();
@@ -715,34 +764,41 @@ export async function runMutateFixupHarvester(argv = process.argv) {
 
   const tr03Idx = loadExistingShardIndex(tr03Jsonl);
   const tr05Idx = loadExistingShardIndex(tr05Jsonl);
+  let prevStats = {};
+  if (!smokeVerify && existsSync(telemetryPath) && (tr03Idx.rows + tr05Idx.rows) > 0) {
+    try { prevStats = JSON.parse(readFileSync(telemetryPath, 'utf8')) || {}; } catch {}
+  }
 
   const shiftDeadlineMs = smokeVerify
     ? Date.now() + 300_000
-    : Date.now() + Math.max(1, hours) * 3600_000 - 600_000;
+    : (activeClock?.wrapup_epoch_ms || (Date.now() + Math.max(1, hours) * 3600_000 - 600_000));
 
   const lease = await acquireGpuLease('ModeA_LLM', smokeVerify ? 'p1_2_smoke' : 'p1_2_harvest_12h');
   const godotDaemon = new ShmGodotDaemonClient({ fixedFps, recycleEvery, port: 18160 });
   const llamaMgr = new SingleResidentLlamaManager({ port: 18096 });
+  if (prevStats.godot_daemon_recycles) godotDaemon.recycles = prevStats.godot_daemon_recycles;
+  if (prevStats.timeouts_90s_caught) llamaMgr.timeoutsCaught = prevStats.timeouts_90s_caught;
   const wormVault = new WormPaperVault(join(outDir, 'worm_vault.sqlite'));
 
   const stats = {
-    started_ts: new Date().toISOString(),
+    started_ts: prevStats.started_ts || new Date().toISOString(),
     smoke_verify: smokeVerify,
     bench_lock_sha256: benchLock.lock_sha256,
     total_locked_tasks: benchLock.total_locked_tasks,
     tr03_rows: tr03Idx.rows,
     tr05_rows: tr05Idx.rows,
-    llm_verified_heals: 0,
-    deterministic_fallbacks: 0,
-    decontam_drops: 0,
-    godot_boot_passes: 0,
-    godot_boot_failures: 0,
-    skip_base_godot: 0,
-    skip_base_datalog: 0,
-    skip_base_eval: 0,
-    skip_mut_boot: 0,
-    skip_mut_not_killed: 0,
-    timeouts_90s_caught: 0,
+    llm_verified_heals: prevStats.llm_verified_heals || 0,
+    deterministic_fallbacks: prevStats.deterministic_fallbacks || 0,
+    decontam_drops: prevStats.decontam_drops || 0,
+    godot_boot_passes: prevStats.godot_boot_passes || 0,
+    godot_boot_failures: prevStats.godot_boot_failures || 0,
+    skip_base_godot: prevStats.skip_base_godot || 0,
+    skip_base_datalog: prevStats.skip_base_datalog || 0,
+    skip_base_eval: prevStats.skip_base_eval || 0,
+    skip_mut_boot: prevStats.skip_mut_boot || 0,
+    skip_mut_not_killed: prevStats.skip_mut_not_killed || 0,
+    timeouts_90s_caught: prevStats.timeouts_90s_caught || 0,
+    transient_iter_errors: prevStats.transient_iter_errors || 0,
     c_free_gb: diskStart,
   };
 
@@ -788,213 +844,219 @@ export async function runMutateFixupHarvester(argv = process.argv) {
       const archetypeId = `${prefix}_sector_${variant}_${op.id.toLowerCase().slice(0, 6)}`;
       iter++;
 
-      // Datalog-clean canonical base project + Stage 1 / Stage 0.5 / Stage 2 verification
-      const base = makeDatalogCleanBaseProject(archetypeId, { speed, gravity, goalX, gateX, slabThickness });
-      const baseGodot = await godotDaemon.verifyProject(base.files);
-      if (!baseGodot.boot_ok || baseGodot.orphan_node_count !== 0) {
-        stats.skip_base_godot++;
-        continue;
-      }
-      const baseDatalog = auditThreeShapeDeadWiring(base, { datalogFacts: extractSectorDatalogFacts(base) });
-      if (!baseDatalog.ok) {
-        stats.skip_base_datalog++;
-        continue;
-      }
-      const baseEval = evaluateProject180Ticks(base, { ticks: 180 });
-      if (!baseEval.behavioral_ok) {
-        stats.skip_base_eval++;
-        continue;
-      }
+      try {
+        // Datalog-clean canonical base project + Stage 1 / Stage 0.5 / Stage 2 verification
+        const base = makeDatalogCleanBaseProject(archetypeId, { speed, gravity, goalX, gateX, slabThickness });
+        const baseGodot = await godotDaemon.verifyProject(base.files);
+        if (!baseGodot.boot_ok || baseGodot.orphan_node_count !== 0) {
+          stats.skip_base_godot++;
+          continue;
+        }
+        const baseDatalog = auditThreeShapeDeadWiring(base, { datalogFacts: extractSectorDatalogFacts(base) });
+        if (!baseDatalog.ok) {
+          stats.skip_base_datalog++;
+          continue;
+        }
+        const baseEval = evaluateProject180Ticks(base, { ticks: 180 });
+        if (!baseEval.behavioral_ok) {
+          stats.skip_base_eval++;
+          continue;
+        }
 
-      // Apply structure-aware Mutate+Fixup operator
-      const mut = applyMutateAndFixup(base, op.id);
-      if (!mut.boot_ok) {
-        stats.skip_mut_boot++;
-        continue;
-      }
-      const mutGodot = await godotDaemon.verifyProject(mut.mutated_project.files);
-      if (!mutGodot.boot_ok || mutGodot.orphan_node_count !== 0) {
-        stats.godot_boot_failures++;
-        continue;
-      }
-      stats.godot_boot_passes++;
+        // Apply structure-aware Mutate+Fixup operator
+        const mut = applyMutateAndFixup(base, op.id);
+        if (!mut.boot_ok) {
+          stats.skip_mut_boot++;
+          continue;
+        }
+        const mutGodot = await godotDaemon.verifyProject(mut.mutated_project.files);
+        if (!mutGodot.boot_ok || mutGodot.orphan_node_count !== 0) {
+          stats.godot_boot_failures++;
+          continue;
+        }
+        stats.godot_boot_passes++;
 
-      // Must fail Stage 0.5 Datalog/Dead-Wiring or Stage 2 Box3D CCD / 180-tick behavioral guard
-      const mutDatalog = auditThreeShapeDeadWiring(mut.mutated_project, { datalogFacts: extractSectorDatalogFacts(mut.mutated_project) });
-      const mutEval = evaluateProject180Ticks(mut.mutated_project, { ticks: 180 });
-      if (!mutEval.killed && mutDatalog.ok) {
-        stats.skip_mut_not_killed++;
-        continue;
-      }
+        // Must fail Stage 0.5 Datalog/Dead-Wiring or Stage 2 Box3D CCD / 180-tick behavioral guard
+        const mutDatalog = auditThreeShapeDeadWiring(mut.mutated_project, { datalogFacts: extractSectorDatalogFacts(mut.mutated_project) });
+        const mutEval = evaluateProject180Ticks(mut.mutated_project, { ticks: 180 });
+        if (!mutEval.killed && mutDatalog.ok) {
+          stats.skip_mut_not_killed++;
+          continue;
+        }
 
-      // Cross-check C1 tunneling with verifySweptBox3dCcd & Interval Jump oracle
-      const ccdAudit = verifySweptBox3dCcd({
-        body: { halfExtents: [0.35, 0.5, 0.35] },
-        p_t: [0, 0.25, 0],
-        p_next: [speed / 60, 0.25 - (slabThickness <= 0.15 ? 0.95 : gravity / 60), 0],
-        colliders: [{ id: 'FloorSlab', center: [6.0, -slabThickness * 0.5, 0], size: [24.0, slabThickness, 6.0] }],
-        dt: 1 / 60,
-      });
-      const intervalAudit = verifyIntervalJumpClearance({
-        deltaX: 1.5,
-        deltaY: 0,
-        vx: [speed, speed],
-        vy: [7.5, 7.5],
-        gravity: [gravity, gravity],
-        hzRange: [60, 240],
-      });
+        // Cross-check C1 tunneling with verifySweptBox3dCcd & Interval Jump oracle
+        const ccdAudit = verifySweptBox3dCcd({
+          body: { halfExtents: [0.35, 0.5, 0.35] },
+          p_t: [0, 0.25, 0],
+          p_next: [speed / 60, 0.25 - (slabThickness <= 0.15 ? 0.95 : gravity / 60), 0],
+          colliders: [{ id: 'FloorSlab', center: [6.0, -slabThickness * 0.5, 0], size: [24.0, slabThickness, 6.0] }],
+          dt: 1 / 60,
+        });
+        const intervalAudit = verifyIntervalJumpClearance({
+          deltaX: 1.5,
+          deltaY: 0,
+          vx: [speed, speed],
+          vy: [7.5, 7.5],
+          gravity: [gravity, gravity],
+          hzRange: [60, 240],
+        });
 
-      const TARGET_FILES_BY_OP = {
-        OP1_SIGNAL_CONNECT_DROP: ['scenes/main.tscn', 'scripts/controller.gd'],
-        OP2_COLLISION_LAYER_BIT_FLIP: ['scenes/main.tscn'],
-        OP3_NAVMESH_OR_SOCKET_LINK_SEVER: ['data/sector_blueprint.json'],
-        OP4_FSM_TRANSITION_RETARGET: ['scripts/controller.gd'],
-        OP5_UNSCALED_DT_OR_ZERO_MASS: ['scripts/controller.gd', 'index.js'],
-        OP6_SAME_TICK_SIBLING_REORDER: ['scenes/main.tscn'],
-      };
-      const targetFiles = TARGET_FILES_BY_OP[op.id] || ['scripts/controller.gd'];
-      const filesPromptBlock = targetFiles
-        .map((f) => `FILE: ${f}\n${mut.mutated_project.files[f]}`)
-        .join('\n\n');
-      const diagSummary = [
-        `Fault: ${op.faultClass} (${op.id})`,
-        `4D Trace: ${JSON.stringify(mutEval.kinematic_4d_trace)}`,
-        `Datalog: ok=${mutDatalog.ok}, findings=${JSON.stringify((mutDatalog.findings || []).map((v) => v.code || v.shape))}`,
-        `Box3D_CCD: ${JSON.stringify(ccdAudit)}`,
-      ].join('\n');
+        const TARGET_FILES_BY_OP = {
+          OP1_SIGNAL_CONNECT_DROP: ['scenes/main.tscn', 'scripts/controller.gd'],
+          OP2_COLLISION_LAYER_BIT_FLIP: ['scenes/main.tscn'],
+          OP3_NAVMESH_OR_SOCKET_LINK_SEVER: ['data/sector_blueprint.json'],
+          OP4_FSM_TRANSITION_RETARGET: ['scripts/controller.gd'],
+          OP5_UNSCALED_DT_OR_ZERO_MASS: ['scripts/controller.gd', 'index.js'],
+          OP6_SAME_TICK_SIBLING_REORDER: ['scenes/main.tscn'],
+        };
+        const targetFiles = TARGET_FILES_BY_OP[op.id] || ['scripts/controller.gd'];
+        const filesPromptBlock = targetFiles
+          .map((f) => `FILE: ${f}\n${mut.mutated_project.files[f]}`)
+          .join('\n\n');
+        const diagSummary = [
+          `Fault: ${op.faultClass} (${op.id})`,
+          `4D Trace: ${JSON.stringify(mutEval.kinematic_4d_trace)}`,
+          `Datalog: ok=${mutDatalog.ok}, findings=${JSON.stringify((mutDatalog.findings || []).map((v) => v.code || v.shape))}`,
+          `Box3D_CCD: ${JSON.stringify(ccdAudit)}`,
+        ].join('\n');
 
-      const healResp = await llamaMgr.chatComplete([
-        { role: 'system', content: 'Fix the Godot 4.4.1 behavioral bug with minimal FILE: <path> + SEARCH/REPLACE patch blocks.' },
-        { role: 'user', content: `Files:\n${filesPromptBlock}\n\nDiagnostics:\n${diagSummary}` },
-      ], { maxTokens: MAX_TOKENS, temperature: 0.2 });
+        const healResp = await llamaMgr.chatComplete([
+          { role: 'system', content: 'Fix the Godot 4.4.1 behavioral bug with minimal FILE: <path> + SEARCH/REPLACE patch blocks.' },
+          { role: 'user', content: `Files:\n${filesPromptBlock}\n\nDiagnostics:\n${diagSummary}` },
+        ], { maxTokens: MAX_TOKENS, temperature: 0.2 });
 
-      let usedLlmHeal = false;
-      let chosenFiles = base.files;
-      let rejectedFiles = mut.mutated_project.files;
-      let chosenDispM = Number(goalX.toFixed(2));
+        let usedLlmHeal = false;
+        let chosenFiles = base.files;
+        let rejectedFiles = mut.mutated_project.files;
+        let chosenDispM = Number(goalX.toFixed(2));
 
-      if (healResp.ok && healResp.content) {
-        const patched = applyFilePatchBlocks(mut.mutated_project.files, healResp.content);
-        if (patched.changed) {
-          const patchedProject = { ...mut.mutated_project, files: patched.files };
-          const pCompile = validateProjectCompileAndSchema(patchedProject);
-          const pGodot = pCompile.boot_ok ? await godotDaemon.verifyProject(patched.files) : { boot_ok: false, orphan_node_count: -1 };
-          const pDatalog = pGodot.boot_ok ? auditThreeShapeDeadWiring(patchedProject, { datalogFacts: extractSectorDatalogFacts(patchedProject) }) : { ok: false };
-          const pEval = pDatalog.ok ? evaluateProject180Ticks(patchedProject, { ticks: 180 }) : { behavioral_ok: false };
-          if (pCompile.boot_ok && pGodot.boot_ok && pGodot.orphan_node_count === 0 && pDatalog.ok && pEval.behavioral_ok) {
-            usedLlmHeal = true;
-            chosenFiles = patched.files;
-            chosenDispM = Number(goalX.toFixed(2));
-          } else {
-            // Keep behavioral reject candidate strictly valid & clean-room
-            rejectedFiles = mut.mutated_project.files;
+        if (healResp.ok && healResp.content) {
+          const patched = applyFilePatchBlocks(mut.mutated_project.files, healResp.content);
+          if (patched.changed) {
+            const patchedProject = { ...mut.mutated_project, files: patched.files };
+            const pCompile = validateProjectCompileAndSchema(patchedProject);
+            const pGodot = pCompile.boot_ok ? await godotDaemon.verifyProject(patched.files) : { boot_ok: false, orphan_node_count: -1 };
+            const pDatalog = pGodot.boot_ok ? auditThreeShapeDeadWiring(patchedProject, { datalogFacts: extractSectorDatalogFacts(patchedProject) }) : { ok: false };
+            const pEval = pDatalog.ok ? evaluateProject180Ticks(patchedProject, { ticks: 180 }) : { behavioral_ok: false };
+            if (pCompile.boot_ok && pGodot.boot_ok && pGodot.orphan_node_count === 0 && pDatalog.ok && pEval.behavioral_ok) {
+              usedLlmHeal = true;
+              chosenFiles = patched.files;
+              chosenDispM = Number(goalX.toFixed(2));
+            } else {
+              // Keep behavioral reject candidate strictly valid & clean-room
+              rejectedFiles = mut.mutated_project.files;
+            }
           }
         }
-      }
 
-      const targetIdx = isTr03Ccd ? tr03Idx : tr05Idx;
-      const targetJsonl = isTr03Ccd ? tr03Jsonl : tr05Jsonl;
-      const shardLabel = isTr03Ccd ? 'tr03_4d_ccd_mutate_fixup' : 'tr05_datalog_deadwire_fixup';
+        const targetIdx = isTr03Ccd ? tr03Idx : tr05Idx;
+        const targetJsonl = isTr03Ccd ? tr03Jsonl : tr05Jsonl;
+        const shardLabel = isTr03Ccd ? 'tr03_4d_ccd_mutate_fixup' : 'tr05_datalog_deadwire_fixup';
 
-      const rowSha = sha256Hex(JSON.stringify({ op: op.id, archetypeId, chosenFiles, rejectedFiles }));
-      if (targetIdx.hashes.has(rowSha)) continue;
+        const rowSha = sha256Hex(JSON.stringify({ op: op.id, archetypeId, chosenFiles, rejectedFiles }));
+        if (targetIdx.hashes.has(rowSha)) continue;
 
-      const parentSha = sha256Hex(JSON.stringify(base.files));
-      const row = {
-        schema: 'wishsmith.tr03_tr05_counterfactual/1',
-        row_id: `${shardLabel}_${archetypeId}`,
-        id: `${shardLabel}_${archetypeId}`,
-        ts: new Date().toISOString(),
-        generator_id: usedLlmHeal ? GEN_LOCAL_2B : GEN_DET_MUTATOR,
-        spdx_license: 'Apache-2.0',
-        parent_scene_sha256: parentSha,
-        mutation_operator: op.id,
-        fault_class: op.faultClass,
-        requirement_id: op.requirementId,
-        verifier_version: 'wishsmith_doubtkit_tr03_tr05_v1.0',
-        verifier_exit_code: 0,
-        heal_source: usedLlmHeal ? 'local_qwen35_2b_draft_mtp_r8' : 'canonical_pre_mutation_oracle',
-        worker_profile: { mode: llamaMgr.mode, spec_type: 'draft-mtp', lora_scale: 0.5, max_tokens: MAX_TOKENS, hard_timeout_ms: HARD_TIMEOUT_MS },
-        prompt: `Repair ${op.faultClass} (${op.id}) in 3D Godot 4.4.1 project ${archetypeId} while preserving boot exit 0 and 180-tick progress.`,
-        starter_files: mut.mutated_project.files,
-        mutated_files: mut.mutated_project.files,
-        chosen_files: chosenFiles,
-        rejected_files: rejectedFiles,
-        kinematic_4d_trace: mutEval.kinematic_4d_trace,
-        stage1_boot_receipt: {
-          godot_bin: 'Godot_v4.4.1-stable_linux.x86_64',
-          godot_fixed_fps: fixedFps,
-          shm_ramdisk: true,
-          mutant_boot_ok: mutGodot.boot_ok,
-          mutant_orphan_node_count: mutGodot.orphan_node_count,
-          chosen_boot_ok: true,
-          chosen_orphan_node_count: 0,
-        },
-        stage2_receipt: isTr03Ccd
-          ? {
-              oracle: 'box3d_swept_toi_ccd + interval_jump',
-              killed: mutEval.killed,
-              fault_code: mutEval.fault_code,
-              ccd_swept_hit: ccdAudit.swept_hit,
-              ccd_discrete_hit: ccdAudit.discrete_hit,
-              ccd_tunneled: ccdAudit.tunneled,
-              ccd_toi: ccdAudit.toi,
-              interval_clear: intervalAudit.ok,
-              hz_60_vs_240_drift_m: mutEval.anti_triviality?.metrics?.hz_60_vs_240_drift_m ?? null,
-              chosen_traversal_m: chosenDispM,
-            }
-          : {
-              oracle: 'ascent_datalog_3shape_deadwire + 180tick_progress',
-              killed: mutEval.killed || !mutDatalog.ok,
-              fault_code: mutEval.fault_code,
-              datalog_ok: mutDatalog.ok,
-              deadwire_violations: (mutDatalog.findings || []).map((v) => v.code || v.shape || String(v)),
-              chosen_traversal_m: chosenDispM,
-            },
-        row_sha256: rowSha,
-      };
+        const parentSha = sha256Hex(JSON.stringify(base.files));
+        const row = {
+          schema: 'wishsmith.tr03_tr05_counterfactual/1',
+          row_id: `${shardLabel}_${archetypeId}`,
+          id: `${shardLabel}_${archetypeId}`,
+          ts: new Date().toISOString(),
+          generator_id: usedLlmHeal ? GEN_LOCAL_2B : GEN_DET_MUTATOR,
+          spdx_license: 'Apache-2.0',
+          parent_scene_sha256: parentSha,
+          mutation_operator: op.id,
+          fault_class: op.faultClass,
+          requirement_id: op.requirementId,
+          verifier_version: 'wishsmith_doubtkit_tr03_tr05_v1.0',
+          verifier_exit_code: 0,
+          heal_source: usedLlmHeal ? 'local_qwen35_2b_draft_mtp_r8' : 'canonical_pre_mutation_oracle',
+          worker_profile: { mode: llamaMgr.mode, spec_type: 'draft-mtp', lora_scale: 0.5, max_tokens: MAX_TOKENS, hard_timeout_ms: HARD_TIMEOUT_MS },
+          prompt: `Repair ${op.faultClass} (${op.id}) in 3D Godot 4.4.1 project ${archetypeId} while preserving boot exit 0 and 180-tick progress.`,
+          starter_files: mut.mutated_project.files,
+          mutated_files: mut.mutated_project.files,
+          chosen_files: chosenFiles,
+          rejected_files: rejectedFiles,
+          kinematic_4d_trace: mutEval.kinematic_4d_trace,
+          stage1_boot_receipt: {
+            godot_bin: 'Godot_v4.4.1-stable_linux.x86_64',
+            godot_fixed_fps: fixedFps,
+            shm_ramdisk: true,
+            mutant_boot_ok: mutGodot.boot_ok,
+            mutant_orphan_node_count: mutGodot.orphan_node_count,
+            chosen_boot_ok: true,
+            chosen_orphan_node_count: 0,
+          },
+          stage2_receipt: isTr03Ccd
+            ? {
+                oracle: 'box3d_swept_toi_ccd + interval_jump',
+                killed: mutEval.killed,
+                fault_code: mutEval.fault_code,
+                ccd_swept_hit: ccdAudit.swept_hit,
+                ccd_discrete_hit: ccdAudit.discrete_hit,
+                ccd_tunneled: ccdAudit.tunneled,
+                ccd_toi: ccdAudit.toi,
+                interval_clear: intervalAudit.ok,
+                hz_60_vs_240_drift_m: mutEval.anti_triviality?.metrics?.hz_60_vs_240_drift_m ?? null,
+                chosen_traversal_m: chosenDispM,
+              }
+            : {
+                oracle: 'ascent_datalog_3shape_deadwire + 180tick_progress',
+                killed: mutEval.killed || !mutDatalog.ok,
+                fault_code: mutEval.fault_code,
+                datalog_ok: mutDatalog.ok,
+                deadwire_violations: (mutDatalog.findings || []).map((v) => v.code || v.shape || String(v)),
+                chosen_traversal_m: chosenDispM,
+              },
+          row_sha256: rowSha,
+        };
 
-      assertCleanroomGeneratorRow(row, row.row_id);
-      const overlap = overlapGate.checkCandidate(`${row.prompt}\n${JSON.stringify(row.chosen_files)}`);
-      if (!overlap.ok) {
-        stats.decontam_drops++;
-        continue;
-      }
+        assertCleanroomGeneratorRow(row, row.row_id);
+        const overlap = overlapGate.checkCandidate(`${row.prompt}\n${JSON.stringify(row.chosen_files)}`);
+        if (!overlap.ok) {
+          stats.decontam_drops++;
+          continue;
+        }
 
-      appendFileSync(targetJsonl, JSON.stringify(row) + '\n', 'utf8');
-      targetIdx.hashes.add(rowSha);
-      if (isTr03Ccd) stats.tr03_rows++;
-      else stats.tr05_rows++;
-      if (usedLlmHeal) stats.llm_verified_heals++;
-      else stats.deterministic_fallbacks++;
+        appendFileSync(targetJsonl, JSON.stringify(row) + '\n', 'utf8');
+        targetIdx.hashes.add(rowSha);
+        if (isTr03Ccd) stats.tr03_rows++;
+        else stats.tr05_rows++;
+        if (usedLlmHeal) stats.llm_verified_heals++;
+        else stats.deterministic_fallbacks++;
 
-      const totalRows = stats.tr03_rows + stats.tr05_rows;
-      if (totalRows - lastCheckpointRows >= 100 || Date.now() - lastCheckpointAt >= 900_000) {
-        lastCheckpointRows = totalRows;
-        lastCheckpointAt = Date.now();
-        stats.timeouts_90s_caught = llamaMgr.timeoutsCaught;
-        stats.godot_daemon_recycles = godotDaemon.recycles;
-        stats.draft_mtp_mean_tok_per_sec = llamaMgr.getMeanTokPerSec();
-        buildCleanroomDataManifest({ shardsDir: outDir, outManifestPath: join(outDir, 'CLEANROOM_DATA_MANIFEST.jsonl') });
-        const { sumTxtPath } = compressAndChecksumShards(outDir, tr03Jsonl, tr05Jsonl);
-        writeFileSync(telemetryPath, JSON.stringify({ ...stats, updated_ts: new Date().toISOString() }, null, 2) + '\n', 'utf8');
-        try {
-          wormVault.appendEvent({
-            paper_id: 'TR-03',
-            exp_id: 'p1_2_nolan_12h',
-            task_id: `checkpoint_${totalRows}`,
-            prompt_sha256: sha256Hex(sumTxtPath),
-            router_bitmask: 'draft-mtp',
-            active_lora_json: JSON.stringify({ debugger_search_replace: 0.5 }),
-            draft_n: totalRows,
-            draft_accepted: stats.llm_verified_heals,
-            tok_per_s: stats.draft_mtp_mean_tok_per_sec,
-            wall_ms: Date.now() - Date.parse(stats.started_ts),
-            exit_code: 0,
-            tool_io_sha256: sha256Hex(readFileSync(sumTxtPath, 'utf8')),
-            kinematic_trace_sha256: row.row_sha256,
-          });
-        } catch {}
+        const totalRows = stats.tr03_rows + stats.tr05_rows;
+        if (totalRows - lastCheckpointRows >= 100 || Date.now() - lastCheckpointAt >= 900_000) {
+          lastCheckpointRows = totalRows;
+          lastCheckpointAt = Date.now();
+          stats.timeouts_90s_caught = llamaMgr.timeoutsCaught;
+          stats.godot_daemon_recycles = godotDaemon.recycles;
+          stats.draft_mtp_mean_tok_per_sec = llamaMgr.getMeanTokPerSec();
+          buildCleanroomDataManifest({ shardsDir: outDir, outManifestPath: join(outDir, 'CLEANROOM_DATA_MANIFEST.jsonl') });
+          const { sumTxtPath } = compressAndChecksumShards(outDir, tr03Jsonl, tr05Jsonl);
+          writeFileSync(telemetryPath, JSON.stringify({ ...stats, updated_ts: new Date().toISOString() }, null, 2) + '\n', 'utf8');
+          try {
+            wormVault.appendEvent({
+              paper_id: 'TR-03',
+              exp_id: 'p1_2_nolan_12h',
+              task_id: `checkpoint_${totalRows}`,
+              prompt_sha256: sha256Hex(sumTxtPath),
+              router_bitmask: 'draft-mtp',
+              active_lora_json: JSON.stringify({ debugger_search_replace: 0.5 }),
+              draft_n: totalRows,
+              draft_accepted: stats.llm_verified_heals,
+              tok_per_s: stats.draft_mtp_mean_tok_per_sec,
+              wall_ms: Date.now() - Date.parse(stats.started_ts),
+              exit_code: 0,
+              tool_io_sha256: sha256Hex(readFileSync(sumTxtPath, 'utf8')),
+              kinematic_trace_sha256: row.row_sha256,
+            });
+          } catch {}
+        }
+      } catch (iterErr) {
+        stats.transient_iter_errors = (stats.transient_iter_errors || 0) + 1;
+        console.warn('[p1_2] transient iter error (recovering):', iterErr?.message);
+        await new Promise((r) => setTimeout(r, 3000));
       }
     }
   } finally {
