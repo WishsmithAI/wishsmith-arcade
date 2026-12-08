@@ -31,6 +31,7 @@
     },
     "manifest_file_sha256": {
       ".github/workflows/ci.yml": "5f4766858887296a8124ea9ff20800311a75c379ab07a3a433b86b3caa10fde1",
+      ".github/workflows/prior_art_stamp.yml": "68889cd2df848d388096f56ead6350f23782265861f3e89d61caa314bceac5f8",
       ".zenodo.json": "ec89b76f5771366ac2eff76799f25e3d325d6e0acdf3af8da7e29fe6517908a1",
       "arcade_catalog.json": "9c9b210500db31c823b67f7d9d6b5be3b642bba23b62c13b93bbf654a637e655",
       "arcade_passport_bundle.json": "0172070b839d42d7e14919b62e8cc9ad36f0f88b1e65cd6a2fbc1d362a0c2c66",
@@ -92,14 +93,13 @@
       "builds/godot/castle_fortress_voxel/passport.json": "1f19c73194cad5fe5beec98cbce295a002e245e793c17f5b3fd7e7098038c0dc",
       "builds/godot/castle_gate_breakout/pantry_bindings.json": "ecfbb28ca0f94ebfad344609c218d4c7b2e30038dc0df1ce6938a533c6488677",
       "builds/godot/castle_gate_breakout/passport.json": "e29c429f6b3d2fafb8f14873153c19a32a99e7a2701661b4d798359c4290d6dc",
-      "builds/godot/castle_hall_bowl/pantry_bindings.json": "72a0c31ead44f2e39ee53718687591799916c777d09dda89d36ea0163b78df4a",
-      "builds/godot/castle_hall_bowl/passport.json": "d7c6d4ba2d80d4a8630bc395a51bf22e7f0ca2b4b4fef32d61ba6246636eaa30"
+      "builds/godot/castle_hall_bowl/pantry_bindings.json": "72a0c31ead44f2e39ee53718687591799916c777d09dda89d36ea0163b78df4a"
     }
   },
   "ed25519_attestation": {
     "algorithm": "Ed25519",
-    "claim_sha256": "bf486775d63a5b4a78b371e697d510a58d43319998a8c2cfaf7781e03097405b",
+    "claim_sha256": "01ee6905a1f77c5e023e172214136fd7d8900483730b5fd8b6689c0b9cd053c4",
     "public_key_spki_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA06Ow4umu8yGs59xPqRSHzUkjS+q1tCsxL6BbowDrERI=\n-----END PUBLIC KEY-----",
-    "signature_hex": "dcc935e3fc937da9ea8ab122e792cd1e28ae9c4a98d46a537d90da9c91cddd7970d8333fa24612cd722cb7c0721941a6841a966c8701daed189522114ff86806"
+    "signature_hex": "773d138e6b4529dd99c1afb148963501535a0052fd319700afc18704e9ae5b4653a586a6ccd66deeb306e5264d9ec58c95e90a223925a706104721f33d17950c"
   }
 }

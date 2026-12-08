@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons) -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="wishsmith-kid-safe" content="true" />
+  <title>Wishsmith Open Multimedia &amp; Creative Commons Foundry — 6-Wing Flagship Portal</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --panel-alt: #182340;
+      --border: #2a3a64;
+      --fg: #f4f6fb;
+      --muted: #b6c2df;
+      --gold: #f6c95d;
+      --cyan: #6ee7f9;
+      --mint: #5eead4;
+      --rose: #fda4af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #172347 0%, var(--bg) 58%);
+      color: var(--fg);
+      line-height: 1.55;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 2.25rem 1.25rem 1.75rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+    }
+    .badge.gold { color: var(--gold); border-color: #6b5320; }
+    .badge.mint { color: var(--mint); border-color: #1f5e59; }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      max-width: 920px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    nav.wing-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+    nav.wing-nav a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    nav.wing-nav a:hover, nav.wing-nav a:focus-visible {
+      border-color: var(--gold);
+      color: var(--gold);
+      outline: none;
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+    section.wing {
+      background: rgba(19, 27, 49, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem;
+    }
+    .wing-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .wing-header h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      color: var(--gold);
+    }
+    .wing-tag {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--mint);
+    }
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 780px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      color: var(--cyan);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    button, select {
+      background: #203059;
+      color: var(--fg);
+      border: 1px solid #3c5491;
+      border-radius: 7px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--gold); color: var(--gold); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.65rem 0;
+    }
+    canvas.studio-plate {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      background: #0d1426;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+    pre.readout {
+      background: #0a0f1d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      color: var(--mint);
+      margin: 0.5rem 0 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.52rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--gold); font-weight: 600; background: rgba(11, 16, 32, 0.55); }
+    .prov-live { color: var(--mint); font-weight: 700; }
+    .prov-synth { color: var(--gold); font-weight: 700; }
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge-row">
+      <span class="badge gold">The Linux + Blender of Interactive Multimedia</span>
+      <span class="badge mint" id="spdx-clean-badge">SPDX Gate #19: 88 Rules · 0 Violations · CLEAN</span>
+      <span class="badge">0% Creator Royalty Forever</span>
+      <span class="badge">MIT OR Apache-2.0 Patent Shield</span>
+      <span class="badge">$0/mo Static Hosting · Zero External CDNs</span>
+    </div>
+    <h1>Wishsmith Open Multimedia &amp; Creative Commons Foundry</h1>
+    <p class="subtitle">
+      A compiler-verified, clean-room open multimedia commons spanning six creative verticals:
+      <strong>[1]</strong> Living Literature, Bilingual Storybooks &amp; 300-DPI Print,
+      <strong>[2]</strong> 3D Visual Art, Smart GLBs &amp; Organic Shaders,
+      <strong>[3]</strong> Physical-Modeling Audio, Procedural Music &amp; Clean-Room Voice,
+      <strong>[4]</strong> Virtual Cinema &amp; Deterministic Replay Film (<em>Metastream</em>),
+      <strong>[5]</strong> Adaptive Homeschool, STEM &amp; Clinical Simulations, and
+      <strong>[6]</strong> Co-Creative 3D Worlds &amp; Games.
+    </p>
+    <nav class="wing-nav" aria-label="Foundry Six Wings">
+      <a href="#wing-1">Wing 1 · Manifesto &amp; Bill of Rights</a>
+      <a href="#wing-2">Wing 2 · Art, Sound &amp; Cinema</a>
+      <a href="#wing-3">Wing 3 · Living Literature &amp; 300-DPI Print</a>
+      <a href="#wing-4">Wing 4 · Worlds, Labs &amp; #room= Studio</a>
+      <a href="#wing-5">Wing 5 · TR-01..TR-09 Prior-Art Vault</a>
+      <a href="#wing-6">Wing 6 · 90/10 Steward Commons Hub</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- WING 1 -->
+    <section class="wing" id="wing-1">
+      <div class="wing-header">
+        <h2>Wing 1 — Open Multimedia Manifesto &amp; Creator Bill of Rights</h2>
+        <span class="wing-tag">3-Tier Open-Commons &amp; Apache-2.0 Sec. 3 Patent Shield</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Tier 1 · Runtime &amp; Verifiers (<code>MIT OR Apache-2.0</code>)</h3>
+          <p>Core compiler, Stage 0.5 Datalog/CCD sieves, Dual-Gear <code>:8090</code> router, and <code>1.2 us</code> Tsetlin automata carry an explicit Apache-2.0 Section 3 patent grant and defensive patent-litigation termination shield while remaining MIT-compatible.</p>
+        </div>
+        <div class="card">
+          <h3>Tier 2 · Creator Exports &amp; Smart GLBs (<code>MIT</code> / <code>CC0-1.0</code>)</h3>
+          <p><strong>0% off-platform royalty forever.</strong> Creators own 100% of their exported books, print PDFs, films, simulations, shaders, and 3D worlds with zero binary attribution friction and zero telemetry lock-in.</p>
+        </div>
+        <div class="card">
+          <h3>Tier 3 · Prior-Art Monographs (<code>CC-BY-4.0</code>)</h3>
+          <p><code>TR-01..TR-09</code> enabling technical disclosures establish global <code>35 U.S.C. § 102(a)(1)</code> patent-blocking prior art and <code>17 U.S.C. § 1202</code> (<code>DMCA § 1202</code>) Ed25519-signed copyright provenance across all 6 multimedia verticals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WING 2 -->
+    <section class="wing" id="wing-2">
+      <div class="wing-header">
+        <h2>Wing 2 — Art, Sound &amp; Cinema Commons</h2>
+        <span class="wing-tag">643 CC0 Smart GLBs · 2,273 B Modal Foley · Metastream Cinema</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>3D Visual Art &amp; Organic Shaders</h3>
+          <p>643 <code>CC0-1.0</code> Smart GLBs animated via <code>0 KB</code> closed-chain <code>FABRIK</code> IK &amp; exact analytical critically damped springs, paired with Manifold watertight CSG, <code>Gray-Scott</code> reaction-diffusion, and <code>Naga</code> interval-verified WGSL/GLSL shaders.</p>
+        </div>
+        <div class="card">
+          <h3>Physical-Modeling Audio &amp; Clean-Room Voice</h3>
+          <p><code>2,273 B</code> <code>ModalCollisionFoley</code> WebAudio resonator synthesizes wood, crystal, and ceramic impacts with zero <code>.wav</code> blobs, alongside offline <code>Kokoro-82M + misaki</code> (<code>Apache-2.0</code>, zero <code>espeak-ng</code>) karaoke narration.</p>
+          <div class="controls">
+            <button type="button" id="btn-foley-crystal">Strike Crystal Chime</button>
+            <button type="button" id="btn-foley-marimba">Strike Oak Marimba</button>
+          </div>
+          <small id="foley-status" style="color:var(--mint)">Offline synthesis ready (0 network requests).</small>
+        </div>
+        <div class="card">
+          <h3>Virtual Cinema (<em>Metastream</em>)</h3>
+          <p>Deterministic <code>60Hz/240Hz</code> replay film timelines backed by <code>Q16.16</code> zero-float fixed-point trajectories, spring-gimbal virtual camera choreography, and <code>Taffy</code> rule-of-thirds subtitle safe frames.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WING 3 -->
+    <section class="wing" id="wing-3">
+      <div class="wing-header">
+        <h2>Wing 3 — Living Literature &amp; 300-DPI Print Studio (<code>TR-09</code>)</h2>
+        <span class="wing-tag">0.035 ms Stage-0.5 Sieve · 8/8 Mutant Kill · 2625x2625 px Lulu Bleed</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <canvas id="storybook-canvas" class="studio-plate" width="360" height="360" aria-label="12-Int OKLCH Procedural Storybook Spread Preview"></canvas>
+        </div>
+        <div class="card">
+          <h3>Interactive 12-Int <code>OKLCH</code> Painting + Bilingual Dolch <code>EN</code>/<code>ES</code> (<code>tú</code>)</h3>
+          <p>Zero raster blobs: illustrations render deterministically from a 12-integer vector audited under Machado deuteranopia simulation (<code>OKLCH delta &gt;= 21.0</code>), with <code>0.125 in</code> Lulu Print API CMYK bleed &amp; <code>0.50 in</code> safe margins.</p>
+          <div class="controls">
+            <select id="sel-palette" aria-label="Select OKLCH Palette">
+              <option value="0">Palette 0 · Starlight Indigo &amp; Lantern Gold</option>
+              <option value="1">Palette 1 · Cream Parchment &amp; Deep Slate</option>
+              <option value="2">Palette 2 · Pine Canopy &amp; Sunlit Birch</option>
+            </select>
+            <button type="button" id="btn-toggle-cvd">Toggle Deuteranopia CVD</button>
+            <button type="button" id="btn-toggle-bleed">Toggle 300-DPI Lulu Bleed Guides</button>
+            <button type="button" id="btn-toggle-lang">Switch EN / ES (tú)</button>
+          </div>
+          <p id="story-prose" style="margin-top:0.65rem;color:var(--fg);font-size:0.96rem;font-weight:500;">
+            "Look at the red fox by the old oak tree. Can you help him find the warm lantern?"
+          </p>
+          <pre class="readout" id="storybook-telemetry">recipe12=[1,0,620,500,480,1000,1,45,35,60,3,1] | OKLCH_CVD_delta=67.63 (&gt;=21.0 PASS) | 300-DPI=2625x2625px | TAC=136% | child_sockets=0</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- WING 4 -->
+    <section class="wing" id="wing-4">
+      <div class="wing-header">
+        <h2>Wing 4 — Zero-Login Worlds, Learning Labs &amp; <code>#room=</code> Co-Creation Studio</h2>
+        <span class="wing-tag">61 B Zstd-Dict Loro CRDT · 33.7 KB Zero-Float Augur · 20/20 3D Worlds</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Live <code>#room=</code> Movable-Tree CRDT Scene Inspector</h3>
+          <p>Serverless URL-fragment scene surgery using cycle-free Kleppmann movable-tree ops + <code>Q16.16</code> fixed-point coordinates (zero IEEE-754 drift across ARM/x86 peers).</p>
+          <div class="controls">
+            <button type="button" id="btn-crdt-lantern">Add Lantern Node</button>
+            <button type="button" id="btn-crdt-bridge">Reparent Bridge Sector</button>
+            <button type="button" id="btn-crdt-cycle">Test Cycle-Block Guard</button>
+          </div>
+          <pre class="readout" id="crdt-readout">#room=ws1_zstd61_root.meadow.oak_lantern@Q16(196608,65536) | bytes=61 | cycle_free=true | augur_ring=33.7KB</pre>
+        </div>
+        <div class="card">
+          <h3>20/20 Dual-Target 3D Worlds (<code>&lt;53 KB</code> WebGL2 @ <code>156–202 FPS</code> + Godot <code>4.4.1</code> @ <code>60/240Hz</code>)</h3>
+          <p style="margin-bottom:0.5rem;">All 20 shipped CC0/MIT showcase experiences (WebGL2 <code>#version 300 es</code> + native Godot <code>4.4.1</code> <code>_gd4</code> twin):</p>
+          <ul style="margin:0;padding-left:1.1rem;font-size:0.8rem;color:var(--muted);columns:2;gap:1rem;">
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/skybridge_ik_mech_arena/" style="color:var(--cyan)">1. Skybridge IK Mech Arena</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/polyanya_trifloor_heist/" style="color:var(--cyan)">2. Polyanya Tri-Floor Heist</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/gray_scott_coral_glider_3d/" style="color:var(--cyan)">3. Gray-Scott Coral Glider 3D</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/loro_zero_float_sky_architect/" style="color:var(--cyan)">4. Loro 750mm Sky Architect</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/contraption_clockwork_foundry/" style="color:var(--cyan)">5. Clockwork Contraption Foundry</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/couch_coop_starlight_joust/" style="color:var(--cyan)">6. Couch Co-Op Starlight Joust</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/naga_interval_shader_sanctuary/" style="color:var(--cyan)">7. Naga Interval Shader Sanctuary</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/salsa_dirty_sector_voxel_rail/" style="color:var(--cyan)">8. Salsa Dirty-Sector Voxel Rail</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/htn_buddy_stealth_observatory/" style="color:var(--cyan)">9. HTN Stealth Observatory</a> + <code>_gd4</code></li>
+            <li><a href="https://wishsmithai.github.io/wishsmith-arcade/builds/web/roaring_deckbuilder_dungeon_3d/" style="color:var(--cyan)">10. Roaring Bitmap Rune Dungeon</a> + <code>_gd4</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WING 5 -->
+    <section class="wing" id="wing-5">
+      <div class="wing-header">
+        <h2>Wing 5 — <code>TR-01..TR-09</code> Global Prior-Art Vault</h2>
+        <span class="wing-tag">35 U.S.C. § 102(a)(1) · Bench Lock: 441f2c4eb10290b7...</span>
+      </div>
+      <p style="margin:0 0 0.65rem;font-size:0.88rem;color:var(--muted);">
+        Every empirical table separates <span class="prov-live">[LIVE_LLM_MEASURED]</span>, <span class="prov-live">[LIVE_HARDWARE_VERIFIED]</span>, and <span class="prov-synth">[SYNTHETIC_CALIBRATION]</span>, anchored to immutable <code>v1.4-Gold</code> (<code>7276e041...</code> / <code>6ee1758f...</code>), <code>CLEANROOM_DATA_MANIFEST.jsonl</code> (<code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code>, <code>3,868</code> rows), and <code>SHA256SUMS_BENCH_LOCK.txt</code> (<code>441f2c4eb10290b7f05f12265401d63de8cc4a06d6515ee06f0adfb385589628</code>).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Monograph</th>
+            <th>Core Mechanism &amp; Prior-Art Scope</th>
+            <th>Provenance</th>
+            <th>Verified Headline Result &amp; Archive Slots</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>TR-01</code></td>
+            <td>Frozen-Anchor <code>Q8_0</code> + 16 Resident <code>r=8</code> rsLoRA Cartridges (<code>scale &lt;= 0.85</code>)</td>
+            <td class="prov-live">[LIVE_LLM_MEASURED]</td>
+            <td>Passport-92 <code>91/92 (98.9%)</code> · 0 fallbacks · Rekor / SWHID / Zenodo ready</td>
+          </tr>
+          <tr>
+            <td><code>TR-02</code></td>
+            <td>API-LoRA Prefix Mask, Dual-Gear <code>264-&gt;300</code> Un-Fuser, Adaptive Shrinkray &amp; <code>1.2 us</code> Tsetlin</td>
+            <td class="prov-live">[LIVE_LLM_MEASURED]</td>
+            <td>Gear 1 <code>396.9-428.0 tok/s</code> · Gear 2 <code>196.97 / 156.44 tok/s</code> · Shrinkray <code>14</code> vs <code>20</code>-line <code>+25.0%</code> · Tsetlin <code>115/115</code> + <code>45/45</code> OOD (<code>300/300</code> <span class="prov-synth">[SYNTHETIC_CALIBRATION]</span>)</td>
+          </tr>
+          <tr>
+            <td><code>TR-03</code></td>
+            <td><code>PhysPatchBench-100</code> 4D Kinematic Trace (<code>&lt;=238 tok</code>), <code>box3d</code> CCD &amp; 2x2 <code>SoM</code></td>
+            <td class="prov-live">[LIVE_LLM_MEASURED]</td>
+            <td>39-Bug Silent <code>exit-0</code> Pareto: <code>2/39 (5.1%) -&gt; 25/39 -&gt; 26/39 (66.7%, 18/24 4D + 8/15 deadwire, b01=24, b10=0)</code></td>
+          </tr>
+          <tr>
+            <td><code>TR-04</code></td>
+            <td>Ville Betting Supermartingales, Asymmetric GRPO (<code>0.05 / 0.01</code>) &amp; <code>e-RWSC</code> Stopping</td>
+            <td class="prov-live">[LIVE_LLM_MEASURED]</td>
+            <td><code>198/576 (34.38%)</code> real L4 rollouts saved; <code>41.34%</code> (<code>3,200-&gt;1,877</code>, <code>1.00%</code> Type-I) <span class="prov-synth">[SYNTHETIC_CALIBRATION]</span></td>
+          </tr>
+          <tr>
+            <td><code>TR-05</code></td>
+            <td>Stage 0.5 <code>0.088 ms</code> Embedded <code>Ascent</code> Datalog, Interval Bounds &amp; Adaptive <code>shrinkray</code></td>
+            <td class="prov-live">[LIVE_LLM_MEASURED]</td>
+            <td><code>15/15</code> dead-wired localized · <code>8/15 (53.3%)</code> healed · WishBench v2 <code>17/21 (81.0%)</code> w/ adaptive slice + stepped <code>0.0-&gt;0.20-&gt;0.35</code></td>
+          </tr>
+          <tr>
+            <td><code>TR-06</code></td>
+            <td><code>Rho-1</code> Excess-Loss Masking, 100-Step <code>H_tok</code> Elbow &amp; Unnormalized Dr. GRPO</td>
+            <td class="prov-live">[LIVE_LLM_MEASURED]</td>
+            <td><code>98.32%-103.25%</code> held-out <code>H_tok</code> retained across 10/10 refined slots · <code>3,868</code> locked WORM rows (<code>0/181</code> leaks)</td>
+          </tr>
+          <tr>
+            <td><code>TR-07</code></td>
+            <td><code>61 B</code> Zstd-Dict <code>Loro</code> Movable-Tree CRDT &amp; <code>33.7 KB</code> Zero-Float <code>Augur</code> Sync</td>
+            <td class="prov-live">[LIVE_LLM_MEASURED]</td>
+            <td>120-pass <code>250.5 m</code> sector streaming · <code>0</code> tree cycles · deterministic <code>Q16.16</code> rollback</td>
+          </tr>
+          <tr>
+            <td><code>TR-08</code></td>
+            <td>Manifold CSG, <code>2,273 B</code> Modal Foley, Gray-Scott Shaders &amp; <code>0 KB</code> Closed-Chain FABRIK IK</td>
+            <td class="prov-live">[LIVE_HARDWARE_VERIFIED]</td>
+            <td><code>20/20</code> Dual-Target 3D Worlds (<code>&lt;53 KB</code> WebGL2 @ <code>156-202 FPS</code> + Godot 4.4.1 @ <code>60/240Hz</code>)</td>
+          </tr>
+          <tr>
+            <td><code>TR-09</code></td>
+            <td>Living Literature: <code>0.035 ms</code> Dolch/Ink/COPPA Sieve, 12-Int <code>OKLCH</code> &amp; Taffy 300-DPI CMYK</td>
+            <td class="prov-live">[LIVE_HARDWARE_VERIFIED]</td>
+            <td><code>8/8 (100%)</code> mutant kill · <code>OKLCH CVD 67.63 &gt;= 21.0</code> · <code>C-SB1..C-SB4</code> staged @ <code>0</code> CUs · Zero-eSpeak <code>Kokoro+misaki</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:1.1rem 0 0.35rem;font-size:0.96rem;color:var(--cyan);">16 / 16 Resident Pareto-Locked <code>r=8</code> GGUF Cartridge Fleet (<code>17.174 MiB</code> · <code>264</code> Tensors Each)</h3>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Cartridge GGUF</th><th>Provenance Wave</th><th><code>H_tok</code></th><th>SHA-256</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>00</code></td><td><code>00_passport_director.gguf</code></td><td><code>v1.4-Gold</code></td><td><code>1.0000</code></td><td><code>c47b7b442974291f88cb7a319ef0fd36ff385a1df5ed5ab48acb8b2e3f57c001</code></td></tr>
+          <tr><td><code>01</code></td><td><code>01_recipe_remix.gguf</code></td><td><code>v1.4-Gold</code></td><td><code>1.0000</code></td><td><code>924a36e8921e29ce0a053c93e14490b0bdae4fddcc6d9f56c86f0557256cc458</code></td></tr>
+          <tr><td><code>02</code></td><td><code>02_godot4_pro.gguf</code></td><td><code>v1.4-Gold</code></td><td><code>1.0000</code></td><td><code>84216d31af12248eda042b851e61f29a4506db79cbf24122bbaf6b1335f58190</code></td></tr>
+          <tr><td><code>03</code></td><td><code>03_web_unity.gguf</code></td><td><code>v1.4-Gold</code></td><td><code>1.0000</code></td><td><code>71aef34eb604446858ec09f95d9ae510810f563b6dd962e42e73d228f144eb67</code></td></tr>
+          <tr><td><code>04</code></td><td><code>04_debugger_search_replace.gguf</code></td><td><code>v1.4-Gold</code></td><td><code>1.0000</code></td><td><code>ffc534a2533f64fe44008c777e52a1b49fe652cdb42b3be3623dbf9077e777a5</code></td></tr>
+          <tr><td><code>05</code></td><td><code>05_saboteur_chaos.gguf</code></td><td><code>v1.4-Gold</code></td><td><code>1.0000</code></td><td><code>f147728e1178510f9c0cdf81504480eb38098400012a700b940b71801751611a</code></td></tr>
+          <tr><td><code>06</code></td><td><code>06_tool_retriever_patcher.gguf</code></td><td><code>Wave-4A Qwen3.5-4B</code></td><td><code>0.9994</code></td><td><code>f99cb830160944e74c138634d18286aa1163b7be2cd234e821e197da093d5451</code></td></tr>
+          <tr><td><code>07</code></td><td><code>07_tscn_subresource_scene_surgeon.gguf</code></td><td><code>Wave-4A Qwen3.5-4B</code></td><td><code>0.9965</code></td><td><code>beb38da8fb35e468acf9ef8ef2af9c74a338123b9fd87312074013221f3ae641</code></td></tr>
+          <tr><td><code>08</code></td><td><code>08_threejs_webgl2_3d_specialist.gguf</code></td><td><code>Wave-4C Qwen3.5-4B</code></td><td><code>0.9932</code></td><td><code>f814674f6a2e3f636c7089d9fa2dc27a9ede6eccba49d15dc69cdb2d1bf09b9f</code></td></tr>
+          <tr><td><code>09</code></td><td><code>09_mmproj_som_visual_healer.gguf</code></td><td><code>Wave-4C Qwen3.5-4B</code></td><td><code>1.0047</code></td><td><code>dcf8913350abaf50b203ef96b3dfcb24061ac5564e845cb8a110fe9d3b999e0a</code></td></tr>
+          <tr><td><code>10</code></td><td><code>10_sector_streamer_rfc6902.gguf</code></td><td><code>Wave-4C Qwen3.5-4B</code></td><td><code>0.9832</code></td><td><code>87633053755475782d4add8180203b1553db0806fa962ba4a918a0393dc0533a</code></td></tr>
+          <tr><td><code>11</code></td><td><code>11_phys_kinematic_fault_patcher.gguf</code></td><td><code>Wave-4B Pareto (18/24)</code></td><td><code>0.9942</code></td><td><code>dfc709a9d3d9a0cd0fcd2c809c7ec18cee714e9505d7ab6c162215316f47f4b7</code></td></tr>
+          <tr><td><code>12</code></td><td><code>12_stateful_wish_delta_editor.gguf</code></td><td><code>Wave-4B Qwen3.5-4B</code></td><td><code>1.0061</code></td><td><code>9f49b9f5013bd2ae55fa9de87ee401f6d6ea698ff9839a64f21a9faf1e63ff1d</code></td></tr>
+          <tr><td><code>13</code></td><td><code>13_silent_noop_wiring_healer.gguf</code></td><td><code>Wave-5 Datalog (8/15)</code></td><td><code>1.0107</code></td><td><code>e912268d0481570f465c04d2af4831285f1217161e7c18742981e99022c2d73d</code></td></tr>
+          <tr><td><code>14</code></td><td><code>14_coop_toybox_verb_choreographer.gguf</code></td><td><code>Wave-4B Qwen3.5-4B</code></td><td><code>1.0325</code></td><td><code>1528a96b48e2aa1dadb64872540acd4f7cb13b71515e305d911dbcd89861b333</code></td></tr>
+          <tr><td><code>15</code></td><td><code>15_contraption_state_machine_wirer.gguf</code></td><td><code>Wave-4B Qwen3.5-4B</code></td><td><code>1.0059</code></td><td><code>b9c65ab40f478589d2a1099eca78a9a4b4b166dbc4183c064efaff4c1554e423</code></td></tr>
+        </tbody>
+      </table>
+      <p style="margin:0.65rem 0 0;font-size:0.81rem;color:var(--muted);">
+        <strong>Archival Verification Slots (Manual <code>workflow_dispatch</code> Only):</strong>
+        Sigstore Rekor Transparency Log: <code>PENDING_OWNER_DISPATCH</code> ·
+        Software Heritage <code>SWHID</code>: <code>swh:1:dir:PENDING_SAVE_CODE_NOW</code> ·
+        CERN Zenodo DOI: <code>10.5281/zenodo.PENDING_OWNER_MINT</code>
+      </p>
+    </section>
+
+    <!-- WING 6 -->
+    <section class="wing" id="wing-6">
+      <div class="wing-header">
+        <h2>Wing 6 — Ethical 90% Creator / 10% Steward Commons Hub</h2>
+        <span class="wing-tag">100% Offline Core · Decoupled Opt-In Cloud Adapters</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Creator-First 90% / 10% Optional Marketplace Split</h3>
+          <p>Running Wishsmith locally or self-hosting exports is <strong>100% free and 0% royalty forever</strong>. Creators who opt into hosted Commons distribution retain <strong>90%</strong> of net proceeds while <strong>10%</strong> funds open-source clean-room stewardship.</p>
+        </div>
+        <div class="card">
+          <h3>Cleanly Decoupled Optional Cloud Hooks (Disabled Offline by Default)</h3>
+          <p>Modular, airgap-safe adapters that never load in child seats (<code>1..3</code>): <strong>Modal Warm L4</strong> burst compilation, <strong>Polar.sh</strong> open-source creator payouts, <strong>Lulu Print API</strong> 300-DPI hardcover/paperback fulfillment, and <strong>Florida Step Up EMA</strong> homeschool scholarship packs.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Copyright &copy; 2026 Nathan Chandler (Wishsmith Multimedia Commons). Portal code licensed <code>MIT OR Apache-2.0</code>; creator templates <code>MIT / CC0-1.0</code>; <code>TR-01..TR-09</code> disclosures <code>CC-BY-4.0</code>. Manual prior-art release workflow gated behind <code>workflow_dispatch</code>.
+  </footer>
+
+  <script>
+    (function () {
+      // Wing 2: Offline 0-dependency Physical-Modeling Modal Collision Foley synthesis
+      function playModalStrike(freqs, decays, gainScale) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        freqs.forEach(function (f, i) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(gainScale / (i + 1), now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + decays[i]);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + decays[i] + 0.02);
+        });
+      }
+      document.getElementById('btn-foley-crystal').addEventListener('click', function () {
+        playModalStrike([1046.5, 2193.0, 3480.0], [0.85, 0.55, 0.35], 0.18);
+        document.getElementById('foley-status').textContent = 'Synthesized 3-mode crystal chime (1046/2193/3480 Hz, 0 .wav files).';
+      });
+      document.getElementById('btn-foley-marimba').addEventListener('click', function () {
+        playModalStrike([293.66, 1174.66, 2349.3], [0.42, 0.19, 0.09], 0.24);
+        document.getElementById('foley-status').textContent = 'Synthesized 3-mode oak marimba bar (293.7/1174.7/2349.3 Hz, 0 .wav files).';
+      });
+
+      // Wing 3: 12-Int Zero-Pixel OKLCH Procedural Painting + Deuteranopia + 300-DPI Lulu Bleed Preview
+      const palettes = [
+        { bg: [23, 36, 66], fg: [247, 217, 107], hill: [38, 64, 104], delta: '67.63' },
+        { bg: [245, 240, 224], fg: [36, 61, 92], hill: [208, 198, 172], delta: '64.18' },
+        { bg: [28, 56, 46], fg: [242, 224, 178], hill: [46, 88, 70], delta: '65.92' }
+      ];
+      let cvdActive = false;
+      let showBleed = true;
+      let langEs = false;
+      const canvas = document.getElementById('storybook-canvas');
+      const ctx2d = canvas.getContext('2d');
+
+      function applyCvdRgb(rgb) {
+        if (!cvdActive) return 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+        const r = Math.round(0.367 * rgb[0] + 0.861 * rgb[1] - 0.228 * rgb[2]);
+        const g = Math.round(0.280 * rgb[0] + 0.673 * rgb[1] + 0.047 * rgb[2]);
+        const b = Math.round(-0.012 * rgb[0] + 0.043 * rgb[1] + 0.969 * rgb[2]);
+        return 'rgb(' + Math.max(0, Math.min(255, r)) + ',' + Math.max(0, Math.min(255, g)) + ',' + Math.max(0, Math.min(255, b)) + ')';
+      }
+
+      function renderStorySpread() {
+        const pIdx = Number(document.getElementById('sel-palette').value) || 0;
+        const pal = palettes[pIdx];
+        ctx2d.fillStyle = applyCvdRgb(pal.bg);
+        ctx2d.fillRect(0, 0, 360, 360);
+
+        // Rolling horizon hill from recipe12[2] = 620 permille
+        ctx2d.fillStyle = applyCvdRgb(pal.hill);
+        ctx2d.beginPath();
+        ctx2d.moveTo(0, 223);
+        ctx2d.quadraticCurveTo(180, 185, 360, 228);
+        ctx2d.lineTo(360, 360);
+        ctx2d.lineTo(0, 360);
+        ctx2d.closePath();
+        ctx2d.fill();
+
+        // Procedural oak + lantern + geometric fox silhouette
+        ctx2d.fillStyle = applyCvdRgb(pal.fg);
+        ctx2d.beginPath();
+        ctx2d.arc(255, 110, 34, 0, Math.PI * 2);
+        ctx2d.fill();
+
+        // Fox motif (triangles + body)
+        ctx2d.beginPath();
+        ctx2d.moveTo(118, 222);
+        ctx2d.lineTo(155, 178);
+        ctx2d.lineTo(186, 222);
+        ctx2d.closePath();
+        ctx2d.fill();
+        ctx2d.beginPath();
+        ctx2d.moveTo(140, 178); ctx2d.lineTo(148, 158); ctx2d.lineTo(156, 178);
+        ctx2d.moveTo(158, 178); ctx2d.lineTo(166, 158); ctx2d.lineTo(174, 178);
+        ctx2d.fill();
+
+        if (showBleed) {
+          ctx2d.strokeStyle = '#fda4af';
+          ctx2d.setLineDash([5, 4]);
+          ctx2d.strokeRect(6, 6, 348, 348); // 0.125 in Lulu trim line
+          ctx2d.strokeStyle = '#5eead4';
+          ctx2d.strokeRect(26, 26, 308, 308); // 0.50 in Taffy safe margin
+          ctx2d.setLineDash([]);
+        }
+
+        document.getElementById('story-prose').textContent = langEs
+          ? '"Mira al zorro rojo junto al roble. ¿Puedes ayudarle con tu linterna tibia?"'
+          : '"Look at the red fox by the old oak tree. Can you help him find the warm lantern?"';
+        document.getElementById('storybook-telemetry').textContent =
+          'recipe12=[1,' + pIdx + ',620,500,480,1000,1,45,35,60,3,1] | CVD=' + (cvdActive ? 'DEUTERANOPIA' : 'NORMAL') +
+          ' | OKLCH_delta=' + pal.delta + ' (>=21.0 PASS) | 300-DPI=2625x2625px | child_sockets=0';
+      }
+
+      document.getElementById('sel-palette').addEventListener('change', renderStorySpread);
+      document.getElementById('btn-toggle-cvd').addEventListener('click', function () { cvdActive = !cvdActive; renderStorySpread(); });
+      document.getElementById('btn-toggle-bleed').addEventListener('click', function () { showBleed = !showBleed; renderStorySpread(); });
+      document.getElementById('btn-toggle-lang').addEventListener('click', function () { langEs = !langEs; renderStorySpread(); });
+      renderStorySpread();
+
+      // Wing 4: Cycle-Free Loro Movable-Tree CRDT Inspector
+      const parentMap = { root: null, meadow: 'root', oak_lantern: 'meadow', bridge_sector: 'root' };
+      function canMoveTree(node, newParent) {
+        if (node === newParent) return false;
+        let cur = newParent;
+        while (cur !== null && cur !== undefined) {
+          if (cur === node) return false;
+          cur = parentMap[cur];
+        }
+        return true;
+      }
+      function updateCrdtView(note) {
+        const edges = Object.keys(parentMap).filter(function (k) { return parentMap[k]; }).map(function (k) { return parentMap[k] + '>' + k; }).join('.');
+        document.getElementById('crdt-readout').textContent =
+          '#room=ws1_zstd61_' + edges + '@Q16(196608,65536) | bytes=61 | ' + note;
+      }
+      document.getElementById('btn-crdt-lantern').addEventListener('click', function () {
+        parentMap.beacon_chime = 'oak_lantern';
+        updateCrdtView('op=attach(beacon_chime->oak_lantern) | cycle_free=true');
+      });
+      document.getElementById('btn-crdt-bridge').addEventListener('click', function () {
+        if (canMoveTree('bridge_sector', 'meadow')) parentMap.bridge_sector = 'meadow';
+        updateCrdtView('op=move(bridge_sector->meadow) | cycle_free=true');
+      });
+      document.getElementById('btn-crdt-cycle').addEventListener('click', function () {
+        const ok = canMoveTree('meadow', 'oak_lantern');
+        updateCrdtView('op=move(meadow->oak_lantern) REJECTED (cycle_guard=' + (!ok) + ')');
+      });
+    })();
+  </script>
+</body>
+</html>

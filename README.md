@@ -47,6 +47,13 @@
 > - **6 Foundry Verticals:** `[1]` Living Literature, Bilingual Storybooks & 300-DPI Print · `[2]` 3D Visual Art, Smart GLBs & Organic Shaders · `[3]` Physical-Modeling Audio, Procedural Music & Clean-Room Voice · `[4]` Virtual Cinema & Deterministic Replay Film (*Metastream*) · `[5]` Adaptive Homeschool, STEM & Clinical Simulations · `[6]` Co-Creative 3D Worlds & Games.
 > - **3-Tier Open-Commons & Patent-Retaliation Licensing:** Core runtime/verifiers dual-licensed `MIT OR Apache-2.0` (Apache-2.0 Section 3 patent grant & defensive termination shield); creator export templates & procedural Smart GLB assets `MIT` / `CC0-1.0` (`0%` royalty forever); `TR-01..TR-09` enabling technical disclosures `CC-BY-4.0` (`35 U.S.C. § 102(a)(1)` prior art & `17 U.S.C. § 1202` provenance).
 
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons) -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+
+> **Wishsmith Open Multimedia & Creative Commons Foundry ("The Linux + Blender of Interactive Multimedia")** — `wishsmith-arcade` (Dual-Target WebGL2 & Godot 4.4.1 Interactive Worlds, Co-Build Loro Studio & Dual-Gear Tools)
+> - **6 Foundry Verticals:** `[1]` Living Literature, Bilingual Storybooks & 300-DPI Print · `[2]` 3D Visual Art, Smart GLBs & Organic Shaders · `[3]` Physical-Modeling Audio, Procedural Music & Clean-Room Voice · `[4]` Virtual Cinema & Deterministic Replay Film (*Metastream*) · `[5]` Adaptive Homeschool, STEM & Clinical Simulations · `[6]` Co-Creative 3D Worlds & Games.
+> - **3-Tier Open-Commons & Patent-Retaliation Licensing:** Core runtime/verifiers dual-licensed `MIT OR Apache-2.0` (Apache-2.0 Section 3 patent grant & defensive termination shield); creator export templates & procedural Smart GLB assets `MIT` / `CC0-1.0` (`0%` royalty forever); `TR-01..TR-09` enabling technical disclosures `CC-BY-4.0` (`35 U.S.C. § 102(a)(1)` prior art & `17 U.S.C. § 1202` provenance).
+
 # Wishsmith Arcade (`WishsmithAI/wishsmith-arcade` `v3.0.0`)
 
 ![Wishsmith Arcade Wave 8 15-Second Sizzle Reel](site/media/wave8_sizzle_15s.gif)
