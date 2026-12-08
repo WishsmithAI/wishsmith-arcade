@@ -1,0 +1,379 @@
+{
+  "schema": "wishsmith.godot4_frontier_verification/1",
+  "spdx_license": "MIT",
+  "godot_version": "4.4.1.stable.official.49a5bc7b6",
+  "showcase_dir": "godot4_frontier_showcase",
+  "games_verified": 6,
+  "games_expected": 6,
+  "all_passed": true,
+  "deterministic_compile_verified": true,
+  "total_duration_ms": 39225,
+  "results": [
+    {
+      "slug": "skybridge_ik_mech_arena_gd4",
+      "web_counterpart": "skybridge_ik_mech_arena",
+      "title": "Skybridge IK Mech Arena (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/skybridge_ik_mech_arena_gd4",
+      "deterministic_sha256": "34c7cd85e476652e867035c9c76a1ec6c668e77f2d3d9653d8d4ca711fce16d2",
+      "file_count": 8,
+      "files": [
+        "project.godot",
+        "scenes/energy_beacon.tscn",
+        "scenes/main.tscn",
+        "scripts/energy_beacon.gd",
+        "scripts/game_controller.gd",
+        "scripts/ik_spring_solver.gd",
+        "scripts/mech_walker.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "total_source_bytes": 24852,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 281
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6297,
+        "displacement_240_m": 15.75,
+        "displacement_60_m": 15.75,
+        "domain_details": {
+          "beacons_collected": 3,
+          "ik_solves_count": 360,
+          "max_ik_bone_error_m": 0.000001
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "final_pos_60": [
+          15.75,
+          0.7508,
+          0
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0,
+        "score_240": 75,
+        "score_60": 75,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 3,
+        "signals_fired_60": 3,
+        "slug": "skybridge_ik_mech_arena_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "polyanya_trifloor_heist_gd4",
+      "web_counterpart": "polyanya_trifloor_heist",
+      "title": "Polyanya Tri-Floor Heist (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/polyanya_trifloor_heist_gd4",
+      "deterministic_sha256": "8c0914b0a76df1bd73029b24d8eccf5faf18c4b9cc27d489127290ba4a96dc2a",
+      "file_count": 8,
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/patrol_drone.tscn",
+        "scripts/game_controller.gd",
+        "scripts/heist_runner.gd",
+        "scripts/patrol_drone.gd",
+        "scripts/polyanya_portal_nav.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "total_source_bytes": 24532,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 197
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6294,
+        "displacement_240_m": 21.8974,
+        "displacement_60_m": 21.8888,
+        "domain_details": {
+          "drone_portal_replans": 4,
+          "extraction_complete": true,
+          "floors_visited_mask": 7,
+          "max_y_reached_m": 6.764,
+          "relic_secured": true
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          21.8092,
+          6.7508,
+          0
+        ],
+        "final_pos_60": [
+          21.8001,
+          6.7508,
+          0
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0.009,
+        "score_240": 150,
+        "score_60": 150,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 2,
+        "signals_fired_60": 2,
+        "slug": "polyanya_trifloor_heist_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "gray_scott_coral_glider_3d_gd4",
+      "web_counterpart": "gray_scott_coral_glider_3d",
+      "title": "Gray-Scott Coral Glider 3D (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/gray_scott_coral_glider_3d_gd4",
+      "deterministic_sha256": "3d2bd83c8f21eafc89b1657de3673d60169fae394e936a9586bc29df2327849d",
+      "file_count": 8,
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/thermal_ring.tscn",
+        "scripts/coral_glider.gd",
+        "scripts/game_controller.gd",
+        "scripts/gray_scott_field.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/thermal_ring.gd"
+      ],
+      "total_source_bytes": 23853,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 292
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6275,
+        "displacement_240_m": 22.2376,
+        "displacement_60_m": 22.1793,
+        "domain_details": {
+          "gray_scott_v_variance": 0.011713,
+          "pde_steps_completed": 47,
+          "rings_cleared": 3
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          22.2376,
+          3.7502,
+          -0.0055
+        ],
+        "final_pos_60": [
+          22.1793,
+          3.7502,
+          -0.0045
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0.0583,
+        "score_240": 90,
+        "score_60": 90,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 3,
+        "signals_fired_60": 3,
+        "slug": "gray_scott_coral_glider_3d_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "loro_zero_float_sky_architect_gd4",
+      "web_counterpart": "loro_zero_float_sky_architect",
+      "title": "Loro Zero-Float Sky Architect (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/loro_zero_float_sky_architect_gd4",
+      "deterministic_sha256": "37757c9cd3c53ccebac00ecc38b4c3ef06ea6822d532bafe19294271963d1606",
+      "file_count": 7,
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/sky_voxel_block.tscn",
+        "scripts/architect_runner.gd",
+        "scripts/game_controller.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/zero_float_voxel_kernel.gd"
+      ],
+      "total_source_bytes": 23163,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 296
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6293,
+        "displacement_240_m": 13.5,
+        "displacement_60_m": 13.5001,
+        "domain_details": {
+          "bridge_blocks_active": 8,
+          "crdt_lamport_clock": 10,
+          "crdt_undo_count": 1,
+          "summit_reached": true,
+          "zero_float_750mm_aligned": true
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          13.5,
+          0.7508,
+          0
+        ],
+        "final_pos_60": [
+          13.5001,
+          0.7508,
+          0
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0.0001,
+        "score_240": 120,
+        "score_60": 120,
+        "secondary_drift_60_vs_240_m": 0,
+        "signals_fired_240": 2,
+        "signals_fired_60": 2,
+        "slug": "loro_zero_float_sky_architect_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "contraption_clockwork_foundry_gd4",
+      "web_counterpart": "contraption_clockwork_foundry",
+      "title": "Contraption Clockwork Foundry (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/contraption_clockwork_foundry_gd4",
+      "deterministic_sha256": "e524230befe9068203c17ac0699ebff11eaa7da863386c1801063e87e8e00614",
+      "file_count": 10,
+      "files": [
+        "project.godot",
+        "scenes/clockwork_gear.tscn",
+        "scenes/main.tscn",
+        "scenes/pressure_plate.tscn",
+        "scripts/clockwork_gear.gd",
+        "scripts/contraption_fsm.gd",
+        "scripts/game_controller.gd",
+        "scripts/ingot_carrier.gd",
+        "scripts/pressure_plate.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "total_source_bytes": 24023,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 200
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6296,
+        "displacement_240_m": 13.5,
+        "displacement_60_m": 13.5,
+        "domain_details": {
+          "datalog_softlock_free": true,
+          "ingot_final_x_m": 10.799,
+          "state_trace": [
+            "IDLE",
+            "PRESSING",
+            "TRANSFERRING",
+            "SCORED"
+          ]
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          13.5,
+          0.7501,
+          -2.25
+        ],
+        "final_pos_60": [
+          13.5,
+          0.7508,
+          -2.25
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0.0008,
+        "score_240": 160,
+        "score_60": 160,
+        "secondary_drift_60_vs_240_m": 0.0002,
+        "signals_fired_240": 3,
+        "signals_fired_60": 3,
+        "slug": "contraption_clockwork_foundry_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    },
+    {
+      "slug": "couch_coop_starlight_joust_gd4",
+      "web_counterpart": "couch_coop_starlight_joust",
+      "title": "Couch Co-Op Starlight Joust (Godot 4.4.1)",
+      "project_dir": "godot4_frontier_showcase/couch_coop_starlight_joust_gd4",
+      "deterministic_sha256": "b0507115c3074e6af4a4e5882dd26f23c45e4239e4ecd89d3360f9cffde2af6d",
+      "file_count": 7,
+      "files": [
+        "project.godot",
+        "scenes/joust_knight.tscn",
+        "scenes/main.tscn",
+        "scripts/game_controller.gd",
+        "scripts/glicko2_wave_director.gd",
+        "scripts/joust_knight.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "total_source_bytes": 25643,
+      "boot_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 200
+      },
+      "sim_180_720_check": {
+        "ok": true,
+        "exit_code": 0,
+        "duration_ms": 6292,
+        "displacement_240_m": 17.68,
+        "displacement_60_m": 17.64,
+        "domain_details": {
+          "glicko2_flow_prob": 0.62,
+          "glicko2_rating": 1546.59,
+          "p1_displacement_m": 17.64,
+          "p2_displacement_m": 17.64,
+          "resonance_gate_open": true,
+          "wave_reached": 2
+        },
+        "domain_invariant_ok": true,
+        "failures": [],
+        "final_pos_240": [
+          17.68,
+          0.7508,
+          -2.25
+        ],
+        "final_pos_60": [
+          17.64,
+          0.7508,
+          -2.25
+        ],
+        "nan_count": 0,
+        "pos_drift_60_vs_240_m": 0.04,
+        "score_240": 190,
+        "score_60": 190,
+        "secondary_drift_60_vs_240_m": 0.04,
+        "signals_fired_240": 5,
+        "signals_fired_60": 5,
+        "slug": "couch_coop_starlight_joust_gd4",
+        "swept_collision_ok": true,
+        "ticks_240hz": 720,
+        "ticks_60hz": 180
+      }
+    }
+  ]
+}

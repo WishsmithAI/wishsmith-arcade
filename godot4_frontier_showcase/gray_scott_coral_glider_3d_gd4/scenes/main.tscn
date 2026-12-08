@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/gray_scott_field.gd" id="2_gs"]
+[ext_resource type="Script" path="res://scripts/coral_glider.gd" id="3_glider"]
+[ext_resource type="PackedScene" path="res://scenes/thermal_ring.tscn" id="4_ring"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_reef"]
+sky_top_color = Color(0.05, 0.18, 0.32, 1)
+sky_horizon_color = Color(0.18, 0.55, 0.66, 1)
+
+[sub_resource type="Sky" id="Sky_reef"]
+sky_material = SubResource("SkyMat_reef")
+
+[sub_resource type="Environment" id="Env_reef"]
+background_mode = 2
+sky = SubResource("Sky_reef")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.85, 0.92, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_seabed"]
+size = Vector3(30.0, 0.75, 10.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_seabed"]
+albedo_color = Color(0.08, 0.24, 0.34, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="Mesh_seabed"]
+material = SubResource("Mat_seabed")
+size = Vector3(30.0, 0.75, 10.5)
+
+[sub_resource type="SphereShape3D" id="Shape_glider"]
+radius = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_glider"]
+albedo_color = Color(0.24, 0.88, 0.96, 1)
+metallic = 0.35
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="Mesh_wings"]
+material = SubResource("Mat_glider")
+size = Vector3(1.1, 0.16, 1.8)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_reef")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(10.5, 14.25, 7.5)
+rotation = Vector3(-0.78, 0.32, 0.0)
+light_energy = 1.25
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(-3.75, 6.0, 7.5)
+rotation = Vector3(-0.28, -0.45, 0.0)
+
+[node name="SeabedFloor" type="StaticBody3D" parent="."]
+position = Vector3(12.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SeabedFloor"]
+shape = SubResource("Shape_seabed")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SeabedFloor"]
+mesh = SubResource("Mesh_seabed")
+
+[node name="GrayScottField" type="Node3D" parent="."]
+script = ExtResource("2_gs")
+
+[node name="CoralGlider" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 3.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("3_glider")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoralGlider"]
+shape = SubResource("Shape_glider")
+
+[node name="WingVisual" type="MeshInstance3D" parent="CoralGlider"]
+mesh = SubResource("Mesh_wings")
+
+[node name="ThermalRing1" parent="." instance=ExtResource("4_ring")]
+position = Vector3(5.25, 3.75, 0.75)
+
+[node name="ThermalRing2" parent="." instance=ExtResource("4_ring")]
+position = Vector3(11.25, 4.5, -0.75)
+
+[node name="ThermalRing3" parent="." instance=ExtResource("4_ring")]
+position = Vector3(17.25, 3.75, 0.0)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 820.0
+offset_bottom = 92.0
+text = "GRAY-SCOTT CORAL GLIDER 3D | Rings: 0/3 | Speed: 6.0 m/s | Score: 0"
+
+[connection signal="body_entered" from="ThermalRing1" to="." method="_on_thermal_ring_body_entered"]
+[connection signal="body_entered" from="ThermalRing2" to="." method="_on_thermal_ring_body_entered"]
+[connection signal="body_entered" from="ThermalRing3" to="." method="_on_thermal_ring_body_entered"]

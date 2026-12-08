@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/clockwork_gear.gd" id="1_gear"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+albedo_color = Color(0.88, 0.64, 0.22, 1)
+metallic = 0.72
+roughness = 0.28
+
+[sub_resource type="CylinderMesh" id="Mesh_gear"]
+material = SubResource("Mat_brass")
+top_radius = 0.85
+bottom_radius = 0.85
+height = 0.24
+
+[sub_resource type="BoxMesh" id="Mesh_spoke"]
+material = SubResource("Mat_brass")
+size = Vector3(1.95, 0.28, 0.28)
+
+[node name="ClockworkGear" type="Node3D"]
+script = ExtResource("1_gear")
+
+[node name="GearDisc" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_gear")
+
+[node name="GearSpoke" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_spoke")

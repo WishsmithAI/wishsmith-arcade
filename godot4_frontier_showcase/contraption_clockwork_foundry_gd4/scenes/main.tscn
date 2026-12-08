@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/ingot_carrier.gd" id="2_ingot"]
+[ext_resource type="PackedScene" path="res://scenes/clockwork_gear.tscn" id="3_gear"]
+[ext_resource type="PackedScene" path="res://scenes/pressure_plate.tscn" id="4_plate"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_foundry"]
+sky_top_color = Color(0.18, 0.1, 0.08, 1)
+sky_horizon_color = Color(0.48, 0.26, 0.14, 1)
+
+[sub_resource type="Sky" id="Sky_foundry"]
+sky_material = SubResource("SkyMat_foundry")
+
+[sub_resource type="Environment" id="Env_foundry"]
+background_mode = 2
+sky = SubResource("Sky_foundry")
+ambient_light_source = 2
+ambient_light_color = Color(0.95, 0.78, 0.62, 1)
+ambient_light_energy = 0.75
+
+[sub_resource type="BoxShape3D" id="Shape_foundry_floor"]
+size = Vector3(19.5, 0.75, 7.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_foundry_floor"]
+albedo_color = Color(0.2, 0.18, 0.2, 1)
+metallic = 0.4
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="Mesh_foundry_floor"]
+material = SubResource("Mat_foundry_floor")
+size = Vector3(19.5, 0.75, 7.5)
+
+[sub_resource type="CapsuleShape3D" id="Shape_engineer"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_engineer"]
+albedo_color = Color(0.28, 0.76, 0.92, 1)
+roughness = 0.35
+
+[sub_resource type="CapsuleMesh" id="Mesh_engineer"]
+material = SubResource("Mat_engineer")
+radius = 0.375
+height = 1.5
+
+[sub_resource type="BoxShape3D" id="Shape_ingot"]
+size = Vector3(0.75, 0.75, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ingot"]
+albedo_color = Color(0.98, 0.76, 0.22, 1)
+metallic = 0.8
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="Mesh_ingot"]
+material = SubResource("Mat_ingot")
+size = Vector3(0.75, 0.75, 0.75)
+
+[sub_resource type="BoxShape3D" id="Shape_furnace"]
+size = Vector3(1.8, 1.8, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_furnace"]
+albedo_color = Color(0.98, 0.32, 0.12, 1)
+emission_enabled = true
+emission = Color(0.92, 0.24, 0.06, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_furnace"]
+material = SubResource("Mat_furnace")
+top_radius = 0.85
+bottom_radius = 0.95
+height = 1.35
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_foundry")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(7.5, 13.5, 7.5)
+rotation = Vector3(-0.8, 0.3, 0.0)
+light_energy = 1.3
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(6.75, 6.75, 9.75)
+rotation = Vector3(-0.52, 0.0, 0.0)
+
+[node name="FoundryDeck" type="StaticBody3D" parent="."]
+position = Vector3(7.5, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FoundryDeck"]
+shape = SubResource("Shape_foundry_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FoundryDeck"]
+mesh = SubResource("Mesh_foundry_floor")
+
+[node name="DriveGearA" parent="." instance=ExtResource("3_gear")]
+position = Vector3(3.75, 0.15, -0.75)
+
+[node name="DriveGearB" parent="." instance=ExtResource("3_gear")]
+position = Vector3(5.4, 0.15, -0.75)
+
+[node name="FoundryEngineer" type="CharacterBody3D" parent="."]
+position = Vector3(0.0, 0.75, -2.25)
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FoundryEngineer"]
+shape = SubResource("Shape_engineer")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FoundryEngineer"]
+mesh = SubResource("Mesh_engineer")
+
+[node name="BrassIngot" type="CharacterBody3D" parent="."]
+position = Vector3(1.5, 0.375, 0.75)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_ingot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BrassIngot"]
+shape = SubResource("Shape_ingot")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BrassIngot"]
+mesh = SubResource("Mesh_ingot")
+
+[node name="StarterPlate" parent="." instance=ExtResource("4_plate")]
+position = Vector3(2.25, 0.75, -2.25)
+
+[node name="TransferPlate" parent="." instance=ExtResource("4_plate")]
+position = Vector3(5.25, 0.75, 0.75)
+
+[node name="FurnaceGoal" type="Area3D" parent="."]
+position = Vector3(10.5, 0.75, 0.75)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FurnaceGoal"]
+shape = SubResource("Shape_furnace")
+
+[node name="FurnaceMesh" type="MeshInstance3D" parent="FurnaceGoal"]
+mesh = SubResource("Mesh_furnace")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 880.0
+offset_bottom = 92.0
+text = "CONTRAPTION CLOCKWORK FOUNDRY | State: IDLE | Datalog: OK | Score: 0"
+
+[connection signal="body_entered" from="StarterPlate" to="." method="_on_starter_plate_body_entered"]
+[connection signal="body_entered" from="TransferPlate" to="." method="_on_transfer_plate_body_entered"]
+[connection signal="body_entered" from="FurnaceGoal" to="." method="_on_furnace_goal_body_entered"]

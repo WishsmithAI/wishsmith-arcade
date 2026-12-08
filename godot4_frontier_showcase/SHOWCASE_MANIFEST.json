@@ -1,0 +1,172 @@
+{
+  "schema": "wishsmith.godot4_frontier_showcase/1",
+  "spdx_license": "MIT",
+  "engine_target": "Godot 4.4.1-stable",
+  "grid_snap_meters": 0.75,
+  "grid_snap_millimeters": 750,
+  "total_games": 6,
+  "projects": [
+    {
+      "slug": "skybridge_ik_mech_arena_gd4",
+      "webCounterpart": "skybridge_ik_mech_arena",
+      "title": "Skybridge IK Mech Arena (Godot 4.4.1)",
+      "subtitle": "Closed-Chain 2-Bone Leg IK + Critically-Damped 3D Springs + 0.75m Skybridge Beacons",
+      "controls": "WASD / Arrows: Walk Mech | Space: Jump-Jets | E: Overdrive Stride",
+      "primitives": [
+        "solve_closed_chain_limb_ik_3d",
+        "step_critically_damped_spring_3d",
+        "Area3D.body_entered",
+        "0.75m Skybridge Grid"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/skybridge_ik_mech_arena_gd4",
+      "files": [
+        "project.godot",
+        "scenes/energy_beacon.tscn",
+        "scenes/main.tscn",
+        "scripts/energy_beacon.gd",
+        "scripts/game_controller.gd",
+        "scripts/ik_spring_solver.gd",
+        "scripts/mech_walker.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 5,
+      "totalSourceBytes": 24852
+    },
+    {
+      "slug": "polyanya_trifloor_heist_gd4",
+      "webCounterpart": "polyanya_trifloor_heist",
+      "title": "Polyanya Tri-Floor Heist (Godot 4.4.1)",
+      "subtitle": "3-Floor (y = 0, 3, 6m) Ramp Heist + Portal-Waypoint Drone Steering + Relic Extraction",
+      "controls": "WASD / Arrows: Sneak Floors 0-1-2 | Space: Hop | E: Toggle Laser Bridge Reroute",
+      "primitives": [
+        "Tri-Floor 0/3/6m Ramps",
+        "Portal-Funnel Drone Nav",
+        "VaultRelic Area3D",
+        "ExtractionPad Area3D"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/polyanya_trifloor_heist_gd4",
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/patrol_drone.tscn",
+        "scripts/game_controller.gd",
+        "scripts/heist_runner.gd",
+        "scripts/patrol_drone.gd",
+        "scripts/polyanya_portal_nav.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 5,
+      "totalSourceBytes": 24532
+    },
+    {
+      "slug": "gray_scott_coral_glider_3d_gd4",
+      "webCounterpart": "gray_scott_coral_glider_3d",
+      "title": "Gray-Scott Coral Glider 3D (Godot 4.4.1)",
+      "subtitle": "Procedural 2-Float Gray-Scott Reaction-Diffusion Reef + Thermal Ring Boosts + Banking Glider",
+      "controls": "W/S or Up/Down: Pitch Climb/Dive | A/D or Left/Right: Roll & Bank | Space: Hydro-Boost",
+      "primitives": [
+        "2-Float Gray-Scott PDE",
+        "Procedural Coral Spires",
+        "ThermalRing Area3D",
+        "Refresh-Invariant Banking"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/gray_scott_coral_glider_3d_gd4",
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/thermal_ring.tscn",
+        "scripts/coral_glider.gd",
+        "scripts/game_controller.gd",
+        "scripts/gray_scott_field.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/thermal_ring.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 5,
+      "totalSourceBytes": 23853
+    },
+    {
+      "slug": "loro_zero_float_sky_architect_gd4",
+      "webCounterpart": "loro_zero_float_sky_architect",
+      "title": "Loro Zero-Float Sky Architect (Godot 4.4.1)",
+      "subtitle": "750mm Integer-Millimeter Voxel Bridge Kernel + Lamport CRDT Undo + Summit Parkour",
+      "controls": "WASD / Arrows: Move | Space: Jump | F: Place 750mm Block | Z: CRDT Time-Travel Undo",
+      "primitives": [
+        "750mm Int32 Voxel Kernel",
+        "Lamport CRDT Op-Log",
+        "Bitwise Sector Mask",
+        "SummitBeacon Area3D"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/loro_zero_float_sky_architect_gd4",
+      "files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scenes/sky_voxel_block.tscn",
+        "scripts/architect_runner.gd",
+        "scripts/game_controller.gd",
+        "scripts/sim_harness_180.gd",
+        "scripts/zero_float_voxel_kernel.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 4,
+      "totalSourceBytes": 23163
+    },
+    {
+      "slug": "contraption_clockwork_foundry_gd4",
+      "webCounterpart": "contraption_clockwork_foundry",
+      "title": "Contraption Clockwork Foundry (Godot 4.4.1)",
+      "subtitle": "4-State (IDLE -> PRESSING -> TRANSFERRING -> SCORED) Gear & Conveyor Ingot Contraption",
+      "controls": "WASD / Arrows: Walk Engineer onto Starter Plate | Space: Hop | R: Reset Contraption",
+      "primitives": [
+        "4-State Contraption FSM",
+        "Stratified Datalog Proof",
+        "Meshing Brass Gears",
+        "3-Stage Area3D Chain"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/contraption_clockwork_foundry_gd4",
+      "files": [
+        "project.godot",
+        "scenes/clockwork_gear.tscn",
+        "scenes/main.tscn",
+        "scenes/pressure_plate.tscn",
+        "scripts/clockwork_gear.gd",
+        "scripts/contraption_fsm.gd",
+        "scripts/game_controller.gd",
+        "scripts/ingot_carrier.gd",
+        "scripts/pressure_plate.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "tscnCount": 3,
+      "gdScriptCount": 6,
+      "totalSourceBytes": 24023
+    },
+    {
+      "slug": "couch_coop_starlight_joust_gd4",
+      "webCounterpart": "couch_coop_starlight_joust",
+      "title": "Couch Co-Op Starlight Joust (Godot 4.4.1)",
+      "subtitle": "2-Player (P1 + P2) Cooperative Dual-Plate Resonance Gate + Star-Lance Joust + Glicko-2 Pacing",
+      "controls": "P1: WASD + Space | P2: Arrows + Enter (or Co-Op Wingman Assist)",
+      "primitives": [
+        "Dual CharacterBody3D Co-Op",
+        "Dual-Plate Resonance Gate",
+        "Spring Star-Lances",
+        "Glicko-2 Wave Director"
+      ],
+      "projectRelDir": "godot4_frontier_showcase/couch_coop_starlight_joust_gd4",
+      "files": [
+        "project.godot",
+        "scenes/joust_knight.tscn",
+        "scenes/main.tscn",
+        "scripts/game_controller.gd",
+        "scripts/glicko2_wave_director.gd",
+        "scripts/joust_knight.gd",
+        "scripts/sim_harness_180.gd"
+      ],
+      "tscnCount": 2,
+      "gdScriptCount": 4,
+      "totalSourceBytes": 25643
+    }
+  ]
+}

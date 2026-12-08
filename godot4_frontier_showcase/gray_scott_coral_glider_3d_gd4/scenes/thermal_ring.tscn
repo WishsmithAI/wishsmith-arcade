@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thermal_ring.gd" id="1_ring"]
+
+[sub_resource type="SphereShape3D" id="Shape_ring"]
+radius = 1.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_ring"]
+albedo_color = Color(0.96, 0.44, 0.72, 1)
+emission_enabled = true
+emission = Color(0.92, 0.32, 0.62, 1)
+roughness = 0.2
+
+[sub_resource type="TorusMesh" id="Mesh_ring"]
+material = SubResource("Mat_ring")
+inner_radius = 0.88
+outer_radius = 1.18
+
+[node name="ThermalRing" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ring")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_ring")
+
+[node name="RingMesh" type="MeshInstance3D" parent="."]
+rotation = Vector3(0.0, 0.0, 1.570796)
+mesh = SubResource("Mesh_ring")

@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/joust_knight.tscn" id="2_knight"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_joust"]
+sky_top_color = Color(0.1, 0.06, 0.24, 1)
+sky_horizon_color = Color(0.32, 0.2, 0.56, 1)
+
+[sub_resource type="Sky" id="Sky_joust"]
+sky_material = SubResource("SkyMat_joust")
+
+[sub_resource type="Environment" id="Env_joust"]
+background_mode = 2
+sky = SubResource("Sky_joust")
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.76, 0.98, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_arena"]
+size = Vector3(24.0, 0.75, 9.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_arena"]
+albedo_color = Color(0.16, 0.14, 0.28, 1)
+metallic = 0.35
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_arena"]
+material = SubResource("Mat_arena")
+size = Vector3(24.0, 0.75, 9.0)
+
+[sub_resource type="BoxShape3D" id="Shape_res_plate"]
+size = Vector3(1.5, 1.2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_res_plate"]
+albedo_color = Color(0.34, 0.88, 0.98, 1)
+emission_enabled = true
+emission = Color(0.2, 0.68, 0.92, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_res_plate"]
+material = SubResource("Mat_res_plate")
+top_radius = 0.75
+bottom_radius = 0.85
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="Mat_gate"]
+albedo_color = Color(0.92, 0.36, 0.82, 1)
+emission_enabled = true
+emission = Color(0.75, 0.22, 0.65, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_gate"]
+material = SubResource("Mat_gate")
+size = Vector3(0.45, 2.25, 7.5)
+
+[sub_resource type="SphereShape3D" id="Shape_joust_orb"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_orb"]
+albedo_color = Color(0.98, 0.84, 0.26, 1)
+emission_enabled = true
+emission = Color(0.92, 0.74, 0.14, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_orb"]
+material = SubResource("Mat_orb")
+radius = 0.42
+height = 0.84
+
+[sub_resource type="BoxShape3D" id="Shape_crest"]
+size = Vector3(1.5, 1.8, 6.75)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_joust")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(9.0, 14.25, 8.25)
+rotation = Vector3(-0.78, 0.32, 0.0)
+light_energy = 1.25
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7.5, 7.5, 11.25)
+rotation = Vector3(-0.5, 0.0, 0.0)
+
+[node name="ArenaDeck" type="StaticBody3D" parent="."]
+position = Vector3(9.75, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaDeck"]
+shape = SubResource("Shape_arena")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaDeck"]
+mesh = SubResource("Mesh_arena")
+
+[node name="Player1Knight" parent="." instance=ExtResource("2_knight")]
+position = Vector3(0.0, 0.75, -2.25)
+
+[node name="Player2Knight" parent="." instance=ExtResource("2_knight")]
+position = Vector3(0.0, 0.75, 2.25)
+
+[node name="ResonancePlateP1" type="Area3D" parent="."]
+position = Vector3(3.75, 0.75, -2.25)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ResonancePlateP1"]
+shape = SubResource("Shape_res_plate")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="ResonancePlateP1"]
+position = Vector3(0.0, -0.65, 0.0)
+mesh = SubResource("Mesh_res_plate")
+
+[node name="ResonancePlateP2" type="Area3D" parent="."]
+position = Vector3(3.75, 0.75, 2.25)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ResonancePlateP2"]
+shape = SubResource("Shape_res_plate")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="ResonancePlateP2"]
+position = Vector3(0.0, -0.65, 0.0)
+mesh = SubResource("Mesh_res_plate")
+
+[node name="ResonanceGateBar" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 1.125, 0.0)
+mesh = SubResource("Mesh_gate")
+
+[node name="JoustOrbP1" type="Area3D" parent="."]
+position = Vector3(9.75, 0.9, -2.25)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="JoustOrbP1"]
+shape = SubResource("Shape_joust_orb")
+
+[node name="OrbMesh" type="MeshInstance3D" parent="JoustOrbP1"]
+mesh = SubResource("Mesh_orb")
+
+[node name="JoustOrbP2" type="Area3D" parent="."]
+position = Vector3(9.75, 0.9, 2.25)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="JoustOrbP2"]
+shape = SubResource("Shape_joust_orb")
+
+[node name="OrbMesh" type="MeshInstance3D" parent="JoustOrbP2"]
+mesh = SubResource("Mesh_orb")
+
+[node name="GrandStarCrest" type="Area3D" parent="."]
+position = Vector3(12.75, 0.9, 0.0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrandStarCrest"]
+shape = SubResource("Shape_crest")
+
+[node name="CrestMesh" type="MeshInstance3D" parent="GrandStarCrest"]
+mesh = SubResource("Mesh_orb")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="HudLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 920.0
+offset_bottom = 92.0
+text = "COUCH CO-OP STARLIGHT JOUST | Gate: LOCKED | Wave: 1 | Glicko-2: 1500 | Score: 0"
+
+[connection signal="body_entered" from="ResonancePlateP1" to="." method="_on_resonance_plate_p1_body_entered"]
+[connection signal="body_entered" from="ResonancePlateP2" to="." method="_on_resonance_plate_p2_body_entered"]
+[connection signal="body_entered" from="JoustOrbP1" to="." method="_on_joust_orb_p1_body_entered"]
+[connection signal="body_entered" from="JoustOrbP2" to="." method="_on_joust_orb_p2_body_entered"]
+[connection signal="body_entered" from="GrandStarCrest" to="." method="_on_grand_star_crest_body_entered"]

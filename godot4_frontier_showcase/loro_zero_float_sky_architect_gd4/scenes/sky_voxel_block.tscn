@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="Shape_voxel"]
+size = Vector3(0.75, 0.75, 2.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_voxel"]
+albedo_color = Color(0.96, 0.78, 0.2, 1)
+metallic = 0.25
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_voxel"]
+material = SubResource("Mat_voxel")
+size = Vector3(0.75, 0.75, 2.25)
+
+[node name="SkyVoxelBlock" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_voxel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_voxel")
