@@ -9,7 +9,7 @@
   <meta name="description" content="Wishsmith AI Statutory Compliance: California AB 2013 Training Data Transparency, EU AI Act Article 50, Amended COPPA Privacy Architecture, and 17 U.S.C. 512 DMCA Agent." />
   <link rel="canonical" href="https://wishsmith.ai/compliance/" />
   <title>Statutory Compliance &amp; AI Transparency — Wishsmith AI</title>
-  <link rel="stylesheet" href="/assets/home/styles.css" />
+  <link rel="stylesheet" href="/assets/home/styles.css?v=765b451d" />
 </head>
 <body>
 <!--email_off-->
@@ -19,6 +19,7 @@
       <nav class="site-nav" aria-label="Primary Navigation">
         <a href="/">Home</a>
         <a href="/play/">Play Console</a>
+        <a href="/curriculum/">K-8 Curriculum</a>
         <a href="/compliance/" aria-current="page">Compliance</a>
         <a href="/disclosures/">Prior Art (TR-01..09)</a>
       </nav>
@@ -42,23 +43,25 @@
         <h2>1. California AB 2013 — Generative AI Training Data Transparency</h2>
         <span class="wing-tag">Manifest SHA-256: da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</span>
       </div>
-      <p style="margin:0 0 0.75rem;color:var(--muted);font-size:0.88rem;">
+      <p class="section-note">
         Published pursuant to California Civil Code § 3111 (AB 2013). All training rows used for Wishsmith AI adapter cartridges are cryptographically audited in our clean-room manifest (<code>3,868</code> locked shards, <code>0/181</code> contamination leaks).
       </p>
-      <table>
-        <thead>
-          <tr><th>Statutory Disclosure Field</th><th>Verified Wishsmith AI Corpus Attestation</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Dataset Sources &amp; Ownership</strong></td><td>100% clean-room compiler-generated and simulator-verified trajectories produced internally by Wishsmith AI using permissive open-source engines (Godot 4.4.1 MIT, WebGL2, pure-Node Stage-0.5 verifiers).</td></tr>
-          <tr><td><strong>Total Corpus Scale</strong></td><td><code>3,868</code> locked shards (100% simulator-verified trajectories; manifest SHA-256 <code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code>).</td></tr>
-          <tr><td><strong>Personal Information (CCPA / COPPA)</strong></td><td><strong>None (0 PII)</strong> — zero user profiles, zero personal emails, zero child voiceprints, zero scraped private data, zero biometric identifiers.</td></tr>
-          <tr><td><strong>Aggregate Consumer Information</strong></td><td>None. All trajectories originate from deterministic synthetic scenes and compiler verification harnesses.</td></tr>
-          <tr><td><strong>Synthetic Data Generation</strong></td><td><strong>Yes (100%)</strong> — deterministic procedural worlds, kinematic fault traces, Datalog repair patches, and verifier-scored compiler outputs.</td></tr>
-          <tr><td><strong>Permissive SPDX License Compliance</strong></td><td>Enforced by automated 106-rule <code>SPDX Gate #19</code> (<code>MIT</code>, <code>Apache-2.0</code>, <code>CC0-1.0</code>, <code>CC-BY-4.0</code>; zero GPL/copyleft contamination).</td></tr>
-          <tr><td><strong>Collection &amp; Processing Window</strong></td><td><code>2026-01-01</code> through <code>2026-12-08</code> (ongoing clean-room synthesis with immutable WORM SHA-256 receipts).</td></tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Statutory Disclosure Field</th><th>Verified Wishsmith AI Corpus Attestation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dataset Sources &amp; Ownership</strong></td><td>100% clean-room compiler-generated and simulator-verified trajectories produced internally by Wishsmith AI using permissive open-source engines (Godot 4.4.1 MIT, WebGL2, pure-Node Stage-0.5 verifiers).</td></tr>
+            <tr><td><strong>Total Corpus Scale</strong></td><td><code>3,868</code> locked shards (100% simulator-verified trajectories; manifest SHA-256 <code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code>).</td></tr>
+            <tr><td><strong>Personal Information (CCPA / COPPA)</strong></td><td><strong>None (0 PII)</strong> — zero user profiles, zero personal emails, zero child voiceprints, zero scraped private data, zero biometric identifiers.</td></tr>
+            <tr><td><strong>Aggregate Consumer Information</strong></td><td>None. All trajectories originate from deterministic synthetic scenes and compiler verification harnesses.</td></tr>
+            <tr><td><strong>Synthetic Data Generation</strong></td><td><strong>Yes (100%)</strong> — deterministic procedural worlds, kinematic fault traces, Datalog repair patches, and verifier-scored compiler outputs.</td></tr>
+            <tr><td><strong>Permissive SPDX License Compliance</strong></td><td>Enforced by automated 117-rule <code>SPDX Gate #19</code> (<code>MIT</code>, <code>Apache-2.0</code>, <code>CC0-1.0</code>, <code>CC-BY-4.0</code>; zero GPL/copyleft contamination).</td></tr>
+            <tr><td><strong>Collection &amp; Processing Window</strong></td><td><code>2026-01-01</code> through <code>2026-12-08</code> (ongoing clean-room synthesis with immutable WORM SHA-256 receipts).</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="wing" id="eu-ai-act">
@@ -127,7 +130,7 @@
       <span>Provenance: <a href="/disclosures/PROVENANCE.json">WSH1 PQC JSON</a></span>
     </div>
   </footer>
-  <script src="/assets/shared/edge_guard.js" defer></script>
+  <script src="/assets/shared/edge_guard.js?v=7eb4c47f" defer></script>
 <!--/email_off-->
 </body>
 </html>

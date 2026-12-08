@@ -14,6 +14,8 @@
   Cache-Control: public, max-age=0, must-revalidate
 /play/
   Cache-Control: public, max-age=0, must-revalidate
+/curriculum/
+  Cache-Control: public, max-age=0, must-revalidate
 /compliance/
   Cache-Control: public, max-age=0, must-revalidate
 /disclosures/

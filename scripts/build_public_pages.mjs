@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { renderHomeHtml } from './portal_templates/home_template.mjs';
+import { renderCurriculumHtml } from './portal_templates/curriculum_template.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -61,6 +63,7 @@ function renderTopNav(cfg, activeRoute) {
   const links = [
     { href: '/', label: 'Home', key: 'home' },
     { href: '/play/', label: 'Play Console', key: 'play' },
+    { href: '/curriculum/', label: 'K-8 Curriculum', key: 'curriculum' },
     { href: '/compliance/', label: 'Compliance', key: 'compliance' },
     { href: '/disclosures/', label: 'Prior Art (TR-01..09)', key: 'disclosures' }
   ];
@@ -96,249 +99,7 @@ function renderFooter(cfg) {
   </footer>`;
 }
 
-function renderHomeHtml(cfg) {
-  const e = escapeHtml(cfg.entityName);
-  const cartridges = [
-    ['00', '00_passport_director', 'v1.4-Gold', '1.0000', 'c47b7b442974291f88cb7a319ef0fd36ff385a1df5ed5ab48acb8b2e3f57c001'],
-    ['01', '01_recipe_remix', 'v1.4-Gold', '1.0000', '924a36e8921e29ce0a053c93e14490b0bdae4fddcc6d9f56c86f0557256cc458'],
-    ['02', '02_godot4_pro', 'v1.4-Gold', '1.0000', '84216d31af12248eda042b851e61f29a4506db79cbf24122bbaf6b1335f58190'],
-    ['03', '03_web_unity', 'v1.4-Gold', '1.0000', '71aef34eb604446858ec09f95d9ae510810f563b6dd962e42e73d228f144eb67'],
-    ['04', '04_debugger_search_replace', 'v1.4-Gold', '1.0000', 'ffc534a2533f64fe44008c777e52a1b49fe652cdb42b3be3623dbf9077e777a5'],
-    ['05', '05_saboteur_chaos', 'v1.4-Gold', '1.0000', 'f147728e1178510f9c0cdf81504480eb38098400012a700b940b71801751611a'],
-    ['06', '06_tool_retriever_patcher', 'Wave-4A Qwen3.5-4B', '0.9994', 'f99cb830160944e74c138634d18286aa1163b7be2cd234e821e197da093d5451'],
-    ['07', '07_tscn_subresource_scene_surgeon', 'Wave-4A Qwen3.5-4B', '0.9965', 'beb38da8fb35e468acf9ef8ef2af9c74a338123b9fd87312074013221f3ae641'],
-    ['08', '08_threejs_webgl2_3d_specialist', 'Wave-4C Qwen3.5-4B', '0.9932', 'f814674f6a2e3f636c7089d9fa2dc27a9ede6eccba49d15dc69cdb2d1bf09b9f'],
-    ['09', '09_mmproj_som_visual_healer', 'Wave-4C Qwen3.5-4B', '1.0047', 'dcf8913350abaf50b203ef96b3dfcb24061ac5564e845cb8a110fe9d3b999e0a'],
-    ['10', '10_sector_streamer_rfc6902', 'Wave-4C Qwen3.5-4B', '0.9832', '87633053755475782d4add8180203b1553db0806fa962ba4a918a0393dc0533a'],
-    ['11', '11_phys_kinematic_fault_patcher', 'Wave-4B Pareto (18/24)', '0.9942', 'dfc709a9d3d9a0cd0fcd2c809c7ec18cee714e9505d7ab6c162215316f47f4b7'],
-    ['12', '12_stateful_wish_delta_editor', 'Wave-4B Qwen3.5-4B', '1.0061', '9f49b9f5013bd2ae55fa9de87ee401f6d6ea698ff9839a64f21a9faf1e63ff1d'],
-    ['13', '13_silent_noop_wiring_healer', 'Wave-5 Datalog (8/15)', '1.0107', 'e912268d0481570f465c04d2af4831285f1217161e7c18742981e99022c2d73d'],
-    ['14', '14_coop_toybox_verb_choreographer', 'Wave-4B Qwen3.5-4B', '1.0325', '1528a96b48e2aa1dadb64872540acd4f7cb13b71515e305d911dbcd89861b333'],
-    ['15', '15_contraption_state_machine_wirer', 'Wave-4B Qwen3.5-4B', '1.0059', 'b9c65ab40f478589d2a1099eca78a9a4b4b166dbc4183c064efaff4c1554e423']
-  ];
-
-  const cartridgeRows = cartridges
-    .map(
-      ([slot, name, wave, htok, sha]) =>
-        `          <tr><td><code>${slot}</code></td><td><code>${name}</code></td><td><code>${wave}</code></td><td><code>${htok}</code></td><td><code>${sha}</code></td></tr>`
-    )
-    .join('\n');
-
-  return `<!DOCTYPE html>
-${LAUNCH_MARKER}
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
-<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="wishsmith-kid-safe" content="true" />
-  <meta name="description" content="${e} — Clean-room open multimedia foundry, Cross-Origin Isolated WebGL2/WASM console, statutory AI transparency, and post-quantum signed prior art." />
-  <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/" />
-  <title>${e} — Open Multimedia &amp; Creative Commons Foundry</title>
-  <link rel="stylesheet" href="/assets/home/styles.css" />
-</head>
-<body>
-<!--email_off-->
-  <header>
-${renderTopNav(cfg, 'home')}
-    <div class="badge-row">
-      <span class="badge gold">${e} · Clean-Room Open Multimedia Foundry</span>
-      <span class="badge mint" data-coi-badge>COI: Verifying SharedArrayBuffer...</span>
-      <span class="badge mint">SPDX Gate #19: 106 Rules · 0 Violations</span>
-      <span class="badge">Gate #18: 225/225 Mutant Kill (100%)</span>
-      <span class="badge">24 Dual-Target 3D Worlds · 27/27 Unified r=8 Fleet</span>
-      <span class="badge">0% Creator Royalty Forever</span>
-      <span class="badge">Zero Cookies · Zero Trackers · Zero External CDNs</span>
-    </div>
-    <h1>${e} — Open Multimedia &amp; Creative Commons Foundry</h1>
-    <p class="subtitle">
-      A compiler-verified, clean-room open multimedia commons spanning six creative verticals:
-      <strong>[1]</strong> Living Literature, Bilingual Storybooks &amp; 300-DPI Print,
-      <strong>[2]</strong> 3D Visual Art, Smart GLBs &amp; Organic Shaders,
-      <strong>[3]</strong> Physical-Modeling Audio, Procedural Music &amp; Clean-Room Voice,
-      <strong>[4]</strong> Virtual Cinema &amp; Deterministic Replay Film (<em>Metastream</em>),
-      <strong>[5]</strong> Adaptive Homeschool, STEM &amp; Clinical Simulations, and
-      <strong>[6]</strong> Co-Creative 3D Worlds &amp; Games.
-    </p>
-    <nav class="wing-nav" aria-label="Foundry Six Wings">
-      <a href="#wing-1">Wing 1 · Manifesto &amp; Rights</a>
-      <a href="#wing-2">Wing 2 · Art, Sound &amp; Cinema</a>
-      <a href="#wing-3">Wing 3 · Storybooks &amp; 300-DPI</a>
-      <a href="#wing-4">Wing 4 · 3D Worlds &amp; #room=</a>
-      <a href="#wing-5">Wing 5 · TR-01..TR-09 Vault</a>
-      <a href="#wing-6">Wing 6 · 90/10 Commons Hub</a>
-      <a href="/play/">Launch /play/ Console &rarr;</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="wing" id="wing-1">
-      <div class="wing-header">
-        <h2>Wing 1 — Open Multimedia Manifesto &amp; Creator Bill of Rights</h2>
-        <span class="wing-tag">3-Tier Open-Commons &amp; Apache-2.0 Sec. 3 Patent Shield</span>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Tier 1 · Runtime &amp; Verifiers (<code>MIT OR Apache-2.0</code>)</h3>
-          <p>Core compiler, Stage 0.5 Datalog/CCD sieves, Dual-Gear Multi-LoRA State Router, and <code>1.2 us</code> Tsetlin automata carry an explicit Apache-2.0 Section 3 patent grant and defensive patent-litigation termination shield while remaining MIT-compatible.</p>
-        </div>
-        <div class="card">
-          <h3>Tier 2 · Creator Exports &amp; Smart GLBs (<code>MIT</code> / <code>CC0-1.0</code>)</h3>
-          <p><strong>0% off-platform royalty forever.</strong> Creators own 100% of their exported books, print PDFs, films, simulations, shaders, and 3D worlds with zero binary attribution friction and zero telemetry lock-in.</p>
-        </div>
-        <div class="card">
-          <h3>Tier 3 · Prior-Art Monographs (<code>CC-BY-4.0</code>)</h3>
-          <p><code>TR-01..TR-09</code> enabling technical disclosures establish global <code>35 U.S.C. § 102(a)(1)</code> patent-blocking prior art and <code>17 U.S.C. § 1202</code> post-quantum <code>WSH1</code> (<code>Ed25519 + ML-DSA-65</code>) signed provenance. <a href="/disclosures/">Read full prior-art index</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wing" id="wing-2">
-      <div class="wing-header">
-        <h2>Wing 2 — Art, Sound &amp; Cinema Commons</h2>
-        <span class="wing-tag">24/24 @wishsmith/motion-packs (22.2 KB · 0 KB GLB Bloat) · Zero-GPL 15-Viseme Voice (-16 LUFS)</span>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>3D Visual Art, Smart GLBs &amp; Procedural Motion</h3>
-          <p>643 <code>CC0-1.0</code> Smart GLBs animated by <strong>24/24 <code>@wishsmith/motion-packs</code></strong> (<code>22.2 KB</code> total, <code>0 KB</code> GLB bloat) covering Brick Action, Shift-Mech, Paleo Creature, and Show Broadcast rigs via closed-chain <code>FABRIK</code> IK, Manifold watertight CSG, <code>Gray-Scott</code> reaction-diffusion, and <code>Naga</code> interval-verified shaders.</p>
-        </div>
-        <div class="card">
-          <h3>Zero-GPL 15-Viseme Voice (<code>-16 LUFS</code>) &amp; Modal Foley</h3>
-          <p><code>2,273 B</code> <code>ModalCollisionFoley</code> WebAudio resonator synthesizes wood, crystal, and ceramic impacts with zero audio file blobs, paired with offline <code>Kokoro-82M + misaki</code> (<code>Apache-2.0</code>), LatAm Spanish (<code>tú</code>) G2P, 15 visemes, and ITU-R BS.1770-4 <code>-16.0 LUFS</code> loudness normalization.</p>
-          <div class="controls">
-            <button type="button" id="btn-foley-crystal">Strike Crystal Chime</button>
-            <button type="button" id="btn-foley-marimba">Strike Oak Marimba</button>
-          </div>
-          <small id="foley-status" class="status-ok">Offline synthesis ready (0 network requests).</small>
-        </div>
-        <div class="card">
-          <h3>Virtual Cinema (<em>Metastream</em>) &amp; 12fps Brickfilm</h3>
-          <p>Deterministic <code>12fps</code> brickfilm stepping and <code>60Hz/120Hz/240Hz</code> replay film timelines backed by <code>Q16.16</code> zero-float trajectories, speaker-shot auto-cut cameras, 15-viseme lip-sync tracks, and <code>Taffy</code> rule-of-thirds subtitle safe frames.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wing" id="wing-3">
-      <div class="wing-header">
-        <h2>Wing 3 — Living Literature &amp; 300-DPI Lulu Casewrap Proofs (<code>TR-09</code>)</h2>
-        <span class="wing-tag">0.032 ms Stage-0.5 Sieve · StorybookBench-100 (100/100 Ref · 20/20 Neg) · 24p/32p DeviceCMYK Proofs</span>
-      </div>
-      <div class="grid-2">
-        <div>
-          <canvas id="storybook-canvas" class="studio-plate" width="360" height="360" aria-label="12-Int OKLCH Procedural Storybook Spread Preview"></canvas>
-        </div>
-        <div class="card">
-          <h3>300-DPI Lulu Casewrap Proofs + 12-Int <code>OKLCH</code> + Bilingual Dolch <code>EN</code>/<code>ES</code> (<code>tú</code>)</h3>
-          <p>Zero raster blobs: 12-integer procedural spreads pass Machado deuteranopia contrast (<code>OKLCH delta &gt;= 21.0</code>), foe-only <code>#5B357E</code> reservation, and <code>0</code> child-seat color collisions. Pure-Node PDF-1.4 <code>/DeviceCMYK</code> provers emit verified <code>24p</code>/<code>32p</code> interiors (<code>2625x2625 px</code>, <code>0.125 in</code> bleed, <code>0.50 in</code> safe margins, <code>TAC &lt;= 280%</code>) and casewrap covers.</p>
-          <div class="controls">
-            <select id="sel-palette" aria-label="Select OKLCH Palette">
-              <option value="0">Palette 0 · Starlight Indigo &amp; Lantern Gold</option>
-              <option value="1">Palette 1 · Cream Parchment &amp; Deep Slate</option>
-              <option value="2">Palette 2 · Pine Canopy &amp; Sunlit Birch</option>
-            </select>
-            <button type="button" id="btn-toggle-cvd">Toggle Deuteranopia CVD</button>
-            <button type="button" id="btn-toggle-bleed">Toggle 300-DPI Lulu Bleed</button>
-            <button type="button" id="btn-toggle-lang">Switch EN / ES (tú)</button>
-          </div>
-          <p id="story-prose" style="margin-top:0.65rem;color:var(--fg);font-size:0.96rem;font-weight:500;">
-            "Look at the red fox by the old oak tree. Can you help him find the warm lantern?"
-          </p>
-          <pre class="readout" id="storybook-telemetry">recipe12=[1,0,620,500,480,1000,1,45,35,60,3,1] | OKLCH_CVD_delta=67.63 (&gt;=21.0 PASS) | 300-DPI=2625x2625px | child_sockets=0</pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="wing" id="wing-4">
-      <div class="wing-header">
-        <h2>Wing 4 — Zero-Login 24 Dual-Target 3D Worlds, Learning Labs &amp; <code>#room=</code> Studio</h2>
-        <span class="wing-tag">24 Dual-Target 3D Worlds · Spot-64 500-Seed CORE-MATH Receipt · Zero-Egress R2 CDN</span>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Live <code>#room=</code> Movable-Tree CRDT + Zero-PII Co-Op</h3>
-          <p>Serverless URL-fragment scene surgery using cycle-free <code>61 B</code> Zstd-Dict <code>Loro</code> movable-tree ops + <code>33.7 KB</code> zero-float <code>Augur</code> <code>Q16.16</code> coordinates. Launch the Cross-Origin Isolated runtime at <a href="/play/"><code>/play/</code></a> to inspect live <code>SharedArrayBuffer</code> and zero-egress R2 HTTP <code>206</code> streaming.</p>
-          <div class="controls">
-            <button type="button" id="btn-crdt-lantern">Add Lantern Node</button>
-            <button type="button" id="btn-crdt-bridge">Reparent Bridge Sector</button>
-            <button type="button" id="btn-crdt-cycle">Test Cycle-Block Guard</button>
-          </div>
-          <pre class="readout" id="crdt-readout">#room=ws1_zstd61_root.meadow.oak_lantern@Q16(196608,65536) | bytes=61 | cycle_free=true | augur_ring=33.7KB</pre>
-        </div>
-        <div class="card">
-          <h3>24 Dual-Target 3D Worlds (WebGL2 + Godot <code>4.4.1</code>)</h3>
-          <p style="margin-bottom:0.5rem;">All <strong>20 Frontier</strong> + <strong>4 Show &amp; Genre</strong> CC0/MIT dual-target experiences (WebGL2 <code>#version 300 es</code> @ <code>156–202 FPS</code> + native Godot <code>4.4.1</code> <code>_gd4</code> @ <code>60/120/240Hz</code>):</p>
-          <ul class="world-list">
-            <li>1. Skybridge IK Mech Arena + <code>_gd4</code></li>
-            <li>2. Polyanya Tri-Floor Heist + <code>_gd4</code></li>
-            <li>3. Gray-Scott Coral Glider 3D + <code>_gd4</code></li>
-            <li>4. Loro 750mm Sky Architect + <code>_gd4</code></li>
-            <li>5. Clockwork Contraption Foundry + <code>_gd4</code></li>
-            <li>6. Couch Co-Op Starlight Joust + <code>_gd4</code></li>
-            <li>7. Naga Interval Shader Sanctuary + <code>_gd4</code></li>
-            <li>8. Salsa Dirty-Sector Voxel Rail + <code>_gd4</code></li>
-            <li>9. HTN Stealth Observatory + <code>_gd4</code></li>
-            <li>10. Roaring Bitmap Rune Dungeon + <code>_gd4</code></li>
-            <li>11. <code>wishshow_live_stage</code> + <code>_gd4</code></li>
-            <li>12. <code>episodic_cartoon_studio</code> + <code>_gd4</code></li>
-            <li>13. <code>snapbrick_starknights_coop</code> + <code>_gd4</code></li>
-            <li>14. <code>shiftmech_and_paleopark_sim</code> + <code>_gd4</code></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="wing" id="wing-5">
-      <div class="wing-header">
-        <h2>Wing 5 — <code>TR-01..TR-09</code> Global Prior-Art Vault &amp; Cartridge Fleet</h2>
-        <span class="wing-tag">35 U.S.C. § 102(a)(1) · Bench Lock: 441f2c4eb10290b7...</span>
-      </div>
-      <p style="margin:0 0 0.65rem;font-size:0.88rem;color:var(--muted);">
-        Every empirical table separates <span class="prov-live">[LIVE_LLM_MEASURED]</span>, <span class="prov-live">[LIVE_HARDWARE_VERIFIED]</span>, and <span class="prov-synth">[SYNTHETIC_CALIBRATION]</span>, anchored to immutable <code>v1.4-Gold</code> (<code>7276e041...</code>), <code>CLEANROOM_DATA_MANIFEST</code> (<code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code>, <code>3,868</code> shards), and <code>SHA256SUMS_BENCH_LOCK</code> (<code>441f2c4eb10290b7f05f12265401d63de8cc4a06d6515ee06f0adfb385589628</code>). See full summaries on <a href="/disclosures/"><code>/disclosures/</code></a> and statutory compliance on <a href="/compliance/"><code>/compliance/</code></a>.
-      </p>
-      <table>
-        <thead>
-          <tr><th>Slot</th><th>Core r=8 LoRA Cartridge</th><th>Provenance Wave</th><th><code>H_tok</code></th><th>SHA-256</th></tr>
-        </thead>
-        <tbody>
-${cartridgeRows}
-        </tbody>
-      </table>
-    </section>
-
-    <section class="wing" id="wing-6">
-      <div class="wing-header">
-        <h2>Wing 6 — Ethical 90% Creator / 10% Steward Commons Hub</h2>
-        <span class="wing-tag">100% Offline Core · Statutory Transparency &amp; Contact</span>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Creator-First 90% / 10% Optional Split</h3>
-          <p>Running Wishsmith locally or self-hosting exports is <strong>100% free and 0% royalty forever</strong>. Creators who opt into hosted Commons distribution retain <strong>90%</strong> of net proceeds while <strong>10%</strong> funds clean-room stewardship.</p>
-        </div>
-        <div class="card">
-          <h3>Statutory Compliance &amp; Kid-Safe Isolation</h3>
-          <p>Review our <a href="/compliance/">California AB 2013 Training Data Table</a>, EU AI Act Article 50 / C2PA 2.5 disclosure, Amended COPPA <code>90 FR 16918</code> privacy pledge, and 17 U.S.C. § 512 DMCA notice.</p>
-        </div>
-        <div class="card">
-          <h3>Verified Official Contacts</h3>
-          <p>Support: <a href="mailto:${escapeHtml(cfg.contacts.support)}">${escapeHtml(cfg.contacts.support)}</a><br />Legal &amp; Security: <a href="mailto:${escapeHtml(cfg.contacts.legal)}">${escapeHtml(cfg.contacts.legal)}</a><br />DMCA Agent: <a href="mailto:${escapeHtml(cfg.contacts.dmca)}">${escapeHtml(cfg.contacts.dmca)}</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-${renderFooter(cfg)}
-  <script src="/assets/shared/edge_guard.js" defer></script>
-  <script src="/assets/home/portal.js" defer></script>
-<!--/email_off-->
-</body>
-</html>
-`;
-}
-
-function renderPlayHtml(cfg) {
+function renderPlayHtmlFallback(cfg) {
   const e = escapeHtml(cfg.entityName);
   return `<!DOCTYPE html>
 <!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
@@ -413,6 +174,36 @@ ${renderFooter(cfg)}
 function renderComplianceHtml(cfg) {
   const e = escapeHtml(cfg.entityName);
   const c = cfg.contacts;
+
+  let sunbizSection = '';
+  if (cfg.floridaSunbizActive === true) {
+    const regRows = [
+      ['Legal Entity Name', e],
+      cfg.sunbizDocumentNumber ? ['Florida Sunbiz Document Number', escapeHtml(cfg.sunbizDocumentNumber)] : null,
+      cfg.registeredAgentName ? ['Registered Agent', escapeHtml(cfg.registeredAgentName)] : null,
+      cfg.registeredAgentAddress ? ['Registered Agent Address', escapeHtml(cfg.registeredAgentAddress)] : null,
+      cfg.businessPhone ? ['Business Telephone', escapeHtml(cfg.businessPhone)] : null
+    ]
+      .filter(Boolean)
+      .map(([k, v]) => `          <tr><td><strong>${k}</strong></td><td>${v}</td></tr>`)
+      .join('\n');
+
+    sunbizSection = `
+    <section class="wing" id="corporate-registration">
+      <div class="wing-header">
+        <h2>5. Corporate Registration &amp; Official Agent Record</h2>
+        <span class="wing-tag">Florida Division of Corporations · Active Record</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+${regRows}
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
   return `<!DOCTYPE html>
 <!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
@@ -449,23 +240,25 @@ ${renderTopNav(cfg, 'compliance')}
         <h2>1. California AB 2013 — Generative AI Training Data Transparency</h2>
         <span class="wing-tag">Manifest SHA-256: da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</span>
       </div>
-      <p style="margin:0 0 0.75rem;color:var(--muted);font-size:0.88rem;">
+      <p class="section-note">
         Published pursuant to California Civil Code § 3111 (AB 2013). All training rows used for ${e} adapter cartridges are cryptographically audited in our clean-room manifest (<code>3,868</code> locked shards, <code>0/181</code> contamination leaks).
       </p>
-      <table>
-        <thead>
-          <tr><th>Statutory Disclosure Field</th><th>Verified ${e} Corpus Attestation</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Dataset Sources &amp; Ownership</strong></td><td>100% clean-room compiler-generated and simulator-verified trajectories produced internally by ${e} using permissive open-source engines (Godot 4.4.1 MIT, WebGL2, pure-Node Stage-0.5 verifiers).</td></tr>
-          <tr><td><strong>Total Corpus Scale</strong></td><td><code>3,868</code> locked shards (100% simulator-verified trajectories; manifest SHA-256 <code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code>).</td></tr>
-          <tr><td><strong>Personal Information (CCPA / COPPA)</strong></td><td><strong>None (0 PII)</strong> — zero user profiles, zero personal emails, zero child voiceprints, zero scraped private data, zero biometric identifiers.</td></tr>
-          <tr><td><strong>Aggregate Consumer Information</strong></td><td>None. All trajectories originate from deterministic synthetic scenes and compiler verification harnesses.</td></tr>
-          <tr><td><strong>Synthetic Data Generation</strong></td><td><strong>Yes (100%)</strong> — deterministic procedural worlds, kinematic fault traces, Datalog repair patches, and verifier-scored compiler outputs.</td></tr>
-          <tr><td><strong>Permissive SPDX License Compliance</strong></td><td>Enforced by automated 106-rule <code>SPDX Gate #19</code> (<code>MIT</code>, <code>Apache-2.0</code>, <code>CC0-1.0</code>, <code>CC-BY-4.0</code>; zero GPL/copyleft contamination).</td></tr>
-          <tr><td><strong>Collection &amp; Processing Window</strong></td><td><code>2026-01-01</code> through <code>2026-12-08</code> (ongoing clean-room synthesis with immutable WORM SHA-256 receipts).</td></tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Statutory Disclosure Field</th><th>Verified ${e} Corpus Attestation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dataset Sources &amp; Ownership</strong></td><td>100% clean-room compiler-generated and simulator-verified trajectories produced internally by ${e} using permissive open-source engines (Godot 4.4.1 MIT, WebGL2, pure-Node Stage-0.5 verifiers).</td></tr>
+            <tr><td><strong>Total Corpus Scale</strong></td><td><code>3,868</code> locked shards (100% simulator-verified trajectories; manifest SHA-256 <code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code>).</td></tr>
+            <tr><td><strong>Personal Information (CCPA / COPPA)</strong></td><td><strong>None (0 PII)</strong> — zero user profiles, zero personal emails, zero child voiceprints, zero scraped private data, zero biometric identifiers.</td></tr>
+            <tr><td><strong>Aggregate Consumer Information</strong></td><td>None. All trajectories originate from deterministic synthetic scenes and compiler verification harnesses.</td></tr>
+            <tr><td><strong>Synthetic Data Generation</strong></td><td><strong>Yes (100%)</strong> — deterministic procedural worlds, kinematic fault traces, Datalog repair patches, and verifier-scored compiler outputs.</td></tr>
+            <tr><td><strong>Permissive SPDX License Compliance</strong></td><td>Enforced by automated 117-rule <code>SPDX Gate #19</code> (<code>MIT</code>, <code>Apache-2.0</code>, <code>CC0-1.0</code>, <code>CC-BY-4.0</code>; zero GPL/copyleft contamination).</td></tr>
+            <tr><td><strong>Collection &amp; Processing Window</strong></td><td><code>2026-01-01</code> through <code>2026-12-08</code> (ongoing clean-room synthesis with immutable WORM SHA-256 receipts).</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="wing" id="eu-ai-act">
@@ -519,7 +312,7 @@ ${renderTopNav(cfg, 'compliance')}
           <strong>Legal &amp; Compliance Inquiries:</strong> <a href="mailto:${escapeHtml(c.legal)}">${escapeHtml(c.legal)}</a>
         </p>
       </div>
-    </section>
+    </section>${sunbizSection}
   </main>
 
 ${renderFooter(cfg)}
@@ -608,14 +401,16 @@ ${renderTopNav(cfg, 'disclosures')}
         <h2>Enabling Monographs Index (<code>TR-01..TR-09</code>)</h2>
         <span class="wing-tag">Licensed CC-BY-4.0 · Public Defensive Prior Art</span>
       </div>
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Enabling Technical Scope</th><th>Provenance</th><th>Verified Headline Result</th></tr>
-        </thead>
-        <tbody>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Enabling Technical Scope</th><th>Provenance</th><th>Verified Headline Result</th></tr>
+          </thead>
+          <tbody>
 ${trRows}
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
@@ -649,7 +444,7 @@ function renderRobotsTxt(cfg) {
 
 function renderSitemapXml(cfg) {
   const base = cfg.canonicalOrigin.replace(/\/+$/, '');
-  const routes = ['/', '/play/', '/compliance/', '/disclosures/'];
+  const routes = ['/', '/play/', '/curriculum/', '/compliance/', '/disclosures/'];
   const urls = routes
     .map(
       (r) => `  <url>\n    <loc>${base}${r}</loc>\n    <changefreq>weekly</changefreq>\n  </url>`
@@ -784,8 +579,24 @@ function writeBoth(relPath, content) {
   fs.writeFileSync(dstFull, content, 'utf8');
 }
 
-function main() {
+async function main() {
   const cfg = readSiteConfig();
+  const templateHelpers = {
+    renderTopNav,
+    renderFooter,
+    escapeHtml,
+    launchMarker: LAUNCH_MARKER
+  };
+
+  let renderPlayHtml = renderPlayHtmlFallback;
+  try {
+    const playMod = await import('./portal_templates/play_template.mjs');
+    if (typeof playMod.renderPlayHtml === 'function') {
+      renderPlayHtml = playMod.renderPlayHtml;
+    }
+  } catch (_err) {
+    renderPlayHtml = renderPlayHtmlFallback;
+  }
 
   // Fresh deterministic dist directory.
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
@@ -801,6 +612,19 @@ function main() {
     fs.copyFileSync(srcEdge, path.join(DIST_DIR, edgeFile));
   }
 
+  // Deterministic content-hash cache-busting for immutable /assets/* CSS & JS URLs.
+  const assetVersionMap = new Map();
+  for (const rel of listFilesRelative(path.join(DIST_DIR, 'assets'))) {
+    const abs = path.join(DIST_DIR, 'assets', rel);
+    const shortHash = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex').slice(0, 8);
+    assetVersionMap.set(`/assets/${rel}`, `/assets/${rel}?v=${shortHash}`);
+  }
+  const stampAssetUrls = (html) =>
+    String(html).replace(/((?:href|src)=["'])(\/assets\/[^"'?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(["'])/g, (m, p1, assetPath, p3) => {
+      const stamped = assetVersionMap.get(assetPath);
+      return stamped ? `${p1}${stamped}${p3}` : m;
+    });
+
   // Homepage drop-in contract: preserve custom homepage if marker is absent.
   const srcIndexPath = path.join(SRC_DIR, 'index.html');
   let homepageMode = 'launch_portal';
@@ -808,17 +632,18 @@ function main() {
     const existingIndex = fs.readFileSync(srcIndexPath, 'utf8');
     if (!existingIndex.includes(LAUNCH_MARKER)) {
       homepageMode = 'custom_dropin';
-      fs.writeFileSync(path.join(DIST_DIR, 'index.html'), existingIndex, 'utf8');
+      fs.writeFileSync(path.join(DIST_DIR, 'index.html'), stampAssetUrls(existingIndex), 'utf8');
     }
   }
   if (homepageMode === 'launch_portal') {
-    writeBoth('index.html', renderHomeHtml(cfg));
+    writeBoth('index.html', stampAssetUrls(renderHomeHtml(cfg, templateHelpers)));
   }
 
-  // Render reserved statutory, console, and edge discovery routes.
-  writeBoth('play/index.html', renderPlayHtml(cfg));
-  writeBoth('compliance/index.html', renderComplianceHtml(cfg));
-  writeBoth('disclosures/index.html', renderDisclosuresHtml(cfg));
+  // Render reserved statutory, curriculum, console, and edge discovery routes.
+  writeBoth('play/index.html', stampAssetUrls(renderPlayHtml(cfg, templateHelpers)));
+  writeBoth('curriculum/index.html', stampAssetUrls(renderCurriculumHtml(cfg, templateHelpers)));
+  writeBoth('compliance/index.html', stampAssetUrls(renderComplianceHtml(cfg)));
+  writeBoth('disclosures/index.html', stampAssetUrls(renderDisclosuresHtml(cfg)));
   writeBoth('.well-known/security.txt', renderSecurityTxt(cfg));
   writeBoth('robots.txt', renderRobotsTxt(cfg));
   writeBoth('sitemap.xml', renderSitemapXml(cfg));
@@ -856,4 +681,7 @@ function main() {
   );
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

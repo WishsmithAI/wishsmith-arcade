@@ -22,6 +22,7 @@ const MAX_INDEX_HTML_BYTES = 50_000;
 const REQUIRED_DIST_FILES = [
   'index.html',
   'play/index.html',
+  'curriculum/index.html',
   'compliance/index.html',
   'disclosures/index.html',
   'disclosures/PROVENANCE.json',
@@ -33,6 +34,7 @@ const REQUIRED_DIST_FILES = [
   'sitemap.xml',
   'assets/shared/edge_guard.js',
   'assets/home/styles.css',
+  'assets/home/hero_webgl2.js',
   'assets/home/portal.js',
   'assets/play/console.js'
 ];
@@ -53,7 +55,16 @@ const FORBIDDEN_EXTENSIONS = [
   '.sqlite3',
   '.db',
   '.tar',
-  '.zip'
+  '.zip',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.gif',
+  '.wasm',
+  '.glb',
+  '.mp4',
+  '.mp3'
 ];
 
 const PRIVATE_PATTERNS = [
@@ -292,10 +303,15 @@ export async function runPublicBundleAudit() {
     if (f.rel === 'index.html') indexHtmlBytes = stat.size;
 
     const lowerRel = f.rel.toLowerCase();
+    let hasForbiddenExt = false;
     for (const ext of FORBIDDEN_EXTENSIONS) {
       if (lowerRel.endsWith(ext)) {
         violations.push(`Forbidden file extension in dist_public_pages/${f.rel} (${ext})`);
+        hasForbiddenExt = true;
       }
+    }
+    if (hasForbiddenExt) {
+      continue;
     }
 
     const txt = fs.readFileSync(f.abs, 'utf8');
