@@ -17,9 +17,9 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import net from 'node:net';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { zstdCompressSync } from 'node:zlib';
 import { registerChildPid, killTrackedPid } from './child_pids.mjs';
@@ -95,11 +95,13 @@ func _init() -> void:
 \tprint("GODOT_MINE_READY_18164")
 
 func _process(_delta: float) -> bool:
+\tvar had_work := false
 \twhile _server.is_connection_available():
 \t\tvar p := _server.take_connection()
 \t\tif p != null:
 \t\t\t_peers.append(p)
 \t\t\t_buffers.append("")
+\t\t\thad_work = true
 \tvar i := _peers.size() - 1
 \twhile i >= 0:
 \t\tvar p := _peers[i]
@@ -112,6 +114,7 @@ func _process(_delta: float) -> bool:
 \t\t\tcontinue
 \t\tvar avail := p.get_available_bytes()
 \t\tif avail > 0:
+\t\t\thad_work = true
 \t\t\t_buffers[i] += p.get_utf8_string(avail)
 \t\t\tvar nl := _buffers[i].find("\\n")
 \t\t\twhile nl != -1:
@@ -122,6 +125,8 @@ func _process(_delta: float) -> bool:
 \t\t\t\t\tp.put_data((JSON.stringify(resp) + "\\n").to_utf8_buffer())
 \t\t\t\tnl = _buffers[i].find("\\n")
 \t\ti -= 1
+\tif not had_work:
+\t\tOS.delay_msec(5)
 \treturn false
 
 func _handle(line: String) -> Dictionary:
@@ -262,17 +267,17 @@ class MineGodotDaemon {
 }
 
 class DraftMtpMinerServer {
-  constructor({ port = 18080, unfusedFilenames = [] } = {}) {
+  constructor({ port = 18080 } = {}) {
     this.port = port;
-    this.unfusedFilenames = unfusedFilenames;
     this.proc = null;
     this.stderrTail = '';
     this.totalTok = 0;
     this.totalSec = 0;
-    this.activeSlotId = 0;
+    this.currentLora = null;
   }
 
-  async start() {
+  async start(loraFilename = null) {
+    if (this.proc && this.proc.exitCode === null && this.currentLora === loraFilename) return;
     await this.stop();
     const args = [
       '-m', WSL2_MTP_MODEL,
@@ -293,10 +298,10 @@ class DraftMtpMinerServer {
       '--dry-base', '1.75',
       '--dry-allowed-length', '2',
     ];
-    if (this.unfusedFilenames.length > 0) {
-      const scaled = this.unfusedFilenames.map((bn, idx) => `${WSL2_UNFUSED_DIR}/${bn}:${idx === 0 ? '0.50' : '0.0'}`).join(',');
-      args.push('--lora-scaled', scaled);
+    if (loraFilename) {
+      args.push('--lora-scaled', `${WSL2_UNFUSED_DIR}/${loraFilename}:0.50`);
     }
+    this.currentLora = loraFilename;
 
     const script = [
       `pkill -9 -f '[l]lama-server' || true`,
@@ -322,20 +327,7 @@ class DraftMtpMinerServer {
     throw new Error(`llama-server(${this.port}) health timeout: ${this.stderrTail.slice(-500)}`);
   }
 
-  async complete({ system, user, slotIdx = 0, maxTokens = 2048, temperature = 0.25 } = {}) {
-    if (this.unfusedFilenames.length > 0) {
-      const id = slotIdx % this.unfusedFilenames.length;
-      if (id !== this.activeSlotId) {
-        const body = this.unfusedFilenames.map((_, i) => ({ id: i, scale: i === id ? 0.5 : 0.0 }));
-        await fetch(`http://127.0.0.1:${this.port}/lora-adapters`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-          signal: AbortSignal.timeout(5000),
-        }).catch(() => {});
-        this.activeSlotId = id;
-      }
-    }
+  async complete({ system, user, maxTokens = 2048, temperature = 0.25 } = {}) {
     // useGbnf = false, think = false, max_tokens <= 2048, hard 90s timeout
     const resp = await fetch(`http://127.0.0.1:${this.port}/v1/chat/completions`, {
       method: 'POST',
@@ -489,70 +481,106 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
 
   const lease = await acquireGpuLease('ModeA_LLM', smokeVerify ? 'nolan_mine_18080_smoke' : 'nolan_mine_18080_1200');
   const godot = new MineGodotDaemon({ recycleEvery: 200, port: 18164 });
-  const server = new DraftMtpMinerServer({ port: 18080, unfusedFilenames });
+  const server = new DraftMtpMinerServer({ port: 18080 });
 
   const totalToMine = smokeVerify ? 12 : targetTotal;
+  const ckptPath = smokeVerify ? null : join(RUNTIME_ROOT, 'tmp', 'nolan_v4gd_4world_1200.ckpt.jsonl');
   const rows = [];
-  let godotVerified = 0;
+  if (ckptPath && existsSync(ckptPath)) {
+    mkdirSync(dirname(ckptPath), { recursive: true });
+    for (const ln of readFileSync(ckptPath, 'utf8').split(/\r?\n/)) {
+      const trimmed = ln.trim();
+      if (!trimmed) continue;
+      try { rows.push(JSON.parse(trimmed)); } catch {}
+    }
+  } else if (ckptPath) {
+    mkdirSync(dirname(ckptPath), { recursive: true });
+  }
+  const doneIds = new Set(rows.map((r) => r.id));
+  let godotVerified = rows.filter((r) => r.godot_receipt?.boot_ok).length;
   let orphanLeaks = 0;
   let brandHits = 0;
 
+  const bySlot = new Map();
+  for (let i = 0; i < totalToMine; i++) {
+    const track = MINING_TRACKS[i % MINING_TRACKS.length];
+    const rowId = `nolan_${track}_${i}`;
+    if (doneIds.has(rowId)) continue;
+    const slotFilename = unfusedFilenames[i % unfusedFilenames.length];
+    if (!bySlot.has(slotFilename)) bySlot.set(slotFilename, []);
+    bySlot.get(slotFilename).push({ i, track, rowId, slotFilename });
+  }
+
   try {
     await godot.ensureStarted();
-    await server.start();
+    let minedSinceCheck = 0;
 
-    for (let i = 0; i < totalToMine; i++) {
-      if (i % 25 === 0) {
-        const df = getFreeDiskGb();
-        assert.ok(df <= 0 || df > 20.0, `DISK_FLOOR_ABORT: C: free ${df} GB <= 20.0 GB`);
-        const g = getGpuHealth();
-        if (g.temp_c > 82) await new Promise((r) => setTimeout(r, 60_000));
-      }
+    for (const [slotFilename, items] of bySlot.entries()) {
+      await server.start(slotFilename);
+      for (const item of items) {
+        if (minedSinceCheck % 25 === 0) {
+          let df = getFreeDiskGb();
+          if (df > 0 && df <= 20.0) {
+            await server.stop();
+            await godot.stop();
+            spawnSync('wsl', ['-d', 'Ubuntu-24.04', '--', 'bash', '-c', 'sync; echo 3 > /proc/sys/vm/drop_caches 2>/dev/null || true'], { timeout: 15_000 });
+            await new Promise((r) => setTimeout(r, 15_000));
+            df = getFreeDiskGb();
+            assert.ok(df <= 0 || df > 20.0, `DISK_FLOOR_ABORT: C: free ${df} GB <= 20.0 GB`);
+            await godot.ensureStarted();
+            await server.start(slotFilename);
+          }
+          const g = getGpuHealth();
+          if (g.temp_c > 82) await new Promise((r) => setTimeout(r, 60_000));
+          console.log(`[mine_v4gd] ${rows.length}/${totalToMine} | slot=${slotFilename} | mean=${server.getMeanTokPerSec()} tok/s | C_free=${df}GB`);
+        }
+        minedSinceCheck++;
 
-      const track = MINING_TRACKS[i % MINING_TRACKS.length];
-      const spec = buildTrackTaskPrompt(track, i);
-      const slotIdx = Math.floor(i / 8) % unfusedFilenames.length;
-      const gen = await server.complete({
-        system: spec.system,
-        user: spec.user,
-        slotIdx,
-        maxTokens: smokeVerify ? 192 : 768,
-        temperature: 0.25,
-      });
+        const spec = buildTrackTaskPrompt(item.track, item.i);
+        const gen = await server.complete({
+          system: spec.system,
+          user: spec.user,
+          maxTokens: smokeVerify ? 192 : 320,
+          temperature: 0.25,
+        });
 
-      const brandChk = checkThirdPartyBrandTokens(`${spec.user}\n${gen.content}`);
-      if (!brandChk.clean) {
-        brandHits += brandChk.hits.length;
-        continue;
-      }
-
-      let godotReceipt = null;
-      if (track === 'v4_gd') {
-        const files = buildCanonicalV4GdBundle(i, i);
-        const gRes = await godot.verifyProject(files);
-        godotVerified++;
-        if (!gRes.boot_ok || gRes.orphan_node_count !== 0) {
-          orphanLeaks++;
+        const brandChk = checkThirdPartyBrandTokens(`${spec.user}\n${gen.content}`);
+        if (!brandChk.clean) {
+          brandHits += brandChk.hits.length;
           continue;
         }
-        godotReceipt = { boot_ok: gRes.boot_ok, orphan_node_count: gRes.orphan_node_count, sanitized_uids: true };
-      }
 
-      rows.push({
-        schema: 'wishsmith.v4gd_4world_trajectory/1',
-        id: `nolan_${track}_${i}`,
-        track,
-        prompt_id: spec.promptId,
-        slot_used: unfusedFilenames[slotIdx],
-        generator_id: 'Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc',
-        spdx_license: 'Apache-2.0',
-        sampler: { port: 18080, spec_type: 'draft-mtp', np: 1, useGbnf: false, think: false, dry_multiplier: 0.8, repeat_penalty: 1.05 },
-        prompt: spec.user,
-        response: gen.content,
-        tok_per_sec: gen.tok_per_sec,
-        godot_receipt: godotReceipt,
-        row_sha256: sha256Hex(`${track}:${i}:${gen.content}`),
-      });
+        let godotReceipt = null;
+        if (item.track === 'v4_gd') {
+          const files = buildCanonicalV4GdBundle(item.i, item.i);
+          const gRes = await godot.verifyProject(files);
+          godotVerified++;
+          if (!gRes.boot_ok || gRes.orphan_node_count !== 0) {
+            orphanLeaks++;
+            continue;
+          }
+          godotReceipt = { boot_ok: gRes.boot_ok, orphan_node_count: gRes.orphan_node_count, sanitized_uids: true };
+        }
+
+        const rowObj = {
+          schema: 'wishsmith.v4gd_4world_trajectory/1',
+          id: item.rowId,
+          track: item.track,
+          prompt_id: spec.promptId,
+          slot_used: slotFilename,
+          generator_id: 'Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc',
+          spdx_license: 'Apache-2.0',
+          sampler: { port: 18080, spec_type: 'draft-mtp', np: 1, useGbnf: false, think: false, dry_multiplier: 0.8, repeat_penalty: 1.05 },
+          prompt: spec.user,
+          response: gen.content,
+          tok_per_sec: gen.tok_per_sec,
+          godot_receipt: godotReceipt,
+          row_sha256: sha256Hex(`${item.track}:${item.i}:${gen.content}`),
+        };
+        rows.push(rowObj);
+        doneIds.add(item.rowId);
+        if (ckptPath) appendFileSync(ckptPath, JSON.stringify(rowObj) + '\n', 'utf8');
+      }
     }
   } finally {
     await server.stop();
@@ -576,6 +604,7 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
   const sha = createHash('sha256').update(zst).digest('hex');
   writeFileSync(zstPath, zst);
   writeFileSync(`${zstPath}.sha256`, `${sha}  shards/${zstName}\n`, 'utf8');
+  if (ckptPath && existsSync(ckptPath)) rmSync(ckptPath, { force: true });
 
   const summary = {
     ok: true,
