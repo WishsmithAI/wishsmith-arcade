@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI) -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="wishsmith-kid-safe" content="true" />
+  <meta name="description" content="Wishsmith AI Cross-Origin Isolated WebGL2 / WASM / .wish Virtual Console." />
+  <link rel="canonical" href="https://wishsmith.ai/play/" />
+  <title>Play Virtual Console — Wishsmith AI</title>
+  <link rel="stylesheet" href="/assets/home/styles.css" />
+</head>
+<body>
+<!--email_off-->
+  <header>
+    <div class="top-bar">
+      <a class="brand-mark" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Wishsmith AI</span></a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="/">Home</a>
+        <a href="/play/" aria-current="page">Play Console</a>
+        <a href="/compliance/">Compliance</a>
+        <a href="/disclosures/">Prior Art (TR-01..09)</a>
+      </nav>
+    </div>
+    <div class="badge-row">
+      <span class="badge gold">Wishsmith AI · Virtual Console</span>
+      <span class="badge mint" data-coi-badge>COI: Verifying SharedArrayBuffer...</span>
+      <span class="badge">COOP: same-origin · COEP: require-corp</span>
+      <span class="badge">Zero-Egress R2 Packs: packs.wishsmith.ai</span>
+    </div>
+    <h1>Cross-Origin Isolated WebGL2 &amp; WASM Virtual Console</h1>
+    <p class="subtitle">
+      Hardened execution shell for threaded Godot 4.4.1 WASM, WebGL2 shaders, AudioWorklet physical-modeling foley, and signed <code>.pack</code> / <code>.wish</code> cartridges streamed from <code>https://packs.wishsmith.ai</code> with <code>$0.00</code> egress.
+    </p>
+  </header>
+
+  <main>
+    <section class="wing">
+      <div class="wing-header">
+        <h2>Runtime &amp; Edge Isolation Telemetry</h2>
+        <span class="wing-tag">Safari/WebKit + Chromium SharedArrayBuffer Ready</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <canvas id="play-webgl2-canvas" class="console-viewport" width="960" height="540" aria-label="WebGL2 Live Shader Verification Viewport"></canvas>
+        </div>
+        <div class="card">
+          <h3>Live Browser Security &amp; Streaming Checks</h3>
+          <table>
+            <tbody>
+              <tr><th>Cross-Origin Isolated</th><td id="status-coi">Checking...</td></tr>
+              <tr><th>SharedArrayBuffer</th><td id="status-sab">Checking...</td></tr>
+              <tr><th>WebAssembly Engine</th><td id="status-wasm">Checking...</td></tr>
+              <tr><th>WebGL2 Pipeline</th><td id="status-webgl2">Checking...</td></tr>
+              <tr><th>R2 Pack CDN (HTTP 206)</th><td id="status-r2">Checking...</td></tr>
+              <tr><th>COPPA Hardware Lock</th><td class="status-ok">microphone=(), camera=(), geolocation=()</td></tr>
+            </tbody>
+          </table>
+          <div class="controls">
+            <button type="button" id="btn-probe-packs">Re-Probe R2 HTTP 206 Range</button>
+            <a class="btn-link" href="/disclosures/PROVENANCE.json">Inspect WSH1 Provenance</a>
+          </div>
+          <pre class="readout" id="packs-probe-log">Waiting for R2 HTTP 206 byte-range probe...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      Copyright &copy; 2026 Nathan Chandler (Wishsmith AI). Portal runtime &amp; scripts licensed <code>MIT OR Apache-2.0</code>; creator export templates <code>MIT / CC0-1.0</code>; <code>TR-01..TR-09</code> defensive disclosures <code>CC-BY-4.0</code>. Zero third-party cookies, zero trackers, zero external CDNs.
+    </div>
+    <div class="contact-strip">
+      <span>Support: <a href="mailto:support@wishsmith.ai">support@wishsmith.ai</a></span>
+      <span>Legal: <a href="mailto:legal@wishsmith.ai">legal@wishsmith.ai</a></span>
+      <span>DMCA Agent: <a href="mailto:dmca@wishsmith.ai">dmca@wishsmith.ai</a></span>
+      <span>Security: <a href="/.well-known/security.txt">/.well-known/security.txt</a></span>
+      <span>Provenance: <a href="/disclosures/PROVENANCE.json">WSH1 PQC JSON</a></span>
+    </div>
+  </footer>
+  <script src="/assets/shared/edge_guard.js" defer></script>
+  <script src="/assets/play/console.js" defer></script>
+<!--/email_off-->
+</body>
+</html>
