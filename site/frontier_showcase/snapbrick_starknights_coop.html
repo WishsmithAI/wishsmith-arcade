@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapBrick StarKnights Co-Op — Wishsmith Arcade</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#080d1a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:10}
+.card{background:rgba(10,16,32,.82);border:1px solid rgba(148,163,184,.28);border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px);pointer-events:auto;max-width:480px}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#38bdf8;color:#07101f;margin-bottom:4px}
+h1{font-size:15px;font-weight:700;line-height:1.2}
+.sub{font-size:11px;color:#cbd5e1;margin-top:2px;line-height:1.35}
+.stats{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#e2e8f0;margin-top:6px;line-height:1.45;white-space:pre-line}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button{background:rgba(30,41,59,.92);color:#f8fafc;border:1px solid rgba(148,163,184,.4);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer}
+button:hover{border-color:#38bdf8;color:#38bdf8}
+button.active{background:#38bdf8;color:#07101f;border-color:#38bdf8}
+#hud-controls{position:fixed;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:10}
+.ctrl-pill{background:rgba(10,16,32,.82);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:6px 12px;font-size:11px;color:#cbd5e1;pointer-events:auto}
+
+</style>
+</head>
+<body>
+<canvas id="stage" width="960" height="540"></canvas>
+<div id="hud" data-hud="true">
+  <div class="card">
+    <div class="badge">2P CO-OP + 12-FPS MODE</div>
+    <h1>SnapBrick StarKnights Co-Op</h1>
+    <div class="sub">2P Local Co-Op Snap-Block Action-Adventure with Rounded Peg-Pals, 3-Hit Energy-Foil Parries, Stud-Bridge Assembly & 12-FPS Brickfilm Mode</div>
+    <div id="hud-stats" class="stats">Initializing 3D stage...</div>
+    <div id="hud-actions" class="btn-row"></div>
+  </div>
+  <div id="hud-right" class="card" style="min-width:220px">
+    <div id="hud-side" class="stats">Ready</div>
+    
+  </div>
+</div>
+<div id="hud-controls">
+  <div class="ctrl-pill">P1: WASD + Space (3-Hit Energy-Foil) + E (Stud-Bridge) | P2: Arrows + Enter | B: Toggle 12-FPS Brickfilm | X: Stud-Scatter Respawn</div>
+  <div class="ctrl-pill" id="hud-perf">WebGL2 3D | 60 FPS</div>
+</div>
+<script>
+"use strict";
+(() => {
+  const canvas = document.getElementById("stage");
+  const statsEl = document.getElementById("hud-stats");
+  const sideEl = document.getElementById("hud-side");
+  const actionsEl = document.getElementById("hud-actions");
+  const perfEl = document.getElementById("hud-perf");
+
+  // --- Unified Keyboard Input ---
+  const Keys = Object.create(null);
+  const Just = Object.create(null);
+  window.addEventListener("keydown", (e) => {
+    if (!Keys[e.code]) Just[e.code] = true;
+    Keys[e.code] = true;
+    Foley.ensure();
+  });
+  window.addEventListener("keyup", (e) => { Keys[e.code] = false; });
+
+  // --- Clean-Room Procedural WebAudio Foley & Formant Synth ---
+  const Foley = {
+    ctx: null,
+    ensure() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) { try { this.ctx = new AC(); } catch (_) {} }
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+    },
+    tone(freq, dur, type = "triangle", gainVal = 0.12, slideTo = 0) {
+      if (!this.ctx || this.ctx.state !== "running") return;
+      try {
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(Math.max(45, Math.min(7500, freq)), t);
+        if (slideTo > 0) o.frequency.exponentialRampToValueAtTime(Math.max(45, slideTo), t + dur);
+        g.gain.setValueAtTime(gainVal, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + dur + 0.015);
+      } catch (_) {}
+    },
+    click(pitch = 920, vol = 0.14) {
+      this.tone(pitch, 0.032, "square", vol, pitch * 0.45);
+      this.tone(pitch * 1.9, 0.022, "sine", vol * 0.6, pitch * 1.1);
+    },
+    chime(root = 523.25) {
+      this.tone(root, 0.22, "triangle", 0.11);
+      this.tone(root * 1.25, 0.24, "sine", 0.09);
+      this.tone(root * 1.5, 0.28, "sine", 0.07);
+    },
+    formant(f0, f1, f2, dur = 0.12, vol = 0.09) {
+      if (!this.ctx || this.ctx.state !== "running") return;
+      try {
+        const t = this.ctx.currentTime;
+        const src = this.ctx.createOscillator();
+        src.type = "sawtooth";
+        src.frequency.setValueAtTime(f0, t);
+        const bp1 = this.ctx.createBiquadFilter();
+        bp1.type = "bandpass"; bp1.frequency.setValueAtTime(f1, t); bp1.Q.value = 5.5;
+        const bp2 = this.ctx.createBiquadFilter();
+        bp2.type = "bandpass"; bp2.frequency.setValueAtTime(f2, t); bp2.Q.value = 6.5;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        src.connect(bp1); src.connect(bp2);
+        bp1.connect(g); bp2.connect(g);
+        g.connect(this.ctx.destination);
+        src.start(t); src.stop(t + dur + 0.02);
+      } catch (_) {}
+    }
+  };
+
+  // --- Compact 3D Math ---
+  function m4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+  function m4Persp(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov * 0.5), nf = 1 / (near - far);
+    const o = new Float32Array(16);
+    o[0] = f / aspect; o[5] = f; o[10] = (far + near) * nf; o[11] = -1; o[14] = 2 * far * near * nf;
+    return o;
+  }
+  function m4LookAt(eye, tgt, up) {
+    let zx = eye[0] - tgt[0], zy = eye[1] - tgt[1], zz = eye[2] - tgt[2];
+    let rl = 1 / Math.max(1e-6, Math.hypot(zx, zy, zz)); zx *= rl; zy *= rl; zz *= rl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    rl = 1 / Math.max(1e-6, Math.hypot(xx, xy, xz)); xx *= rl; xy *= rl; xz *= rl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+  function m4Model(px, py, pz, rx, ry, rz, sx, sy, sz) {
+    const cx = Math.cos(rx), sxr = Math.sin(rx);
+    const cy = Math.cos(ry), syr = Math.sin(ry);
+    const cz = Math.cos(rz), szr = Math.sin(rz);
+    const m00 = cy * cz, m01 = cy * szr, m02 = -syr;
+    const m10 = sxr * syr * cz - cx * szr, m11 = sxr * syr * szr + cx * cz, m12 = sxr * cy;
+    const m20 = cx * syr * cz + sxr * szr, m21 = cx * syr * szr - sxr * cz, m22 = cx * cy;
+    return new Float32Array([
+      m00 * sx, m01 * sx, m02 * sx, 0,
+      m10 * sy, m11 * sy, m12 * sy, 0,
+      m20 * sz, m21 * sz, m22 * sz, 0,
+      px, py, pz, 1
+    ]);
+  }
+
+  // --- Procedural Unit Geometry Builders (Box, Cylinder, Sphere) ---
+  function makeBoxGeo() {
+    const p = [], n = [];
+    const faces = [
+      [[0,0,1],[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],
+      [[0,0,-1],[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]]],
+      [[1,0,0],[[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]]],
+      [[-1,0,0],[[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]]],
+      [[0,1,0],[[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]]],
+      [[0,-1,0],[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]]
+    ];
+    for (const [nr, v] of faces) {
+      for (const idx of [0,1,2,0,2,3]) { p.push(...v[idx]); n.push(...nr); }
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+  function makeCylGeo(seg = 14) {
+    const p = [], n = [];
+    for (let i = 0; i < seg; i++) {
+      const a0 = (i / seg) * Math.PI * 2, a1 = ((i + 1) / seg) * Math.PI * 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const r = 0.5;
+      p.push(c0*r,-.5,s0*r, c1*r,-.5,s1*r, c1*r,.5,s1*r, c0*r,-.5,s0*r, c1*r,.5,s1*r, c0*r,.5,s0*r);
+      n.push(c0,0,s0, c1,0,s1, c1,0,s1, c0,0,s0, c1,0,s1, c0,0,s0);
+      p.push(0,.5,0, c0*r,.5,s0*r, c1*r,.5,s1*r); n.push(0,1,0, 0,1,0, 0,1,0);
+      p.push(0,-.5,0, c1*r,-.5,s1*r, c0*r,-.5,s0*r); n.push(0,-1,0, 0,-1,0, 0,-1,0);
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+  function makeSphereGeo(lat = 8, lon = 12) {
+    const p = [], n = [];
+    for (let y = 0; y < lat; y++) {
+      const v0 = (y / lat) * Math.PI, v1 = ((y + 1) / lat) * Math.PI;
+      for (let x = 0; x < lon; x++) {
+        const u0 = (x / lon) * Math.PI * 2, u1 = ((x + 1) / lon) * Math.PI * 2;
+        const pt = (v, u) => [Math.sin(v)*Math.cos(u)*0.5, Math.cos(v)*0.5, Math.sin(v)*Math.sin(u)*0.5];
+        const a = pt(v0,u0), b = pt(v1,u0), c = pt(v1,u1), d = pt(v0,u1);
+        for (const q of [a,b,c,a,c,d]) { p.push(...q); n.push(q[0]*2, q[1]*2, q[2]*2); }
+      }
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+
+  // --- WebGL2 Renderer with Automatic Canvas2D 3D Fallback ---
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+  const ctx2d = gl ? null : canvas.getContext("2d");
+  const Gfx = { mode: gl ? "WebGL2" : "Canvas2D-3D", draws: [], cam: { eye: [0, 6, 12], tgt: [0, 1, 0], fov: 0.95 } };
+  let prog = null, geos = null, uVP, uM, uCol, uEmit;
+
+  if (gl) {
+    const vs = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNor;
+uniform mat4 uVP;
+uniform mat4 uM;
+out vec3 vN;
+out vec3 vW;
+void main(){
+  vec4 wp = uM * vec4(aPos, 1.0);
+  vW = wp.xyz;
+  vN = normalize(mat3(uM) * aNor);
+  gl_Position = uVP * wp;
+}`;
+    const fs = `#version 300 es
+precision highp float;
+in vec3 vN;
+in vec3 vW;
+uniform vec3 uCol;
+uniform float uEmit;
+out vec4 fragColor;
+void main(){
+  vec3 N = normalize(vN);
+  vec3 L = normalize(vec3(0.55, 0.85, 0.48));
+  float ndl = max(dot(N, L), 0.0);
+  float hemi = 0.5 + 0.5 * N.y;
+  vec3 lit = uCol * (0.28 + 0.34 * hemi + 0.58 * ndl) + uCol * uEmit;
+  float fog = clamp((length(vW) - 24.0) / 55.0, 0.0, 0.65);
+  vec3 col = mix(lit, vec3(0.04, 0.07, 0.14), fog);
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src); gl.compileShader(sh);
+      return sh;
+    };
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    uVP = gl.getUniformLocation(prog, "uVP");
+    uM = gl.getUniformLocation(prog, "uM");
+    uCol = gl.getUniformLocation(prog, "uCol");
+    uEmit = gl.getUniformLocation(prog, "uEmit");
+
+    const upload = (g) => {
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const bp = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, g.pos, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const bn = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bn); gl.bufferData(gl.ARRAY_BUFFER, g.nor, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+      return { vao, count: g.count };
+    };
+    geos = { box: upload(makeBoxGeo()), cyl: upload(makeCylGeo()), sph: upload(makeSphereGeo()) };
+    gl.enable(gl.DEPTH_TEST);
+  }
+
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(320, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(200, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function clearDraws() { Gfx.draws.length = 0; }
+  function drawShape(kind, px, py, pz, sx, sy, sz, col, rx = 0, ry = 0, rz = 0, emit = 0) {
+    Gfx.draws.push({ kind, px, py, pz, sx, sy, sz, col, rx, ry, rz, emit });
+  }
+  function renderFrame(bg = [0.04, 0.07, 0.14]) {
+    const w = canvas.width, h = canvas.height;
+    const aspect = w / Math.max(1, h);
+    const vp = m4Mul(m4Persp(Gfx.cam.fov, aspect, 0.15, 140), m4LookAt(Gfx.cam.eye, Gfx.cam.tgt, [0, 1, 0]));
+    if (gl && prog) {
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(bg[0], bg[1], bg[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(uVP, false, vp);
+      for (let i = 0; i < Gfx.draws.length; i++) {
+        const d = Gfx.draws[i];
+        const g = geos[d.kind] || geos.box;
+        gl.bindVertexArray(g.vao);
+        gl.uniformMatrix4fv(uM, false, m4Model(d.px, d.py, d.pz, d.rx, d.ry, d.rz, d.sx, d.sy, d.sz));
+        gl.uniform3f(uCol, d.col[0], d.col[1], d.col[2]);
+        gl.uniform1f(uEmit, d.emit);
+        gl.drawArrays(gl.TRIANGLES, 0, g.count);
+      }
+    } else if (ctx2d) {
+      ctx2d.fillStyle = `rgb(${(bg[0]*255)|0},${(bg[1]*255)|0},${(bg[2]*255)|0})`;
+      ctx2d.fillRect(0, 0, w, h);
+      const projected = [];
+      for (const d of Gfx.draws) {
+        const x = d.px, y = d.py, z = d.pz;
+        const cx = vp[0]*x + vp[4]*y + vp[8]*z + vp[12];
+        const cy = vp[1]*x + vp[5]*y + vp[9]*z + vp[13];
+        const cw = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+        if (cw <= 0.2) continue;
+        projected.push({ sx: (cx / cw * 0.5 + 0.5) * w, sy: (0.5 - cy / cw * 0.5) * h, r: Math.max(4, (Math.max(d.sx, d.sy, d.sz) * h * 0.45) / cw), cw, d });
+      }
+      projected.sort((a, b) => b.cw - a.cw);
+      for (const p of projected) {
+        const c = p.d.col;
+        ctx2d.fillStyle = `rgb(${Math.min(255,(c[0]*255)|0)},${Math.min(255,(c[1]*255)|0)},${Math.min(255,(c[2]*255)|0)})`;
+        if (p.d.kind === "sph") {
+          ctx2d.beginPath(); ctx2d.arc(p.sx, p.sy, p.r * 0.6, 0, Math.PI * 2); ctx2d.fill();
+        } else {
+          ctx2d.fillRect(p.sx - p.r * 0.5, p.sy - p.r * 0.5, p.r, p.r * (p.d.sy / Math.max(0.2, p.d.sx)));
+        }
+      }
+    }
+  }
+
+  function clearJust() { for (const k in Just) Just[k] = false; }
+
+  // === WORLD-SPECIFIC SIMULATION & RENDER ===
+
+  const st = {
+    time: 0,
+    tick: 0,
+    brickfilm12Fps: false,
+    p1: { x: -2.25, y: 0.75, z: 1.5, yaw: 0, combo: 0, swingT: 0, parryCount: 0, studs: 12 },
+    p2: { x: -2.25, y: 0.75, z: -1.5, yaw: 0, combo: 0, swingT: 0, parryCount: 0, studs: 12 },
+    bridgeProgress: 0.2,
+    bridgeBlocks: 8,
+    scatterStuds: [],
+    respawns: 0,
+    probeAngle: 0,
+    probeHp: 6
+  };
+
+  function spawnStudScatter(ox, oy, oz) {
+    st.respawns++;
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      st.scatterStuds.push({
+        x: ox, y: oy + 0.5, z: oz,
+        vx: Math.cos(a) * (3.2 + (i % 3) * 0.9),
+        vy: 4.5 + (i % 2) * 1.5,
+        vz: Math.sin(a) * (3.2 + (i % 3) * 0.9),
+        col: i % 2 === 0 ? [0.98, 0.82, 0.2] : [0.35, 0.84, 0.98]
+      });
+    }
+    Foley.click(620, 0.14);
+    Foley.chime(330);
+  }
+
+  function swingFoil(p, pitchBase) {
+    p.combo = (p.combo % 3) + 1;
+    p.swingT = 0.28;
+    const probeX = 4.5 + Math.cos(st.probeAngle) * 1.4;
+    const probeZ = Math.sin(st.probeAngle) * 1.8;
+    if (Math.hypot(p.x - probeX, p.z - probeZ) < 4.5) {
+      p.parryCount++;
+      p.studs += 3;
+      st.probeHp = st.probeHp > 1 ? st.probeHp - 1 : 6;
+      Foley.chime(pitchBase + p.combo * 110);
+    } else {
+      Foley.tone(pitchBase + p.combo * 75, 0.14, "sawtooth", 0.08, pitchBase * 0.65);
+    }
+  }
+
+  const bfBtn = document.createElement("button");
+  bfBtn.textContent = "Toggle 12-FPS Brickfilm (B)";
+  bfBtn.onclick = () => { st.brickfilm12Fps = !st.brickfilm12Fps; bfBtn.classList.toggle("active", st.brickfilm12Fps); Foley.click(1050, 0.1); };
+  actionsEl.appendChild(bfBtn);
+  const brBtn = document.createElement("button");
+  brBtn.textContent = "Assemble Stud-Bridge (E)";
+  brBtn.onclick = () => { st.bridgeProgress = Math.min(1, st.bridgeProgress + 0.25); Foley.chime(587); };
+  actionsEl.appendChild(brBtn);
+  const scBtn = document.createElement("button");
+  scBtn.textContent = "Stud-Scatter Respawn (X)";
+  scBtn.onclick = () => { spawnStudScatter(st.p1.x, st.p1.y, st.p1.z); st.p1.x = -2.25; st.p1.z = 1.5; };
+  actionsEl.appendChild(scBtn);
+
+  // Draws an original rounded-capsule Peg-Pal (bean visor head, floating spherical hands, magnetic back-stud, Energy-Foil)
+  function drawPegPal(p, col, bladeCol, animT) {
+    const stride = Math.sin(animT * 9.0) * 0.16;
+    const y = p.y;
+    // Rounded-capsule body (stacked smooth cylinders/spheres)
+    drawShape("cyl", p.x, y + 0.55, p.z, 0.66, 0.72, 0.56, col, 0, p.yaw, 0, 0.08);
+    drawShape("sph", p.x, y + 0.92, p.z, 0.66, 0.34, 0.56, col, 0, p.yaw, 0, 0.08);
+    drawShape("sph", p.x, y + 0.2, p.z, 0.66, 0.34, 0.56, col, 0, p.yaw, 0, 0.08);
+    // Magnetic back-stud
+    drawShape("cyl", p.x - Math.sin(p.yaw) * 0.34, y + 0.62, p.z - Math.cos(p.yaw) * 0.34, 0.24, 0.14, 0.24, [0.92, 0.88, 0.45], Math.PI * 0.5, p.yaw, 0, 0.25);
+    // Bean-visor head
+    drawShape("sph", p.x, y + 1.38, p.z, 0.62, 0.56, 0.58, [0.96, 0.93, 0.84], 0, p.yaw, 0, 0.08);
+    drawShape("box", p.x + Math.sin(p.yaw) * 0.26, y + 1.42, p.z + Math.cos(p.yaw) * 0.26, 0.42, 0.18, 0.14, [0.1, 0.18, 0.34], 0, p.yaw, 0, 0.25);
+    // Floating spherical hands
+    const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
+    const rx = Math.cos(p.yaw), rz = -Math.sin(p.yaw);
+    drawShape("sph", p.x - rx * 0.56, y + 0.68 + stride, p.z - rz * 0.56, 0.24, 0.24, 0.24, col, 0, 0, 0, 0.15);
+    const hx = p.x + rx * 0.58 + fx * 0.24;
+    const hz = p.z + rz * 0.58 + fz * 0.24;
+    drawShape("sph", hx, y + 0.72 - stride, hz, 0.24, 0.24, 0.24, col, 0, 0, 0, 0.15);
+    // Energy-Foil hilt + glowing 3-hit smear arc
+    const swingAngle = p.swingT > 0 ? (0.8 - (p.swingT / 0.28) * 1.9) * (p.combo === 2 ? -1 : 1) : 0.25;
+    drawShape("cyl", hx + fx * 0.18, y + 0.88, hz + fz * 0.18, 0.09, 0.34, 0.09, [0.75, 0.8, 0.88], 0.4, p.yaw, swingAngle);
+    drawShape("cyl", hx + fx * 0.55, y + 1.32, hz + fz * 0.55, 0.11, 1.35, 0.11, bladeCol, 0.55, p.yaw, swingAngle, 0.68);
+    if (p.swingT > 0) {
+      drawShape("box", hx + fx * 0.72, y + 1.15, hz + fz * 0.72, 1.15, 0.16, 0.45, bladeCol, 0, p.yaw + swingAngle, 0, 0.55);
+    }
+  }
+
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    st.time += dt;
+    st.tick++;
+
+    if (Just["KeyB"]) { st.brickfilm12Fps = !st.brickfilm12Fps; bfBtn.classList.toggle("active", st.brickfilm12Fps); Foley.click(1050, 0.1); }
+    if (Just["Space"]) swingFoil(st.p1, 440);
+    if (Just["Enter"]) swingFoil(st.p2, 520);
+    if (Just["KeyX"]) { spawnStudScatter(st.p1.x, st.p1.y, st.p1.z); st.p1.x = -2.25; st.p1.z = 1.5; }
+
+    // P1 WASD + P2 Arrows (with friendly co-op wingman autopilot when P2 keys idle)
+    const speed = 5.4;
+    let p1x = (Keys["KeyD"] ? 1 : 0) - (Keys["KeyA"] ? 1 : 0);
+    let p1z = (Keys["KeyS"] ? 1 : 0) - (Keys["KeyW"] ? 1 : 0);
+    if (p1x || p1z) {
+      const il = 1 / Math.hypot(p1x, p1z);
+      st.p1.x = Math.max(-5.5, Math.min(7.5, st.p1.x + p1x * il * speed * dt));
+      st.p1.z = Math.max(-4.0, Math.min(4.0, st.p1.z + p1z * il * speed * dt));
+      st.p1.yaw = Math.atan2(p1x, p1z);
+    }
+    let p2x = (Keys["ArrowRight"] ? 1 : 0) - (Keys["ArrowLeft"] ? 1 : 0);
+    let p2z = (Keys["ArrowDown"] ? 1 : 0) - (Keys["ArrowUp"] ? 1 : 0);
+    if (p2x || p2z) {
+      const il = 1 / Math.hypot(p2x, p2z);
+      st.p2.x = Math.max(-5.5, Math.min(7.5, st.p2.x + p2x * il * speed * dt));
+      st.p2.z = Math.max(-4.0, Math.min(4.0, st.p2.z + p2z * il * speed * dt));
+      st.p2.yaw = Math.atan2(p2x, p2z);
+    } else {
+      const tx = st.p1.x - 0.8, tz = st.p1.z - 2.0;
+      const dx = tx - st.p2.x, dz = tz - st.p2.z;
+      if (Math.hypot(dx, dz) > 0.35) {
+        st.p2.x += dx * 2.2 * dt; st.p2.z += dz * 2.2 * dt;
+        st.p2.yaw = Math.atan2(dx, dz);
+      }
+    }
+
+    if (Keys["KeyE"] || Math.abs(st.p1.x - 0.5) < 1.8) {
+      st.bridgeProgress = Math.min(1.0, st.bridgeProgress + 0.45 * dt);
+    }
+    st.p1.swingT = Math.max(0, st.p1.swingT - dt);
+    st.p2.swingT = Math.max(0, st.p2.swingT - dt);
+    st.probeAngle += 1.45 * dt;
+
+    // Update stud-scatter physics + friendly pickup
+    for (let i = st.scatterStuds.length - 1; i >= 0; i--) {
+      const s = st.scatterStuds[i];
+      s.vy -= 14.0 * dt;
+      s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt;
+      if (s.y < 0.2) { s.y = 0.2; s.vy = Math.abs(s.vy) * 0.45; s.vx *= 0.78; s.vz *= 0.78; }
+      if (Math.hypot(s.x - st.p1.x, s.z - st.p1.z) < 0.9 && s.vy < 1.5) {
+        st.p1.studs++; st.scatterStuds.splice(i, 1); Foley.click(1280, 0.08);
+      }
+    }
+
+    // Live 12-FPS Brickfilm stepping: Math.floor(t * 12) / 12
+    const animT = st.brickfilm12Fps ? Math.floor(st.time * 12) / 12 : st.time;
+
+    clearDraws();
+    Gfx.cam.eye = [1.0 + st.p1.x * 0.28, 7.2, 10.6];
+    Gfx.cam.tgt = [1.0 + st.p1.x * 0.28, 1.0, 0];
+
+    // Left & Right 0.75m-snapped Snap-Block Decks with Starlight Chasm between
+    drawShape("box", -3.0, -0.375, 0, 6.0, 0.75, 9.0, [0.16, 0.22, 0.34]);
+    drawShape("box", 5.25, -0.375, 0, 6.0, 0.75, 9.0, [0.18, 0.24, 0.38]);
+    // Snap studs embossed on decks
+    for (let sx = -5; sx <= -1; sx += 2) for (let sz = -3; sz <= 3; sz += 2) {
+      drawShape("cyl", sx * 0.75, 0.08, sz * 0.75, 0.42, 0.14, 0.42, [0.24, 0.32, 0.48]);
+    }
+
+    // Telekinetic self-assembling 0.75m stud-bridge across chasm (x = 0.0 .. 2.25)
+    for (let b = 0; b < st.bridgeBlocks; b++) {
+      const thresh = b / st.bridgeBlocks;
+      const u = Math.max(0, Math.min(1, (st.bridgeProgress - thresh) * 4.5));
+      const bx = 0.375 + (b % 3) * 0.75;
+      const bz = -1.125 + Math.floor(b / 3) * 0.75;
+      const lift = (1 - u) * (2.6 + Math.sin(animT * 4 + b) * 0.4);
+      drawShape("box", bx, -0.18 + lift, bz, 0.72, 0.36, 0.72, u > 0.9 ? [0.26, 0.85, 0.98] : [0.78, 0.48, 0.98], (1 - u) * 0.8, (1 - u) * 1.4, 0, 0.25);
+    }
+
+    // Hovering Training Probe (parry target)
+    const prX = 4.5 + Math.cos(animT * 1.45) * 1.4;
+    const prZ = Math.sin(animT * 1.45) * 1.8;
+    drawShape("sph", prX, 1.8 + Math.sin(animT * 3.5) * 0.25, prZ, 0.85, 0.85, 0.85, [0.96, 0.36, 0.42], 0, animT * 2, 0, 0.25);
+
+    // P1 & P2 Rounded-Capsule Peg-Pals
+    drawPegPal(st.p1, [0.22, 0.76, 0.98], [0.35, 0.96, 0.82], animT);
+    drawPegPal(st.p2, [0.98, 0.72, 0.22], [0.98, 0.42, 0.76], animT);
+
+    // Scattered bouncy studs
+    for (const s of st.scatterStuds) {
+      drawShape("cyl", s.x, s.y, s.z, 0.28, 0.14, 0.28, s.col, 0, animT * 5, 0, 0.35);
+    }
+
+    renderFrame([0.04, 0.06, 0.14]);
+
+    statsEl.textContent =
+      "P1 Peg-Pal: combo=" + st.p1.combo + "/3 | parries=" + st.p1.parryCount + " | studs=" + st.p1.studs +
+      "\nP2 Peg-Pal: combo=" + st.p2.combo + "/3 | parries=" + st.p2.parryCount + " | studs=" + st.p2.studs +
+      "\nStud-Bridge Assembly: " + Math.round(st.bridgeProgress * 100) + "% | Respawns: " + st.respawns;
+    sideEl.textContent =
+      "Brickfilm Stepper: " + (st.brickfilm12Fps ? "12-FPS ACTIVE" : "SMOOTH 60-FPS") +
+      "\nEval Time: " + animT.toFixed(3) + "s" +
+      "\nRig: Rounded-Capsule Peg-Pals\n(Bean Visor + Floating Hands + Back-Stud)";
+    perfEl.textContent = Gfx.mode + " 3D | " + (st.brickfilm12Fps ? "12-FPS Brickfilm" : "60-FPS") + " | Bridge " + Math.round(st.bridgeProgress * 100) + "%";
+
+    window.__wishState = { slug: "snapbrick_starknights_coop", tick: st.tick, brickfilm12Fps: st.brickfilm12Fps, bridgeProgress: Number(st.bridgeProgress.toFixed(2)), p1Pos: [st.p1.x, st.p1.y, st.p1.z], p2Pos: [st.p2.x, st.p2.y, st.p2.z] };
+    clearJust();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>

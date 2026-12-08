@@ -1,0 +1,110 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_world.gd" id="1_main"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_main"]
+sky_top_color = Color(0.12, 0.08, 0.26, 1)
+sky_horizon_color = Color(0.32, 0.18, 0.45, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("SkyMat_main")
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.84, 0.94, 1)
+ambient_light_energy = 0.72
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(24.0, 0.75, 24.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.16, 0.14, 0.24, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+material = SubResource("Mat_floor")
+size = Vector3(24.0, 0.75, 24.0)
+
+[sub_resource type="CapsuleShape3D" id="Shape_actor"]
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_actor"]
+albedo_color = Color(0.24, 0.76, 0.96, 1)
+roughness = 0.35
+
+[sub_resource type="CapsuleMesh" id="Mesh_actor"]
+material = SubResource("Mat_actor")
+radius = 0.375
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_accent"]
+albedo_color = Color(0.98, 0.76, 0.22, 1)
+emission_enabled = true
+emission = Color(0.45, 0.32, 0.08, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_prop"]
+material = SubResource("Mat_accent")
+size = Vector3(1.5, 1.5, 0.75)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+material = SubResource("Mat_accent")
+top_radius = 1.8
+bottom_radius = 1.8
+height = 0.3
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(6.0, 12.0, 6.0)
+rotation = Vector3(-0.78, 0.45, 0.0)
+light_energy = 1.2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0.0, 3.75, 10.5)
+rotation = Vector3(-0.22, 0.0, 0.0)
+
+[node name="FloorDeck" type="StaticBody3D" parent="."]
+position = Vector3(0.0, -0.375, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorDeck"]
+shape = SubResource("Shape_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloorDeck"]
+mesh = SubResource("Mesh_floor")
+
+[node name="ActorNova" type="CharacterBody3D" parent="."]
+position = Vector3(-2.25, 0.75, 0.0)
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActorNova"]
+shape = SubResource("Shape_actor")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="ActorNova"]
+mesh = SubResource("Mesh_actor")
+
+[node name="JawMesh" type="MeshInstance3D" parent="ActorNova"]
+position = Vector3(0.0, 0.42, 0.35)
+scale = Vector3(0.25, 0.12, 0.12)
+mesh = SubResource("Mesh_prop")
+
+[node name="ActorPip" type="Node3D" parent="."]
+position = Vector3(2.25, 0.75, 0.0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="ActorPip"]
+mesh = SubResource("Mesh_actor")
+
+[node name="JawMesh" type="MeshInstance3D" parent="ActorPip"]
+position = Vector3(0.0, 0.42, 0.35)
+scale = Vector3(0.25, 0.12, 0.12)
+mesh = SubResource("Mesh_prop")

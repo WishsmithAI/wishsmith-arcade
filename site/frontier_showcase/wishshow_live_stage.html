@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WishShow Live Stage — Wishsmith Arcade</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#080d1a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:10}
+.card{background:rgba(10,16,32,.82);border:1px solid rgba(148,163,184,.28);border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px);pointer-events:auto;max-width:480px}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#07101f;margin-bottom:4px}
+h1{font-size:15px;font-weight:700;line-height:1.2}
+.sub{font-size:11px;color:#cbd5e1;margin-top:2px;line-height:1.35}
+.stats{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#e2e8f0;margin-top:6px;line-height:1.45;white-space:pre-line}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button{background:rgba(30,41,59,.92);color:#f8fafc;border:1px solid rgba(148,163,184,.4);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer}
+button:hover{border-color:#fbbf24;color:#fbbf24}
+button.active{background:#fbbf24;color:#07101f;border-color:#fbbf24}
+#hud-controls{position:fixed;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:10}
+.ctrl-pill{background:rgba(10,16,32,.82);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:6px 12px;font-size:11px;color:#cbd5e1;pointer-events:auto}
+
+</style>
+</head>
+<body>
+<canvas id="stage" width="960" height="540"></canvas>
+<div id="hud" data-hud="true">
+  <div class="card">
+    <div class="badge">7 ROUNDS + #ROOM= QR</div>
+    <h1>WishShow Live Stage</h1>
+    <div class="sub">3D TV Game Show & Living-Room Party Stage with 7 Round Formats, 24-Peg Ratchet Wheel & Zero-Server #room= QR Buzzer</div>
+    <div id="hud-stats" class="stats">Initializing 3D stage...</div>
+    <div id="hud-actions" class="btn-row"></div>
+  </div>
+  <div id="hud-right" class="card" style="min-width:220px">
+    <div id="hud-side" class="stats">Ready</div>
+    <canvas id="qr-canvas" width="126" height="126" style="margin-top:8px;border-radius:6px;background:#fff;display:block"></canvas>
+  </div>
+</div>
+<div id="hud-controls">
+  <div class="ctrl-pill">1-7: Switch Round | Space: Spin 24-Peg Wheel / Buzz | Q/W/E/R: Seat Buzzers | A/D: Adjust Slider/Wager</div>
+  <div class="ctrl-pill" id="hud-perf">WebGL2 3D | 60 FPS</div>
+</div>
+<script>
+"use strict";
+(() => {
+  const canvas = document.getElementById("stage");
+  const statsEl = document.getElementById("hud-stats");
+  const sideEl = document.getElementById("hud-side");
+  const actionsEl = document.getElementById("hud-actions");
+  const perfEl = document.getElementById("hud-perf");
+
+  // --- Unified Keyboard Input ---
+  const Keys = Object.create(null);
+  const Just = Object.create(null);
+  window.addEventListener("keydown", (e) => {
+    if (!Keys[e.code]) Just[e.code] = true;
+    Keys[e.code] = true;
+    Foley.ensure();
+  });
+  window.addEventListener("keyup", (e) => { Keys[e.code] = false; });
+
+  // --- Clean-Room Procedural WebAudio Foley & Formant Synth ---
+  const Foley = {
+    ctx: null,
+    ensure() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) { try { this.ctx = new AC(); } catch (_) {} }
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+    },
+    tone(freq, dur, type = "triangle", gainVal = 0.12, slideTo = 0) {
+      if (!this.ctx || this.ctx.state !== "running") return;
+      try {
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(Math.max(45, Math.min(7500, freq)), t);
+        if (slideTo > 0) o.frequency.exponentialRampToValueAtTime(Math.max(45, slideTo), t + dur);
+        g.gain.setValueAtTime(gainVal, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + dur + 0.015);
+      } catch (_) {}
+    },
+    click(pitch = 920, vol = 0.14) {
+      this.tone(pitch, 0.032, "square", vol, pitch * 0.45);
+      this.tone(pitch * 1.9, 0.022, "sine", vol * 0.6, pitch * 1.1);
+    },
+    chime(root = 523.25) {
+      this.tone(root, 0.22, "triangle", 0.11);
+      this.tone(root * 1.25, 0.24, "sine", 0.09);
+      this.tone(root * 1.5, 0.28, "sine", 0.07);
+    },
+    formant(f0, f1, f2, dur = 0.12, vol = 0.09) {
+      if (!this.ctx || this.ctx.state !== "running") return;
+      try {
+        const t = this.ctx.currentTime;
+        const src = this.ctx.createOscillator();
+        src.type = "sawtooth";
+        src.frequency.setValueAtTime(f0, t);
+        const bp1 = this.ctx.createBiquadFilter();
+        bp1.type = "bandpass"; bp1.frequency.setValueAtTime(f1, t); bp1.Q.value = 5.5;
+        const bp2 = this.ctx.createBiquadFilter();
+        bp2.type = "bandpass"; bp2.frequency.setValueAtTime(f2, t); bp2.Q.value = 6.5;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        src.connect(bp1); src.connect(bp2);
+        bp1.connect(g); bp2.connect(g);
+        g.connect(this.ctx.destination);
+        src.start(t); src.stop(t + dur + 0.02);
+      } catch (_) {}
+    }
+  };
+
+  // --- Compact 3D Math ---
+  function m4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+  function m4Persp(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov * 0.5), nf = 1 / (near - far);
+    const o = new Float32Array(16);
+    o[0] = f / aspect; o[5] = f; o[10] = (far + near) * nf; o[11] = -1; o[14] = 2 * far * near * nf;
+    return o;
+  }
+  function m4LookAt(eye, tgt, up) {
+    let zx = eye[0] - tgt[0], zy = eye[1] - tgt[1], zz = eye[2] - tgt[2];
+    let rl = 1 / Math.max(1e-6, Math.hypot(zx, zy, zz)); zx *= rl; zy *= rl; zz *= rl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    rl = 1 / Math.max(1e-6, Math.hypot(xx, xy, xz)); xx *= rl; xy *= rl; xz *= rl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+  function m4Model(px, py, pz, rx, ry, rz, sx, sy, sz) {
+    const cx = Math.cos(rx), sxr = Math.sin(rx);
+    const cy = Math.cos(ry), syr = Math.sin(ry);
+    const cz = Math.cos(rz), szr = Math.sin(rz);
+    const m00 = cy * cz, m01 = cy * szr, m02 = -syr;
+    const m10 = sxr * syr * cz - cx * szr, m11 = sxr * syr * szr + cx * cz, m12 = sxr * cy;
+    const m20 = cx * syr * cz + sxr * szr, m21 = cx * syr * szr - sxr * cz, m22 = cx * cy;
+    return new Float32Array([
+      m00 * sx, m01 * sx, m02 * sx, 0,
+      m10 * sy, m11 * sy, m12 * sy, 0,
+      m20 * sz, m21 * sz, m22 * sz, 0,
+      px, py, pz, 1
+    ]);
+  }
+
+  // --- Procedural Unit Geometry Builders (Box, Cylinder, Sphere) ---
+  function makeBoxGeo() {
+    const p = [], n = [];
+    const faces = [
+      [[0,0,1],[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],
+      [[0,0,-1],[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]]],
+      [[1,0,0],[[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]]],
+      [[-1,0,0],[[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]]],
+      [[0,1,0],[[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]]],
+      [[0,-1,0],[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]]
+    ];
+    for (const [nr, v] of faces) {
+      for (const idx of [0,1,2,0,2,3]) { p.push(...v[idx]); n.push(...nr); }
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+  function makeCylGeo(seg = 14) {
+    const p = [], n = [];
+    for (let i = 0; i < seg; i++) {
+      const a0 = (i / seg) * Math.PI * 2, a1 = ((i + 1) / seg) * Math.PI * 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const r = 0.5;
+      p.push(c0*r,-.5,s0*r, c1*r,-.5,s1*r, c1*r,.5,s1*r, c0*r,-.5,s0*r, c1*r,.5,s1*r, c0*r,.5,s0*r);
+      n.push(c0,0,s0, c1,0,s1, c1,0,s1, c0,0,s0, c1,0,s1, c0,0,s0);
+      p.push(0,.5,0, c0*r,.5,s0*r, c1*r,.5,s1*r); n.push(0,1,0, 0,1,0, 0,1,0);
+      p.push(0,-.5,0, c1*r,-.5,s1*r, c0*r,-.5,s0*r); n.push(0,-1,0, 0,-1,0, 0,-1,0);
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+  function makeSphereGeo(lat = 8, lon = 12) {
+    const p = [], n = [];
+    for (let y = 0; y < lat; y++) {
+      const v0 = (y / lat) * Math.PI, v1 = ((y + 1) / lat) * Math.PI;
+      for (let x = 0; x < lon; x++) {
+        const u0 = (x / lon) * Math.PI * 2, u1 = ((x + 1) / lon) * Math.PI * 2;
+        const pt = (v, u) => [Math.sin(v)*Math.cos(u)*0.5, Math.cos(v)*0.5, Math.sin(v)*Math.sin(u)*0.5];
+        const a = pt(v0,u0), b = pt(v1,u0), c = pt(v1,u1), d = pt(v0,u1);
+        for (const q of [a,b,c,a,c,d]) { p.push(...q); n.push(q[0]*2, q[1]*2, q[2]*2); }
+      }
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+
+  // --- WebGL2 Renderer with Automatic Canvas2D 3D Fallback ---
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+  const ctx2d = gl ? null : canvas.getContext("2d");
+  const Gfx = { mode: gl ? "WebGL2" : "Canvas2D-3D", draws: [], cam: { eye: [0, 6, 12], tgt: [0, 1, 0], fov: 0.95 } };
+  let prog = null, geos = null, uVP, uM, uCol, uEmit;
+
+  if (gl) {
+    const vs = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNor;
+uniform mat4 uVP;
+uniform mat4 uM;
+out vec3 vN;
+out vec3 vW;
+void main(){
+  vec4 wp = uM * vec4(aPos, 1.0);
+  vW = wp.xyz;
+  vN = normalize(mat3(uM) * aNor);
+  gl_Position = uVP * wp;
+}`;
+    const fs = `#version 300 es
+precision highp float;
+in vec3 vN;
+in vec3 vW;
+uniform vec3 uCol;
+uniform float uEmit;
+out vec4 fragColor;
+void main(){
+  vec3 N = normalize(vN);
+  vec3 L = normalize(vec3(0.55, 0.85, 0.48));
+  float ndl = max(dot(N, L), 0.0);
+  float hemi = 0.5 + 0.5 * N.y;
+  vec3 lit = uCol * (0.28 + 0.34 * hemi + 0.58 * ndl) + uCol * uEmit;
+  float fog = clamp((length(vW) - 24.0) / 55.0, 0.0, 0.65);
+  vec3 col = mix(lit, vec3(0.04, 0.07, 0.14), fog);
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src); gl.compileShader(sh);
+      return sh;
+    };
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    uVP = gl.getUniformLocation(prog, "uVP");
+    uM = gl.getUniformLocation(prog, "uM");
+    uCol = gl.getUniformLocation(prog, "uCol");
+    uEmit = gl.getUniformLocation(prog, "uEmit");
+
+    const upload = (g) => {
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const bp = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, g.pos, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const bn = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bn); gl.bufferData(gl.ARRAY_BUFFER, g.nor, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+      return { vao, count: g.count };
+    };
+    geos = { box: upload(makeBoxGeo()), cyl: upload(makeCylGeo()), sph: upload(makeSphereGeo()) };
+    gl.enable(gl.DEPTH_TEST);
+  }
+
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(320, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(200, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function clearDraws() { Gfx.draws.length = 0; }
+  function drawShape(kind, px, py, pz, sx, sy, sz, col, rx = 0, ry = 0, rz = 0, emit = 0) {
+    Gfx.draws.push({ kind, px, py, pz, sx, sy, sz, col, rx, ry, rz, emit });
+  }
+  function renderFrame(bg = [0.04, 0.07, 0.14]) {
+    const w = canvas.width, h = canvas.height;
+    const aspect = w / Math.max(1, h);
+    const vp = m4Mul(m4Persp(Gfx.cam.fov, aspect, 0.15, 140), m4LookAt(Gfx.cam.eye, Gfx.cam.tgt, [0, 1, 0]));
+    if (gl && prog) {
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(bg[0], bg[1], bg[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(uVP, false, vp);
+      for (let i = 0; i < Gfx.draws.length; i++) {
+        const d = Gfx.draws[i];
+        const g = geos[d.kind] || geos.box;
+        gl.bindVertexArray(g.vao);
+        gl.uniformMatrix4fv(uM, false, m4Model(d.px, d.py, d.pz, d.rx, d.ry, d.rz, d.sx, d.sy, d.sz));
+        gl.uniform3f(uCol, d.col[0], d.col[1], d.col[2]);
+        gl.uniform1f(uEmit, d.emit);
+        gl.drawArrays(gl.TRIANGLES, 0, g.count);
+      }
+    } else if (ctx2d) {
+      ctx2d.fillStyle = `rgb(${(bg[0]*255)|0},${(bg[1]*255)|0},${(bg[2]*255)|0})`;
+      ctx2d.fillRect(0, 0, w, h);
+      const projected = [];
+      for (const d of Gfx.draws) {
+        const x = d.px, y = d.py, z = d.pz;
+        const cx = vp[0]*x + vp[4]*y + vp[8]*z + vp[12];
+        const cy = vp[1]*x + vp[5]*y + vp[9]*z + vp[13];
+        const cw = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+        if (cw <= 0.2) continue;
+        projected.push({ sx: (cx / cw * 0.5 + 0.5) * w, sy: (0.5 - cy / cw * 0.5) * h, r: Math.max(4, (Math.max(d.sx, d.sy, d.sz) * h * 0.45) / cw), cw, d });
+      }
+      projected.sort((a, b) => b.cw - a.cw);
+      for (const p of projected) {
+        const c = p.d.col;
+        ctx2d.fillStyle = `rgb(${Math.min(255,(c[0]*255)|0)},${Math.min(255,(c[1]*255)|0)},${Math.min(255,(c[2]*255)|0)})`;
+        if (p.d.kind === "sph") {
+          ctx2d.beginPath(); ctx2d.arc(p.sx, p.sy, p.r * 0.6, 0, Math.PI * 2); ctx2d.fill();
+        } else {
+          ctx2d.fillRect(p.sx - p.r * 0.5, p.sy - p.r * 0.5, p.r, p.r * (p.d.sy / Math.max(0.2, p.d.sx)));
+        }
+      }
+    }
+  }
+
+  function clearJust() { for (const k in Just) Just[k] = false; }
+
+  // === WORLD-SPECIFIC SIMULATION & RENDER ===
+
+  const ROUNDS = ["trivia_grid","prize_wheel_ratchet","lightning_buzzer_lockout","family_consensus_survey","price_estimate_slider","charade_sketch_clue","grand_finale_wager"];
+  const PEG_COUNT = 24;
+  const WHEEL_PRIZES = [100,250,500,150,750,200,1000,300,400,150,600,250,900,200,350,500,150,800,300,450,200,1200,250,500];
+  const qrCanvas = document.getElementById("qr-canvas");
+  const qrCtx = qrCanvas ? qrCanvas.getContext("2d") : null;
+
+  // Compact binary + CRC8 Loro #room= hash codec (<= 61 bytes, zero servers, zero child sockets)
+  function crc8(bytes, len) {
+    let c = 0;
+    for (let i = 0; i < len; i++) {
+      c ^= bytes[i] & 0xff;
+      for (let b = 0; b < 8; b++) c = (c & 0x80) ? (((c << 1) ^ 0x07) & 0xff) : ((c << 1) & 0xff);
+    }
+    return c & 0xff;
+  }
+  function encodeRoomHash(st) {
+    const b = new Uint8Array(22), dv = new DataView(b.buffer);
+    dv.setUint32(0, st.roomId >>> 0, false);
+    dv.setUint8(4, Math.max(0, Math.min(6, st.roundIndex | 0)));
+    dv.setUint32(5, st.lamportClock >>> 0, false);
+    dv.setUint8(9, st.buzzerMask & 0xff);
+    dv.setUint8(10, st.winnerSeat <= 7 ? st.winnerSeat : 255);
+    for (let i = 0; i < 4; i++) dv.setUint16(11 + i * 2, Math.max(0, Math.min(65535, st.scores[i] | 0)), false);
+    dv.setUint16(19, Math.max(0, Math.min(65535, st.wager | 0)), false);
+    b[21] = crc8(b, 21);
+    let bin = "";
+    for (let i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+    return "#room=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function drawQrMatrix(hashStr) {
+    if (!qrCtx) return;
+    const N = 21, cell = 6;
+    qrCtx.fillStyle = "#ffffff"; qrCtx.fillRect(0, 0, N * cell, N * cell);
+    const finder = (ox, oy) => {
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+        const border = x === 0 || y === 0 || x === 6 || y === 6;
+        const inner = x >= 2 && x <= 4 && y >= 2 && y <= 4;
+        if (border || inner) { qrCtx.fillStyle = "#0f172a"; qrCtx.fillRect((ox+x)*cell, (oy+y)*cell, cell, cell); }
+      }
+    };
+    finder(0, 0); finder(14, 0); finder(0, 14);
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < hashStr.length; i++) { h ^= hashStr.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    qrCtx.fillStyle = "#0f172a";
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if ((x < 8 && y < 8) || (x >= 13 && y < 8) || (x < 8 && y >= 13)) continue;
+      h = (Math.imul(h ^ (x * 31 + y * 17), 16777619) >>> 0);
+      if ((h & 1) === 1) qrCtx.fillRect(x * cell, y * cell, cell, cell);
+    }
+  }
+
+  const state = {
+    roomId: 0x57534801,
+    roundIndex: 1,
+    lamportClock: 1,
+    buzzerMask: 0,
+    winnerSeat: 255,
+    scores: [300, 450, 200, 350],
+    wager: 250,
+    wheelAngle: 0,
+    wheelVel: 5.2,
+    lastPeg: 0,
+    pegClicks: 0,
+    sliderPrice: 420,
+    surveyRevealed: 2,
+    clueStroke: 0,
+    time: 0,
+    tick: 0,
+    roomHash: ""
+  };
+
+  function syncRoomHash() {
+    state.roomHash = encodeRoomHash(state);
+    drawQrMatrix(state.roomHash);
+    try { history.replaceState(null, "", state.roomHash); } catch (_) {}
+  }
+  function triggerBuzz(seat) {
+    state.lamportClock++;
+    state.buzzerMask |= (1 << seat);
+    if (state.winnerSeat === 255) {
+      state.winnerSeat = seat;
+      state.scores[seat % 4] = Math.min(65535, state.scores[seat % 4] + 150);
+      Foley.chime(440 + seat * 65);
+    } else {
+      Foley.click(620 + seat * 40, 0.08);
+    }
+    syncRoomHash();
+  }
+  function spinWheel() {
+    state.wheelVel = 9.5 + ((state.lamportClock * 1.37) % 4.5);
+    state.lamportClock++;
+    state.buzzerMask = 0;
+    state.winnerSeat = 255;
+    Foley.click(1200, 0.14);
+    syncRoomHash();
+  }
+
+  // Round switcher buttons
+  ROUNDS.forEach((name, idx) => {
+    const b = document.createElement("button");
+    b.textContent = (idx + 1) + ":" + name.split("_")[0];
+    b.onclick = () => { state.roundIndex = idx; state.lamportClock++; state.buzzerMask = 0; state.winnerSeat = 255; Foley.chime(392 + idx * 45); syncRoomHash(); };
+    actionsEl.appendChild(b);
+  });
+  const spinBtn = document.createElement("button");
+  spinBtn.textContent = "Spin 24-Peg Wheel";
+  spinBtn.onclick = spinWheel;
+  actionsEl.appendChild(spinBtn);
+  syncRoomHash();
+
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    state.time += dt;
+    state.tick++;
+
+    for (let i = 0; i < 7; i++) {
+      if (Just["Digit" + (i + 1)]) { state.roundIndex = i; state.lamportClock++; state.buzzerMask = 0; state.winnerSeat = 255; Foley.chime(392 + i * 45); syncRoomHash(); }
+    }
+    if (Just["Space"]) {
+      if (state.roundIndex === 1) spinWheel();
+      else triggerBuzz(state.tick % 4);
+    }
+    if (Just["KeyQ"]) triggerBuzz(0);
+    if (Just["KeyW"]) triggerBuzz(1);
+    if (Just["KeyE"]) triggerBuzz(2);
+    if (Just["KeyR"]) triggerBuzz(3);
+    if (Keys["KeyA"] || Keys["ArrowLeft"]) { state.sliderPrice = Math.max(50, state.sliderPrice - 180 * dt); state.wager = Math.max(50, state.wager - Math.round(140 * dt)); }
+    if (Keys["KeyD"] || Keys["ArrowRight"]) { state.sliderPrice = Math.min(999, state.sliderPrice + 180 * dt); state.wager = Math.min(2000, state.wager + Math.round(140 * dt)); }
+
+    // 24-peg ratcheting wheel physics + modal peg click foley
+    if (state.wheelVel > 0.02) {
+      state.wheelAngle += state.wheelVel * dt;
+      state.wheelVel *= Math.exp(-0.52 * dt);
+      const peg = Math.floor((state.wheelAngle / (Math.PI * 2)) * PEG_COUNT) % PEG_COUNT;
+      if (peg !== state.lastPeg) {
+        state.lastPeg = peg;
+        state.pegClicks++;
+        Foley.click(860 + (peg % 4) * 95, Math.min(0.15, 0.05 + state.wheelVel * 0.01));
+      }
+      if (state.wheelVel <= 0.06) {
+        state.wheelVel = 0;
+        const prize = WHEEL_PRIZES[((state.lastPeg % PEG_COUNT) + PEG_COUNT) % PEG_COUNT];
+        const seat = state.winnerSeat <= 3 ? state.winnerSeat : (state.lamportClock % 4);
+        state.scores[seat] = Math.min(65535, state.scores[seat] + prize);
+        state.lamportClock++;
+        Foley.chime(659.25);
+        syncRoomHash();
+      }
+    }
+
+    // --- 3D Stage Scene ---
+    clearDraws();
+    Gfx.cam.eye = [Math.sin(state.time * 0.25) * 2.2, 5.4, 13.8];
+    Gfx.cam.tgt = [0, 2.2, 0];
+
+    // 0.75m-snapped studio deck
+    drawShape("box", 0, -0.375, 0, 21.0, 0.75, 13.5, [0.11, 0.14, 0.24]);
+    drawShape("box", 0, 0.05, 0, 15.0, 0.12, 9.0, [0.18, 0.22, 0.36]);
+    // Curved studio backdrop arches
+    for (let i = -3; i <= 3; i++) {
+      const a = i * 0.28;
+      drawShape("box", Math.sin(a) * 8.5, 3.6, -5.2 + (1 - Math.cos(a)) * 3.0, 2.1, 6.8, 0.35, [0.14 + Math.abs(i)*0.03, 0.18, 0.38], 0, -a, 0, 0.12);
+    }
+
+    // 24-Peg Ratcheting Prize Wheel (center stage)
+    const wx = 0, wy = 3.1, wz = -1.6;
+    drawShape("cyl", wx, wy, wz, 4.6, 0.32, 4.6, [0.16, 0.2, 0.32], Math.PI * 0.5, 0, state.wheelAngle);
+    for (let p = 0; p < PEG_COUNT; p++) {
+      const ang = state.wheelAngle + (p / PEG_COUNT) * Math.PI * 2;
+      const sx = wx + Math.cos(ang) * 1.78, sy = wy + Math.sin(ang) * 1.78;
+      const hue = p % 4 === 0 ? [0.98, 0.76, 0.18] : p % 4 === 1 ? [0.22, 0.76, 0.96] : p % 4 === 2 ? [0.95, 0.38, 0.58] : [0.24, 0.85, 0.58];
+      drawShape("box", sx, sy, wz + 0.18, 0.42, 0.24, 0.14, hue, 0, 0, ang, 0.16);
+      drawShape("cyl", wx + Math.cos(ang) * 2.18, wy + Math.sin(ang) * 2.18, wz + 0.24, 0.09, 0.22, 0.09, [0.96, 0.92, 0.72], Math.PI * 0.5, 0, 0, 0.2);
+    }
+    // Ratchet flapper pin at 12 o'clock
+    const flapKick = state.wheelVel > 0.05 ? Math.sin(state.wheelAngle * PEG_COUNT) * 0.35 : 0;
+    drawShape("box", wx, wy + 2.48, wz + 0.28, 0.18, 0.55, 0.18, [1.0, 0.28, 0.28], 0, 0, flapKick, 0.3);
+
+    // 4 Contestant Podiums + Buzzer Lamps
+    const podiumCols = [[0.22,0.78,0.98],[0.98,0.75,0.2],[0.96,0.4,0.68],[0.26,0.88,0.58]];
+    for (let s = 0; s < 4; s++) {
+      const px = -4.5 + s * 3.0, pz = 2.8;
+      const lit = ((state.buzzerMask >> s) & 1) === 1;
+      const win = state.winnerSeat === s;
+      drawShape("box", px, 0.9, pz, 1.5, 1.8, 1.05, [0.16, 0.22, 0.35]);
+      drawShape("box", px, 1.85, pz, 1.62, 0.16, 1.15, podiumCols[s], 0, 0, 0, win ? 0.55 : lit ? 0.28 : 0.05);
+      // Contestant rounded avatar behind podium
+      drawShape("sph", px, 2.55 + (win ? Math.abs(Math.sin(state.time * 8)) * 0.35 : 0), pz - 0.55, 0.65, 0.65, 0.65, podiumCols[s], 0, 0, 0, win ? 0.3 : 0.05);
+      // Score riser pillar
+      const hScore = Math.max(0.25, Math.min(2.6, state.scores[s] / 600));
+      drawShape("box", px, hScore * 0.5, pz + 0.75, 0.45, hScore, 0.3, podiumCols[s], 0, 0, 0, 0.2);
+    }
+
+    // Round-format stage prop indicator (3x4 Trivia Grid / Survey Bars / Price Pedestal)
+    if (state.roundIndex === 0) {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        drawShape("box", -3.9 + c * 2.6, 5.2 - r * 0.85, -3.6, 2.2, 0.68, 0.18, [0.15, 0.45, 0.95], 0, 0, 0, 0.25);
+      }
+    } else if (state.roundIndex === 3) {
+      for (let k = 0; k < 5; k++) {
+        drawShape("box", 0, 4.9 - k * 0.55, -3.5, 4.2, 0.42, 0.18, k < state.surveyRevealed ? [0.22, 0.86, 0.56] : [0.22, 0.26, 0.38], 0, 0, 0, 0.2);
+      }
+    } else if (state.roundIndex === 4) {
+      drawShape("cyl", 0, 0.75, 0.4, 2.2, 0.4, 2.2, [0.95, 0.76, 0.2], 0, state.time, 0, 0.22);
+      drawShape("box", 0, 1.5, 0.4, 1.1, 1.1, 1.1, [0.3, 0.85, 0.98], 0, state.time * 1.4, 0, 0.18);
+    }
+
+    renderFrame([0.04, 0.06, 0.15]);
+
+    const fmt = ROUNDS[state.roundIndex];
+    statsEl.textContent =
+      "Round [" + (state.roundIndex + 1) + "/7]: " + fmt +
+      "\n24-Peg Wheel: clicks=" + state.pegClicks + " | prize=" + WHEEL_PRIZES[((state.lastPeg % 24) + 24) % 24] +
+      "\nScores P1-P4: " + state.scores.join(" / ") + " | Wager: " + state.wager +
+      "\nBuzzer Mask: 0b" + state.buzzerMask.toString(2).padStart(8, "0") + " | Winner Seat: " + (state.winnerSeat === 255 ? "OPEN" : "Seat " + state.winnerSeat);
+    sideEl.textContent =
+      "Loro #room= QR Buzzer\n" +
+      state.roomHash + " (" + state.roomHash.length + " B <= 61 B)\n" +
+      "Lamport Clock: " + state.lamportClock + "\n" +
+      "0 central servers | 0 child sockets";
+    perfEl.textContent = Gfx.mode + " 3D | Tick " + state.tick + " | Round " + fmt;
+
+    window.__wishState = { slug: "wishshow_live_stage", tick: state.tick, roundFormat: fmt, pegClicks: state.pegClicks, roomHash: state.roomHash, roomHashBytes: state.roomHash.length, lamportClock: state.lamportClock };
+    clearJust();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>

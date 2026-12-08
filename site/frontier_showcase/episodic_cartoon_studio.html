@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episodic Cartoon Studio — Wishsmith Arcade</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#080d1a;color:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:10}
+.card{background:rgba(10,16,32,.82);border:1px solid rgba(148,163,184,.28);border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px);pointer-events:auto;max-width:480px}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#f472b6;color:#07101f;margin-bottom:4px}
+h1{font-size:15px;font-weight:700;line-height:1.2}
+.sub{font-size:11px;color:#cbd5e1;margin-top:2px;line-height:1.35}
+.stats{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#e2e8f0;margin-top:6px;line-height:1.45;white-space:pre-line}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button{background:rgba(30,41,59,.92);color:#f8fafc;border:1px solid rgba(148,163,184,.4);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer}
+button:hover{border-color:#f472b6;color:#f472b6}
+button.active{background:#f472b6;color:#07101f;border-color:#f472b6}
+#hud-controls{position:fixed;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:10}
+.ctrl-pill{background:rgba(10,16,32,.82);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:6px 12px;font-size:11px;color:#cbd5e1;pointer-events:auto}
+
+</style>
+</head>
+<body>
+<canvas id="stage" width="960" height="540"></canvas>
+<div id="hud" data-hud="true">
+  <div class="card">
+    <div class="badge">90S 15-VISEME STUDIO</div>
+    <h1>Episodic Cartoon Studio</h1>
+    <div class="sub">Prompt-to-3D-Episode Studio with Branching inkjs Dialogue, 90s 15-Viseme Formant Voice, Metastream Cuts & Replay Export</div>
+    <div id="hud-stats" class="stats">Initializing 3D stage...</div>
+    <div id="hud-actions" class="btn-row"></div>
+  </div>
+  <div id="hud-right" class="card" style="min-width:220px">
+    <div id="hud-side" class="stats">Ready</div>
+    
+  </div>
+</div>
+<div id="hud-controls">
+  <div class="ctrl-pill">1-3: Branch Choice / Story Beat | Space: Play/Pause 90s Episode | C: Metastream Shot Cut | E: Export Replay JSON</div>
+  <div class="ctrl-pill" id="hud-perf">WebGL2 3D | 60 FPS</div>
+</div>
+<script>
+"use strict";
+(() => {
+  const canvas = document.getElementById("stage");
+  const statsEl = document.getElementById("hud-stats");
+  const sideEl = document.getElementById("hud-side");
+  const actionsEl = document.getElementById("hud-actions");
+  const perfEl = document.getElementById("hud-perf");
+
+  // --- Unified Keyboard Input ---
+  const Keys = Object.create(null);
+  const Just = Object.create(null);
+  window.addEventListener("keydown", (e) => {
+    if (!Keys[e.code]) Just[e.code] = true;
+    Keys[e.code] = true;
+    Foley.ensure();
+  });
+  window.addEventListener("keyup", (e) => { Keys[e.code] = false; });
+
+  // --- Clean-Room Procedural WebAudio Foley & Formant Synth ---
+  const Foley = {
+    ctx: null,
+    ensure() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) { try { this.ctx = new AC(); } catch (_) {} }
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+    },
+    tone(freq, dur, type = "triangle", gainVal = 0.12, slideTo = 0) {
+      if (!this.ctx || this.ctx.state !== "running") return;
+      try {
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(Math.max(45, Math.min(7500, freq)), t);
+        if (slideTo > 0) o.frequency.exponentialRampToValueAtTime(Math.max(45, slideTo), t + dur);
+        g.gain.setValueAtTime(gainVal, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + dur + 0.015);
+      } catch (_) {}
+    },
+    click(pitch = 920, vol = 0.14) {
+      this.tone(pitch, 0.032, "square", vol, pitch * 0.45);
+      this.tone(pitch * 1.9, 0.022, "sine", vol * 0.6, pitch * 1.1);
+    },
+    chime(root = 523.25) {
+      this.tone(root, 0.22, "triangle", 0.11);
+      this.tone(root * 1.25, 0.24, "sine", 0.09);
+      this.tone(root * 1.5, 0.28, "sine", 0.07);
+    },
+    formant(f0, f1, f2, dur = 0.12, vol = 0.09) {
+      if (!this.ctx || this.ctx.state !== "running") return;
+      try {
+        const t = this.ctx.currentTime;
+        const src = this.ctx.createOscillator();
+        src.type = "sawtooth";
+        src.frequency.setValueAtTime(f0, t);
+        const bp1 = this.ctx.createBiquadFilter();
+        bp1.type = "bandpass"; bp1.frequency.setValueAtTime(f1, t); bp1.Q.value = 5.5;
+        const bp2 = this.ctx.createBiquadFilter();
+        bp2.type = "bandpass"; bp2.frequency.setValueAtTime(f2, t); bp2.Q.value = 6.5;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        src.connect(bp1); src.connect(bp2);
+        bp1.connect(g); bp2.connect(g);
+        g.connect(this.ctx.destination);
+        src.start(t); src.stop(t + dur + 0.02);
+      } catch (_) {}
+    }
+  };
+
+  // --- Compact 3D Math ---
+  function m4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+  function m4Persp(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov * 0.5), nf = 1 / (near - far);
+    const o = new Float32Array(16);
+    o[0] = f / aspect; o[5] = f; o[10] = (far + near) * nf; o[11] = -1; o[14] = 2 * far * near * nf;
+    return o;
+  }
+  function m4LookAt(eye, tgt, up) {
+    let zx = eye[0] - tgt[0], zy = eye[1] - tgt[1], zz = eye[2] - tgt[2];
+    let rl = 1 / Math.max(1e-6, Math.hypot(zx, zy, zz)); zx *= rl; zy *= rl; zz *= rl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    rl = 1 / Math.max(1e-6, Math.hypot(xx, xy, xz)); xx *= rl; xy *= rl; xz *= rl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+  function m4Model(px, py, pz, rx, ry, rz, sx, sy, sz) {
+    const cx = Math.cos(rx), sxr = Math.sin(rx);
+    const cy = Math.cos(ry), syr = Math.sin(ry);
+    const cz = Math.cos(rz), szr = Math.sin(rz);
+    const m00 = cy * cz, m01 = cy * szr, m02 = -syr;
+    const m10 = sxr * syr * cz - cx * szr, m11 = sxr * syr * szr + cx * cz, m12 = sxr * cy;
+    const m20 = cx * syr * cz + sxr * szr, m21 = cx * syr * szr - sxr * cz, m22 = cx * cy;
+    return new Float32Array([
+      m00 * sx, m01 * sx, m02 * sx, 0,
+      m10 * sy, m11 * sy, m12 * sy, 0,
+      m20 * sz, m21 * sz, m22 * sz, 0,
+      px, py, pz, 1
+    ]);
+  }
+
+  // --- Procedural Unit Geometry Builders (Box, Cylinder, Sphere) ---
+  function makeBoxGeo() {
+    const p = [], n = [];
+    const faces = [
+      [[0,0,1],[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],
+      [[0,0,-1],[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]]],
+      [[1,0,0],[[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]]],
+      [[-1,0,0],[[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]]],
+      [[0,1,0],[[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]]],
+      [[0,-1,0],[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]]
+    ];
+    for (const [nr, v] of faces) {
+      for (const idx of [0,1,2,0,2,3]) { p.push(...v[idx]); n.push(...nr); }
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+  function makeCylGeo(seg = 14) {
+    const p = [], n = [];
+    for (let i = 0; i < seg; i++) {
+      const a0 = (i / seg) * Math.PI * 2, a1 = ((i + 1) / seg) * Math.PI * 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const r = 0.5;
+      p.push(c0*r,-.5,s0*r, c1*r,-.5,s1*r, c1*r,.5,s1*r, c0*r,-.5,s0*r, c1*r,.5,s1*r, c0*r,.5,s0*r);
+      n.push(c0,0,s0, c1,0,s1, c1,0,s1, c0,0,s0, c1,0,s1, c0,0,s0);
+      p.push(0,.5,0, c0*r,.5,s0*r, c1*r,.5,s1*r); n.push(0,1,0, 0,1,0, 0,1,0);
+      p.push(0,-.5,0, c1*r,-.5,s1*r, c0*r,-.5,s0*r); n.push(0,-1,0, 0,-1,0, 0,-1,0);
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+  function makeSphereGeo(lat = 8, lon = 12) {
+    const p = [], n = [];
+    for (let y = 0; y < lat; y++) {
+      const v0 = (y / lat) * Math.PI, v1 = ((y + 1) / lat) * Math.PI;
+      for (let x = 0; x < lon; x++) {
+        const u0 = (x / lon) * Math.PI * 2, u1 = ((x + 1) / lon) * Math.PI * 2;
+        const pt = (v, u) => [Math.sin(v)*Math.cos(u)*0.5, Math.cos(v)*0.5, Math.sin(v)*Math.sin(u)*0.5];
+        const a = pt(v0,u0), b = pt(v1,u0), c = pt(v1,u1), d = pt(v0,u1);
+        for (const q of [a,b,c,a,c,d]) { p.push(...q); n.push(q[0]*2, q[1]*2, q[2]*2); }
+      }
+    }
+    return { pos: new Float32Array(p), nor: new Float32Array(n), count: p.length / 3 };
+  }
+
+  // --- WebGL2 Renderer with Automatic Canvas2D 3D Fallback ---
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+  const ctx2d = gl ? null : canvas.getContext("2d");
+  const Gfx = { mode: gl ? "WebGL2" : "Canvas2D-3D", draws: [], cam: { eye: [0, 6, 12], tgt: [0, 1, 0], fov: 0.95 } };
+  let prog = null, geos = null, uVP, uM, uCol, uEmit;
+
+  if (gl) {
+    const vs = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNor;
+uniform mat4 uVP;
+uniform mat4 uM;
+out vec3 vN;
+out vec3 vW;
+void main(){
+  vec4 wp = uM * vec4(aPos, 1.0);
+  vW = wp.xyz;
+  vN = normalize(mat3(uM) * aNor);
+  gl_Position = uVP * wp;
+}`;
+    const fs = `#version 300 es
+precision highp float;
+in vec3 vN;
+in vec3 vW;
+uniform vec3 uCol;
+uniform float uEmit;
+out vec4 fragColor;
+void main(){
+  vec3 N = normalize(vN);
+  vec3 L = normalize(vec3(0.55, 0.85, 0.48));
+  float ndl = max(dot(N, L), 0.0);
+  float hemi = 0.5 + 0.5 * N.y;
+  vec3 lit = uCol * (0.28 + 0.34 * hemi + 0.58 * ndl) + uCol * uEmit;
+  float fog = clamp((length(vW) - 24.0) / 55.0, 0.0, 0.65);
+  vec3 col = mix(lit, vec3(0.04, 0.07, 0.14), fog);
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src); gl.compileShader(sh);
+      return sh;
+    };
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    uVP = gl.getUniformLocation(prog, "uVP");
+    uM = gl.getUniformLocation(prog, "uM");
+    uCol = gl.getUniformLocation(prog, "uCol");
+    uEmit = gl.getUniformLocation(prog, "uEmit");
+
+    const upload = (g) => {
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const bp = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, g.pos, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const bn = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bn); gl.bufferData(gl.ARRAY_BUFFER, g.nor, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+      return { vao, count: g.count };
+    };
+    geos = { box: upload(makeBoxGeo()), cyl: upload(makeCylGeo()), sph: upload(makeSphereGeo()) };
+    gl.enable(gl.DEPTH_TEST);
+  }
+
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(320, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(200, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function clearDraws() { Gfx.draws.length = 0; }
+  function drawShape(kind, px, py, pz, sx, sy, sz, col, rx = 0, ry = 0, rz = 0, emit = 0) {
+    Gfx.draws.push({ kind, px, py, pz, sx, sy, sz, col, rx, ry, rz, emit });
+  }
+  function renderFrame(bg = [0.04, 0.07, 0.14]) {
+    const w = canvas.width, h = canvas.height;
+    const aspect = w / Math.max(1, h);
+    const vp = m4Mul(m4Persp(Gfx.cam.fov, aspect, 0.15, 140), m4LookAt(Gfx.cam.eye, Gfx.cam.tgt, [0, 1, 0]));
+    if (gl && prog) {
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(bg[0], bg[1], bg[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(uVP, false, vp);
+      for (let i = 0; i < Gfx.draws.length; i++) {
+        const d = Gfx.draws[i];
+        const g = geos[d.kind] || geos.box;
+        gl.bindVertexArray(g.vao);
+        gl.uniformMatrix4fv(uM, false, m4Model(d.px, d.py, d.pz, d.rx, d.ry, d.rz, d.sx, d.sy, d.sz));
+        gl.uniform3f(uCol, d.col[0], d.col[1], d.col[2]);
+        gl.uniform1f(uEmit, d.emit);
+        gl.drawArrays(gl.TRIANGLES, 0, g.count);
+      }
+    } else if (ctx2d) {
+      ctx2d.fillStyle = `rgb(${(bg[0]*255)|0},${(bg[1]*255)|0},${(bg[2]*255)|0})`;
+      ctx2d.fillRect(0, 0, w, h);
+      const projected = [];
+      for (const d of Gfx.draws) {
+        const x = d.px, y = d.py, z = d.pz;
+        const cx = vp[0]*x + vp[4]*y + vp[8]*z + vp[12];
+        const cy = vp[1]*x + vp[5]*y + vp[9]*z + vp[13];
+        const cw = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+        if (cw <= 0.2) continue;
+        projected.push({ sx: (cx / cw * 0.5 + 0.5) * w, sy: (0.5 - cy / cw * 0.5) * h, r: Math.max(4, (Math.max(d.sx, d.sy, d.sz) * h * 0.45) / cw), cw, d });
+      }
+      projected.sort((a, b) => b.cw - a.cw);
+      for (const p of projected) {
+        const c = p.d.col;
+        ctx2d.fillStyle = `rgb(${Math.min(255,(c[0]*255)|0)},${Math.min(255,(c[1]*255)|0)},${Math.min(255,(c[2]*255)|0)})`;
+        if (p.d.kind === "sph") {
+          ctx2d.beginPath(); ctx2d.arc(p.sx, p.sy, p.r * 0.6, 0, Math.PI * 2); ctx2d.fill();
+        } else {
+          ctx2d.fillRect(p.sx - p.r * 0.5, p.sy - p.r * 0.5, p.r, p.r * (p.d.sy / Math.max(0.2, p.d.sx)));
+        }
+      }
+    }
+  }
+
+  function clearJust() { for (const k in Just) Just[k] = false; }
+
+  // === WORLD-SPECIFIC SIMULATION & RENDER ===
+
+  const VISEMES = ["sil","PP","FF","TH","DD","kk","CH","SS","nn","RR","aa","E","ih","oh","ou"];
+  const VISEME_FORMANTS = {
+    sil:[0,0,0,0.04,0.2], PP:[190,320,1050,0.06,0.1], FF:[210,410,1680,0.14,0.25], TH:[205,430,1850,0.18,0.3],
+    DD:[215,380,1750,0.22,0.35], kk:[195,460,1520,0.26,0.4], CH:[230,420,2180,0.2,0.55], SS:[240,390,2450,0.16,0.25],
+    nn:[190,350,1450,0.22,0.3], RR:[185,480,1320,0.28,0.6], aa:[180,730,1090,0.78,0.55], E:[205,530,1840,0.58,0.3],
+    ih:[220,390,1990,0.42,0.25], oh:[175,570,840,0.64,0.85], ou:[170,300,870,0.48,0.95]
+  };
+  const SHOTS = ["WIDE_ESTABLISH", "CLOSE_NOVA", "CLOSE_PIP", "OVER_SHOULDER", "TWO_SHOT", "GIZMO_REACTION"];
+
+  // Branching inkjs-style script compiler -> deterministic 90-second episode
+  const INK_BRANCHES = [
+    {
+      id: "starlight_bakery",
+      title: "Branch 1: Starlight Bakery Mystery",
+      knots: [
+        { speaker: 0, shot: 0, text: "Captain Nova checks the floating oven timer!", foley: "chime" },
+        { speaker: 1, shot: 2, text: "Professor Pip spots crumbs drifting toward the cupola.", foley: "click" },
+        { speaker: 2, shot: 5, text: "Gizmo Bot beeps joyfully with cinnamon radar!", foley: "chime" },
+        { speaker: 0, shot: 1, text: "Together we bake a gravity-proof comet pie!", foley: "chime" }
+      ]
+    },
+    {
+      id: "cloud_orchestra",
+      title: "Branch 2: Cloud-Top Brass Orchestra",
+      knots: [
+        { speaker: 1, shot: 0, text: "Professor Pip tunes the cumulus marimba.", foley: "chime" },
+        { speaker: 0, shot: 1, text: "Captain Nova conducts a rainbow brass fanfare!", foley: "chime" },
+        { speaker: 2, shot: 4, text: "Gizmo Bot drums on thunder-cushions in four-four!", foley: "click" },
+        { speaker: 1, shot: 3, text: "The whole sky valley applauds in harmony!", foley: "chime" }
+      ]
+    },
+    {
+      id: "clockwork_garden",
+      title: "Branch 3: Clockwork Botanical Garden",
+      knots: [
+        { speaker: 2, shot: 0, text: "Gizmo Bot waters singing sunflowers at dawn.", foley: "click" },
+        { speaker: 0, shot: 3, text: "Captain Nova opens the glass prism skylight.", foley: "chime" },
+        { speaker: 1, shot: 2, text: "Professor Pip records every petal melody!", foley: "chime" },
+        { speaker: 0, shot: 4, text: "And that wraps our ninety-second studio episode!", foley: "chime" }
+      ]
+    }
+  ];
+
+  function textToVisemeTrack(text) {
+    const out = [];
+    const upper = text.toUpperCase();
+    for (let i = 0; i < upper.length; i++) {
+      const ch = upper[i];
+      if (ch === " ") out.push("sil");
+      else if ("PBM".includes(ch)) out.push("PP");
+      else if ("FV".includes(ch)) out.push("FF");
+      else if ("TD".includes(ch)) out.push("DD");
+      else if ("KGQ".includes(ch)) out.push("kk");
+      else if ("SZ".includes(ch)) out.push("SS");
+      else if ("NR".includes(ch)) out.push(ch === "R" ? "RR" : "nn");
+      else if (ch === "A") out.push("aa");
+      else if (ch === "E") out.push("E");
+      else if (ch === "I" || ch === "Y") out.push("ih");
+      else if (ch === "O") out.push("oh");
+      else if (ch === "U" || ch === "W") out.push("ou");
+      else if (ch === "C" || ch === "J") out.push("CH");
+      else out.push("TH");
+    }
+    return out;
+  }
+
+  function compileEpisode90s(branchIdx) {
+    const br = INK_BRANCHES[branchIdx % INK_BRANCHES.length];
+    const clips = [];
+    const beatDur = 90.0 / 12; // 12 beats x 7.5s = exact 90.0s episode
+    for (let i = 0; i < 12; i++) {
+      const k = br.knots[i % br.knots.length];
+      const visemes = textToVisemeTrack(k.text);
+      clips.push({
+        index: i,
+        tStart: i * beatDur,
+        tEnd: (i + 1) * beatDur,
+        speaker: k.speaker,
+        shot: SHOTS[(k.shot + i) % SHOTS.length],
+        text: k.text,
+        foley: k.foley,
+        visemes
+      });
+    }
+    return { schema: "wishsmith.episode_replay/1", branchId: br.id, title: br.title, durationSec: 90, clips };
+  }
+
+  const st = {
+    branchIdx: 0,
+    episode: compileEpisode90s(0),
+    playing: true,
+    epTime: 0,
+    manualShotOffset: 0,
+    lastVisemeStep: -1,
+    lastClipIdx: -1,
+    exportCount: 0,
+    lastExportHash: "none",
+    tick: 0
+  };
+
+  function exportReplayJson() {
+    const json = JSON.stringify(st.episode);
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < json.length; i++) { h ^= json.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    st.exportCount++;
+    st.lastExportHash = h.toString(16).padStart(8, "0");
+    Foley.chime(784);
+  }
+
+  INK_BRANCHES.forEach((br, idx) => {
+    const b = document.createElement("button");
+    b.textContent = "Branch " + (idx + 1);
+    b.onclick = () => { st.branchIdx = idx; st.episode = compileEpisode90s(idx); st.epTime = 0; st.lastClipIdx = -1; Foley.chime(440 + idx * 80); };
+    actionsEl.appendChild(b);
+  });
+  const expBtn = document.createElement("button");
+  expBtn.textContent = "Export 90s Replay";
+  expBtn.onclick = exportReplayJson;
+  actionsEl.appendChild(expBtn);
+
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    st.tick++;
+
+    for (let i = 0; i < 3; i++) {
+      if (Just["Digit" + (i + 1)]) { st.branchIdx = i; st.episode = compileEpisode90s(i); st.epTime = 0; st.lastClipIdx = -1; Foley.chime(440 + i * 80); }
+    }
+    if (Just["Space"]) st.playing = !st.playing;
+    if (Just["KeyC"]) { st.manualShotOffset = (st.manualShotOffset + 1) % SHOTS.length; Foley.click(980, 0.1); }
+    if (Just["KeyE"]) exportReplayJson();
+
+    if (st.playing) {
+      st.epTime = (st.epTime + dt) % st.episode.durationSec;
+    }
+
+    const clipIdx = Math.min(st.episode.clips.length - 1, Math.floor((st.epTime / st.episode.durationSec) * st.episode.clips.length));
+    const clip = st.episode.clips[clipIdx];
+    const localU = (st.epTime - clip.tStart) / Math.max(0.001, clip.tEnd - clip.tStart);
+    const vStep = Math.min(clip.visemes.length - 1, Math.floor(localU * clip.visemes.length));
+    const curViseme = clip.visemes[vStep] || "sil";
+    const vf = VISEME_FORMANTS[curViseme] || VISEME_FORMANTS.sil;
+
+    if (clipIdx !== st.lastClipIdx) {
+      st.lastClipIdx = clipIdx;
+      if (clip.foley === "chime") Foley.chime(480 + clip.speaker * 110);
+      else Foley.click(940, 0.12);
+    }
+    const globalVStep = clipIdx * 1000 + vStep;
+    if (globalVStep !== st.lastVisemeStep && st.playing) {
+      st.lastVisemeStep = globalVStep;
+      if (vf[0] > 0 && (vStep % 2 === 0)) {
+        const pitch = vf[0] * (clip.speaker === 0 ? 1.05 : clip.speaker === 1 ? 0.86 : 1.32);
+        Foley.formant(pitch, vf[1], vf[2], 0.11, 0.065);
+      }
+    }
+
+    // Metastream Shot-Reverse-Shot Camera Director
+    const activeShot = SHOTS[(SHOTS.indexOf(clip.shot) + st.manualShotOffset) % SHOTS.length];
+    const actorPos = [[-2.6, 0, 0.2], [2.6, 0, 0.2], [0.0, 0, -1.8]];
+    if (activeShot === "WIDE_ESTABLISH") { Gfx.cam.eye = [0, 4.4, 11.2]; Gfx.cam.tgt = [0, 1.7, -0.4]; }
+    else if (activeShot === "CLOSE_NOVA") { Gfx.cam.eye = [-0.5, 2.3, 4.1]; Gfx.cam.tgt = [-2.6, 1.9, 0.2]; }
+    else if (activeShot === "CLOSE_PIP") { Gfx.cam.eye = [0.5, 2.3, 4.1]; Gfx.cam.tgt = [2.6, 1.9, 0.2]; }
+    else if (activeShot === "OVER_SHOULDER") { Gfx.cam.eye = [-4.2, 2.6, 2.5]; Gfx.cam.tgt = [2.2, 1.8, 0.0]; }
+    else if (activeShot === "TWO_SHOT") { Gfx.cam.eye = [0, 2.7, 7.4]; Gfx.cam.tgt = [0, 1.7, 0.2]; }
+    else { Gfx.cam.eye = [1.8, 2.2, 2.8]; Gfx.cam.tgt = [0, 1.5, -1.8]; }
+
+    // --- 3D Cartoon Soundstage Scene ---
+    clearDraws();
+    // 0.75m-snapped stage floor & backdrop
+    drawShape("box", 0, -0.375, 0, 18.0, 0.75, 13.5, [0.14, 0.12, 0.22]);
+    drawShape("box", 0, 3.6, -5.5, 16.5, 7.2, 0.4, [0.18, 0.24, 0.42]);
+    // Studio rig truss & key spotlights
+    drawShape("box", 0, 6.2, -1.0, 11.0, 0.22, 0.22, [0.32, 0.36, 0.48]);
+    for (let l = -1; l <= 1; l++) {
+      drawShape("cyl", l * 3.6, 5.75, -1.0, 0.55, 0.65, 0.55, [0.98, 0.88, 0.45], 0.35, 0, 0, 0.55);
+    }
+
+    // 3 Expressive Actors with Real-Time 15-Viseme Jaw/Lip Tracking
+    const actorCols = [[0.24, 0.78, 0.98], [0.96, 0.44, 0.68], [0.98, 0.82, 0.24]];
+    for (let a = 0; a < 3; a++) {
+      const p = actorPos[a];
+      const speaking = a === clip.speaker;
+      const jawOpen = speaking ? vf[3] : 0.04;
+      const lipRound = speaking ? vf[4] : 0.2;
+      const bob = speaking ? Math.abs(Math.sin(st.epTime * 7.5)) * 0.18 : Math.sin(st.epTime * 2 + a) * 0.04;
+      const yaw = a === 0 ? 0.42 : a === 1 ? -0.42 : Math.sin(st.epTime) * 0.25;
+      // Torso
+      drawShape("cyl", p[0], 0.95 + bob, p[2], 0.95, 1.35, 0.85, actorCols[a], 0, yaw, 0, speaking ? 0.18 : 0.04);
+      // Head
+      drawShape("sph", p[0], 2.05 + bob, p[2], 0.92, 0.92, 0.92, [0.96, 0.88, 0.78], 0, yaw, 0, 0.06);
+      // Visor / Expressive eyes
+      drawShape("box", p[0] + Math.sin(yaw)*0.42, 2.18 + bob, p[2] + Math.cos(yaw)*0.42, 0.52, 0.18, 0.14, [0.1, 0.14, 0.26], 0, yaw, 0, 0.12);
+      // Viseme articulated mouth/jaw
+      const mouthW = 0.36 - lipRound * 0.14;
+      const mouthH = 0.07 + jawOpen * 0.28;
+      drawShape("box", p[0] + Math.sin(yaw)*0.45, 1.84 + bob - jawOpen * 0.08, p[2] + Math.cos(yaw)*0.45, mouthW, mouthH, 0.12, [0.88, 0.22, 0.34], 0, yaw, 0, speaking ? 0.35 : 0.05);
+      // Expressive gesture hands
+      drawShape("sph", p[0] - 0.72, 1.15 + bob + (speaking ? Math.sin(st.epTime * 9) * 0.25 : 0), p[2] + 0.25, 0.32, 0.32, 0.32, actorCols[a]);
+      drawShape("sph", p[0] + 0.72, 1.15 + bob + (speaking ? Math.cos(st.epTime * 9) * 0.25 : 0), p[2] + 0.25, 0.32, 0.32, 0.32, actorCols[a]);
+    }
+
+    renderFrame([0.06, 0.05, 0.13]);
+
+    const speakerName = ["Captain Nova", "Professor Pip", "Gizmo Bot"][clip.speaker];
+    statsEl.textContent =
+      st.episode.title +
+      "\nTimeline: " + st.epTime.toFixed(1) + "s / 90.0s (Beat " + (clipIdx + 1) + "/12)" +
+      "\nMetastream Camera: " + activeShot + " | Speaker: " + speakerName +
+      "\nOculus Viseme [" + (VISEMES.indexOf(curViseme) + 1) + "/15]: " + curViseme + " (jaw=" + vf[3].toFixed(2) + ", round=" + vf[4].toFixed(2) + ")";
+    sideEl.textContent =
+      "Dialogue Caption:\n\"" + clip.text + "\"\n\n" +
+      "Replay Exports: " + st.exportCount + " | Hash: " + st.lastExportHash;
+    perfEl.textContent = Gfx.mode + " 3D | " + activeShot + " | Viseme " + curViseme;
+
+    window.__wishState = { slug: "episodic_cartoon_studio", tick: st.tick, epTime: Number(st.epTime.toFixed(2)), durationSec: 90, shot: activeShot, viseme: curViseme, visemeCount: VISEMES.length };
+    clearJust();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>
