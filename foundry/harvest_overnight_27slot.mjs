@@ -3,11 +3,11 @@
 /**
  * Overnight 27-Slot Multi-Vertical Harvester (`foundry/harvest_overnight_27slot.mjs`, H12–H24)
  * - Pulls Burst A (`wave_a_slots_16_19_and_07.tar.gz`) and Burst B (`wave_b_slots_20_26_and_06_18.tar.gz`)
- *   from `gs://wishsmith-cleanroom-v1-5b1a2dcd/models/`
+ *   from `gs://wishsmith-cleanroom-v1-66368446/models/`
  * - Un-fuses all `27/27` slots (`264 -> 300` tensors, `0.000000` err)
  * - Runs overnight Mutate+Fixup across 27 slots until `04:15 EST` with `/dev/shm` Godot 4.4.1
  *   (`--fixed-fps 60`, recycle=200) and `C: > 20.0 GB` guard
- * - Curates `morning_apricot_coreset300.jsonl.zst` and uploads to `gs://wishsmith-cleanroom-v1-5b1a2dcd/shards/`.
+ * - Curates `morning_apricot_coreset300.jsonl.zst` and uploads to `gs://wishsmith-cleanroom-v1-66368446/shards/`.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
