@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Living Reef Caretakers (coral_garden_ecosystem): STEM marine symbiosis co-op.
 // P1 is the reef diver (swims, tends bleached coral until it blooms, escorts friends).

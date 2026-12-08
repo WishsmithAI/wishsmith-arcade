@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 # Canyon Bungee Rescue - Godot target. P1 braces on the canyon ledge, P2 dives on the spring tether.
 # Same fixed-step rules and numbers as the web build (params are shared through the recipe).

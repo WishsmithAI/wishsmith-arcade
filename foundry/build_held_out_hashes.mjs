@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Builds `foundry/held_out_hashes.json` from all WishBench v2/v3/v4 held-out tasks
  * + Passport flagship tasks + any fetched eval manifests so RLVR shard exporters

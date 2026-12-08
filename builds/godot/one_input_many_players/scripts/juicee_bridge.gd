@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node
 ## Wishsmith Arcade — Juicee Camera, Hitstop, Squash/Stretch, Popups & Flash Bridge
 ## MIT License — Clean-room implementation for Godot 4.4.1 / 4.7.2.

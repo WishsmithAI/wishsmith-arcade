@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * WishGraph v2 Sweep #5 Verification & Single-Variable Causal Ablation Suite (`TR-03 C4` & `TR-08`):
  *   1. Exact 20-line closed-form critically damped 3D spring `dt`-invariance (`60 Hz` vs `240 Hz`

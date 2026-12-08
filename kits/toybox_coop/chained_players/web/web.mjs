@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Toybox Co-op Flagship #1: chained_players ("Tethered Tower Tumble")
  * Clean-room MIT WebGL2 Three.js kit with 10-segment Verlet/Hooke elastic sky-rope,

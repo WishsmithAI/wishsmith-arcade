@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 3 Genre Kit 9: fishing_pond
  * Features: Cast power meter, bobber ripple wait, BITE flash, reel-in tension mini-game, fish log, ZzFX + Godot 4.4.1.

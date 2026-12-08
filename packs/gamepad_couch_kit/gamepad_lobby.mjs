@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // gamepad_lobby.mjs - drop-in 1-4 player couch co-op join/ready lobby + input mapper.
 // Zero imports. Safe to import in node (no window/document/navigator needed).

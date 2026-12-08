@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 4 Genre Kit 13: voxel_builder_mini
  * Features: 4-material palette (1-4), place (Space), break (Q), undo/rollback (Z), blueprint goal,

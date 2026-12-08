@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 # Bouncy Castle Siege - Godot target. P1 aims and charges the plush catapult, P2 slides a spring shield to bank shots.
 # Same fixed-step (1/120 s) rules and params as the web build (params are shared through the recipe).

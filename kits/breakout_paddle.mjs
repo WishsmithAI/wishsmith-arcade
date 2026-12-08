@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 5 Genre Kit 17: breakout_paddle
  * Features: Multi-row brick breaker, angled paddle bounce, combo pitch ZzFX, power-up wide paddle, Godot 4.4.1 3D.

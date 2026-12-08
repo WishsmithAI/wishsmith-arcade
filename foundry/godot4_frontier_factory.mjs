@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Arcade — Godot 4.4.1 Dual-Target 3D Showcase Game Factory
  *

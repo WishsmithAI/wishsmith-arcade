@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // Auto-crystallized by Wishsmith Foundry RSI Gear 2 (gen 9, cluster=THREE_BUFFER_GEO)
 export const FIXER_ID = 'fix_rsi_009_three_geometry';
 export function applyAutofix(text) {

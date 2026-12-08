@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node
 ## daily_seed.gd - UTC date-deterministic daily challenge numbers. MIT, original code.
 ##

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive: destructible_crate_burst
 // A crate with hit points that bursts into N seeded-PRNG shards, optionally dropping loot.
 

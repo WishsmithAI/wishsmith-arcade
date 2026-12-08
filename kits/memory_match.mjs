@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 5 Genre Kit 18: memory_match
  * Features: 4x3 animal/symbol card grid, keyboard cursor + click flip, match chimes, move counter, Godot 4.4.1 3D.

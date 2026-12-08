@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Golden Harvest Convoy (barn_harvest_tractor) - dual-target co-op farm tractor harvest kit.
 // P1 (WASD) drives the tractor: W = full throttle, S = brake (then reverse), A/D = steer, Space = toggle low gear (slower, more pulling power). Golden wagons trail behind on a

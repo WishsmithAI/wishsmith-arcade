@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Pocket Solar Slingshot (orbital_planet_slingshot): STEM gravitational-slingshot co-op.
 // P1 pilots the retro rocket through planetary gravity wells (inverse-square pull, with a dotted predicted arc);

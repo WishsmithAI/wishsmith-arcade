@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 import * as THREE from './toybox_juice/vendor/three.module.js';
 import { GLTFLoader } from './toybox_juice/vendor/GLTFLoader.js';

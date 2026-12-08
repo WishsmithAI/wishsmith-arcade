@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // Aurora Sky Dome - web twin of aurora_sky_dome.gdshader.
 // Original MIT code (Wishsmith Wave 11 shader pack). Zero imports, zero dependencies, no DOM access
 // at import time. Pass the THREE namespace (the vendored three.module.js) as the first argument.

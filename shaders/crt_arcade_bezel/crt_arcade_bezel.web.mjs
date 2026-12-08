@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // crt_arcade_bezel.web.mjs - retro toybox arcade screen (MIT, original).
 // Zero-dependency ES module. Pass the THREE namespace in; nothing is imported
 // and nothing touches the DOM at import time.

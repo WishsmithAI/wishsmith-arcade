@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * WishGraph v2 -> Self-contained HTML5 Three.js WebGL2 compiler (`compile_web.mjs`).
  * Supports WASD/Arrows + Space, deadzoned Gamepad, Pantry thumbnails, window.__WS_STATE telemetry,

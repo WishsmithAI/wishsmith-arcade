@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node
 ## ghost_replay.gd - lightweight 30 Hz ghost recorder / replayer. MIT, original code.
 ##

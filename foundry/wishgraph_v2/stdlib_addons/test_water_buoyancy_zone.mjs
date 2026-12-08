@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import mod, { meta, schema, autodoc, validate, buildThree, emitGodot, buoyantForce, waveOffset, submergedDepth } from './water_buoyancy_zone.mjs';

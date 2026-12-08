@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Arcade — RTX 5050 Performance & Telemetry Audit Suite (`arcade_perf_audit.mjs`)
  * Serves `wishsmith-arcade` over an ephemeral loopback HTTP server and audits all

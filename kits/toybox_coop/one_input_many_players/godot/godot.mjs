@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Flagship #3: one_input_many_players ("Four-Button Barnyard Bonanza")
  * Godot 4.4.1 3D Generator (MIT License — Clean-Room Implementation)

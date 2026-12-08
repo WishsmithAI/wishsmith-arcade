@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // cozy_water_caustics.web.mjs - zero-import ES module. Pass the THREE namespace in.
 //

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 1 Genre Kit 1: mini_golf
  * Dual-Target Compiler: HTML5 Canvas (ZzFX) + Godot 4.4.1 3D (AudioStreamGenerator) + passport.json

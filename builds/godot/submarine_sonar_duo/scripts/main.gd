@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 ## MIT License - Wishsmith
 ## Reef Explorer Sub (submarine_sonar_duo), Godot 4 target.

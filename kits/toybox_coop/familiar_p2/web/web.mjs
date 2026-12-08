@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade Sprint 2 — Flagship #6: familiar_p2 ("Frog & Wizard Sky-Builder")
  * Asymmetric Drop-In Familiar Co-Op (Three.js WebGL2, MIT License)

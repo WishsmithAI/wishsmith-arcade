@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { createToyboxApp } from './toybox_juice/toybox_3d_runtime.js';
 
 const CFG = {"id":"familiar_p2","genre":"familiar_p2","title":"Frog & Wizard Sky-Builder","theme":{"sky":"#38bdf8","ground":"#22c55e","accent":"#a855f7"}};

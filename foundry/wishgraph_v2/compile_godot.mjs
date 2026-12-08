@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * WishGraph v2 -> Full Multi-Node Declarative Godot 4.4.1 `.tscn` + Typed `.gd` Compiler (`compile_godot.mjs`).
  * Replaces 1-node stubs with true declarative scene graphs (`Main` Node3D, `WorldEnvironment`,

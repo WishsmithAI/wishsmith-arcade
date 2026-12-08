@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node
 ## Wishsmith Arcade — Zero-Asset Procedural Godot 4.4 SFX Synthesizer (AudioStreamGenerator)
 

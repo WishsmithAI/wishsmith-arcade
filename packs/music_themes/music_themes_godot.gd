@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 extends Node
 ## music_themes_godot.gd - procedural chiptune/lofi themes for Godot 4.4 (zero audio files).

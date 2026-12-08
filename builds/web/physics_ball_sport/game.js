@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { createToyboxApp, SpringSquashStretch } from './toybox_juice/toybox_3d_runtime.js';
 
 const CFG = {"id":"physics_ball_sport","genre":"physics_ball_sport","title":"Dino-Koala Mega Bounce Cup","theme":{"sky":"#0ea5e9","ground":"#15803d","accent":"#facc15"}};

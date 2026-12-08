@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 ## MIT License - Wishsmith
 ## Golden Harvest Convoy - generated Godot build. Same farm rules and numbers as the web build.

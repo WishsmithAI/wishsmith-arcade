@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 stdlib primitive: pushable_sokoban_block
 // Grid-snapped block pushed one cell at a time along cardinal axes, blocked by
 // walls / other blocks / grid bounds, with a goal-cell detector and slide tween.

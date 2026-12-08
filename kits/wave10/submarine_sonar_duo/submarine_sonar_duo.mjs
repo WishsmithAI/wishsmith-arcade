@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Reef Explorer Sub (submarine_sonar_duo): asymmetric underwater co-op.
 // P1 pilots the yellow submarine, P2 aims a sonar cone and pings to reveal pearls,

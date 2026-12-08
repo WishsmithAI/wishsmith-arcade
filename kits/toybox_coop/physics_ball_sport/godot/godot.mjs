@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Toybox Co-op Flagship #4: physics_ball_sport (Godot 4.4.1 Target)
  * "Dino-Koala Mega Bounce Cup"

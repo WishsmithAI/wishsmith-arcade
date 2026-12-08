@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Meadow Kite Festival (kite_festival_duel) - dual-target co-op kit.
 // Two runners each tether a toy kite (spring tether + wind and lift model). Weave kites under spinning windmills and

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { getEffectiveModelUrl, getOpfsStatus, saveBlobToOpfs, STUDIO_CARTRIDGES, STUDIO_MODELS } from './opfs_cache.js';
 import { getWllamaStats, loadWllamaModel, probeLocalFoundryProxy, probeWebGpuAdapter, runWllamaTokens, synthesizeWishGraphBlueprint } from './wllama_bridge.js';
 

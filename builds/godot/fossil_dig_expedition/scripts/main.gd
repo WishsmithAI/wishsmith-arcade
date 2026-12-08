@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 # Dino Brush & Crane - co-op paleontology dig (Godot 4 target).
 # P1 = pulse scanner / brush (WASD + Space). P2 = crane hauler (Arrows + Enter).

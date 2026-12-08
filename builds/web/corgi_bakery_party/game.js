@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 (() => {
   
 const WS_SFX = (() => {
@@ -61,7 +63,7 @@ const WS_SFX = (() => {
   return { play: (name, arg) => { if (PRESETS[name]) PRESETS[name](arg); }, unlock: getCtx };
 })();
 
-  const CFG = {"id":"corgi_bakery_party","title":"Corgi Bakery Party","theme":{"bg":"#7c2d12","floor":"#fed7aa"},"contestants":[{"name":"You","color":"#38bdf8"},{"name":"Clover","color":"#f472b6"},{"name":"Bramble","color":"#facc15"},{"name":"Pip","color":"#4ade80"}]};
+  const CFG = {"id":"corgi_bakery_party","title":"Corgi Bakery Party","theme":{"bg":"#7c2d12","floor":"#fed7aa"},"contestants":[{"name":"You","color":"#38bdf8"},{"name":"Clover","color":"#f472b6"},{"name":"Biscuit","color":"#facc15"},{"name":"Pip","color":"#4ade80"}]};
   const canvas = document.getElementById('game-canvas');
   const ctx = canvas.getContext('2d');
   const roundSub = document.getElementById('round-sub');

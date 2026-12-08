@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 2 Genre Kit 6: tower_defense
  * Features: 3 tower archetypes (Archer, Cannon Splash, Frost Slow), winding path, 5 waves,

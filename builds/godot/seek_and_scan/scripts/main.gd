@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 ## Wishsmith Arcade — Lantern Meadow Treasure Hunt (Godot 4.4.1 Co-op 3D)
 ## MIT License — Clean-room implementation.

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -12,7 +13,7 @@ const BUS_DIR = join(WISHSMITH_ROOT, 'wishsmith-bus');
 const SWARM_DROPS_DIR = join(WISHSMITH_ROOT, '_claude_swarm_drops');
 
 function runGit(args, cwd = BUS_DIR) {
-  return execFileSync('git', ['-c', 'user.name=Wishsmith AI', '-c', 'user.email=wishsmithAI@gmail.com', ...args], {
+  return execFileSync('git', ['-c', 'user.name=Wishsmith AI', '-c', 'user.email=wishsmith-bot@users.noreply.github.com', ...args], {
     cwd,
     encoding: 'utf8',
     timeout: 30000,

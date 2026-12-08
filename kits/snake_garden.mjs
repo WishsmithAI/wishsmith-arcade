@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 5 Genre Kit 19: snake_garden
  * Features: Cozy garden snake eating ripe berries, growing tail, smooth wraparound borders, ZzFX + Godot 4.4.1.

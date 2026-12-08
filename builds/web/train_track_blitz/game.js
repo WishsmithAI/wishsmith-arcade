@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Express Critter Rail - generated web game (Three.js). Fixed 1/60 s rail sim shared with the Godot build.
 import * as THREE from './toybox_juice/vendor/three.module.js';

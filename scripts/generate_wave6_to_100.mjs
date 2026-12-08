@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Generate 40 distinct, handcrafted Wave 6 game recipes (2 per Genre Kit across all 20 kits)
  * scaling Wishsmith Arcade from 60 -> 100 verified playable games (200 Web + Godot 4.4.1 builds).

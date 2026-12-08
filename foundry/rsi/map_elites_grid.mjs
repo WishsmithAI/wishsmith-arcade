@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * 160-Cell MAP-Elites Archive (8 Genres x 5 Control/Physics Topologies x 4 Spatial/Co-Op Tiers)
  * stored at `foundry/rsi/map_elites_grid.json`.

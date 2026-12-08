@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Flagship #6: familiar_p2 ("Frog & Wizard Sky-Builder")
  * Godot 4.4.1 3D Generator (`godot.mjs`)

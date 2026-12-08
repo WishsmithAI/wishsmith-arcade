@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Polaris Magnet Vault - generated web game (Three.js). Deterministic 1/120 s magnet sim + juicy 3D view.
 import * as THREE from './toybox_juice/vendor/three.module.js';

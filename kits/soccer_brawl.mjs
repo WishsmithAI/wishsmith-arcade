@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 4 Genre Kit 14: soccer_brawl
  * Features: 2v2 arcade physics soccer, dash-kick impulse, elastic ball bounces, AI teammate & rivals, ZzFX + Godot 4.4.1.

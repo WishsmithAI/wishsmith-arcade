@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Bundles zero-dep <1ms ClassDB Oracle + crystallized FIX-RSI-* autofixers + Go-Explore playbots
  * + %llguidance/.gbnf grammars + LoraHub optimal scale table into

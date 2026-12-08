@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 stdlib primitive: conveyor_belt_carrier
 // A belt surface that carries bodies along a direction at a given speed,
 // with scrolling stripe visuals. Reversible. Dual target: Three.js + Godot 4.4.1.

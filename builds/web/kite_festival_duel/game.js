@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Meadow Kite Festival (kite_festival_duel) - generated web build. Three.js plus vendored GLTFLoader and SkeletonUtils.
 import * as THREE from './toybox_juice/vendor/three.module.js';

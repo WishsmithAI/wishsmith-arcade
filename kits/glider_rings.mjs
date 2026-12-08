@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 4 Genre Kit 15: glider_rings
  * Features: Sky glider banking, golden hoop rings, thermal updrafts, combo pitch chimes, ZzFX + Godot 4.4.1.

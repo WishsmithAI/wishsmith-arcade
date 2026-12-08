@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Toybox Domino Chain Lab - generated game.js (Three.js WebGL2, own deterministic 2.5D chain-reaction sim)
 import * as THREE from './toybox_juice/vendor/three.module.js';

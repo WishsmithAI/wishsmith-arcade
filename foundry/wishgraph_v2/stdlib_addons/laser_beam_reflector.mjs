@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 stdlib primitive: laser_beam_reflector
 // An emitter casts a beam that bounces off mirror planes (up to maxBounces) and ends at a receiver.
 

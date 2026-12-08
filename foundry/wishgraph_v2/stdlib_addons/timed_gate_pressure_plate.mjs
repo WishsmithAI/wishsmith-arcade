@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive: timed_gate_pressure_plate
 // A pressure plate that opens a sliding gate for a set time (or while held).
 

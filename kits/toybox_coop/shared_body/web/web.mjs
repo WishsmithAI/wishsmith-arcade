@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Toybox Co-op Flagship #2: shared_body ("Turbo Turtle Mech")
  * MIT License — Original WebGL2 Three.js implementation using toybox_3d_runtime.js.

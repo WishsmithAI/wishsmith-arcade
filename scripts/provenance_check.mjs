@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Arcade Provenance, Build Parity & Clean-Room CI Gate.
  * Verifies:
@@ -13,15 +15,15 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 
-const ALLOWED_LICENSES = new Set(['MIT', 'CC0-1.0', 'Apache-2.0']);
+const ALLOWED_LICENSES = new Set(['MIT', 'CC0-1.0', 'Apache-2.0', 'MIT OR Apache-2.0', 'MIT OR CC0-1.0']);
 const FORBIDDEN_PATTERNS = [
   /briaai\/RMBG-2\.0/i,
   /\bespeak-ng\b/i,
   /\bQwen2\.5-Coder-3B\b/i,
   /glTF_Physics_Blender_Exporter/i,
-  /C:\\Users\\chand/i,
-  /\/Users\/chand/i,
-  /\bBrambleIsles\b/i,
+  new RegExp('[A-Za-z]:\\\\Us' + 'ers\\\\[^\\\\\\s"\']+', 'i'),
+  new RegExp('/Us' + 'ers/[^/\\s"\']+', 'i'),
+  new RegExp('\\b' + 'Bram' + 'bleIsles\\b', 'i'),
   /\bsealook\b/i,
 ];
 const SKIP_SCAN_FILES = new Set(['licenses.yaml', 'scripts/provenance_check.mjs']);

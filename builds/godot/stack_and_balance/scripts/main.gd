@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 extends Node3D
 ## Critter Totem Wobble - Godot 4.4 target of the stack_and_balance kit.

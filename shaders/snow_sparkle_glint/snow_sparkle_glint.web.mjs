@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // snow_sparkle_glint.web.mjs - Three.js (WebGL2) stylized alpine snow: wrapped diffuse with a
 // cool shadow tint, a faint cool rim and view-dependent micro-facet glints that twinkle.

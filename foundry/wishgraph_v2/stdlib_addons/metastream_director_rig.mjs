@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive & camera rig: metastream_director_rig (v2.0.0)
 // Deterministic dual-target Metastream camera director supporting hero_orbit, action_chase,
 // and dramatic_hitstop (0.25x time-scale + 42 deg zoom FOV on peak / F9 ticks).

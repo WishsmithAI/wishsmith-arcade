@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 1 Genre Kit 3: party_minigame (Mario Party-Style 4-Round Medley)
  * Rounds: 1) Coin Dash Arena, 2) Falling Tile Survival, 3) Bumper Ring Knockout, 4) Star Sprint
@@ -29,7 +31,7 @@ export function buildPartyWeb(recipe) {
     contestants: recipe.contestants || [
       { name: 'You', color: '#38bdf8' },
       { name: 'Clover', color: '#f472b6' },
-      { name: 'Bramble', color: '#facc15' },
+      { name: 'Biscuit', color: '#facc15' },
       { name: 'Pip', color: '#4ade80' },
     ],
   });

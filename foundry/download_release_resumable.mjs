@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Zero-dependency resumable GitHub Release asset downloader via HTTP Range chunks (`download_release_resumable.mjs`).
  * Refreshes signed 302 redirect URLs automatically so multi-hour slow-link downloads never lose progress or fail 403/timeout.

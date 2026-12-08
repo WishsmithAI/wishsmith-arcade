@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Stages turn-key 20-subagent Claude Code Swarm drop folders in `../_claude_swarm_drops/`.
  * Strictly enforces clean-room rules, 1-subagent-per-folder shard isolation (`shards/01..20`),

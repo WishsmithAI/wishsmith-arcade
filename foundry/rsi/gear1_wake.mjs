@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Gear 1 — WAKE (`gear1_wake.mjs`):
  * Samples cells across the 160-cell MAP-Elites grid (`8 Genres x 5 Topologies x 4 Tiers`),

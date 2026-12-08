@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Toybox Juice — Shared Three.js WebGL2 Runtime (MIT License)
  * Zero-CDN, offline-first 3D runtime with GLB streaming, procedural fallbacks,

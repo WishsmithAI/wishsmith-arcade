@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Gear 3 — HARNESS SELF-EVOLUTION (`gear3_evolve.mjs` — Darwin Gödel Machine + OpenEvolve).
  * Mutates *LoraHub* per-request multi-LoRA scale vectors `[w_0..w_5]` via coordinate search

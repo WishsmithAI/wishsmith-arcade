@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Gear 4 — ABSOLUTE ZERO (`AZR`) FRONTIER CURRICULUM & PLAYABILITY-CONTRASTIVE SELF-PLAY MINER (`gear4_azr_mine.mjs`).
  * - Isolates off-policy `v1.3-Q4_K_M + v1.2 LoRA` shards under `_foundry_runtime/rlvr_shards/offpolicy_v13/`

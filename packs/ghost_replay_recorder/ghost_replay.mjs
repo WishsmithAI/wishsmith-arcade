@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // ghost_replay.mjs - zero-dependency 30 Hz ghost recorder, replay cursor and
 // compact URL-hash codec. MIT licensed, original code.
 //

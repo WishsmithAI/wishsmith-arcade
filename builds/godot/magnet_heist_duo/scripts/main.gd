@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 # MIT License - Wishsmith
 ## Polaris Magnet Vault - North/South magnet co-op heist (Godot 4.4). Same 1/120 s magnet sim as the web build.

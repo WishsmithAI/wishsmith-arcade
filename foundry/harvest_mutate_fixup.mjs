@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * TR-03 / TR-05 12-Hour Mutate+Fixup Counterfactual Harvester (`harvest_mutate_fixup.mjs`):
  * - Guardrail #1: Hard anti-hang cutoffs (`max_tokens: 2048`, `--reasoning-budget 0`,
@@ -1141,7 +1142,7 @@ export async function runMutateFixupHarvester(argv = process.argv) {
         artifacts: finalReport.artifacts,
       });
       execFileSync('git', ['-C', BUS_DIR, 'add', 'queues/p1/p1_2_nolan_12h_mutate_fixup_counterfactual_harvester.json'], { stdio: 'pipe' });
-      execFileSync('git', ['-C', BUS_DIR, '-c', 'user.name=Wishsmith AI', '-c', 'user.email=wishsmithAI@gmail.com', 'commit', '-m', `bus(p1): nolan completed p1_2 (${finalReport.tr03_rows} TR-03 + ${finalReport.tr05_rows} TR-05, 0/281 leaks)`], { stdio: 'pipe' });
+      execFileSync('git', ['-C', BUS_DIR, '-c', 'user.name=Wishsmith AI', '-c', 'user.email=wishsmith-bot@users.noreply.github.com', 'commit', '-m', `bus(p1): nolan completed p1_2 (${finalReport.tr03_rows} TR-03 + ${finalReport.tr05_rows} TR-05, 0/281 leaks)`], { stdio: 'pipe' });
       execFileSync('git', ['-C', BUS_DIR, 'push', 'origin', 'main'], { stdio: 'pipe', timeout: 30000 });
     } catch (e) {
       console.warn('[p1_2] lease completion warn:', e.message);

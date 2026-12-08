@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // AutoDoc: Crystallized WishGraph v2 parameterized primitive for tower_defense (orbit_hazard, tier=solo_basic).
 export const PRIMITIVE_META = {
   id: 'rsi_prim_tower_defense_orbit_hazard',

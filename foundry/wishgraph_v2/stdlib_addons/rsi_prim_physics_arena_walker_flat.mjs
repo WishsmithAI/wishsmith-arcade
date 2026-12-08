@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // AutoDoc: Crystallized WishGraph v2 parameterized primitive for physics_arena (walker_flat, tier=coop_dual_goal).
 export const PRIMITIVE_META = {
   id: 'rsi_prim_physics_arena_walker_flat',

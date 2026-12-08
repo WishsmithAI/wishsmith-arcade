@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Arcade — Universal 100x Runtime Kit (Zero Dependencies, 100% Offline, COPPA-Safe)
  * Injected into all 100 HTML5 games:

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive & genre chassis: urban_openworld_chassis (v2.0.0)
 // Universal 250.5 m (334 x 0.75 m) snap-grid urban openworld district chassis with
 // 750mm-snapped arterial/cross roads, midrise blocks, deterministic transit shuttle patrol,

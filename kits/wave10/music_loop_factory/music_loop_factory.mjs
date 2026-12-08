@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Toybox Beat Machine (music_loop_factory) - dual-target co-op rhythm-sequencer kit.
 // Two critters hop-stomp color-coded bounce pads on a 16-step loop grid; the playhead sweeps at a fixed BPM

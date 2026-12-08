@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 stdlib primitive: breakable_ice_bridge
 // A row of ice tiles. Each tile runs its own state machine:
 //   solid -> cracked -> falling -> gone -> (regrowing -> solid)

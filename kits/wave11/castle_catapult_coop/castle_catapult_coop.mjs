@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Bouncy Castle Siege (castle_catapult_coop) - dual-target co-op physics kit.
 // P1 aims (angle) and charges (power meter) the toy plush catapult; P2 slides a spring rebound shield across the

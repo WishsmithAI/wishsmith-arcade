@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * WishGraph v2 Standard Library Addon (Sweep #5 — TR-03 C4 & TR-08):
  *   1. Closed-Chain 2-Bone / FABRIK IK + Exact 20-Line Critically Damped Spring Kernel

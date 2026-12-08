@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends RefCounted
 
 # Exact 3D Minkowski-sum slab time-of-impact (TOI in [0, 1]) Swept-Box3D CCD solver

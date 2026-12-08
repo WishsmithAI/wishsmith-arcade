@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Living Reef Caretakers: 2P STEM reef co-op (P1 diver tends coral, P2 crab steers currents).
 import * as THREE from './toybox_juice/vendor/three.module.js';

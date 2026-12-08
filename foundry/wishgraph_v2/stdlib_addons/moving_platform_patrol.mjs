@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive: moving_platform_patrol
 // A platform that patrols between 2-3 waypoints (ping-pong or loop) with speed,
 // end pauses, easing, and rider carrying. Dual target: Three.js and Godot 4.4.1.

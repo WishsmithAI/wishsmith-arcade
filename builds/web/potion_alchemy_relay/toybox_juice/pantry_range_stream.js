@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Toybox Juice — HTTP Range-206 Pantry GLB Streaming Helper (MIT License)
  * Zero-dependency ESM. Preserves 100% offline local boot by default, while supporting

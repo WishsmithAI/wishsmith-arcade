@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { createToyboxApp } from './toybox_juice/toybox_3d_runtime.js';
 
 const CFG = {"id":"chained_players","genre":"chained_players","title":"Tethered Tower Tumble","tagline":"Two heroes linked by a stretchy Verlet sky-rope scale floating islands together!","theme":{"sky":"#38bdf8","ground":"#16a34a","accent":"#facc15"},"pantry_assets":["anim_hero_adventurer","anim_hero_knight","plat_floating_island","anim_plat_spring_bounce","plat_star_coin","plat_goal_flagpole"]};

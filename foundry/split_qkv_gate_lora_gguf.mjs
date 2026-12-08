@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Bit-exact GGUF v3 LoRA Un-Fuser (`split_qkv_gate_lora_gguf.mjs`):
  * Splits block-diagonal `blk.<L>.attn_qkv_gate.weight.lora_{a,b}` (`[2048,16]` & `[16,8192]`)

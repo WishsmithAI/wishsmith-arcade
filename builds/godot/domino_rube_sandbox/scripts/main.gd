@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 # Toybox Domino Chain Lab - Godot 4.4 main script (own deterministic 2.5D chain-reaction sim, mirrors the web build)
 extends Node3D

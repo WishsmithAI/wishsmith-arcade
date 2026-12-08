@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Toybox Juice — Offline Kokoro-82M Voice Bank Player (MIT License)
  * Plays pre-rendered local Opus/Ogg voice lines with cooldown & headless safety.

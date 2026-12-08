@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Toybox Juice — Range-206 Pantry Streaming & Wave 9 VFX Verification Suite (MIT License)
  * Zero npm dependencies.

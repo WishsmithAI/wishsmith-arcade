@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Arcade v2.3.0 — Hero Demo Capture Pipeline
  * Zero-npm-dependency ESM script that captures the 3s animated title card

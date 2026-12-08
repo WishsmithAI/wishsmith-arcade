@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { createToyboxApp } from './toybox_juice/toybox_3d_runtime.js';
 
 const CFG = {"id":"one_input_many_players","genre":"one_input_many_players","title":"Four-Button Barnyard Bonanza","theme":{"sky":"#ec4899","ground":"#fde047","accent":"#38bdf8"},"pantry_assets":["anim_koala_cute","anim_penguin_waddle","anim_red_panda","anim_rain_frog","party_cannon_confetti","party_podium_winners"]};

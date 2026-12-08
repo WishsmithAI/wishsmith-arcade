@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // AutoDoc: Crystallized WishGraph v2 parameterized primitive for mini_golf (kart_drift, tier=solo_timed).
 export const PRIMITIVE_META = {
   id: 'rsi_prim_mini_golf_kart_drift',

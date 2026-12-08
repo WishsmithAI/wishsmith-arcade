@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive & genre chassis: voxel_survival_chassis (v1.6.0)
 // Universal 750 mm (0.75 m) snap-grid voxel survival chassis with resource gathering,
 // deterministic crafting bench state machine, campfire hearth warmth loop, and dual-target output.

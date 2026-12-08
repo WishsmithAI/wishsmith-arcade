@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Generates Wave 7 (10 Forged PBR Showcase Games -> 110 total playable games / 220 builds)
  * starring the 60 new Batch 2-4 MIT PBR Forged animals, dinosaurs, fantasy companions, vehicles & landmarks!

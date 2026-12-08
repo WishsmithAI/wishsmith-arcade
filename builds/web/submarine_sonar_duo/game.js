@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Reef Explorer Sub: asymmetric 2P underwater co-op (P1 pilots the sub, P2 runs the sonar).
 import * as THREE from './toybox_juice/vendor/three.module.js';

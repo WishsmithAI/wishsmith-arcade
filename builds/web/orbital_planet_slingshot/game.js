@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Pocket Solar Slingshot: STEM gravity co-op. P1 flies the retro rocket through planetary gravity wells,
 // P2 places gravity buoys and toggles warp rings to sling comets into the goal portal.

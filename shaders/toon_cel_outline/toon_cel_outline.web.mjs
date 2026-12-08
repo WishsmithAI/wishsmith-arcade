@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // toon_cel_outline.web.mjs - Three.js (WebGL2) 3-band toon ramp + rim light + inverted-hull outline.
 // Zero imports: pass the THREE namespace in as the first argument of every factory.

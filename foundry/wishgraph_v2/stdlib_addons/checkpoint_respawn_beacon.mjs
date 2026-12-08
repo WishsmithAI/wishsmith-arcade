@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive: checkpoint_respawn_beacon
 // Beacons activate on first touch (color + light), record a respawn transform,
 // and return the latest activated checkpoint on a respawn request.

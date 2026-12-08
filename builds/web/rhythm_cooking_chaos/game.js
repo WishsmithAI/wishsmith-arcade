@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Chef Cow Beat Kitchen - generated web target (Three.js). Beat-locked 2P co-op kitchen.
 import * as THREE from './toybox_juice/vendor/three.module.js';

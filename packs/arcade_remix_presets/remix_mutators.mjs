@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // remix_mutators.mjs - zero-import remix preset engine (browser + node).
 // VOCABULARY and PRESETS below are generated from remix_presets.json (same ids, same order).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Sky-Raft Wind Riders (cloud_glider_coop) - generated web build. Three.js + vendored GLTFLoader/SkeletonUtils.
 import * as THREE from './toybox_juice/vendor/three.module.js';

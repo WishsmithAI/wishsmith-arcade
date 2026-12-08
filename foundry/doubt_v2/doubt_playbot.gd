@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # Go-Explore 300-Tick Headless Godot 4.4.1 Playability Bot (`doubt_playbot.gd`)
 # Invoked via `--headless --fixed-fps 60 --script res://doubt_playbot.gd` (or auto-injected wrapper)
 extends SceneTree

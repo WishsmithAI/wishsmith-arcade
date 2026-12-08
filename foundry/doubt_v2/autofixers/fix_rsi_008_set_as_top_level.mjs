@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // Auto-crystallized by Wishsmith Foundry RSI Gear 2 (gen 8, cluster=GD4_TOPLEVEL_SNAKE)
 export const FIXER_ID = 'fix_rsi_008_set_as_top_level';
 export function applyAutofix(text) {

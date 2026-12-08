@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith-GameCoder-4B-v0.4 (Apache-2.0 Q3_K_M) Consumer Laptop GPU Proof
  * Benchmarks tokens/sec, GPU VRAM, Ollama GPU offload %, and a real before/after

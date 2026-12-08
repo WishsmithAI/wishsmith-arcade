@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 3 Genre Kit 11: puzzle_sokoban
  * Features: 3 handcrafted crate-pushing puzzles, undo stack (Z), move counter, glowing target pads, ZzFX + Godot 4.4.1.

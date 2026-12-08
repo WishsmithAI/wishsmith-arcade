@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Corgi Cloud Bakery (bakery_conveyor_rush): asymmetric 2P pastry-factory co-op.
 // P1 (Corgi) runs the spring flippers: flip pastries onto the belt that matches them.

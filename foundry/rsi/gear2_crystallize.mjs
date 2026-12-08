@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Gear 2 — SLEEP-CRYSTALLIZE (`gear2_crystallize.mjs`):
  * Clusters multi-turn repair traces from `_foundry_runtime/rsi/wake_traces.jsonl`.

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Zero-touch auto-ingestor for Claude Code Swarm drops in `../_claude_swarm_drops/*`.
  * Scans DROP_READY.json or partial shards (SHARD_OK.json), enforces clean-room firewall,

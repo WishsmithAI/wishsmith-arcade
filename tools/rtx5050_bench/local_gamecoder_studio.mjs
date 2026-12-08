@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Local RTX 5050 Studio CLI powered by wishsmith-gamecoder:4b-v04 (Ollama).
  * Copies a built web game into an isolated sandbox, verifies the baseline with

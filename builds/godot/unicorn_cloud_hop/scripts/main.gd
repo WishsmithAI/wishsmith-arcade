@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 ## Wishsmith Arcade — Mario-Style 3D Platformer (Godot 4.4.1, Coyote+Buffer, Grounded y=0)
 

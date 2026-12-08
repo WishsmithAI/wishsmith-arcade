@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 ## MIT License - Wishsmith
 ## Corgi Cloud Bakery (bakery_conveyor_rush), Godot 4 target.

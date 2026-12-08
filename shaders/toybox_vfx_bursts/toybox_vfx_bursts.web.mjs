@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Toybox VFX Bursts - Three.js (WebGL2) twin of toybox_vfx_bursts.gdshader.
 // ZERO imports: pass the THREE namespace in. Fully procedural, no textures.

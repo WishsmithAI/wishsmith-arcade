@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 # gamepad_lobby.gd - drop-in 1-4 player couch co-op join/ready lobby for Godot 4.4.
 # Add this script to a Node (or preload it and call .new()), then listen to the signals.

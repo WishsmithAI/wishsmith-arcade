@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Dino Brush & Crane - co-op paleontology dig. P1 scans + brushes, P2 cranes bones to the plinth.
 import * as THREE from './toybox_juice/vendor/three.module.js';

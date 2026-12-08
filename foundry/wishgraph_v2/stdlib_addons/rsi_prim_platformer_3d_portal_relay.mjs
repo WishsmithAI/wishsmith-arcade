@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // AutoDoc: Crystallized WishGraph v2 parameterized primitive for platformer_3d (portal_relay, tier=solo_basic).
 export const PRIMITIVE_META = {
   id: 'rsi_prim_platformer_3d_portal_relay',

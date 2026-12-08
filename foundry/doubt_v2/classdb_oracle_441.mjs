@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Sub-millisecond Godot 4.4.1 ClassDB AST Validator & Godot 3->4 Auto-Healer (`classdb_oracle_441.mjs`).
  */

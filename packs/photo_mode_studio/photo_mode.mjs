@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // photo_mode.mjs - zero-dependency Three.js in-game Photo Mode (MIT, original code).
 //
 //   import { attachPhotoMode } from './photo_mode.mjs';

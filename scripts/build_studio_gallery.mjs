@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * MIT License - Wishsmith
  * build_studio_gallery.mjs — Dynamically discovers all WebGL2/Godot shaders under `shaders/<name>/`

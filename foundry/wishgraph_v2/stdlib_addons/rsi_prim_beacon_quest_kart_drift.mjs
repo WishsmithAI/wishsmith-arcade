@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // AutoDoc: Crystallized WishGraph v2 parameterized primitive for beacon_quest (kart_drift, tier=coop_dual_goal).
 export const PRIMITIVE_META = {
   id: 'rsi_prim_beacon_quest_kart_drift',

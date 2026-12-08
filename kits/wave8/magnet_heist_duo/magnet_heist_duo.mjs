@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Polaris Magnet Vault (magnet_heist_duo) - dual-target co-op kit.
 // P1 (anim_hero_knight) carries a North (+) magnet, P2 (anim_hero_wizard) a South (-) magnet.

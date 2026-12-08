@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * RTX 5050 Chrome CDP verifier for `@wllama/wllama` V4 WebGPU Live Studio (`site/studio_v4/`).
  * Verifies:

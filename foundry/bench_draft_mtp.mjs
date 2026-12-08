@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Speculative Decoding (`none` vs `ngram-map-k` vs `draft-mtp`) + `r=8` rsLoRA Benchmark (`bench_draft_mtp.mjs`).
  * Enforces text-only worker profile (`-np 1`, no `--mmproj`, native WSL2 ext4 GGUFs) and verifies C: free > 14.0 GB.

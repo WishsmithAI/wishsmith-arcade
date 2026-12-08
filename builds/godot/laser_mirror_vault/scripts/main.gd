@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 ## MIT License - Wishsmith
 ## Sunbeam Temple Mirrors - Godot 4 target. Same rules, numbers and level data as the web build.

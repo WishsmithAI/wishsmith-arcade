@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import assert from 'node:assert/strict';
 import { applyAutofix } from './fix_rsi_022_three_plane_geo.mjs';
 const r1 = applyAutofix("const p = new THREE.PlaneBufferGeometry(8, 8);");

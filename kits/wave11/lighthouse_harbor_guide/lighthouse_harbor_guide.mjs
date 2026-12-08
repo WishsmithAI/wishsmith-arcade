@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Storm Harbor Pilots (lighthouse_harbor_guide): dual-role harbor rescue co-op.
 // P1 sails the cozy sailboat past rocky fog banks to scoop crates; P2 sweeps the rotating lighthouse beam

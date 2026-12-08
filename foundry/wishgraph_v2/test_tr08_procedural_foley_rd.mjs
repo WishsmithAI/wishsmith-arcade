@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * WishGraph v2 TR-08 Verification Suite:
  *   1. AudioWorkletProcessor JS byte size <= 3,584 B, valid `node:vm` syntax & live execution.

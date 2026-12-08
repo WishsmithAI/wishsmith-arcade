@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // WishGraph v2 primitive: confetti_victory_pedestal
 // A 1st/2nd/3rd podium that emits a seeded-PRNG confetti burst and a celebration pulse.
 

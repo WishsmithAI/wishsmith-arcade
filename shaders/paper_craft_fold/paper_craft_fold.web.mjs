@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // paper_craft_fold.web.mjs
 // Crisp origami / cardboard faceted look for Three.js (WebGL2, GLSL ES 3.00).
 // MIT-licensed original work (Wishsmith studio pack, wave 11).

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node3D
 ## Wishsmith Arcade — Dino-Koala Mega Bounce Cup (Godot 4.4.1 3D)
 ## 2v1 Toybox Co-op Mega-Ball Cup: P1 Koala (WASD+Space), P2 Dairy Cow (Arrows+Enter / Smart AI), Rival Baby T-Rex.

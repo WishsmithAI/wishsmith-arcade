@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Chained Players ("Tethered Tower Tumble") Godot 4.4.1 Builder
  * MIT License — Clean-room implementation.

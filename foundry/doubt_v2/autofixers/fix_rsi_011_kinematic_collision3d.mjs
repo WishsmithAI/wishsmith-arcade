@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // Auto-crystallized by Wishsmith Foundry RSI Gear 2 (gen 11, cluster=GD4_KINEMATIC_COLLISION)
 export const FIXER_ID = 'fix_rsi_011_kinematic_collision3d';
 export function applyAutofix(text) {

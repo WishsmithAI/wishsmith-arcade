@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // rainbow_iridescent.web.mjs
 // View-angle thin-film rainbow pearl / soap-bubble iridescence with a soft rim.
 // Original MIT code (Wishsmith shader pack). Zero dependencies, no imports,

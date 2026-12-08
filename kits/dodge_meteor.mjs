@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 5 Genre Kit 20: dodge_meteor
  * Features: High-energy arena survival dodging bouncing meteors + collecting golden shield stars, ZzFX + Godot 4.4.1.

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Extracts Godot 4.4.1 ClassDB (`extension_api.json`) into a compact `< 1 ms` runtime index
  * `foundry/doubt_v2/classdb_441_index.json`.

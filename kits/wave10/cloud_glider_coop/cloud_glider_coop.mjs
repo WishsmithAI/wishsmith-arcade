@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Sky-Raft Wind Riders (cloud_glider_coop) - dual-target co-op kit.
 // P1 pilots the twin-prop raft (thrust, yaw, boost). P2 is the sail and grapple crew (trim, furl, magnet hook).

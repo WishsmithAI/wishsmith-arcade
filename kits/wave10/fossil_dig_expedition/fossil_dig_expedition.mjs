@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Dino Brush & Crane (fossil_dig_expedition) - co-op paleontology dig + museum assembly.
 // P1 = pulse scanner / brush drill (WASD + Space). P2 = crane hauler (Arrows + Enter).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Parade Groove March (critter_band_parade): dual-target kit (Three.js WebGL2 + Godot 4.4).
 // Two twin leaders (red panda + penguin) march to a tempo-locked groove, recruit sleepy critters

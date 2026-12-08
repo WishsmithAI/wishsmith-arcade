@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Express Critter Rail (train_track_blitz) - dual-target co-op rail-switch rescue kit.
 // P1 (track layer) runs ahead on foot: Space flips the nearest rail switch or lays a wooden bridge over a canyon gap.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // Storm Harbor Pilots: asymmetric 2P harbor rescue (P1 sails the boat, P2 steers the lighthouse beam).
 import * as THREE from './toybox_juice/vendor/three.module.js';

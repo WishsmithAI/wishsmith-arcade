@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Toybox Juice — Wave 9 Visual Polish Helper (MIT License)
  * Zero-dependency Three.js ESM (pass THREE namespace in).

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // AutoDoc: Crystallized WishGraph v2 parameterized primitive for maze_explorer (portal_relay, tier=coop_dual_goal).
 export const PRIMITIVE_META = {
   id: 'rsi_prim_maze_explorer_portal_relay',

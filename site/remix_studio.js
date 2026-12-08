@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /* MIT License - Wishsmith
  * remix_studio.js - Zero-dependency Arcade Interactive Remix Studio drawer.
  * Classic browser script (IIFE) mounting window.WS_REMIX_DRAWER.

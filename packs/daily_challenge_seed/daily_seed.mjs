@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // daily_seed.mjs - UTC date-deterministic daily challenge generator. MIT, original code, zero dependencies.
 //
 // Same date string + same game list -> identical challenge on every machine.

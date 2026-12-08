@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Closed-Loop 5-Gear RSI Generation Orchestrator (`run_rsi_generation.mjs`):
  * Gear 1 (Wake MAP-Elites + Qwen3.5-2B) -> Gear 2 (Sleep-Crystallize AST fixers & primitives)

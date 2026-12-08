@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 2 Genre Kit 7: physics_bowling
  * Features: Lane aim + spin curve, elastic 10-pin collision cascade, 3 frames, strike/spare ZzFX thunder.

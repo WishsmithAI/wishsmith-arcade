@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # MIT License - Wishsmith
 extends Node3D
 ## Upside-Down Barn Relay - Godot 4.4 target. Each player flips their OWN gravity (P1 Space, P2 Enter).

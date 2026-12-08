@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends RefCounted
 
 # Pure integer-millimeter (750 mm = 0.75 m) voxel builder & Lamport CRDT op-log kernel.

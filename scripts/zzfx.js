@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // Wishsmith Arcade — Zero-Dep ZzFX Procedural Web Audio Engine (< 1 KB core)
 // Based on Frank Force's MIT-licensed ZzFX micro-synth, hardened for headless CDP & autoplay unlock.
 export const ZZFX_INLINE_SNIPPET = `

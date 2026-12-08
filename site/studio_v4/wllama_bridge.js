@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * `@wllama/wllama@4.0.0` V4 WebGPU Runtime & Local RTX 5050 Turbo Proxy Bridge (`wllama_bridge.js`).
  */

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 3 Genre Kit 10: rhythm_beat
  * Features: 4-lane neon note highway (A/S/W/D or Arrows), ZzFX melodic chimes, PERFECT/GOOD/MISS, combo multiplier.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // hologram_scanline.web.mjs - Three.js (WebGL2) twin of hologram_scanline.gdshader.
 // Zero imports: pass the THREE namespace in as the first argument.

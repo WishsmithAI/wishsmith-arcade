@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 4 Genre Kit 16: homeschool_portal
  * Features: COPPA-safe zero-tracking interactive learning meadow (Biology Food Webs, Math Fractions, Solar System).

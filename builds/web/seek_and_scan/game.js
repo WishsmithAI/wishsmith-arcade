@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { createToyboxApp } from './toybox_juice/toybox_3d_runtime.js';
 
 const CFG = {"id":"seek_and_scan","title":"Lantern Meadow Treasure Hunt","genre":"seek_and_scan","theme":{"sky":"#1e1b4b","ground":"#14532d","accent":"#fbbf24"},"pantry_assets":["anim_hero_gardener","anim_cozy_lantern_sway","anim_party_treasure_chest","anim_earthworm_buddy","plat_star_coin","party_gift_box"]};

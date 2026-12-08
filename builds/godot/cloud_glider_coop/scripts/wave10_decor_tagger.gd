@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+# SPDX-License-Identifier: MIT OR Apache-2.0
 extends Node
 ## Tags procedural/airborne/recessed Wave 10 decorative MeshInstance3D nodes with allow_float/allow_buried
 ## (matching Wave 8 critter_band_parade) while keeping CharacterBody3D, colliders, camera & HUD checks strict.

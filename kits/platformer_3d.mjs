@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade — Wave 1 Genre Kit 2: platformer_3d (Mario-style)
  * Features: 120ms coyote time, 120ms jump buffer, variable jump cut, apex hang gravity,

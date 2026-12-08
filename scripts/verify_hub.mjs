@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Wishsmith Arcade Hub v2.5.0 Live Smoke Verification (`verify_hub.mjs`)
  * Serves repo root over HTTP and launches headless Chrome RTX 5050 Vulkan WebGL2

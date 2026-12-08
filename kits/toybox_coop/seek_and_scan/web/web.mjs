@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 /**
  * Wishsmith Arcade Sprint 2 — Flagship #5: seek_and_scan ("Lantern Meadow Treasure Hunt")
  * Cozy lantern-sonar treasure hunt with hot/cold chime feedback & 2P beam triangulation!

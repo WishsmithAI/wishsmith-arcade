@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR CC0-1.0
 // MIT License - Wishsmith
 // Wave 8 dual-target kit: domino_rube_sandbox ("Toybox Domino Chain Lab").
 // 2P co-op chain-reaction builder: BUILD phase (grid cursors, piece budget, AI partner) then RUN phase

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Zero-Dependency Headless Chrome CDP Gameplay Screenshotter for Wishsmith Arcade.
  * Captures real 1280x720 live rendered gameplay screenshots for all 100 games into site/thumbs/<id>.png.

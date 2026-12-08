@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // MIT License - Wishsmith
 // music_themes.mjs - zero-dependency procedural chiptune/lofi theme engine (Web Audio).
 // Six looping, original themes. No samples, no fetch, no imports. Never throws.

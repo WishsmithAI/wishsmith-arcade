@@ -2,7 +2,7 @@
   "name": "@wishsmith/arcade",
   "version": "3.5.0",
   "description": "Dual-target open-source game arcade (HTML5 WebGL2 3D + Godot 4.4.1 / opt-in 4.7.2) — 1-Click Playable Public Showcase, 48 Genre Kits, 150 playable games (300 builds), 28 Featured Co-Op/Wave 8/10/11 Flagships, 12 Dual-Target Shaders, 9 Studio Packs, Range-206 Pantry streaming, Remix Studio, Couch Party Hub, Live Shader Studio & Wishsmith Foundry RSI.",
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "type": "module",
   "scripts": {
     "compile": "node scripts/compile_arcade.mjs",
@@ -38,5 +38,6 @@
   },
   "engines": {
     "node": ">=20.0.0"
-  }
+  },
+  "author": "Nathan Chandler (Wishsmith Multimedia Commons)"
 }

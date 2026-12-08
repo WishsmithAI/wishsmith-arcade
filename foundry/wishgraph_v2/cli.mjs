@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * `wishgraph-compile` CLI (`cli.mjs`): compiles a compact `wishsmith.wishgraph/2` JSON blueprint
  * into HTML5 WebGL2, Godot 4.4.1 multi-node `.tscn` + `.gd`, or both.

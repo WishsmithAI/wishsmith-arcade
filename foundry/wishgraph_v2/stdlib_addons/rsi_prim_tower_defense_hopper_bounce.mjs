@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // AutoDoc: Crystallized WishGraph v2 parameterized primitive for tower_defense (hopper_bounce, tier=coop_boss_hazard).
 export const PRIMITIVE_META = {
   id: 'rsi_prim_tower_defense_hopper_bounce',

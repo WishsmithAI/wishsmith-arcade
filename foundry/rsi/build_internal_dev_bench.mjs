@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Builds `foundry/rsi/internal_dev_bench.json` — strictly disjoint from all 166+ held-out tasks
  * in `foundry/held_out_hashes.json` — used by immutable_ratchet.mjs Stage C Pareto Gate.

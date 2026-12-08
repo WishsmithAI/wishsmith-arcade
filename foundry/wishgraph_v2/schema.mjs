@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons)
+// SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * WishGraph v2 (`wishsmith.wishgraph/2`) — Compact relations-only declarative blueprint schema (~35 lines JSON).
  * Supports both WebGL2 Three.js and full multi-node declarative Godot 4.4.1 `.tscn` + typed `.gd` compilation.
