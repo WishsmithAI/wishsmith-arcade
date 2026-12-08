@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift-Mech URDF &amp; 7-Genus Paleo-Sanctuary Sim</title>
+<style>
+:root{--accent:#34d399;}
+
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#1b2644;--ink:#f3f6ff;--muted:#9fb0d6;--border:#2b3a66;--good:#34d399;--warn:#fbbf24;--foe:#5B357E;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;}
+button,select,input{font:inherit;color:var(--ink);}
+button{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;transition:transform .08s,background .15s;}
+button:hover{background:#25345e;}
+button:active{transform:translateY(1px);}
+button.primary{background:var(--accent,#38bdf8);color:#08101f;border-color:transparent;}
+button.active{outline:2px solid var(--accent,#38bdf8);background:#243563;}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#1e2b4f;border:1px solid var(--border);color:var(--accent,#38bdf8);}
+.wrap{max-width:1280px;margin:0 auto;padding:12px;display:grid;gap:12px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;}
+canvas{display:block;width:100%;border-radius:12px;background:#070c18;border:1px solid var(--border);}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.muted{color:var(--muted);font-size:13px;}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+
+.sim-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;}
+@media(max-width:960px){.sim-grid{grid-template-columns:1fr;}}
+.g-row{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:#0e172c;border:1px solid var(--border);font-size:12px;cursor:pointer;}
+.g-row.sel{border-color:#34d399;background:#133229;}
+</style>
+</head>
+<body>
+<div class="topbar" data-hud="true">
+  <div class="brand">
+    <a href="index.html" style="color:var(--accent);text-decoration:none">&larr; Gallery</a>
+    <span>Shift-Mech URDF &amp; 7-Genus Paleo-Sanctuary</span>
+    <span class="pill mono" id="morphPill">URDF MODE: BIPED (24/24 ticks)</span>
+  </div>
+  <div class="row">
+    <button id="btnTruck">Truck</button>
+    <button id="btnJet">Jet</button>
+    <button id="btnBiped" class="active">Biped (FABRIK IK)</button>
+    <button id="btnFeed" class="primary">F: Botanical Feed</button>
+    <button id="btnRepair">R: Repair Paddock</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sim-grid">
+    <div class="card">
+      <canvas id="simCv" width="980" height="510"></canvas>
+      <div class="muted" style="margin-top:8px;">
+        WASD/Arrows: Patrol Ranger Shift-Mech &middot; T: Cycle 24-Tick Truck/Jet/Biped URDF Fold &middot; 1-7: Focus Genus &middot; F: Feed &middot; R: Repair Paddock.
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="row" style="justify-content:space-between;">
+        <strong>7 Scientific Dinosaur Genera FSMs</strong>
+        <span class="pill mono" id="ikReadout">FABRIK 2-Bone OK</span>
+      </div>
+      <div id="genusList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div class="card" style="background:#0c1428;padding:10px;margin-top:auto;">
+        <strong style="font-size:13px;" id="focusName">Focus: Tyrannosaurus</strong>
+        <div class="muted mono" id="focusFsm" style="margin-top:4px;font-size:12px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GENERA = [{"genus":"Tyrannosaurus","diet":"Carnivore","col":"#ef4444","px":190,"py":150,"herd":1,"nut":86,"fence":94},{"genus":"Triceratops","diet":"Herbivore","col":"#f59e0b","px":420,"py":145,"herd":4,"nut":92,"fence":98},{"genus":"Velociraptor","diet":"Insect/Meat","col":"#eab308","px":660,"py":150,"herd":5,"nut":80,"fence":90},{"genus":"Brachiosaurus","diet":"Canopy Herb","col":"#34d399","px":860,"py":170,"herd":3,"nut":95,"fence":99},{"genus":"Stegosaurus","diet":"Fern Herb","col":"#38bdf8","px":220,"py":380,"herd":3,"nut":88,"fence":96},{"genus":"Ankylosaurus","diet":"Shrub Herb","col":"#a78bfa","px":520,"py":390,"herd":2,"nut":91,"fence":100},{"genus":"Pteranodon","diet":"Piscivore","col":"#f472b6","px":820,"py":375,"herd":4,"nut":84,"fence":95}].map((g, idx) => ({
+  ...g, idx, x: g.px, y: g.py, ang: idx * 0.9, fsm: 'GRAZING'
+}));
+
+const cv = document.getElementById('simCv');
+const ctx = cv.getContext('2d');
+const keys = {};
+let focusIdx = 0;
+
+// URDF Shift-Mech state: 24-tick morph between 0=TRUCK, 1=JET, 2=BIPED
+const mech = {
+  x: 490, y: 265, vx: 0, vy: 0,
+  modeTarget: 2, // 0=Truck, 1=Jet, 2=Biped
+  morphTicks: 24, // 0..24 ticks
+  stridePhase: 0
+};
+
+// 2-Bone Analytical/Iterative FABRIK IK solver for Shift-Mech legs
+function solve2BoneFabrik(root, target, l1, l2) {
+  let p0 = [root[0], root[1]];
+  let p1 = [root[0], root[1] + l1];
+  let p2 = [root[0], root[1] + l1 + l2];
+  for (let it = 0; it < 4; it++) {
+    // Forward pass from foot target
+    p2 = [target[0], target[1]];
+    let dx = p1[0] - p2[0], dy = p1[1] - p2[1], d = Math.hypot(dx, dy) || 1;
+    p1 = [p2[0] + (dx / d) * l2, p2[1] + (dy / d) * l2];
+    dx = p0[0] - p1[0]; dy = p0[1] - p1[1]; d = Math.hypot(dx, dy) || 1;
+    p0 = [p1[0] + (dx / d) * l1, p1[1] + (dy / d) * l1];
+    // Backward pass from hip root
+    p0 = [root[0], root[1]];
+    dx = p1[0] - p0[0]; dy = p1[1] - p0[1]; d = Math.hypot(dx, dy) || 1;
+    p1 = [p0[0] + (dx / d) * l1, p0[1] + (dy / d) * l1];
+    dx = p2[0] - p1[0]; dy = p2[1] - p1[1]; d = Math.hypot(dx, dy) || 1;
+    p2 = [p1[0] + (dx / d) * l2, p1[1] + (dy / d) * l2];
+  }
+  return [p0, p1, p2];
+}
+
+function setMode(m) {
+  mech.modeTarget = m;
+  ['btnTruck','btnJet','btnBiped'].forEach((id, i) => document.getElementById(id).classList.toggle('active', i === m));
+}
+
+function feedFocused() {
+  const g = GENERA[focusIdx];
+  g.nut = Math.min(100, g.nut + 22);
+  g.fsm = 'GRAZING';
+}
+function repairFocused() {
+  const g = GENERA[focusIdx];
+  g.fence = 100;
+  g.fsm = 'PATROLLING';
+}
+
+let accum = 0, lastTs = performance.now();
+function fixedTick(dt) {
+  // 24-tick URDF morph progression
+  const targetTick = mech.modeTarget === 2 ? 24 : (mech.modeTarget === 1 ? 12 : 0);
+  if (mech.morphTicks < targetTick) mech.morphTicks = Math.min(targetTick, mech.morphTicks + 1);
+  else if (mech.morphTicks > targetTick) mech.morphTicks = Math.max(targetTick, mech.morphTicks - 1);
+
+  const dx = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
+  const dy = (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0);
+  const speed = mech.modeTarget === 1 ? 260 : (mech.modeTarget === 0 ? 195 : 145);
+  if (dx || dy) {
+    const l = Math.hypot(dx, dy);
+    mech.x = Math.max(50, Math.min(cv.width - 50, mech.x + (dx / l) * speed * dt));
+    mech.y = Math.max(50, Math.min(cv.height - 50, mech.y + (dy / l) * speed * dt));
+    mech.stridePhase += dt * 7.5;
+  } else {
+    // Gentle autonomous ranger patrol orbit near focused paddock
+    const fg = GENERA[focusIdx];
+    const tx = fg.px + Math.cos(performance.now() * 0.0008) * 58;
+    const ty = fg.py + Math.sin(performance.now() * 0.0008) * 44;
+    mech.x += (tx - mech.x) * 0.03;
+    mech.y += (ty - mech.y) * 0.03;
+    mech.stridePhase += dt * 3.5;
+  }
+
+  // Update 7-genus ecological nutrition / herd / paddock-integrity FSMs
+  for (const g of GENERA) {
+    g.ang += dt * (g.genus === 'Pteranodon' ? 1.6 : 0.7);
+    g.x = g.px + Math.cos(g.ang) * (g.genus === 'Pteranodon' ? 54 : 34);
+    g.y = g.py + Math.sin(g.ang * 1.2) * 24;
+    g.nut = Math.max(15, g.nut - dt * 0.65);
+    g.fence = Math.max(40, g.fence - dt * (g.nut < 45 ? 1.1 : 0.12));
+    if (g.fence < 70) g.fsm = 'ALERT';
+    else if (g.nut < 50) g.fsm = 'HUNGRY';
+    else if (Math.hypot(mech.x - g.x, mech.y - g.y) < 90) g.fsm = 'PATROLLING';
+    else g.fsm = 'GRAZING';
+  }
+}
+
+function renderSidebar() {
+  const list = document.getElementById('genusList');
+  list.innerHTML = '';
+  GENERA.forEach((g, idx) => {
+    const row = document.createElement('div');
+    row.className = 'g-row' + (idx === focusIdx ? ' sel' : '');
+    row.innerHTML = '<div><strong style="color:' + g.col + '">' + (idx+1) + '. ' + g.genus + '</strong> <span class="muted">(' + g.diet + ')</span></div>' +
+      '<div class="mono">Nut:' + Math.round(g.nut) + '% | Fence:' + Math.round(g.fence) + '% | ' + g.fsm + '</div>';
+    row.onclick = () => { focusIdx = idx; };
+    list.appendChild(row);
+  });
+  const fg = GENERA[focusIdx];
+  document.getElementById('focusName').textContent = 'Focus: ' + fg.genus + ' (' + fg.diet + ')';
+  document.getElementById('focusFsm').textContent = 'FSM=' + fg.fsm + ' | Herd=' + fg.herd + ' | Nutrition=' + Math.round(fg.nut) + '% | Paddock=' + Math.round(fg.fence) + '%';
+  const modeLbl = mech.morphTicks >= 20 ? 'BIPED' : (mech.morphTicks >= 8 ? 'JET' : 'TRUCK');
+  document.getElementById('morphPill').textContent = 'URDF MODE: ' + modeLbl + ' (' + mech.morphTicks + '/24 ticks)';
+}
+
+function renderCanvas() {
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#0c1c1b'; ctx.fillRect(0, 0, W, H);
+  // Park grid trails
+  ctx.strokeStyle = 'rgba(52,211,153,0.14)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 265); ctx.lineTo(W, 265); ctx.moveTo(320, 0); ctx.lineTo(320, H); ctx.moveTo(680, 0); ctx.lineTo(680, H); ctx.stroke();
+
+  // Draw 7 Genus Paddocks & Entities
+  for (const g of GENERA) {
+    const sel = g.idx === focusIdx;
+    ctx.strokeStyle = g.fence < 75 ? '#ef4444' : (sel ? '#34d399' : '#2f524c');
+    ctx.lineWidth = sel ? 3 : 1.5;
+    ctx.beginPath(); ctx.ellipse(g.px, g.py, 92, 62, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(20,46,40,0.45)'; ctx.fill();
+
+    // Dino silhouette
+    ctx.fillStyle = g.col;
+    ctx.beginPath(); ctx.ellipse(g.x, g.y, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(g.x + 16, g.y - 8, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px monospace';
+    ctx.fillText(g.genus, g.px - 44, g.py - 44);
+    ctx.fillStyle = '#9fb0d6'; ctx.font = '10px monospace';
+    ctx.fillText(g.fsm + ' ' + Math.round(g.nut) + '%', g.px - 36, g.py + 52);
+  }
+
+  // Draw Transforming URDF Shift-Mech (0..24 ticks)
+  const k = mech.morphTicks / 24; // 0=Truck, 0.5=Jet, 1=Biped
+  const mx = mech.x, my = mech.y;
+  ctx.save();
+  if (k > 0.65) {
+    // 2-Bone FABRIK IK legs in Biped mode
+    const liftL = Math.max(0, Math.sin(mech.stridePhase)) * 12;
+    const liftR = Math.max(0, Math.sin(mech.stridePhase + Math.PI)) * 12;
+    const legL = solve2BoneFabrik([mx - 10, my + 8], [mx - 14 + Math.cos(mech.stridePhase) * 14, my + 44 - liftL], 21, 21);
+    const legR = solve2BoneFabrik([mx + 10, my + 8], [mx + 14 + Math.cos(mech.stridePhase + Math.PI) * 14, my + 44 - liftR], 21, 21);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (const leg of [legL, legR]) {
+      ctx.beginPath(); ctx.moveTo(leg[0][0], leg[0][1]); ctx.lineTo(leg[1][0], leg[1][1]); ctx.lineTo(leg[2][0], leg[2][1]); ctx.stroke();
+    }
+    document.getElementById('ikReadout').textContent = 'FABRIK L=(' + Math.round(legL[1][0]) + ',' + Math.round(legL[1][1]) + ')';
+  }
+  // Jet wings unfold around mid-morph (tick 12)
+  const wingSpan = Math.sin(k * Math.PI) * 46;
+  if (wingSpan > 4) {
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.moveTo(mx, my - 6); ctx.lineTo(mx - wingSpan, my + 10); ctx.lineTo(mx + wingSpan, my + 10); ctx.closePath(); ctx.fill();
+  }
+  // Chassis / Torso morph
+  const wBody = 44 - k * 14, hBody = 22 + k * 18;
+  ctx.fillStyle = '#34d399';
+  ctx.fillRect(mx - wBody / 2, my - hBody / 2, wBody, hBody);
+  ctx.strokeStyle = '#ecfdf5'; ctx.lineWidth = 2;
+  ctx.strokeRect(mx - wBody / 2, my - hBody / 2, wBody, hBody);
+  // Head visor
+  ctx.fillStyle = '#fef08a';
+  ctx.fillRect(mx - 8, my - hBody / 2 - 7 * k, 16, 6);
+  ctx.restore();
+}
+
+document.getElementById('btnTruck').onclick = () => setMode(0);
+document.getElementById('btnJet').onclick = () => setMode(1);
+document.getElementById('btnBiped').onclick = () => setMode(2);
+document.getElementById('btnFeed').onclick = feedFocused;
+document.getElementById('btnRepair').onclick = repairFocused;
+
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if (k === 't') setMode((mech.modeTarget + 1) % 3);
+  else if (k === 'f') feedFocused();
+  else if (k === 'r') repairFocused();
+  else if (k >= '1' && k <= '7') focusIdx = Number(k) - 1;
+});
+window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  accum += dt;
+  while (accum >= 1 / 60) { fixedTick(1 / 60); accum -= 1 / 60; }
+  renderCanvas();
+  renderSidebar();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

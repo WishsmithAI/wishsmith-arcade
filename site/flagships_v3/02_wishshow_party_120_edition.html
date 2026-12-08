@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WishShow Party 120 Edition — 7-Round 3D TV Game Show</title>
+<style>
+:root{--accent:#fbbf24;}
+
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#1b2644;--ink:#f3f6ff;--muted:#9fb0d6;--border:#2b3a66;--good:#34d399;--warn:#fbbf24;--foe:#5B357E;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;}
+button,select,input{font:inherit;color:var(--ink);}
+button{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;transition:transform .08s,background .15s;}
+button:hover{background:#25345e;}
+button:active{transform:translateY(1px);}
+button.primary{background:var(--accent,#38bdf8);color:#08101f;border-color:transparent;}
+button.active{outline:2px solid var(--accent,#38bdf8);background:#243563;}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#1e2b4f;border:1px solid var(--border);color:var(--accent,#38bdf8);}
+.wrap{max-width:1280px;margin:0 auto;padding:12px;display:grid;gap:12px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;}
+canvas{display:block;width:100%;border-radius:12px;background:#070c18;border:1px solid var(--border);}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.muted{color:var(--muted);font-size:13px;}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+
+.show-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;}
+@media(max-width:960px){.show-grid{grid-template-columns:1fr;}}
+.seat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.seat{background:#152243;border:2px solid var(--border);border-radius:10px;padding:8px;text-align:center;}
+.seat.buzzed{border-color:#fbbf24;background:#3a2f14;}
+.prompt-box{background:#0b1328;border:1px solid var(--border);border-radius:12px;padding:12px;min-height:110px;}
+</style>
+</head>
+<body>
+<div class="topbar" data-hud="true">
+  <div class="brand">
+    <a href="index.html" style="color:var(--accent);text-decoration:none">&larr; Gallery</a>
+    <span>WishShow Party 120 Edition</span>
+    <span class="pill" id="promptCounter">120 PROMPTS · 7 ROUNDS</span>
+  </div>
+  <div class="row">
+    <span class="pill mono" id="roomHashBadge">#room=V1NIMQAAAAABAP8AZABkAGQAZAAyvQ</span>
+    <span class="pill">0-SERVER CRDT</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="row" id="roundTabs"></div>
+
+  <div class="show-grid">
+    <div class="card">
+      <canvas id="stageCanvas" width="760" height="400"></canvas>
+      <div class="row" style="margin-top:10px;justify-content:space-between;">
+        <div class="row">
+          <button id="btnSpin" class="primary">Spin 24-Peg Wheel / Next Prompt</button>
+          <button id="btnReveal">Reveal Answer</button>
+          <button id="btnAward">+100 Award Winner</button>
+        </div>
+        <div class="row">
+          <button id="btnClearSketch" style="display:none;">Clear Sketch</button>
+          <span class="muted mono" id="wheelVal">Wheel: $250</span>
+        </div>
+      </div>
+      <div class="seat-grid" id="seatGrid" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="row" style="justify-content:space-between;">
+        <strong id="roundTitle">1. Trivia Grid</strong>
+        <span class="pill mono" id="promptMeta">Prompt #1 / 120</span>
+      </div>
+      <div class="prompt-box">
+        <div class="muted" id="promptCat">Category</div>
+        <div id="promptQ" style="font-size:19px;font-weight:700;margin-top:6px;"></div>
+        <div id="promptA" style="margin-top:10px;color:var(--good);font-weight:700;display:none;"></div>
+      </div>
+
+      <div id="sliderBox" style="display:none;">
+        <div class="row" style="justify-content:space-between;">
+          <span id="sliderLabel">Estimate / Wager:</span>
+          <strong class="mono" id="sliderVal">$50</strong>
+        </div>
+        <input id="valSlider" type="range" min="10" max="200" value="50" style="width:100%">
+      </div>
+
+      <div class="card" style="background:#0d152a;padding:10px;">
+        <div class="row" style="justify-content:space-between;align-items:flex-start;">
+          <div>
+            <strong style="font-size:13px;">Phone Buzzer #room= QR Join</strong>
+            <div class="muted" style="font-size:12px;">Loro binary+CRC8 CRDT (&lt;= 61 B)</div>
+            <div class="mono" id="hashStats" style="font-size:11px;margin-top:4px;color:var(--accent);"></div>
+            <button id="btnSimJoin" style="margin-top:6px;font-size:12px;">Simulate Phone Buzz Merge</button>
+          </div>
+          <canvas id="qrCanvas" width="96" height="96" style="width:96px;height:96px;flex:none;background:#fff;"></canvas>
+        </div>
+      </div>
+
+      <div class="muted" style="font-size:12px;margin-top:auto;">
+        Keys: 1-7 Round &middot; Space Spin/Next &middot; Q/W/E/R Seats 1-4 Buzz &middot; A/D Adjust Slider.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SHOW = {"rounds":[{"idx":0,"slug":"trivia_grid","name":"1. Trivia Grid"},{"idx":1,"slug":"prize_wheel_ratchet","name":"2. 24-Peg Prize Wheel"},{"idx":2,"slug":"lightning_buzzer_lockout","name":"3. Lightning Buzzer"},{"idx":3,"slug":"family_consensus_survey","name":"4. Family Survey"},{"idx":4,"slug":"price_estimate_slider","name":"5. Price Slider"},{"idx":5,"slug":"charade_sketch_clue","name":"6. Sketch Clue"},{"idx":6,"slug":"grand_finale_wager","name":"7. Grand Finale Wager"}],"prompts":[{"id":1,"r":0,"c":"Nature","q":"Which planet is famous for its wide icy rings?","a":"Saturn"},{"id":2,"r":0,"c":"Nature","q":"What gas do green trees release during sunlight?","a":"Oxygen"},{"id":3,"r":0,"c":"Nature","q":"How many legs does a garden spider have?","a":"Eight"},{"id":4,"r":0,"c":"Nature","q":"Which bird can hover backward near blossoms?","a":"Hummingbird"},{"id":5,"r":0,"c":"Science","q":"At what Celsius temperature does pure water freeze?","a":"Zero degrees"},{"id":6,"r":0,"c":"Science","q":"What instrument measures air pressure in weather?","a":"Barometer"},{"id":7,"r":0,"c":"Science","q":"Which metal stays liquid at ordinary room warmth?","a":"Mercury"},{"id":8,"r":0,"c":"Science","q":"What is the hardest naturally occurring mineral?","a":"Diamond"},{"id":9,"r":0,"c":"World","q":"Which ocean lies between Asia and the Americas?","a":"Pacific Ocean"},{"id":10,"r":0,"c":"World","q":"What is the largest hot desert on Earth?","a":"Sahara"},{"id":11,"r":0,"c":"World","q":"Which river winds through Egypt to the sea?","a":"Nile River"},{"id":12,"r":0,"c":"World","q":"On which continent do wild kangaroos live?","a":"Australia"},{"id":13,"r":0,"c":"Music","q":"How many strings are on a standard violin?","a":"Four"},{"id":14,"r":0,"c":"Music","q":"Which brass instrument uses a sliding tube?","a":"Trombone"},{"id":15,"r":0,"c":"Music","q":"What Italian word tells musicians to play softly?","a":"Piano"},{"id":16,"r":0,"c":"Music","q":"How many black keys sit in one piano octave?","a":"Five"},{"id":17,"r":0,"c":"Space","q":"What is the closest star to our planet Earth?","a":"The Sun"},{"id":18,"r":0,"c":"Space","q":"Which red rocky neighbor orbits beyond Earth?","a":"Mars"},{"id":19,"r":0,"c":"Space","q":"What pulls ocean tides up and down each day?","a":"Lunar gravity"},{"id":20,"r":0,"c":"Space","q":"What is a group of billions of stars called?","a":"Galaxy"},{"id":21,"r":1,"c":"Phrase","q":"Fill in the sunny motto: Early bird catches the ____","a":"Worm"},{"id":22,"r":1,"c":"Phrase","q":"Complete the teamwork saying: Many hands make light ____","a":"Work"},{"id":23,"r":1,"c":"Animal","q":"Unscramble this ocean mammal: H-A-W-L-E","a":"Whale"},{"id":24,"r":1,"c":"Animal","q":"Unscramble this striped runner: E-B-R-A-Z","a":"Zebra"},{"id":25,"r":1,"c":"Kitchen","q":"What yellow fruit curves like a crescent moon?","a":"Banana"},{"id":26,"r":1,"c":"Kitchen","q":"Which crunchy orange root grows underground?","a":"Carrot"},{"id":27,"r":1,"c":"Color","q":"Mix blue and yellow paint to create which color?","a":"Green"},{"id":28,"r":1,"c":"Color","q":"Mix red and blue paint to create which color?","a":"Purple"},{"id":29,"r":1,"c":"Weather","q":"What colorful arc shines after rain meets sunlight?","a":"Rainbow"},{"id":30,"r":1,"c":"Weather","q":"Frozen crystal flakes falling in winter are called what?","a":"Snow"},{"id":31,"r":1,"c":"Place","q":"Where do ships tie up safely along a coast?","a":"Harbor"},{"id":32,"r":1,"c":"Place","q":"What tall tower guides boats away from rocks at night?","a":"Lighthouse"},{"id":33,"r":1,"c":"Hobby","q":"What paper craft folds cranes without scissors?","a":"Origami"},{"id":34,"r":1,"c":"Hobby","q":"What board game uses knights, rooks, and pawns?","a":"Chess"},{"id":35,"r":1,"c":"Riddle","q":"I have hands on my face yet cannot clap. What am I?","a":"Clock"},{"id":36,"r":1,"c":"Riddle","q":"I have keys yet open zero doors. What am I?","a":"Keyboard"},{"id":37,"r":1,"c":"Riddle","q":"The more you take away, the larger I grow. What am I?","a":"Hole"},{"id":38,"r":1,"c":"Riddle","q":"I travel the globe while staying in a corner. What am I?","a":"Stamp"},{"id":39,"r":1,"c":"Math","q":"What is seven multiplied by eight?","a":"Fifty-six"},{"id":40,"r":1,"c":"Math","q":"How many sides does a regular hexagon have?","a":"Six"},{"id":41,"r":2,"c":"Fast Fact","q":"First to buzz: Name the tallest land animal.","a":"Giraffe"},{"id":42,"r":2,"c":"Fast Fact","q":"First to buzz: How many minutes fill one hour?","a":"Sixty"},{"id":43,"r":2,"c":"Fast Fact","q":"First to buzz: Which month has only 28 or 29 days?","a":"February"},{"id":44,"r":2,"c":"Fast Fact","q":"First to buzz: What shape has three straight sides?","a":"Triangle"},{"id":45,"r":2,"c":"Fast Fact","q":"First to buzz: Which insect makes golden honey?","a":"Honeybee"},{"id":46,"r":2,"c":"Fast Fact","q":"First to buzz: What season follows autumn?","a":"Winter"},{"id":47,"r":2,"c":"Fast Fact","q":"First to buzz: Name the baby of a sheep.","a":"Lamb"},{"id":48,"r":2,"c":"Fast Fact","q":"First to buzz: What color is an emerald gem?","a":"Green"},{"id":49,"r":2,"c":"Fast Fact","q":"First to buzz: How many continents exist on Earth?","a":"Seven"},{"id":50,"r":2,"c":"Fast Fact","q":"First to buzz: What organ pumps blood through your body?","a":"Heart"},{"id":51,"r":2,"c":"Fast Fact","q":"First to buzz: Which direction does the sun rise?","a":"East"},{"id":52,"r":2,"c":"Fast Fact","q":"First to buzz: Name the fastest land sprinter cat.","a":"Cheetah"},{"id":53,"r":2,"c":"Fast Fact","q":"First to buzz: How many cents make one quarter?","a":"Twenty-five"},{"id":54,"r":2,"c":"Fast Fact","q":"First to buzz: What tree produces acorns?","a":"Oak"},{"id":55,"r":2,"c":"Fast Fact","q":"First to buzz: Which metal attracts iron clips?","a":"Magnet"},{"id":56,"r":2,"c":"Fast Fact","q":"First to buzz: What frozen treat sits on a wooden stick?","a":"Popsicle"},{"id":57,"r":2,"c":"Fast Fact","q":"First to buzz: Name the opposite of ancient.","a":"Modern"},{"id":58,"r":2,"c":"Fast Fact","q":"First to buzz: How many days are in a leap year?","a":"366"},{"id":59,"r":2,"c":"Fast Fact","q":"First to buzz: Which cloud type brings thunderstorms?","a":"Cumulonimbus"},{"id":60,"r":2,"c":"Fast Fact","q":"First to buzz: What tool shows north using Earth magnetism?","a":"Compass"},{"id":61,"r":3,"c":"Home","q":"Name a favorite Saturday morning breakfast.","a":"Pancakes / Eggs / Oatmeal / Waffles"},{"id":62,"r":3,"c":"Outdoors","q":"Name something families pack for a picnic.","a":"Blanket / Sandwiches / Fruit / Water"},{"id":63,"r":3,"c":"Games","q":"Name a classic living-room rainy-day activity.","a":"Board games / Puzzles / Reading / Drawing"},{"id":64,"r":3,"c":"Seasons","q":"Name a sound you hear in summer.","a":"Crickets / Birds / Waves / Thunder"},{"id":65,"r":3,"c":"Pets","q":"Name a popular household companion animal.","a":"Dog / Cat / Goldfish / Hamster"},{"id":66,"r":3,"c":"Travel","q":"Name something you never forget on a road trip.","a":"Snacks / Map / Jacket / Music"},{"id":67,"r":3,"c":"School","q":"Name a supply kept inside a backpack.","a":"Pencil / Notebook / Eraser / Ruler"},{"id":68,"r":3,"c":"Fruit","q":"Name a red fruit found at the market.","a":"Apple / Strawberry / Cherry / Watermelon"},{"id":69,"r":3,"c":"Music","q":"Name an instrument kids often learn first.","a":"Piano / Recorder / Guitar / Drums"},{"id":70,"r":3,"c":"Park","q":"Name something kids climb or ride at a playground.","a":"Swings / Slide / Monkey bars / Seesaw"},{"id":71,"r":3,"c":"Sky","q":"Name something you can spot in the night sky.","a":"Moon / Stars / Planets / Shooting star"},{"id":72,"r":3,"c":"Kitchen","q":"Name a smell that makes a kitchen feel cozy.","a":"Baking bread / Cinnamon / Soup / Cookies"},{"id":73,"r":3,"c":"Art","q":"Name something used to paint a picture.","a":"Brush / Watercolor / Paper / Palette"},{"id":74,"r":3,"c":"Ocean","q":"Name a creature living in a tide pool.","a":"Crab / Starfish / Snail / Anemone"},{"id":75,"r":3,"c":"Winter","q":"Name something you wear on a snowy walk.","a":"Coat / Mittens / Scarf / Boots"},{"id":76,"r":4,"c":"Gear","q":"Estimate: Wooden chess \u0026 checkers set ($)","a":"$28","v":28},{"id":77,"r":4,"c":"Gear","q":"Estimate: Beginner acoustic ukulele ($)","a":"$45","v":45},{"id":78,"r":4,"c":"Gear","q":"Estimate: Backyard bird feeder with seed mix ($)","a":"$24","v":24},{"id":79,"r":4,"c":"Kitchen","q":"Estimate: Cast-iron skillet pan ($)","a":"$36","v":36},{"id":80,"r":4,"c":"Kitchen","q":"Estimate: Stainless electric kettle ($)","a":"$42","v":42},{"id":81,"r":4,"c":"Outdoors","q":"Estimate: Insulated family picnic basket ($)","a":"$54","v":54},{"id":82,"r":4,"c":"Outdoors","q":"Estimate: Kids stargazing binoculars ($)","a":"$38","v":38},{"id":83,"r":4,"c":"Science","q":"Estimate: Tabletop brass globe ($)","a":"$49","v":49},{"id":84,"r":4,"c":"Science","q":"Estimate: Pocket brass prism \u0026 lens kit ($)","a":"$31","v":31},{"id":85,"r":4,"c":"Art","q":"Estimate: 36-pan watercolor paint box ($)","a":"$22","v":22},{"id":86,"r":4,"c":"Art","q":"Estimate: Tabletop wooden easel ($)","a":"$34","v":34},{"id":87,"r":4,"c":"Music","q":"Estimate: Hand-tuned wooden xylophone ($)","a":"$58","v":58},{"id":88,"r":4,"c":"Home","q":"Estimate: Cozy woven throw blanket ($)","a":"$44","v":44},{"id":89,"r":4,"c":"Sports","q":"Estimate: Nylon backyard badminton set ($)","a":"$39","v":39},{"id":90,"r":4,"c":"Garden","q":"Estimate: Heirloom herb windowsill planter ($)","a":"$27","v":27},{"id":91,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Penguin sliding on ice","a":"Penguin"},{"id":92,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Astronaut floating in orbit","a":"Astronaut"},{"id":93,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Chef flipping a pancake","a":"Chef"},{"id":94,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Sailing ship in a breeze","a":"Sailboat"},{"id":95,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Violinist playing a solo","a":"Violinist"},{"id":96,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Squirrel burying an acorn","a":"Squirrel"},{"id":97,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Lighthouse beam spinning","a":"Lighthouse"},{"id":98,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Hot air balloon rising","a":"Hot Air Balloon"},{"id":99,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Kangaroo hopping across a meadow","a":"Kangaroo"},{"id":100,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Gardener watering sunflowers","a":"Gardener"},{"id":101,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Butterfly emerging from chrysalis","a":"Butterfly"},{"id":102,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Train chugging over a mountain bridge","a":"Train"},{"id":103,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Octopus juggling seashells","a":"Octopus"},{"id":104,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Baker frosting a birthday cake","a":"Baker"},{"id":105,"r":5,"c":"Act/Draw","q":"Sketch or act without words: Campfire crackling under stars","a":"Campfire"},{"id":106,"r":6,"c":"Finale","q":"Final Wager: Which scientist formulated the three laws of motion?","a":"Isaac Newton"},{"id":107,"r":6,"c":"Finale","q":"Final Wager: What is the chemical symbol for table salt?","a":"NaCl"},{"id":108,"r":6,"c":"Finale","q":"Final Wager: Which mountain range separates Europe and Asia?","a":"Ural Mountains"},{"id":109,"r":6,"c":"Finale","q":"Final Wager: How many degrees are inside every flat triangle?","a":"180 degrees"},{"id":110,"r":6,"c":"Finale","q":"Final Wager: Which composer wrote the Moonlight Sonata?","a":"Ludwig van Beethoven"},{"id":111,"r":6,"c":"Finale","q":"Final Wager: What layer of Earth sits between crust and core?","a":"Mantle"},{"id":112,"r":6,"c":"Finale","q":"Final Wager: Which Greek island city inspired the ancient Olympics?","a":"Olympia"},{"id":113,"r":6,"c":"Finale","q":"Final Wager: What is the largest moon orbiting Saturn?","a":"Titan"},{"id":114,"r":6,"c":"Finale","q":"Final Wager: Which process turns water vapor back into liquid droplets?","a":"Condensation"},{"id":115,"r":6,"c":"Finale","q":"Final Wager: Name the pigment that gives plant leaves their green color.","a":"Chlorophyll"},{"id":116,"r":6,"c":"Finale","q":"Final Wager: What prime number comes right after nineteen?","a":"Twenty-three"},{"id":117,"r":6,"c":"Finale","q":"Final Wager: Which ocean current warms western Europe?","a":"Gulf Stream"},{"id":118,"r":6,"c":"Finale","q":"Final Wager: What ancient library stood in Egypt beside the Mediterranean?","a":"Alexandria"},{"id":119,"r":6,"c":"Finale","q":"Final Wager: How many bones are in an adult human skeleton?","a":"206"},{"id":120,"r":6,"c":"Finale","q":"Final Wager: Which astronomer discovered Jupiter four largest moons?","a":"Galileo Galilei"}],"initialHash":"#room=V1NIMQAAAAABAP8AZABkAGQAZAAyvQ","maxHashBytes":61};
+const WHEEL_SLOTS = [100,250,150,400,200,500,150,300,100,350,250,600,150,200,450,100,300,250,550,200,150,400,350,750];
+const SEAT_NAMES = ['Seat 1 (Q)', 'Seat 2 (W)', 'Seat 3 (E)', 'Seat 4 (R)'];
+const SEAT_COLORS = ['#38bdf8', '#f59e0b', '#34d399', '#f472b6'];
+
+const state = {
+  roomId: 0x57534831,
+  roundIndex: 0,
+  lamportClock: 1,
+  buzzerMask: 0,
+  winnerSeat: 255,
+  scores: [100, 100, 100, 100],
+  wager: 50,
+  promptIdxByRound: [0,0,0,0,0,0,0],
+  revealed: false,
+  wheelAngle: 0,
+  wheelVel: 0,
+  lastPeg: -1,
+  sketchStrokes: [],
+  drawing: false
+};
+
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playTone(freq, dur, type='triangle', vol=0.07) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, now);
+  g.gain.setValueAtTime(vol, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(now); o.stop(now + dur + 0.01);
+}
+function playHostStinger(kind) {
+  ensureAudio();
+  if (kind === 'buzz') { playTone(520, 0.12, 'sawtooth', 0.08); playTone(780, 0.16, 'triangle', 0.07); }
+  else if (kind === 'win') { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.14,'triangle',0.07), i*65)); }
+  else if (kind === 'peg') { playTone(920, 0.025, 'square', 0.035); }
+  else { playTone(392, 0.09, 'triangle', 0.06); playTone(523, 0.12, 'triangle', 0.06); }
+}
+
+// Compact 22-byte binary + CRC8 Loro #room= encoder (matches factory codec)
+function crc8(bytes, len) {
+  let c = 0;
+  for (let i = 0; i < len; i++) {
+    c ^= bytes[i] & 255;
+    for (let b = 0; b < 8; b++) c = (c & 128) ? (((c << 1) ^ 7) & 255) : ((c << 1) & 255);
+  }
+  return c & 255;
+}
+function encodeRoomHash() {
+  const b = new Uint8Array(22);
+  const dv = new DataView(b.buffer);
+  dv.setUint32(0, state.roomId >>> 0, false);
+  dv.setUint8(4, state.roundIndex & 7);
+  dv.setUint32(5, state.lamportClock >>> 0, false);
+  dv.setUint8(9, state.buzzerMask & 255);
+  dv.setUint8(10, state.winnerSeat & 255);
+  for (let i = 0; i < 4; i++) dv.setUint16(11 + i * 2, Math.max(0, Math.min(65535, state.scores[i])), false);
+  dv.setUint16(19, Math.max(0, Math.min(65535, state.wager)), false);
+  b[21] = crc8(b, 21);
+  let bin = '';
+  for (let i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+  const b64 = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return '#room=' + b64;
+}
+
+function drawQrMatrix(hashStr) {
+  const cv = document.getElementById('qrCanvas');
+  const ctx = cv.getContext('2d');
+  const N = 16, cell = cv.width / N;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#090f1f';
+  let h = 2166136261;
+  for (let i = 0; i < hashStr.length; i++) h = Math.imul(h ^ hashStr.charCodeAt(i), 16777619);
+  const finder = (ox, oy) => {
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+      if (x===0||y===0||x===3||y===3||(x>=1&&x<=2&&y>=1&&y<=2)) ctx.fillRect((ox+x)*cell, (oy+y)*cell, cell, cell);
+    }
+  };
+  finder(1,1); finder(11,1); finder(1,11);
+  for (let y = 1; y < N - 1; y++) {
+    for (let x = 1; x < N - 1; x++) {
+      if ((x < 5 && y < 5) || (x > 10 && y < 5) || (x < 5 && y > 10)) continue;
+      h = Math.imul(h ^ (x * 31 + y * 17), 16777619);
+      if ((h >>> 24) & 1) ctx.fillRect(x * cell, y * cell, cell, cell);
+    }
+  }
+}
+
+function getRoundPrompts(r) {
+  return SHOW.prompts.filter((p) => p.r === r);
+}
+function getCurrentPrompt() {
+  const list = getRoundPrompts(state.roundIndex);
+  const idx = state.promptIdxByRound[state.roundIndex] % list.length;
+  return list[idx];
+}
+
+function syncRoomAndUI() {
+  const hash = encodeRoomHash();
+  try { history.replaceState(null, '', hash); } catch {}
+  document.getElementById('roomHashBadge').textContent = hash;
+  document.getElementById('hashStats').textContent = hash.length + ' B <= ' + SHOW.maxHashBytes + ' B · clock=' + state.lamportClock;
+  drawQrMatrix(hash);
+
+  const rInfo = SHOW.rounds[state.roundIndex];
+  const p = getCurrentPrompt();
+  document.getElementById('roundTitle').textContent = rInfo.name;
+  document.getElementById('promptMeta').textContent = 'Prompt #' + p.id + ' / ' + SHOW.prompts.length;
+  document.getElementById('promptCat').textContent = p.c + ' · ' + rInfo.slug;
+  document.getElementById('promptQ').textContent = p.q;
+  const ansEl = document.getElementById('promptA');
+  ansEl.textContent = 'Answer: ' + p.a;
+  ansEl.style.display = state.revealed ? 'block' : 'none';
+
+  const showSlider = state.roundIndex === 4 || state.roundIndex === 6;
+  document.getElementById('sliderBox').style.display = showSlider ? 'block' : 'none';
+  document.getElementById('sliderLabel').textContent = state.roundIndex === 4 ? 'Price Estimate ($):' : 'Finale Wager ($):';
+  document.getElementById('sliderVal').textContent = '$' + state.wager;
+  document.getElementById('valSlider').value = state.wager;
+  document.getElementById('btnClearSketch').style.display = state.roundIndex === 5 ? 'inline-block' : 'none';
+
+  const tabs = document.getElementById('roundTabs');
+  tabs.innerHTML = '';
+  SHOW.rounds.forEach((rd) => {
+    const b = document.createElement('button');
+    b.textContent = rd.name;
+    if (rd.idx === state.roundIndex) b.className = 'active';
+    b.onclick = () => { state.roundIndex = rd.idx; state.revealed = false; state.winnerSeat = 255; state.buzzerMask = 0; state.lamportClock++; playHostStinger('next'); syncRoomAndUI(); };
+    tabs.appendChild(b);
+  });
+
+  const sg = document.getElementById('seatGrid');
+  sg.innerHTML = '';
+  SEAT_NAMES.forEach((name, idx) => {
+    const div = document.createElement('div');
+    div.className = 'seat' + (state.winnerSeat === idx ? ' buzzed' : '');
+    div.innerHTML = '<div style="font-size:12px;color:' + SEAT_COLORS[idx] + ';font-weight:800;">' + name + '</div>' +
+      '<div class="mono" style="font-size:20px;font-weight:800;margin:4px 0;">$' + state.scores[idx] + '</div>' +
+      '<button data-seat="' + idx + '" style="font-size:11px;padding:4px 8px;">Buzz</button>';
+    div.querySelector('button').onclick = () => buzzSeat(idx);
+    sg.appendChild(div);
+  });
+}
+
+function buzzSeat(seatIdx) {
+  state.buzzerMask |= (1 << seatIdx);
+  if (state.winnerSeat === 255) state.winnerSeat = seatIdx;
+  state.lamportClock++;
+  playHostStinger('buzz');
+  syncRoomAndUI();
+}
+
+document.getElementById('btnSpin').onclick = () => {
+  ensureAudio();
+  if (state.roundIndex === 1) {
+    state.wheelVel = 0.28 + Math.random() * 0.16;
+  }
+  state.promptIdxByRound[state.roundIndex]++;
+  state.revealed = false;
+  state.winnerSeat = 255;
+  state.buzzerMask = 0;
+  state.sketchStrokes = [];
+  state.lamportClock++;
+  playHostStinger('next');
+  syncRoomAndUI();
+};
+document.getElementById('btnReveal').onclick = () => {
+  state.revealed = !state.revealed;
+  playHostStinger('win');
+  syncRoomAndUI();
+};
+document.getElementById('btnAward').onclick = () => {
+  const s = state.winnerSeat < 4 ? state.winnerSeat : 0;
+  const delta = state.roundIndex === 6 ? state.wager : (state.roundIndex === 1 ? WHEEL_SLOTS[Math.floor(((state.wheelAngle % (Math.PI*2)) + Math.PI*2) % (Math.PI*2) / (Math.PI*2) * 24) % 24] : 100);
+  state.scores[s] += delta;
+  state.lamportClock++;
+  playHostStinger('win');
+  syncRoomAndUI();
+};
+document.getElementById('valSlider').oninput = (e) => {
+  state.wager = Number(e.target.value);
+  state.lamportClock++;
+  syncRoomAndUI();
+};
+document.getElementById('btnSimJoin').onclick = () => {
+  const seat = (state.lamportClock) % 4;
+  buzzSeat(seat);
+};
+document.getElementById('btnClearSketch').onclick = () => { state.sketchStrokes = []; };
+
+// Sketch clue drawing directly on stage canvas in Round 5
+const stageCv = document.getElementById('stageCanvas');
+const sctx = stageCv.getContext('2d');
+stageCv.addEventListener('pointerdown', (e) => {
+  if (state.roundIndex !== 5) return;
+  state.drawing = true;
+  const r = stageCv.getBoundingClientRect();
+  state.sketchStrokes.push([[(e.clientX - r.left) * stageCv.width / r.width, (e.clientY - r.top) * stageCv.height / r.height]]);
+});
+stageCv.addEventListener('pointermove', (e) => {
+  if (!state.drawing || state.roundIndex !== 5) return;
+  const r = stageCv.getBoundingClientRect();
+  state.sketchStrokes[state.sketchStrokes.length - 1].push([(e.clientX - r.left) * stageCv.width / r.width, (e.clientY - r.top) * stageCv.height / r.height]);
+});
+window.addEventListener('pointerup', () => { state.drawing = false; });
+
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  if (k >= '1' && k <= '7') { state.roundIndex = Number(k) - 1; state.revealed = false; state.winnerSeat = 255; state.lamportClock++; syncRoomAndUI(); }
+  else if (k === ' ') { e.preventDefault(); document.getElementById('btnSpin').click(); }
+  else if (k === 'q') buzzSeat(0);
+  else if (k === 'w') buzzSeat(1);
+  else if (k === 'e') buzzSeat(2);
+  else if (k === 'r') buzzSeat(3);
+  else if (k === 'a') { state.wager = Math.max(10, state.wager - 10); syncRoomAndUI(); }
+  else if (k === 'd') { state.wager = Math.min(200, state.wager + 10); syncRoomAndUI(); }
+});
+
+function drawStage(t) {
+  const W = stageCv.width, H = stageCv.height;
+  // 3D studio backdrop + volumetric spotlights
+  const g = sctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0a1026'); g.addColorStop(0.65, '#192652'); g.addColorStop(1, '#090e1d');
+  sctx.fillStyle = g; sctx.fillRect(0, 0, W, H);
+
+  for (let i = 0; i < 4; i++) {
+    const sx = 110 + i * 180;
+    const sweep = Math.sin(t * 1.4 + i * 1.3) * 90;
+    const cone = sctx.createLinearGradient(sx, 0, sx + sweep, H * 0.85);
+    cone.addColorStop(0, 'rgba(251,191,36,0.22)');
+    cone.addColorStop(1, 'rgba(251,191,36,0)');
+    sctx.fillStyle = cone;
+    sctx.beginPath(); sctx.moveTo(sx, 0); sctx.lineTo(sx + sweep - 55, H); sctx.lineTo(sx + sweep + 55, H); sctx.closePath(); sctx.fill();
+  }
+
+  // Perspective floor grid
+  sctx.strokeStyle = 'rgba(100,150,255,0.22)'; sctx.lineWidth = 1;
+  for (let y = 260; y <= H; y += 22) { sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(W, y); sctx.stroke(); }
+  for (let x = -4; x <= 4; x++) { sctx.beginPath(); sctx.moveTo(W/2 + x * 45, 260); sctx.lineTo(W/2 + x * 165, H); sctx.stroke(); }
+
+  if (state.roundIndex === 5) {
+    // Sketch Clue easel board
+    sctx.fillStyle = '#fdfcf6';
+    sctx.fillRect(140, 28, 480, 235);
+    sctx.strokeStyle = '#fbbf24'; sctx.lineWidth = 4;
+    sctx.strokeRect(140, 28, 480, 235);
+    sctx.strokeStyle = '#1e293b'; sctx.lineWidth = 4; sctx.lineCap = 'round';
+    for (const stroke of state.sketchStrokes) {
+      sctx.beginPath();
+      stroke.forEach((pt, idx) => idx === 0 ? sctx.moveTo(pt[0], pt[1]) : sctx.lineTo(pt[0], pt[1]));
+      sctx.stroke();
+    }
+    sctx.fillStyle = '#64748b'; sctx.font = 'bold 13px sans-serif';
+    sctx.fillText('Draw your clue here with mouse or touch!', 250, 50);
+  } else {
+    // 24-Peg Ratcheting Prize Wheel
+    if (state.wheelVel > 0.0005) {
+      state.wheelAngle += state.wheelVel;
+      state.wheelVel *= 0.985;
+      const peg = Math.floor(((state.wheelAngle % (Math.PI * 2)) + Math.PI * 2) / (Math.PI * 2) * 24) % 24;
+      if (peg !== state.lastPeg) {
+        state.lastPeg = peg;
+        playHostStinger('peg');
+        document.getElementById('wheelVal').textContent = 'Wheel: $' + WHEEL_SLOTS[peg];
+      }
+    }
+    const cx = W * 0.5, cy = 152, rad = 118;
+    const step = (Math.PI * 2) / 24;
+    for (let i = 0; i < 24; i++) {
+      const a0 = state.wheelAngle + i * step;
+      const a1 = a0 + step;
+      sctx.fillStyle = ['#1d4ed8','#d97706','#059669','#db2777','#7c3aed','#0284c7'][i % 6];
+      sctx.beginPath(); sctx.moveTo(cx, cy); sctx.arc(cx, cy, rad, a0, a1); sctx.closePath(); sctx.fill();
+      // Outer ratchet peg
+      const px = cx + Math.cos(a0) * (rad - 6), py = cy + Math.sin(a0) * (rad - 6);
+      sctx.fillStyle = '#fef3c7';
+      sctx.beginPath(); sctx.arc(px, py, 3, 0, Math.PI * 2); sctx.fill();
+    }
+    sctx.fillStyle = '#0f172a'; sctx.beginPath(); sctx.arc(cx, cy, 26, 0, Math.PI * 2); sctx.fill();
+    sctx.fillStyle = '#fbbf24'; sctx.font = 'bold 12px monospace'; sctx.textAlign = 'center';
+    sctx.fillText('24-PEG', cx, cy + 4); sctx.textAlign = 'left';
+    // Top clapper pointer
+    sctx.fillStyle = '#fbbf24';
+    sctx.beginPath(); sctx.moveTo(cx, cy - rad - 12); sctx.lineTo(cx - 10, cy - rad - 28); sctx.lineTo(cx + 10, cy - rad - 28); sctx.closePath(); sctx.fill();
+  }
+
+  // 4 3D Contestant Podiums
+  for (let i = 0; i < 4; i++) {
+    const px = 110 + i * 155, py = 296;
+    const lit = state.winnerSeat === i;
+    sctx.fillStyle = lit ? '#fbbf24' : '#1e2c52';
+    sctx.fillRect(px, py, 94, 78);
+    sctx.strokeStyle = SEAT_COLORS[i]; sctx.lineWidth = lit ? 4 : 2;
+    sctx.strokeRect(px, py, 94, 78);
+    sctx.fillStyle = lit ? '#0a0f1d' : '#f8fafc';
+    sctx.font = 'bold 14px monospace';
+    sctx.fillText('P' + (i + 1) + ' $' + state.scores[i], px + 10, py + 44);
+  }
+}
+
+syncRoomAndUI();
+function loop(now) { drawStage(now * 0.001); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

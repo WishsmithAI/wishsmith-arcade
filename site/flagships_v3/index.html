@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wishsmith Flagships v3 — 6-Wing Multimedia Gallery</title>
+<style>
+
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#1b2644;--ink:#f3f6ff;--muted:#9fb0d6;--border:#2b3a66;--good:#34d399;--warn:#fbbf24;--foe:#5B357E;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;}
+button,select,input{font:inherit;color:var(--ink);}
+button{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;transition:transform .08s,background .15s;}
+button:hover{background:#25345e;}
+button:active{transform:translateY(1px);}
+button.primary{background:var(--accent,#38bdf8);color:#08101f;border-color:transparent;}
+button.active{outline:2px solid var(--accent,#38bdf8);background:#243563;}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#1e2b4f;border:1px solid var(--border);color:var(--accent,#38bdf8);}
+.wrap{max-width:1280px;margin:0 auto;padding:12px;display:grid;gap:12px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;}
+canvas{display:block;width:100%;border-radius:12px;background:#070c18;border:1px solid var(--border);}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.muted{color:var(--muted);font-size:13px;}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;}
+.wing-card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;transition:transform .12s,border-color .15s;}
+.wing-card:hover{transform:translateY(-2px);border-color:var(--accent,#38bdf8);}
+</style>
+</head>
+<body>
+<div class="topbar" data-hud="true">
+  <div class="brand">
+    <span>Wishsmith Multimedia Commons — Flagships v3</span>
+    <span class="pill">ALL 6 VERTICAL PRODUCTIONS</span>
+  </div>
+  <div class="row">
+    <span class="pill">0 EXTERNAL URLS</span>
+    <span class="pill">COPPA 0-SOCKET AIRGAP</span>
+    <span class="pill">&lt; 96 KB EACH</span>
+  </div>
+</div>
+<div class="wrap">
+  <div class="card">
+    <h1 style="margin:0 0 6px;font-size:24px;">6-Wing Flagship Vertical Gallery</h1>
+    <p class="muted" style="margin:0;">Pure deterministic HTML5/WebGL2/Canvas productions built with zero external dependencies, zero network sockets, bilingual EN / LatAm ES tú support, and clean-room physics &amp; audio.</p>
+    <canvas id="bannerCv" width="1200" height="72" style="margin-top:10px;height:72px;"></canvas>
+  </div>
+  <div class="gallery-grid">
+    <a class="wing-card" href="01_book1_lantern_fox_bilingual.html" style="--accent:#f59e0b;">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill">Wing 1 — Living Literature</span>
+        <span class="muted mono">#01</span>
+      </div>
+      <h2 style="margin:10px 0 6px;font-size:19px;color:#f8fafc;">The Lantern Fox & The Old Oak (24p Bilingual)</h2>
+      <div class="pill" style="margin-bottom:8px;">24P EN/ES TÚ + 15-VISEME</div>
+      <p class="muted" style="margin:0;line-height:1.45;">Complete 24-page interactive bilingual talking storybook with L1-L3 Dolch toggle, branching kindness choices, 15-viseme portrait, WebAudio formant karaoke, and OKLCH spreads.</p>
+      <div style="margin-top:12px;font-weight:700;color:#f59e0b;">Launch Production &rarr;</div>
+    </a>
+  
+
+    <a class="wing-card" href="02_wishshow_party_120_edition.html" style="--accent:#fbbf24;">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill">Wing 2 — Living-Room Party Show</span>
+        <span class="muted mono">#02</span>
+      </div>
+      <h2 style="margin:10px 0 6px;font-size:19px;color:#f8fafc;">WishShow Party 120 Edition</h2>
+      <div class="pill" style="margin-bottom:8px;">7 ROUNDS · 120 PROMPTS · #ROOM=</div>
+      <p class="muted" style="margin:0;line-height:1.45;">7-round 3D TV game show with 120 clean-room family prompts, 24-peg ratcheting wheel, lockout buzzers, survey, price slider, sketch clue, finale wager, and <=61B Loro #room= QR sync.</p>
+      <div style="margin-top:12px;font-weight:700;color:#fbbf24;">Launch Production &rarr;</div>
+    </a>
+  
+
+    <a class="wing-card" href="03_cartoon_miniseries_3ep_player.html" style="--accent:#f472b6;">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill">Wing 3 — 3D Animated Mini-Series</span>
+        <span class="muted mono">#03</span>
+      </div>
+      <h2 style="margin:10px 0 6px;font-size:19px;color:#f8fafc;">Wishsmith 3-Episode Cartoon Mini-Series</h2>
+      <div class="pill" style="margin-bottom:8px;">3 EPISODES · METASTREAM + VTT</div>
+      <p class="muted" style="margin:0;line-height:1.45;">3 complete voiced 3D animated episodes with Metastream shot-reverse-shot auto-cuts, 15-viseme lip-sync, bilingual EN/ES tú captions, .vtt download, and <40KB .metastream.json replay export.</p>
+      <div style="margin-top:12px;font-weight:700;color:#f472b6;">Launch Production &rarr;</div>
+    </a>
+  
+
+    <a class="wing-card" href="04_snapbrick_3sector_campaign.html" style="--accent:#38bdf8;">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill">Wing 4 — Snap-Block Co-Op Action</span>
+        <span class="muted mono">#04</span>
+      </div>
+      <h2 style="margin:10px 0 6px;font-size:19px;color:#f8fafc;">SnapBrick 3-Sector Co-Op Campaign</h2>
+      <div class="pill" style="margin-bottom:8px;">3 SECTORS · 2P CO-OP · 12-FPS</div>
+      <p class="muted" style="margin:0;line-height:1.45;">3-sector 2P local co-op campaign (Orbital Stud Dock, Telekinetic Chasm, Clockwork Core Boss) with rounded Peg-Pals, 3-hit energy-foil smear parries, stud-bridges, and B-key 12-FPS mode.</p>
+      <div style="margin-top:12px;font-weight:700;color:#38bdf8;">Launch Production &rarr;</div>
+    </a>
+  
+
+    <a class="wing-card" href="05_shiftmech_paleopark_full_sim.html" style="--accent:#34d399;">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill">Wing 5 — Robotics & Paleo-Sanctuary</span>
+        <span class="muted mono">#05</span>
+      </div>
+      <h2 style="margin:10px 0 6px;font-size:19px;color:#f8fafc;">Shift-Mech & 7-Genus Paleo-Sanctuary Sim</h2>
+      <div class="pill" style="margin-bottom:8px;">24-TICK URDF · 7 GENERA · IK</div>
+      <p class="muted" style="margin:0;line-height:1.45;">24-tick Truck/Jet-to-Biped URDF Shift-Mech with 2-bone FABRIK IK ranger patrol managing 7 scientific dinosaur genera with live nutrition, herd, and paddock-integrity FSMs.</p>
+      <div style="margin-top:12px;font-weight:700;color:#34d399;">Launch Production &rarr;</div>
+    </a>
+  
+
+    <a class="wing-card" href="06_homeschool_5lab_stem_suite.html" style="--accent:#a78bfa;">
+      <div class="row" style="justify-content:space-between;">
+        <span class="pill">Wing 6 — Adaptive Homeschool STEM</span>
+        <span class="muted mono">#06</span>
+      </div>
+      <h2 style="margin:10px 0 6px;font-size:19px;color:#f8fafc;">Homeschool 5-Lab Adaptive STEM Suite</h2>
+      <div class="pill" style="margin-bottom:8px;">5 LABS · GLICKO-2 · 0-SOCKET</div>
+      <p class="muted" style="margin:0;line-height:1.45;">5 interactive STEM & physics labs (Projectile/Pendulum, Gray-Scott Coral, Voxel Fractions, Logic/Gears, Bilingual Acoustics) powered by Glicko-2 (0.75 win target) with strict 0-socket COPPA airgap.</p>
+      <div style="margin-top:12px;font-weight:700;color:#a78bfa;">Launch Production &rarr;</div>
+    </a>
+  </div>
+  <div class="card">
+    <strong>Standalone Wing 3 Mini-Series Episode Artifacts (<code>episodes/</code>):</strong>
+    <div class="row" style="margin-top:8px;"><span class="pill mono">ep01_clockwork_acorn.metastream.json + ep01_en_es.vtt</span> <span class="pill mono">ep02_coral_reef_mystery.metastream.json + ep02_en_es.vtt</span> <span class="pill mono">ep03_starlight_talent_show.metastream.json + ep03_en_es.vtt</span></div>
+  </div>
+</div>
+<script>
+const cv = document.getElementById('bannerCv');
+const ctx = cv.getContext('2d');
+const colors = ['#f59e0b','#fbbf24','#f472b6','#38bdf8','#34d399','#a78bfa'];
+function draw(now) {
+  const t = now * 0.001;
+  ctx.fillStyle = '#090f20'; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < 6; i++) {
+    ctx.strokeStyle = colors[i]; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let x = 0; x <= cv.width; x += 24) {
+      const y = 36 + Math.sin(x * 0.008 + t * (1.2 + i * 0.25) + i) * 20;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

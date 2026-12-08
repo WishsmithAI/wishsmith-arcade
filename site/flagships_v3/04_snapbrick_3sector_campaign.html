@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapBrick 3-Sector 2P Co-Op Campaign</title>
+<style>
+:root{--accent:#38bdf8;}
+
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#1b2644;--ink:#f3f6ff;--muted:#9fb0d6;--border:#2b3a66;--good:#34d399;--warn:#fbbf24;--foe:#5B357E;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;}
+button,select,input{font:inherit;color:var(--ink);}
+button{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;transition:transform .08s,background .15s;}
+button:hover{background:#25345e;}
+button:active{transform:translateY(1px);}
+button.primary{background:var(--accent,#38bdf8);color:#08101f;border-color:transparent;}
+button.active{outline:2px solid var(--accent,#38bdf8);background:#243563;}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#1e2b4f;border:1px solid var(--border);color:var(--accent,#38bdf8);}
+.wrap{max-width:1280px;margin:0 auto;padding:12px;display:grid;gap:12px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;}
+canvas{display:block;width:100%;border-radius:12px;background:#070c18;border:1px solid var(--border);}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.muted{color:var(--muted);font-size:13px;}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<div class="topbar" data-hud="true">
+  <div class="brand">
+    <a href="index.html" style="color:var(--accent);text-decoration:none">&larr; Gallery</a>
+    <span>SnapBrick 3-Sector Co-Op</span>
+    <span class="pill" id="secBadge">Sector 1: Orbital Stud Dock</span>
+  </div>
+  <div class="row">
+    <button id="btnS1" class="active">Sector 1</button>
+    <button id="btnS2">Sector 2</button>
+    <button id="btnS3">Sector 3</button>
+    <button id="btnCoop">P2: AI Buddy</button>
+    <button id="btnBrick">B: 12-FPS Brickfilm OFF</button>
+    <span class="pill mono" id="studHud">Studs: 0 | Combo: 0</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <canvas id="gameCv" width="1040" height="520"></canvas>
+    <div class="row" style="justify-content:space-between;margin-top:8px;">
+      <div class="muted" id="goalText">Objective: Parry dock sentries (Space 3-hit energy-foil) &amp; hold E to build telekinetic stud-bridge!</div>
+      <div class="muted">P1: WASD + Space (Parry) + E (Bridge) &middot; P2: Arrows + Enter + Shift (or Gamepad) &middot; B: 12-FPS Brickfilm</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SECTORS = [
+  { id: 0, name: 'Sector 1: Orbital Stud Dock', bg: '#0c1932', gapX: 520, gapW: 150, boss: false, goal: 'Parry dock sentries with 3-hit energy-foil smears & snap the orbital stud-bridge (hold E)!' },
+  { id: 1, name: 'Sector 2: Telekinetic Chasm', bg: '#161335', gapX: 430, gapW: 220, boss: false, goal: 'Levitate floating snap-studs (hold E) to span the wide Telekinetic Chasm while deflecting prism drones!' },
+  { id: 2, name: 'Sector 3: Clockwork Core Boss', bg: '#211229', gapX: 460, gapW: 120, boss: true, goal: 'Parry the Clockwork Core Boss energy orbs with 3-hit smears & snap the overload bridge!' }
+];
+
+const cv = document.getElementById('gameCv');
+const ctx = cv.getContext('2d');
+const keys = {};
+let sectorIdx = 0;
+let brickfilm12Fps = false;
+let p2Human = false;
+let studsCollected = 0;
+let totalTime = 0;
+let lastTs = performance.now();
+let audioCtx = null;
+
+function beep(f, d=0.07, t='triangle') {
+  if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (!audioCtx) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = t; o.frequency.setValueAtTime(f, now);
+  g.gain.setValueAtTime(0.05, now); g.gain.exponentialRampToValueAtTime(0.001, now + d);
+  o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + d + 0.01);
+}
+
+function makePegPal(id, x, y, color, foil) {
+  return { id, x, y, vx: 0, vy: 0, facing: 1, color, foil, combo: 0, swingT: 0, building: false, hp: 5 };
+}
+
+let p1, p2, bridgeProg, sentries, studs, sparks, bossHp, bossOrbTimer, orbs, sectorCleared;
+
+function loadSector(idx) {
+  sectorIdx = idx;
+  const s = SECTORS[idx];
+  p1 = makePegPal(1, 140, 270, '#38bdf8', '#7dd3fc');
+  p2 = makePegPal(2, 140, 340, '#f59e0b', '#fde047');
+  bridgeProg = 0;
+  sectorCleared = false;
+  sparks = [];
+  orbs = [];
+  bossHp = s.boss ? 9 : 0;
+  bossOrbTimer = 1.4;
+  sentries = s.boss ? [] : [
+    { x: 340, y: 210, hp: 3, cd: 1.5, phase: 0 },
+    { x: 780, y: 240, hp: 3, cd: 2.1, phase: 1.4 },
+    { x: 840, y: 360, hp: 3, cd: 1.8, phase: 2.8 }
+  ];
+  studs = [];
+  for (let i = 0; i < 14; i++) {
+    studs.push({ x: 220 + (i % 7) * 110, y: 160 + Math.floor(i / 7) * 210, got: false, col: i % 3 === 0 ? '#38bdf8' : '#fbbf24' });
+  }
+  document.getElementById('secBadge').textContent = s.name;
+  document.getElementById('goalText').textContent = 'Objective: ' + s.goal;
+  ['btnS1','btnS2','btnS3'].forEach((id, i) => document.getElementById(id).classList.toggle('active', i === idx));
+}
+
+function triggerFoilSwing(pl) {
+  if (pl.swingT > 0.08) return;
+  pl.combo = (pl.combo % 3) + 1;
+  pl.swingT = 0.24;
+  beep(360 + pl.combo * 140, 0.08, 'sawtooth');
+
+  // Check sentry hits
+  for (const sn of sentries) {
+    if (sn.hp <= 0) continue;
+    if (Math.hypot(sn.x - pl.x, sn.y - pl.y) < 88) {
+      sn.hp -= (pl.combo === 3 ? 2 : 1);
+      for (let k = 0; k < 7; k++) sparks.push({ x: sn.x, y: sn.y, vx: (Math.random()-0.5)*240, vy: (Math.random()-0.5)*240, life: 0.4, col: pl.foil });
+      if (sn.hp <= 0) studsCollected += 5;
+    }
+  }
+  // Parry boss orbs back into the Clockwork Core Boss
+  for (const ob of orbs) {
+    if (!ob.reflected && Math.hypot(ob.x - pl.x, ob.y - pl.y) < 86) {
+      ob.reflected = true;
+      ob.vx = Math.abs(ob.vx) * 1.45;
+      ob.vy *= -0.4;
+      beep(880, 0.11, 'triangle');
+      for (let k = 0; k < 9; k++) sparks.push({ x: ob.x, y: ob.y, vx: (Math.random()-0.5)*280, vy: (Math.random()-0.5)*280, life: 0.45, col: '#fde047' });
+    }
+  }
+  // Direct boss strike if close
+  if (SECTORS[sectorIdx].boss && bossHp > 0 && Math.hypot(860 - pl.x, 260 - pl.y) < 120) {
+    bossHp = Math.max(0, bossHp - 1);
+    beep(620, 0.1, 'square');
+  }
+}
+
+function pollGamepads() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  const res = [{ dx: 0, dy: 0, atk: false, bld: false }, { dx: 0, dy: 0, atk: false, bld: false }];
+  for (let i = 0; i < 2; i++) {
+    const gp = pads && pads[i];
+    if (!gp) continue;
+    if (Math.abs(gp.axes[0] || 0) > 0.25) res[i].dx = gp.axes[0];
+    if (Math.abs(gp.axes[1] || 0) > 0.25) res[i].dy = gp.axes[1];
+    res[i].atk = !!(gp.buttons[0] && gp.buttons[0].pressed);
+    res[i].bld = !!(gp.buttons[2] && gp.buttons[2].pressed);
+  }
+  return res;
+}
+
+function update(dt) {
+  totalTime += dt;
+  const sec = SECTORS[sectorIdx];
+  const gp = pollGamepads();
+
+  // P1 controls
+  let dx1 = (keys['d'] ? 1 : 0) - (keys['a'] ? 1 : 0) + gp[0].dx;
+  let dy1 = (keys['s'] ? 1 : 0) - (keys['w'] ? 1 : 0) + gp[0].dy;
+  p1.building = !!(keys['e'] || gp[0].bld);
+  if (gp[0].atk) triggerFoilSwing(p1);
+
+  // P2 controls (Human or Co-Op AI Buddy)
+  let dx2 = 0, dy2 = 0;
+  if (p2Human) {
+    dx2 = (keys['arrowright'] ? 1 : 0) - (keys['arrowleft'] ? 1 : 0) + gp[1].dx;
+    dy2 = (keys['arrowdown'] ? 1 : 0) - (keys['arrowup'] ? 1 : 0) + gp[1].dy;
+    p2.building = !!(keys['shift'] || gp[1].bld);
+    if (gp[1].atk) triggerFoilSwing(p2);
+  } else {
+    const tx = bridgeProg < 1 ? sec.gapX - 42 : p1.x - 45;
+    const ty = bridgeProg < 1 ? 260 : p1.y + 42;
+    const dist = Math.hypot(tx - p2.x, ty - p2.y);
+    if (dist > 14) { dx2 = (tx - p2.x) / dist; dy2 = (ty - p2.y) / dist; }
+    p2.building = bridgeProg < 1 && Math.abs(p2.x - (sec.gapX - 42)) < 65;
+    if (sentries.some((sn) => sn.hp > 0 && Math.hypot(sn.x - p2.x, sn.y - p2.y) < 82)) triggerFoilSwing(p2);
+  }
+
+  const movePal = (pl, dx, dy) => {
+    const len = Math.hypot(dx, dy) || 1;
+    const sp = 215;
+    const nx = pl.x + (dx / (len > 1 ? len : 1)) * sp * dt;
+    const ny = pl.y + (dy / (len > 1 ? len : 1)) * sp * dt;
+    if (Math.abs(dx) > 0.05) pl.facing = dx > 0 ? 1 : -1;
+    // Block chasm crossing until stud-bridge >= 95%
+    const inChasm = nx > sec.gapX - 10 && nx < sec.gapX + sec.gapW + 10;
+    const onBridgeBand = ny > 215 && ny < 315 && bridgeProg >= 0.95;
+    if (!inChasm || onBridgeBand) pl.x = Math.max(40, Math.min(cv.width - 40, nx));
+    pl.y = Math.max(90, Math.min(cv.height - 45, ny));
+    pl.swingT = Math.max(0, pl.swingT - dt);
+  };
+  movePal(p1, dx1, dy1);
+  movePal(p2, dx2, dy2);
+
+  // Telekinetic Stud-Bridge assembly
+  const buildSpeed = (p1.building ? 0.55 : 0) + (p2.building ? 0.45 : 0);
+  if (buildSpeed > 0 && bridgeProg < 1) {
+    bridgeProg = Math.min(1, bridgeProg + buildSpeed * dt);
+    if (bridgeProg >= 1) beep(740, 0.18, 'triangle');
+  }
+
+  // Collect loose snap-studs
+  for (const st of studs) {
+    if (st.got) continue;
+    if (Math.hypot(st.x - p1.x, st.y - p1.y) < 34 || Math.hypot(st.x - p2.x, st.y - p2.y) < 34) {
+      st.got = true; studsCollected += 1; beep(660, 0.05, 'sine');
+    }
+  }
+
+  // Sentries patrol
+  for (const sn of sentries) {
+    if (sn.hp <= 0) continue;
+    sn.phase += dt * 1.9;
+    sn.y += Math.sin(sn.phase) * 45 * dt;
+  }
+
+  // Sector 3 Clockwork Core Boss orbs
+  if (sec.boss && bossHp > 0) {
+    bossOrbTimer -= dt;
+    if (bossOrbTimer <= 0) {
+      bossOrbTimer = 1.6;
+      const ang = Math.atan2(p1.y - 260, p1.x - 860);
+      orbs.push({ x: 820, y: 260, vx: Math.cos(ang) * 230, vy: Math.sin(ang) * 230, reflected: false });
+    }
+  }
+  for (let i = orbs.length - 1; i >= 0; i--) {
+    const ob = orbs[i];
+    ob.x += ob.vx * dt; ob.y += ob.vy * dt;
+    if (ob.reflected && Math.hypot(ob.x - 860, ob.y - 260) < 62) {
+      bossHp = Math.max(0, bossHp - 2);
+      orbs.splice(i, 1);
+      beep(520, 0.14, 'square');
+      continue;
+    }
+    if (ob.x < 0 || ob.x > cv.width || ob.y < 0 || ob.y > cv.height) orbs.splice(i, 1);
+  }
+
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const sp = sparks[i];
+    sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.life -= dt;
+    if (sp.life <= 0) sparks.splice(i, 1);
+  }
+
+  const allDown = sec.boss ? bossHp <= 0 : sentries.every((sn) => sn.hp <= 0);
+  if (bridgeProg >= 1 && allDown && !sectorCleared) {
+    sectorCleared = true;
+    beep(880, 0.22, 'triangle');
+  }
+  document.getElementById('studHud').textContent = 'Studs: ' + studsCollected + ' | Combo: ' + p1.combo + '/3 | Bridge: ' + Math.round(bridgeProg * 100) + '%';
+}
+
+function drawRoundedPegPal(pl, animT) {
+  const walk = Math.sin(animT * 10 + pl.id) * 3;
+  // Shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 24, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
+  // Rounded-capsule Peg-Pal body (zero minifigure trade-dress)
+  ctx.fillStyle = pl.color;
+  ctx.beginPath();
+  ctx.roundRect(pl.x - 14, pl.y - 12 + walk * 0.4, 28, 34, 14);
+  ctx.fill();
+  // Spherical head + top peg stud
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath(); ctx.arc(pl.x, pl.y - 22 + walk * 0.3, 13, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = pl.color;
+  ctx.fillRect(pl.x - 5, pl.y - 38 + walk * 0.3, 10, 5);
+  // Eyes
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(pl.x + pl.facing * 4, pl.y - 24, 2.5, 0, Math.PI * 2); ctx.fill();
+
+  // Energy-foil & 3-hit smear arc
+  if (pl.swingT > 0) {
+    ctx.save();
+    ctx.strokeStyle = pl.foil;
+    ctx.lineWidth = 6 + pl.combo * 3;
+    ctx.globalAlpha = 0.85;
+    const baseA = pl.facing > 0 ? -0.9 : Math.PI - 0.9;
+    ctx.beginPath();
+    ctx.arc(pl.x, pl.y - 6, 46 + pl.combo * 6, baseA, baseA + 1.85);
+    ctx.stroke();
+    ctx.restore();
+  } else {
+    ctx.strokeStyle = pl.foil; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(pl.x + pl.facing * 12, pl.y); ctx.lineTo(pl.x + pl.facing * 36, pl.y - 22); ctx.stroke();
+  }
+}
+
+function render() {
+  const sec = SECTORS[sectorIdx];
+  // Live 12-FPS Brickfilm time quantization when enabled
+  const animT = brickfilm12Fps ? Math.floor(totalTime * 12) / 12 : totalTime;
+
+  ctx.fillStyle = sec.bg;
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  // Snap-plate deck floor
+  ctx.fillStyle = '#1b2b4a';
+  ctx.fillRect(20, 72, sec.gapX - 20, cv.height - 96);
+  ctx.fillRect(sec.gapX + sec.gapW, 72, cv.width - (sec.gapX + sec.gapW) - 20, cv.height - 96);
+  // Stud bumps across floor
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  for (let x = 44; x < cv.width - 30; x += 36) {
+    if (x > sec.gapX - 10 && x < sec.gapX + sec.gapW + 10) continue;
+    for (let y = 96; y < cv.height - 36; y += 36) {
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Chasm energy glow
+  ctx.fillStyle = '#050814';
+  ctx.fillRect(sec.gapX, 72, sec.gapW, cv.height - 96);
+
+  // Telekinetic Stud-Bridge bricks snapping into place
+  const tiles = 6;
+  const builtTiles = Math.floor(bridgeProg * tiles);
+  for (let i = 0; i < tiles; i++) {
+    const tx = sec.gapX + (i / tiles) * sec.gapW + 3;
+    const tw = sec.gapW / tiles - 6;
+    const snapped = i < builtTiles;
+    const floatY = snapped ? 226 : 226 + Math.sin(animT * 5 + i) * 55;
+    ctx.fillStyle = snapped ? '#38bdf8' : 'rgba(56,189,248,0.28)';
+    ctx.fillRect(tx, floatY, tw, 76);
+    ctx.strokeStyle = '#bae6fd'; ctx.strokeRect(tx, floatY, tw, 76);
+  }
+
+  // Loose studs
+  for (const st of studs) {
+    if (st.got) continue;
+    const bob = Math.sin(animT * 6 + st.x) * 3;
+    ctx.fillStyle = st.col;
+    ctx.beginPath(); ctx.arc(st.x, st.y + bob, 8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Sentries
+  for (const sn of sentries) {
+    if (sn.hp <= 0) continue;
+    ctx.fillStyle = '#5B357E';
+    ctx.beginPath(); ctx.arc(sn.x, sn.y, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f87171';
+    ctx.fillRect(sn.x - 16, sn.y - 30, 32 * (sn.hp / 3), 5);
+  }
+
+  // Clockwork Core Boss (Sector 3)
+  if (sec.boss) {
+    ctx.save();
+    ctx.translate(860, 260);
+    ctx.rotate(animT * 1.4);
+    ctx.fillStyle = bossHp > 0 ? '#5B357E' : '#34d399';
+    for (let g = 0; g < 8; g++) {
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(36, -10, 22, 20);
+    }
+    ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px monospace';
+    ctx.fillText('CLOCKWORK CORE HP: ' + bossHp + '/9', 775, 190);
+  }
+
+  for (const ob of orbs) {
+    ctx.fillStyle = ob.reflected ? '#34d399' : '#f472b6';
+    ctx.beginPath(); ctx.arc(ob.x, ob.y, 10, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const sp of sparks) {
+    ctx.fillStyle = sp.col;
+    ctx.fillRect(sp.x - 3, sp.y - 3, 6, 6);
+  }
+
+  drawRoundedPegPal(p1, animT);
+  drawRoundedPegPal(p2, animT);
+
+  if (brickfilm12Fps) {
+    ctx.fillStyle = 'rgba(251,191,36,0.9)'; ctx.font = 'bold 13px monospace';
+    ctx.fillText('12-FPS BRICKFILM MODE [floor(t*12)/12]', 16, 28);
+  }
+  if (sectorCleared) {
+    ctx.fillStyle = 'rgba(16,185,129,0.92)';
+    ctx.fillRect(310, 20, 420, 38);
+    ctx.fillStyle = '#04120e'; ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(sectorIdx < 2 ? 'SECTOR CLEARED! Click Next Sector ->' : 'CAMPAIGN VICTORY! Clockwork Core Repaired!', 332, 44);
+  }
+}
+
+document.getElementById('btnS1').onclick = () => loadSector(0);
+document.getElementById('btnS2').onclick = () => loadSector(1);
+document.getElementById('btnS3').onclick = () => loadSector(2);
+document.getElementById('btnCoop').onclick = () => {
+  p2Human = !p2Human;
+  document.getElementById('btnCoop').textContent = p2Human ? 'P2: Human (Arrows)' : 'P2: AI Buddy';
+};
+document.getElementById('btnBrick').onclick = () => {
+  brickfilm12Fps = !brickfilm12Fps;
+  document.getElementById('btnBrick').textContent = 'B: 12-FPS Brickfilm ' + (brickfilm12Fps ? 'ON' : 'OFF');
+  document.getElementById('btnBrick').classList.toggle('active', brickfilm12Fps);
+};
+
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if (k === ' ') { e.preventDefault(); triggerFoilSwing(p1); }
+  else if (k === 'enter') triggerFoilSwing(p2);
+  else if (k === 'b') document.getElementById('btnBrick').click();
+  else if (k === '1') loadSector(0);
+  else if (k === '2') loadSector(1);
+  else if (k === '3') loadSector(2);
+});
+window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+
+loadSector(0);
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

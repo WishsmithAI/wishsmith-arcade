@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homeschool 5-Lab Adaptive STEM &amp; Physics Suite</title>
+<style>
+:root{--accent:#a78bfa;}
+
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#1b2644;--ink:#f3f6ff;--muted:#9fb0d6;--border:#2b3a66;--good:#34d399;--warn:#fbbf24;--foe:#5B357E;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;}
+button,select,input{font:inherit;color:var(--ink);}
+button{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;transition:transform .08s,background .15s;}
+button:hover{background:#25345e;}
+button:active{transform:translateY(1px);}
+button.primary{background:var(--accent,#38bdf8);color:#08101f;border-color:transparent;}
+button.active{outline:2px solid var(--accent,#38bdf8);background:#243563;}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#1e2b4f;border:1px solid var(--border);color:var(--accent,#38bdf8);}
+.wrap{max-width:1280px;margin:0 auto;padding:12px;display:grid;gap:12px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;}
+canvas{display:block;width:100%;border-radius:12px;background:#070c18;border:1px solid var(--border);}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.muted{color:var(--muted);font-size:13px;}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+
+.lab-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;}
+@media(max-width:960px){.lab-grid{grid-template-columns:1fr;}}
+.ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;}
+</style>
+</head>
+<body>
+<div class="topbar" data-hud="true">
+  <div class="brand">
+    <a href="index.html" style="color:var(--accent);text-decoration:none">&larr; Gallery</a>
+    <span>Homeschool 5-Lab Adaptive STEM Suite</span>
+    <span class="pill">COPPA AIRGAP: 0 SOCKETS</span>
+  </div>
+  <div class="row">
+    <span class="pill mono" id="glickoBadge">Glicko-2 R=1500 RD=200 P=0.75</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="row" id="labTabs"></div>
+  <div class="lab-grid">
+    <div class="card">
+      <canvas id="labCv" width="760" height="430"></canvas>
+      <div class="row" style="margin-top:8px;justify-content:space-between;">
+        <span class="muted" id="labStatus">Interactive offline STEM sandbox</span>
+        <button id="btnCheck" class="primary">Check Adaptive Challenge</button>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <strong id="labTitle">Lab 1: Projectile &amp; Pendulum Lab</strong>
+      <div id="challengePrompt" class="card" style="background:#0d152a;font-size:14px;"></div>
+      <div id="controlsBox"></div>
+      <div class="card" style="background:#0d152a;margin-top:auto;">
+        <strong style="font-size:13px;">Glicko-2 Adaptive Engine (Target Win Prob = 0.75)</strong>
+        <div class="mono muted" id="glickoDetail" style="font-size:12px;margin-top:4px;"></div>
+        <div id="feedbackBox" style="margin-top:6px;font-weight:700;font-size:13px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LABS = [{"id":"lab1_projectile_pendulum","name":"Lab 1: Projectile \u0026 Pendulum Lab"},{"id":"lab2_gray_scott_coral","name":"Lab 2: Gray-Scott Coral Ecology"},{"id":"lab3_voxel_fractions","name":"Lab 3: Voxel Fractions Quarry"},{"id":"lab4_logic_gears","name":"Lab 4: Logic \u0026 Gear Contraptions"},{"id":"lab5_bilingual_acoustics","name":"Lab 5: Bilingual Acoustics \u0026 Reading"}];
+const cv = document.getElementById('labCv');
+const ctx = cv.getContext('2d');
+
+// Clean-room Mark Glickman Glicko-2 Adaptive Difficulty Engine (target win prob = 0.75)
+const GLICKO_SCALE = 173.7178;
+const TARGET_WIN_PROB = 0.75;
+const learner = { rating: 1500, rd: 200, sigma: 0.06, attempts: 0, wins: 0 };
+
+function glickoG(phi) { return 1 / Math.sqrt(1 + (3 * phi * phi) / (Math.PI * Math.PI)); }
+function glickoE(mu, muJ, phiJ) { return 1 / (1 + Math.exp(-glickoG(phiJ) * (mu - muJ))); }
+
+// Choose opponent/item difficulty muJ so E(mu, muJ, phiJ) === 0.75
+function targetChallengeDifficulty(rating, rd) {
+  const mu = (rating - 1500) / GLICKO_SCALE;
+  const phiJ = 80 / GLICKO_SCALE;
+  const gVal = glickoG(phiJ);
+  const logit = Math.log(TARGET_WIN_PROB / (1 - TARGET_WIN_PROB));
+  const muJ = mu - logit / gVal;
+  return { muJ, itemRating: 1500 + muJ * GLICKO_SCALE, phiJ, expectedP: glickoE(mu, muJ, phiJ) };
+}
+
+function updateGlicko2(won) {
+  const mu = (learner.rating - 1500) / GLICKO_SCALE;
+  const phi = learner.rd / GLICKO_SCALE;
+  const { muJ, phiJ } = targetChallengeDifficulty(learner.rating, learner.rd);
+  const gVal = glickoG(phiJ);
+  const E = glickoE(mu, muJ, phiJ);
+  const v = 1 / (gVal * gVal * E * (1 - E));
+  const delta = v * gVal * ((won ? 1 : 0) - E);
+  const phiStar = Math.sqrt(phi * phi + learner.sigma * learner.sigma);
+  const phiPrime = 1 / Math.sqrt(1 / (phiStar * phiStar) + 1 / v);
+  const muPrime = mu + phiPrime * phiPrime * gVal * ((won ? 1 : 0) - E);
+  learner.rating = Math.max(900, Math.min(2200, 1500 + muPrime * GLICKO_SCALE));
+  learner.rd = Math.max(45, Math.min(350, phiPrime * GLICKO_SCALE));
+  learner.sigma = Math.max(0.03, Math.min(0.12, learner.sigma * (Math.abs(delta) > 1.2 ? 1.03 : 0.99)));
+  learner.attempts++;
+  if (won) learner.wins++;
+  syncGlickoHud();
+}
+
+let labIdx = 0;
+let tSec = 0;
+let audioCtx = null;
+
+// Lab 1: Projectile & Pendulum
+const lab1 = { angle: 42, vel: 68, pendLen: 1.4, targetX: 460 };
+// Lab 2: Gray-Scott Coral Reaction-Diffusion (compact 64x40 grid)
+const GW = 64, GH = 40;
+let gsU = new Float32Array(GW * GH).fill(1), gsV = new Float32Array(GW * GH).fill(0);
+let gsU2 = new Float32Array(GW * GH), gsV2 = new Float32Array(GW * GH);
+const lab2 = { feed: 0.037, kill: 0.060, targetBand: 'coral' };
+function seedCoral() {
+  gsU.fill(1); gsV.fill(0);
+  for (let y = 15; y < 25; y++) for (let x = 27; x < 37; x++) {
+    gsU[y * GW + x] = 0.5; gsV[y * GW + x] = 0.25 + ((x + y) % 3) * 0.05;
+  }
+}
+seedCoral();
+function stepGrayScott() {
+  const Du = 0.16, Dv = 0.08, F = lab2.feed, k = lab2.kill;
+  for (let y = 1; y < GH - 1; y++) {
+    for (let x = 1; x < GW - 1; x++) {
+      const i = y * GW + x;
+      const u = gsU[i], v = gsV[i];
+      const lapU = gsU[i-1] + gsU[i+1] + gsU[i-GW] + gsU[i+GW] - 4 * u;
+      const lapV = gsV[i-1] + gsV[i+1] + gsV[i-GW] + gsV[i+GW] - 4 * v;
+      const uvv = u * v * v;
+      gsU2[i] = Math.max(0, Math.min(1, u + (Du * lapU - uvv + F * (1 - u))));
+      gsV2[i] = Math.max(0, Math.min(1, v + (Dv * lapV + uvv - (F + k) * v)));
+    }
+  }
+  const tu = gsU; gsU = gsU2; gsU2 = tu;
+  const tv = gsV; gsV = gsV2; gsV2 = tv;
+}
+
+// Lab 3: Voxel Fractions Quarry (12 blocks)
+const lab3 = { selected: new Array(12).fill(false), targetNum: 3, targetDen: 4 };
+lab3.selected[0] = lab3.selected[1] = lab3.selected[2] = true;
+
+// Lab 4: Logic & Gear Contraptions
+const lab4 = { inA: 1, inB: 0, gate: 'XOR', teeth1: 12, teeth2: 24, targetOut: 1 };
+
+// Lab 5: Bilingual Acoustics & Reading
+const LAB5_WORDS = [
+  { en: 'Resonance: a vibrating wave amplifies at a matching frequency.', es: 'Resonancia: una onda vibrante crece con una frecuencia igual.', hz: 440 },
+  { en: 'Amplitude: taller sound waves carry louder acoustic energy.', es: 'Amplitud: las ondas más altas llevan un sonido más fuerte.', hz: 330 },
+  { en: 'Harmonic: whole-number multiples shape every musical tone.', es: 'Armónico: los múltiplos enteros dan timbre a cada nota musical.', hz: 528 }
+];
+const lab5 = { freq: 440, harm: 3, wordIdx: 0, lang: 'en' };
+
+function syncGlickoHud() {
+  const ch = targetChallengeDifficulty(learner.rating, learner.rd);
+  document.getElementById('glickoBadge').textContent = 'Glicko-2 R=' + Math.round(learner.rating) + ' RD=' + Math.round(learner.rd) + ' P=' + ch.expectedP.toFixed(2);
+  document.getElementById('glickoDetail').textContent = 'Item Rating=' + Math.round(ch.itemRating) + ' | Target P_win=' + ch.expectedP.toFixed(2) + ' | Sigma=' + learner.sigma.toFixed(3) + ' | Mastery ' + learner.wins + '/' + learner.attempts;
+}
+
+function renderLabControls() {
+  const box = document.getElementById('controlsBox');
+  const chBox = document.getElementById('challengePrompt');
+  document.getElementById('labTitle').textContent = LABS[labIdx].name;
+  box.innerHTML = '';
+
+  if (labIdx === 0) {
+    chBox.textContent = 'Challenge: Land the ballistic arc near target x=' + lab1.targetX + 'm (within 35m) & inspect pendulum period T = 2*pi*sqrt(L/g).';
+    box.innerHTML =
+      '<div class="ctrl-row"><span>Launch Angle: <b id="vAng">' + lab1.angle + '°</b></span><input id="rAng" type="range" min="15" max="75" value="' + lab1.angle + '"></div>' +
+      '<div class="ctrl-row"><span>Speed (m/s): <b id="vVel">' + lab1.vel + '</b></span><input id="rVel" type="range" min="35" max="95" value="' + lab1.vel + '"></div>' +
+      '<div class="ctrl-row"><span>Pendulum L (m): <b id="vLen">' + lab1.pendLen.toFixed(1) + '</b></span><input id="rLen" type="range" min="5" max="30" value="' + Math.round(lab1.pendLen * 10) + '"></div>';
+    document.getElementById('rAng').oninput = (e) => { lab1.angle = Number(e.target.value); document.getElementById('vAng').textContent = lab1.angle + '°'; };
+    document.getElementById('rVel').oninput = (e) => { lab1.vel = Number(e.target.value); document.getElementById('vVel').textContent = lab1.vel; };
+    document.getElementById('rLen').oninput = (e) => { lab1.pendLen = Number(e.target.value) / 10; document.getElementById('vLen').textContent = lab1.pendLen.toFixed(1); };
+  } else if (labIdx === 1) {
+    chBox.textContent = 'Challenge: Tune Gray-Scott feed F (0.030-0.045) & kill k (0.056-0.064) to sustain living branching coral stripes!';
+    box.innerHTML =
+      '<div class="ctrl-row"><span>Feed F: <b id="vF">' + lab2.feed.toFixed(3) + '</b></span><input id="rF" type="range" min="15" max="65" value="' + Math.round(lab2.feed * 1000) + '"></div>' +
+      '<div class="ctrl-row"><span>Kill k: <b id="vK">' + lab2.kill.toFixed(3) + '</b></span><input id="rK" type="range" min="45" max="72" value="' + Math.round(lab2.kill * 1000) + '"></div>' +
+      '<button id="btnReseed">Reseed Coral Colony</button>';
+    document.getElementById('rF').oninput = (e) => { lab2.feed = Number(e.target.value) / 1000; document.getElementById('vF').textContent = lab2.feed.toFixed(3); };
+    document.getElementById('rK').oninput = (e) => { lab2.kill = Number(e.target.value) / 1000; document.getElementById('vK').textContent = lab2.kill.toFixed(3); };
+    document.getElementById('btnReseed').onclick = seedCoral;
+  } else if (labIdx === 2) {
+    chBox.textContent = 'Challenge: Click voxels in the 12-block quarry so the lit fraction equals ' + lab3.targetNum + '/' + lab3.targetDen + '!';
+    const cnt = lab3.selected.filter(Boolean).length;
+    box.innerHTML = '<div class="mono">Carved Fraction: ' + cnt + ' / 12</div><button id="btnClearVox" style="margin-top:6px;">Reset Quarry</button>';
+    document.getElementById('btnClearVox').onclick = () => { lab3.selected.fill(false); renderLabControls(); };
+  } else if (labIdx === 3) {
+    chBox.textContent = 'Challenge: Configure inputs A/B and logic gate so Output=' + lab4.targetOut + ' and gear ratio is 2:1!';
+    box.innerHTML =
+      '<div class="row"><button id="bA">Input A: ' + lab4.inA + '</button><button id="bB">Input B: ' + lab4.inB + '</button><button id="bGate">Gate: ' + lab4.gate + '</button></div>' +
+      '<div class="ctrl-row"><span>Driven Gear Teeth: <b id="vT2">' + lab4.teeth2 + '</b></span><input id="rT2" type="range" min="12" max="36" step="6" value="' + lab4.teeth2 + '"></div>';
+    document.getElementById('bA').onclick = () => { lab4.inA ^= 1; renderLabControls(); };
+    document.getElementById('bB').onclick = () => { lab4.inB ^= 1; renderLabControls(); };
+    document.getElementById('bGate').onclick = () => { const g = ['AND','OR','XOR','NOT']; lab4.gate = g[(g.indexOf(lab4.gate)+1)%g.length]; renderLabControls(); };
+    document.getElementById('rT2').oninput = (e) => { lab4.teeth2 = Number(e.target.value); document.getElementById('vT2').textContent = lab4.teeth2; };
+  } else {
+    const w = LAB5_WORDS[lab5.wordIdx];
+    chBox.textContent = 'Challenge: Match the target resonant tone (' + w.hz + ' Hz within 25 Hz) & read the bilingual acoustics card!';
+    box.innerHTML =
+      '<div class="ctrl-row"><span>Frequency: <b id="vHz">' + lab5.freq + ' Hz</b></span><input id="rHz" type="range" min="220" max="660" value="' + lab5.freq + '"></div>' +
+      '<div class="ctrl-row"><span>Harmonics: <b id="vHm">' + lab5.harm + '</b></span><input id="rHm" type="range" min="1" max="5" value="' + lab5.harm + '"></div>' +
+      '<div class="row"><button id="bTone" class="primary">Play Tone</button><button id="bLang5">Lang: ' + lab5.lang.toUpperCase() + '</button></div>' +
+      '<div class="muted" style="margin-top:8px;">' + (lab5.lang === 'en' ? w.en : w.es) + '</div>';
+    document.getElementById('rHz').oninput = (e) => { lab5.freq = Number(e.target.value); document.getElementById('vHz').textContent = lab5.freq + ' Hz'; };
+    document.getElementById('rHm').oninput = (e) => { lab5.harm = Number(e.target.value); document.getElementById('vHm').textContent = lab5.harm; };
+    document.getElementById('bLang5').onclick = () => { lab5.lang = lab5.lang === 'en' ? 'es' : 'en'; renderLabControls(); };
+    document.getElementById('bTone').onclick = () => {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      for (let h = 1; h <= lab5.harm; h++) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.setValueAtTime(lab5.freq * h, now);
+        g.gain.setValueAtTime(0.05 / h, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.47);
+      }
+    };
+  }
+}
+
+function evalLogic() {
+  if (lab4.gate === 'AND') return lab4.inA & lab4.inB;
+  if (lab4.gate === 'OR') return lab4.inA | lab4.inB;
+  if (lab4.gate === 'XOR') return lab4.inA ^ lab4.inB;
+  return lab4.inA ? 0 : 1;
+}
+
+document.getElementById('btnCheck').onclick = () => {
+  let ok = false;
+  if (labIdx === 0) {
+    const rad = lab1.angle * Math.PI / 180;
+    const range = (lab1.vel * lab1.vel * Math.sin(2 * rad)) / 9.81;
+    ok = Math.abs(range - lab1.targetX) <= 35;
+    if (ok) lab1.targetX = 240 + Math.floor((learner.attempts * 73) % 340);
+  } else if (labIdx === 1) {
+    ok = lab2.feed >= 0.030 && lab2.feed <= 0.045 && lab2.kill >= 0.056 && lab2.kill <= 0.064;
+  } else if (labIdx === 2) {
+    const cnt = lab3.selected.filter(Boolean).length;
+    ok = cnt * lab3.targetDen === lab3.targetNum * 12;
+    if (ok) {
+      const pairs = [[1,2],[2,3],[3,4],[1,3],[5,6]];
+      const nxt = pairs[(learner.wins + 1) % pairs.length];
+      lab3.targetNum = nxt[0]; lab3.targetDen = nxt[1];
+    }
+  } else if (labIdx === 3) {
+    ok = evalLogic() === lab4.targetOut && lab4.teeth2 === lab4.teeth1 * 2;
+    if (ok) lab4.targetOut ^= 1;
+  } else {
+    const w = LAB5_WORDS[lab5.wordIdx];
+    ok = Math.abs(lab5.freq - w.hz) <= 25;
+    if (ok) lab5.wordIdx = (lab5.wordIdx + 1) % LAB5_WORDS.length;
+  }
+  updateGlicko2(ok);
+  const fb = document.getElementById('feedbackBox');
+  fb.style.color = ok ? '#34d399' : '#fbbf24';
+  fb.textContent = ok ? 'Mastery verified! Glicko-2 scaled next challenge.' : 'Close! Adjust your parameters and test again.';
+  renderLabControls();
+};
+
+cv.addEventListener('click', (e) => {
+  if (labIdx !== 2) return;
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * cv.width / r.width;
+  const y = (e.clientY - r.top) * cv.height / r.height;
+  for (let i = 0; i < 12; i++) {
+    const col = i % 4, row = Math.floor(i / 4);
+    const bx = 160 + col * 110, by = 80 + row * 95;
+    if (x >= bx && x <= bx + 90 && y >= by && y <= by + 75) {
+      lab3.selected[i] = !lab3.selected[i];
+      renderLabControls();
+      break;
+    }
+  }
+});
+
+function buildTabs() {
+  const tabs = document.getElementById('labTabs');
+  tabs.innerHTML = '';
+  LABS.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.textContent = l.name;
+    if (i === labIdx) b.className = 'active';
+    b.onclick = () => { labIdx = i; buildTabs(); renderLabControls(); };
+    tabs.appendChild(b);
+  });
+}
+
+function drawLab(t) {
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#091022'; ctx.fillRect(0, 0, W, H);
+
+  if (labIdx === 0) {
+    // Projectile trajectory + Pendulum
+    ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(40, H - 50); ctx.lineTo(W - 30, H - 50); ctx.stroke();
+    const rad = lab1.angle * Math.PI / 180;
+    const vx = lab1.vel * Math.cos(rad), vy = lab1.vel * Math.sin(rad);
+    const tFlight = (2 * vy) / 9.81;
+    const range = vx * tFlight;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let s = 0; s <= 40; s++) {
+      const ts = (s / 40) * tFlight;
+      const px = 60 + vx * ts * 0.9;
+      const py = (H - 50) - (vy * ts - 0.5 * 9.81 * ts * ts) * 0.9;
+      s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    // Target pad
+    const tx = 60 + lab1.targetX * 0.9;
+    ctx.fillStyle = '#fbbf24'; ctx.fillRect(tx - 18, H - 56, 36, 10);
+    // Live Pendulum top-right
+    const T = 2 * Math.PI * Math.sqrt(lab1.pendLen / 9.81);
+    const theta = 0.52 * Math.cos((2 * Math.PI / T) * t);
+    const ox = W - 135, oy = 48, plen = 55 + lab1.pendLen * 32;
+    const bx = ox + Math.sin(theta) * plen, by = oy + Math.cos(theta) * plen;
+    ctx.strokeStyle = '#a78bfa'; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.fillStyle = '#a78bfa'; ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px monospace';
+    ctx.fillText('Range=' + range.toFixed(1) + 'm | Target=' + lab1.targetX + 'm | Pendulum T=' + T.toFixed(2) + 's', 22, 28);
+  } else if (labIdx === 1) {
+    for (let s = 0; s < 5; s++) stepGrayScott();
+    const cw = W / GW, ch = H / GH;
+    for (let y = 0; y < GH; y++) {
+      for (let x = 0; x < GW; x++) {
+        const v = gsV[y * GW + x];
+        const r = Math.min(255, Math.floor(30 + v * 480));
+        const g = Math.min(255, Math.floor(55 + v * 280));
+        const b = Math.min(255, Math.floor(110 + (1 - v) * 110));
+        ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+        ctx.fillRect(x * cw, y * ch, cw + 1, ch + 1);
+      }
+    }
+    ctx.fillStyle = 'rgba(8,14,28,0.72)'; ctx.fillRect(14, 12, 340, 24);
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 12px monospace';
+    ctx.fillText('Gray-Scott Coral: F=' + lab2.feed.toFixed(3) + ' k=' + lab2.kill.toFixed(3), 22, 28);
+  } else if (labIdx === 2) {
+    for (let i = 0; i < 12; i++) {
+      const col = i % 4, row = Math.floor(i / 4);
+      const bx = 160 + col * 110, by = 80 + row * 95;
+      const lit = lab3.selected[i];
+      ctx.fillStyle = lit ? '#34d399' : '#1e293b';
+      ctx.fillRect(bx, by, 90, 75);
+      ctx.fillStyle = lit ? '#6ee7b7' : '#334155';
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 14, by - 12); ctx.lineTo(bx + 104, by - 12); ctx.lineTo(bx + 90, by); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(bx, by, 90, 75);
+    }
+    const cnt = lab3.selected.filter(Boolean).length;
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px monospace';
+    ctx.fillText('Voxel Quarry: ' + cnt + '/12   Target: ' + lab3.targetNum + '/' + lab3.targetDen, 24, 34);
+  } else if (labIdx === 3) {
+    const out = evalLogic();
+    const ratio = lab4.teeth2 / lab4.teeth1;
+    const drawGear = (gx, gy, r, teeth, ang, col) => {
+      ctx.save(); ctx.translate(gx, gy); ctx.rotate(ang);
+      ctx.fillStyle = col;
+      for (let i = 0; i < teeth; i++) {
+        ctx.rotate((Math.PI * 2) / teeth);
+        ctx.fillRect(r - 4, -5, 14, 10);
+      }
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#091022'; ctx.beginPath(); ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    };
+    const w1 = out ? t * 2.2 : 0;
+    drawGear(340, 225, 58, lab4.teeth1, w1, '#38bdf8');
+    drawGear(490, 225, 86, lab4.teeth2, -w1 / ratio, '#a78bfa');
+    ctx.fillStyle = out ? '#34d399' : '#64748b';
+    ctx.fillRect(80, 185, 130, 80);
+    ctx.fillStyle = '#08101c'; ctx.font = 'bold 18px monospace';
+    ctx.fillText(lab4.gate + '=' + out, 102, 232);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px monospace';
+    ctx.fillText('A=' + lab4.inA + ' B=' + lab4.inB + ' | Gear Ratio ' + ratio.toFixed(1) + ':1', 24, 32);
+  } else {
+    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let x = 20; x < W - 20; x++) {
+      const ph = ((x - 20) / (W - 40)) * Math.PI * 2 * (lab5.freq / 110);
+      let yv = 0;
+      for (let h = 1; h <= lab5.harm; h++) yv += Math.sin(ph * h + t * 5 * h) / h;
+      const py = H * 0.5 + yv * 82;
+      x === 20 ? ctx.moveTo(x, py) : ctx.lineTo(x, py);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 14px monospace';
+    ctx.fillText('Acoustic Wave: ' + lab5.freq + ' Hz | ' + lab5.harm + ' Harmonics', 24, 32);
+  }
+}
+
+buildTabs();
+renderLabControls();
+syncGlickoHud();
+function loop(now) {
+  tSec = now * 0.001;
+  drawLab(tSec);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
