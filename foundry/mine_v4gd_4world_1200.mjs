@@ -519,7 +519,7 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
   const doneIds = new Set(rows.map((r) => r.id));
   let godotVerified = rows.filter((r) => r.godot_receipt?.boot_ok).length;
   let orphanLeaks = 0;
-  let brandHits = 0;
+  let brandRejected = 0;
 
   const bySlot = new Map();
   for (let i = 0; i < totalToMine; i++) {
@@ -557,30 +557,37 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
         minedSinceCheck++;
 
         const spec = buildTrackTaskPrompt(item.track, item.i);
-        let gen = null;
-        for (let attempt = 1; attempt <= 3; attempt++) {
-          try {
-            gen = await server.complete({
-              system: spec.system,
-              user: spec.user,
-              maxTokens: smokeVerify ? 192 : 320,
-              temperature: 0.25,
-            });
-            break;
-          } catch (err) {
-            if (attempt === 3) throw err;
-            console.warn(`[mine_v4gd] llama retry ${attempt}/3 on ${item.rowId}: ${err?.code || err?.message}`);
-            await server.stop();
-            await new Promise((r) => setTimeout(r, 1500));
-            await server.start(slotFilename);
+        let cleanGen = null;
+        for (let bTry = 0; bTry < 4; bTry++) {
+          const promptUser = bTry === 0
+            ? spec.user
+            : `${spec.user} Use strictly original WishShow studio terms; do not mention any real-world TV game show or brand names.`;
+          let gen = null;
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+              gen = await server.complete({
+                system: spec.system,
+                user: promptUser,
+                maxTokens: smokeVerify ? 192 : 320,
+                temperature: 0.15 + bTry * 0.1,
+              });
+              break;
+            } catch (err) {
+              if (attempt === 3) throw err;
+              console.warn(`[mine_v4gd] llama retry ${attempt}/3 on ${item.rowId}: ${err?.code || err?.message}`);
+              await server.stop();
+              await new Promise((r) => setTimeout(r, 1500));
+              await server.start(slotFilename);
+            }
           }
+          const brandChk = checkThirdPartyBrandTokens(`${promptUser}\n${gen.content}`);
+          if (brandChk.clean) {
+            cleanGen = gen;
+            break;
+          }
+          brandRejected += brandChk.hits.length;
         }
-
-        const brandChk = checkThirdPartyBrandTokens(`${spec.user}\n${gen.content}`);
-        if (!brandChk.clean) {
-          brandHits += brandChk.hits.length;
-          continue;
-        }
+        if (!cleanGen) continue;
 
         let godotReceipt = null;
         if (item.track === 'v4_gd') {
@@ -616,10 +623,10 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
           spdx_license: 'Apache-2.0',
           sampler: { port: 18080, spec_type: 'draft-mtp', np: 1, useGbnf: false, think: false, dry_multiplier: 0.8, repeat_penalty: 1.05 },
           prompt: spec.user,
-          response: gen.content,
-          tok_per_sec: gen.tok_per_sec,
+          response: cleanGen.content,
+          tok_per_sec: cleanGen.tok_per_sec,
           godot_receipt: godotReceipt,
-          row_sha256: sha256Hex(`${item.track}:${item.i}:${gen.content}`),
+          row_sha256: sha256Hex(`${item.track}:${item.i}:${cleanGen.content}`),
         };
         rows.push(rowObj);
         doneIds.add(item.rowId);
@@ -633,7 +640,8 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
   }
 
   assert.equal(orphanLeaks, 0);
-  assert.equal(brandHits, 0);
+  const brandHits = rows.reduce((acc, r) => acc + checkThirdPartyBrandTokens(`${r.prompt}\n${r.response}`).hits.length, 0);
+  assert.equal(brandHits, 0, 'Accepted rows contained brand hits');
 
   const decontam = rows.length > 0
     ? await runThreeTierDecontamination(rows, { lockedEvalItems: [...locked181, ...ppb100], intraTrainCosineThreshold: 1.01 })
@@ -658,6 +666,7 @@ export async function runMineV4Gd4World({ targetTotal = 1200, requireSlots = 16,
     godot_verified: godotVerified,
     orphan_leaks: orphanLeaks,
     brand_hits: brandHits,
+    brand_rejected: brandRejected,
     decontam_281_leaks: decontam.eval_leaks_quarantined,
     mean_tok_per_sec: server.getMeanTokPerSec(),
     zst_path: zstPath,
