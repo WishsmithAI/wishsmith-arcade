@@ -291,6 +291,7 @@ class DraftMtpMinerServer {
       '-np', '1',
       '-c', '4096',
       '-ngl', '99',
+      '--load-mode', 'none',
       '--spec-type', 'draft-mtp',
       '--spec-draft-n-max', '6',
       '--flash-attn', 'on',
