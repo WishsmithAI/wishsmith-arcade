@@ -38,11 +38,33 @@ export const FLAGSHIP_SLUGS = Object.freeze([
   'calm_aac_discovery_island',
 ]);
 
+export const UNIFIED_16_SLUGS = Object.freeze([
+  'sunmeadow_cozy_village_3d',
+  'prism_arena_blaster_3d',
+  'tether_duo_foundry_3d',
+  'starling_sanctuary_pets_3d',
+  'hearthside_kitchen_tycoon_3d',
+  'ember_crypt_lockkey_3d',
+  'starfall_horde_survivor_3d',
+  'gearworks_factory_belt_3d',
+  'bastion_lane_defense_3d',
+  'sunset_circuit_kart_3d',
+  'turbo_mech_arena_sports_3d',
+  'solaris_colony_builder_3d',
+  'runic_tabletop_deck_3d',
+  'spotlight_rhythm_stage_3d',
+  'portal_vault_sokoban_3d',
+  'clocktower_stealth_mystery_3d',
+]);
+
+export const ALL_20_SLUGS = Object.freeze([...FLAGSHIP_SLUGS, ...UNIFIED_16_SLUGS]);
+
 export const KERNEL_SOURCE_MAP = Object.freeze({
   voxel_frontier_ps2: 'assets/play/kernels/voxel_survival_kernel.js',
   bramble_warp_hub_ps1: 'assets/play/kernels/corridor_platformer_kernel.js',
   skybridge_ace_wing_ps2: 'assets/play/kernels/aero_flight_kernel.js',
   calm_aac_discovery_island: 'assets/play/kernels/g20_calm_aac_hooks.js',
+  ...Object.fromEntries(UNIFIED_16_SLUGS.map((s) => [s, 'assets/play/kernels/shared_16genre_3d_rigs.js'])),
 });
 
 export const VISUAL_GATE_THRESHOLD = 96;
@@ -893,6 +915,8 @@ function parseCliArgs(argv) {
     if (arg === '--url' && argv[i + 1]) opts.url = argv[++i].replace(/\/+$/, '');
     else if (arg === '--secret' && argv[i + 1]) opts.secretPath = path.resolve(argv[++i]);
     else if (arg === '--out-dir' && argv[i + 1]) opts.outDir = path.resolve(argv[++i]);
+    else if (arg === '--all20') opts.slugs = [...ALL_20_SLUGS];
+    else if (arg === '--unified16') opts.slugs = [...UNIFIED_16_SLUGS];
     else if (arg === '--slugs' && argv[i + 1]) {
       opts.slugs = argv[++i]
         .split(',')
@@ -1496,7 +1520,15 @@ export async function runVisualCritic4Panel(cliOpts = {}) {
 
     const foundryUrl = `${targetOrigin}/foundry-lab/`;
     await cdp.send('Page.navigate', { url: foundryUrl });
-    await new Promise((r) => setTimeout(r, 1500));
+    for (let bootAttempt = 0; bootAttempt < 45; bootAttempt++) {
+      const deckReady = await evalJson(
+        cdp,
+        'Boolean(window.WishsmithPlayableDeck && typeof window.WishsmithPlayableDeck.loadWorld === "function" && window.WishsmithPlayableDeck.getActiveRendererInfo && (window.WishsmithPlayableDeck.getActiveRendererInfo()?.render?.calls || 0) > 0)'
+      );
+      if (deckReady) break;
+      await new Promise((r) => setTimeout(r, 180));
+    }
+    await new Promise((r) => setTimeout(r, 400));
 
     const pageTitle = await evalJson(cdp, 'document.title');
     if (/Passcode Required|401 Unauthorized/i.test(String(pageTitle || ''))) {

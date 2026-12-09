@@ -106,7 +106,7 @@ function createDeckAudio() {
     }
     if (ac.state === 'suspended') {
       try {
-        ac.resume();
+        if (ac.state === 'suspended') Promise.resolve(ac.resume()).catch(() => {});
       } catch (_e) {}
     }
     return ac;
@@ -1005,6 +1005,8 @@ function getActiveRendererInfo() {
     geometries: memGeos,
     textures: memTex,
     activeGlbCount: Number(tel?.activeGlbCount ?? 0),
+    lexiconCount: Number(tel?.lexiconCount ?? activeWorldDef?.lexiconCount ?? 0),
+    sensoryProfile: tel?.sensoryProfile ?? null,
     memory: { geometries: memGeos, textures: memTex },
     render: { calls: renderCalls, triangles: renderTris },
     targetScreenPos

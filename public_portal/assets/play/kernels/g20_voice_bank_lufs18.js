@@ -253,7 +253,7 @@ export function createLufs18VoiceBank(opts = {}) {
       }
     }
     if (ctx && ctx.state === 'suspended') {
-      try { ctx.resume(); } catch (_e) {}
+      try { if (ctx.state === 'suspended') Promise.resolve(ctx.resume()).catch(() => {}); } catch (_e) {}
     }
     return ctx;
   }
@@ -577,7 +577,7 @@ export function createLufs18VoiceBank(opts = {}) {
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       try { window.speechSynthesis.cancel(); } catch (_e) {}
     }
-    try { ctx?.close(); } catch (_e) {}
+    try { if (ctx && ctx.state !== 'closed') Promise.resolve(ctx.close()).catch(() => {}); } catch (_e) {}
     ctx = null;
     busIn = null;
     warmthFilter = null;

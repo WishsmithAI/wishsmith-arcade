@@ -71,7 +71,7 @@ export function createAudioEngine() {
       }
     }
     if (ctx && ctx.state === 'suspended') {
-      try { ctx.resume(); } catch (_) {}
+      try { if (ctx.state === 'suspended') Promise.resolve(ctx.resume()).catch(() => {}); } catch (_) {}
     }
     return ctx;
   }

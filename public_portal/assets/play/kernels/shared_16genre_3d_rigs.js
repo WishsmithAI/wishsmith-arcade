@@ -16,23 +16,23 @@ import {
   interpolateAtmospherePreset, evaluateHubNpcDialogue as evalAbiNpc
 } from './campaign_cartridge_abi_v1.js';
 
-const GENRE_HERO60_MAP = Object.freeze({
-  G02: HERO60_URLS.hollow_oak,
-  G03: HERO60_URLS.stagehand_bot,
-  G04: HERO60_URLS.clockwork_griffin,
-  G05: HERO60_URLS.lantern_fox,
-  G06: HERO60_URLS.wise_owl,
-  G08: HERO60_URLS.magma_golem,
-  G09: HERO60_URLS.sunbeam_phoenix,
-  G10: HERO60_URLS.stagehand_bot,
-  G11: HERO60_URLS.crystal_arch,
-  G12: HERO60_URLS.cloud_wyvern,
-  G13: HERO60_URLS.triceratops,
-  G14: HERO60_URLS.observatory_dome,
-  G15: HERO60_URLS.frost_mammoth,
-  G16: HERO60_URLS.lantern_fox,
-  G17: HERO60_URLS.crystal_arch,
-  G18: HERO60_URLS.wise_owl
+const GENRE_HERO60_CAST = Object.freeze({
+  G02: { landmark: HERO60_URLS.glasshouse_tree, hero: HERO60_URLS.capybara, companion: HERO60_URLS.red_panda },
+  G03: { landmark: HERO60_URLS.obsidian_bridge, hero: HERO60_URLS.astronaut_bunny, companion: HERO60_URLS.automaton_owl },
+  G04: { landmark: HERO60_URLS.waterfall_grotto, hero: HERO60_URLS.woodland_bear, companion: HERO60_URLS.clockwork_griffin },
+  G05: { landmark: HERO60_URLS.coral_spire, hero: HERO60_URLS.axolotl, companion: HERO60_URLS.crystal_stag },
+  G06: { landmark: HERO60_URLS.bamboo_pagoda, hero: HERO60_URLS.chef_otter, companion: HERO60_URLS.capybara },
+  G08: { landmark: HERO60_URLS.obsidian_bridge, hero: HERO60_URLS.tyrannosaurus, companion: HERO60_URLS.velociraptor },
+  G09: { landmark: HERO60_URLS.geyser_vent, hero: HERO60_URLS.sunbeam_phoenix, companion: HERO60_URLS.spinosaurus },
+  G10: { landmark: HERO60_URLS.observatory_dome, hero: HERO60_URLS.mechanic_raccoon, companion: HERO60_URLS.hover_beetle },
+  G11: { landmark: HERO60_URLS.bamboo_pagoda, hero: HERO60_URLS.ankylosaurus, companion: HERO60_URLS.stegosaurus },
+  G12: { landmark: HERO60_URLS.sky_island_anchor, hero: HERO60_URLS.hare, companion: HERO60_URLS.hover_beetle },
+  G13: { landmark: HERO60_URLS.crystal_arch, hero: HERO60_URLS.triceratops, companion: HERO60_URLS.magma_golem },
+  G14: { landmark: HERO60_URLS.observatory_dome, hero: HERO60_URLS.professor_badger, companion: HERO60_URLS.coral_manta },
+  G15: { landmark: HERO60_URLS.crystal_arch, hero: HERO60_URLS.frost_mammoth, companion: HERO60_URLS.starlight_hound },
+  G16: { landmark: HERO60_URLS.bamboo_pagoda, hero: HERO60_URLS.bandleader_fox, companion: HERO60_URLS.songbird },
+  G17: { landmark: HERO60_URLS.sky_island_anchor, hero: HERO60_URLS.angler_sub, companion: HERO60_URLS.forest_sprout },
+  G18: { landmark: HERO60_URLS.waterfall_grotto, hero: HERO60_URLS.detective_crow, companion: HERO60_URLS.wise_owl }
 });
 const VF = new T.Vector3(), VA = new T.Vector3(), VB = new T.Vector3();
 
@@ -53,24 +53,33 @@ function makePixelTex(kind, c1Hex = 0x5aa864, c2Hex = 0x2e4b3c, rx = 1, ry = 1) 
     tex.repeat.set(rx, ry); tex.needsUpdate = true;
     return tex;
   }
-  const sz = 64, data = new Uint8Array(sz * sz * 4), c1 = new T.Color(c1Hex), c2 = new T.Color(c2Hex);
+  const sz = 256, data = new Uint8Array(sz * sz * 4), c1 = new T.Color(c1Hex), c2 = new T.Color(c2Hex);
+  // Ensure lively PS1/PS2 contrast even when a genre supplies moody dark palettes
+  const lum1 = c1.r * 0.299 + c1.g * 0.587 + c1.b * 0.114;
+  const lum2 = c2.r * 0.299 + c2.g * 0.587 + c2.b * 0.114;
+  if (lum1 < 0.28) c1.lerp(new T.Color(0x93c5fd), 0.34);
+  if (lum2 < 0.18) c2.lerp(new T.Color(0xfef08a), 0.22);
+  if (Math.abs(lum1 - lum2) < 0.14) c1.lerp(new T.Color(0xf8fafc), 0.28);
   const rng = rng32((c1Hex ^ (c2Hex << 3) ^ kind.length * 997) >>> 0);
   for (let y = 0; y < sz; y++) {
     for (let x = 0; x < sz; x++) {
-      let m = 0, sh = (rng() - 0.5) * 0.08;
+      const px = x >> 2, py = y >> 2; // Crisp 4x4 texel PS1/PS2 pixel blocks at native 256x256 resolution
+      let m = 0, sh = (rng() - 0.5) * 0.13;
       if (kind === 'check' || kind === 'tile') {
-        m = (((x >> 4) ^ (y >> 4)) & 1) ? 0.85 : 0.12;
-        if (x % 16 === 0 || y % 16 === 0) sh -= 0.16;
+        m = (((px >> 3) ^ (py >> 3)) & 1) ? 0.88 : 0.10;
+        if (px % 8 === 0 || py % 8 === 0) sh += 0.24;
       } else if (kind === 'track') {
-        const k = x < 6 || x >= sz - 6, d = Math.abs(x - sz * 0.5) < 2 && (y % 16) < 9;
-        m = k ? (((y >> 3) & 1) ? 0.95 : 0.05) : d ? 0.92 : 0.2;
-        if (k || d) sh += 0.15;
+        const k = px < 6 || px >= 58, d = Math.abs(px - 32) < 2 && (py % 16) < 9;
+        m = k ? (((py >> 3) & 1) ? 0.95 : 0.05) : d ? 0.92 : 0.22;
+        if (k || d) sh += 0.18;
       } else if (kind === 'grid' || kind === 'circuit') {
-        m = (x < 2 || y < 2 || x >= sz - 2 || y >= sz - 2) ? 0.9 : ((x === 32 || y === 32) && kind === 'circuit') ? 0.65 : 0.1;
+        m = (px % 16 < 2 || py % 16 < 2) ? 0.92 : ((px % 32 === 16 || py % 32 === 16) && kind === 'circuit') ? 0.72 : 0.12;
+        if (px % 16 === 2 || py % 16 === 2) sh += 0.18;
       } else if (kind === 'wood') {
-        m = clamp(0.3 + Math.sin(x * 0.35 + (y >> 4) * 1.7) * 0.14 + (y % 16 === 0 ? 0.5 : 0), 0, 1);
+        m = clamp(0.32 + Math.sin(px * 0.38 + (py >> 3) * 1.7) * 0.2 + (py % 8 === 0 ? 0.52 : 0), 0, 1);
       } else {
-        m = ((((x + (((y >> 3) & 1) * 8)) & 15) === 0) || (y & 7) === 0) ? 0.85 : 0.15;
+        m = ((((px + (((py >> 3) & 1) * 8)) & 15) === 0) || (py & 7) === 0) ? 0.9 : 0.14;
+        if ((py & 7) === 1) sh += 0.16;
       }
       const idx = (y * sz + x) * 4;
       data[idx] = (clamp(lerp(c1.r, c2.r, m) + sh, 0, 1) * 255) | 0;
@@ -148,10 +157,11 @@ function createRuntime(ctx, cfg) {
   const glbTracker = createSmartGlbTracker();
   onClean(() => glbTracker.dispose());
 
-  function glbSlot(parent, rel, { scale = 1, yOffset = 0, fallback = null } = {}) {
-    const grp = new T.Group(); grp.name = `smart_glb_slot_${cfg.genreId}`;
+  function glbSlot(parent, rel, { scale = 1, yOffset = 0, fallback = null, role = 'landmark', url = null } = {}) {
+    const grp = new T.Group(); grp.name = `smart_glb_slot_${cfg.genreId}_${role}`;
     if (fallback) grp.add(fallback); parent.add(grp);
-    const resolvedUrl = GENRE_HERO60_MAP[cfg.genreId] || HERO60_URLS.crystal_arch;
+    const cast = GENRE_HERO60_CAST[cfg.genreId] || {};
+    const resolvedUrl = url || cast[role] || cast.landmark || HERO60_URLS.crystal_arch;
     if (!resolvedUrl || typeof window === 'undefined') return grp;
     glbTracker.attach(grp, resolvedUrl, {
       targetHeight: Math.max(1.2, scale),
@@ -219,6 +229,7 @@ function createRuntime(ctx, cfg) {
       meshCount: studio.isWebGL2 ? studio.countMeshes() : 0, stage, maxStage, stars, scoreNum: score,
       comfortMode: calm, coopMode: coop, lang, rapierReady, npcLine, calls, triangles: tris,
       geometries: mem.geometries || 0, textures: mem.textures || 0,
+      activeGlbCount: glbTracker.getLoadedCount(),
       memory: { geometries: mem.geometries || 0, textures: mem.textures || 0 }, render: { calls, triangles: tris },
       targetScreenPos: { x: 0.5, y: 0.5 }, ...extra
     };
@@ -280,8 +291,11 @@ export function createSplineRacerRig(ctx, cfg) {
   const rt = createRuntime(ctx, { ...cfg, baseFov: 54, maxBoostFovKick: 8, fogDensity: 0.0038 });
   if (!rt.gl) return rt.stub();
   const { scene, camera } = rt.studio, pal = cfg.palette || {};
-  const water = Showcase3DCore.createWaterMesh(240, 240, pal.water || 0x1685b8); water.position.y = -2.4; scene.add(water);
-  const gnd = rt.mesh(scene, new T.CircleGeometry(105, 36), rt.mat(rt.tex('grass', pal.ground || 0x4ea847, pal.groundAlt || 0x2f6c35, 16, 16), { roughness: 0.9 }), 0, -1.2, 0);
+  const waterTex = rt.tex('tile', pal.water || 0x0ea5e9, 0xbae6fd, 18, 18);
+  const water = rt.mesh(scene, new T.PlaneGeometry(240, 240), rt.mat(waterTex, { roughness: 0.35, metalness: 0.12 }), 0, -2.2, 0);
+  water.rotation.x = -Math.PI / 2;
+  water.update = (timeSec) => { waterTex.offset.set(timeSec * 0.04, Math.sin(timeSec * 0.3) * 0.03); };
+  const gnd = rt.mesh(scene, new T.CircleGeometry(105, 36), rt.mat(rt.tex('grass', pal.ground || 0x4ea847, pal.groundAlt || 0x2f6c35, 16, 16), { roughness: 0.88 }), 0, -1.2, 0);
   gnd.rotation.x = -Math.PI / 2;
 
   const trackGrp = new T.Group(); scene.add(trackGrp);
@@ -331,11 +345,16 @@ export function createSplineRacerRig(ctx, cfg) {
 
   const kart = new T.Group(); scene.add(kart);
   const kv = Showcase3DCore.buildArcadeKart3D(pal.hero || 0xef4444, pal.accent || 0xfbbf24); kv.scale.setScalar(0.88);
-  rt.glbSlot(kart, cfg.glbSlot, { scale: 2.6, yOffset: 0.35, fallback: kv });
+  rt.glbSlot(kart, cfg.glbSlot, { scale: 2.2, yOffset: 0.25, role: 'hero', fallback: kv });
   const sh = createFootDropShadow(1.05); sh.position.y = 0.08; kart.add(sh);
   const ribbon = rt.juice.createRibbonTrail(T, scene, pal.accent || 0x38bdf8, 18); rt.onClean(() => ribbon.dispose());
+  const centerLandmark = new T.Group(); centerLandmark.position.set(0, 0, 0); scene.add(centerLandmark);
+  rt.glbSlot(centerLandmark, cfg.glbSlot, { scale: 14.0, yOffset: 0.5, role: 'landmark' });
   const rivals = [0x3b82f6, 0x10b981, 0xa855f7].map((h, i) => {
-    const m = Showcase3DCore.buildArcadeKart3D(h, 0xf8fafc); m.scale.setScalar(0.82); scene.add(m);
+    const m = new T.Group();
+    const fb = Showcase3DCore.buildArcadeKart3D(h, 0xf8fafc); fb.scale.setScalar(0.82);
+    rt.glbSlot(m, cfg.glbSlot, { scale: 2.0, yOffset: 0.2, role: 'companion', fallback: fb });
+    scene.add(m);
     return { m, u: 0.04 + i * 0.045, lat: (i - 1) * 2.1, spd: 0.036 + i * 0.003 };
   });
 
@@ -403,22 +422,26 @@ export function createIsometricTacticalRig(ctx, cfg) {
 
   const laneGrp = new T.Group(), bldGrp = new T.Group(), hqGrp = new T.Group(); scene.add(laneGrp, bldGrp, hqGrp);
   const hqF = new T.Mesh(rt.geo(new T.CylinderGeometry(1.1, 1.35, 2.4, 8)), rt.mat(towTex, { emissive: pal.accent || 0x22d3ee, emissiveIntensity: 0.35 })); hqF.position.y = 1.2;
-  rt.glbSlot(hqGrp, cfg.glbSlot, { scale: 2.8, yOffset: 0.1, fallback: hqF });
-  const cur = rt.mesh(scene, new T.RingGeometry(0.85, 1.12, 4), rt.mat(null, { color: pal.accent || 0xfbbf24, emissive: pal.accent || 0xfbbf24, emissiveIntensity: 0.6, side: T.DoubleSide }), 0, 0.22, 0);
+  rt.glbSlot(hqGrp, cfg.glbSlot, { scale: 4.2, yOffset: 0.1, role: 'landmark', fallback: hqF });
+  const cmdHero = new T.Group(); cmdHero.position.set(-7.5, 0.2, 6.2); scene.add(cmdHero);
+  rt.glbSlot(cmdHero, cfg.glbSlot, { scale: 3.1, yOffset: 0.05, role: 'hero' });
+  const cmdScout = new T.Group(); cmdScout.position.set(7.5, 0.2, -6.5); scene.add(cmdScout);
+  rt.glbSlot(cmdScout, cfg.glbSlot, { scale: 2.8, yOffset: 0.05, role: 'companion' });
+  const cur = rt.mesh(scene, new T.RingGeometry(0.85, 1.12, 4), rt.mat(towTex, { color: pal.accent || 0xfbbf24, emissive: pal.accent || 0xfbbf24, emissiveIntensity: 0.6, side: T.DoubleSide }), 0, 0.22, 0);
   cur.rotation.set(-Math.PI / 2, 0, Math.PI / 4);
 
   const U_N = 64, P_N = 48, dm = new T.Object3D();
   const uInst = rt.inst(scene, new T.BoxGeometry(0.95, 0.95, 0.95), rt.mat(rt.tex('crate', pal.unit || 0xf59e0b, 0x78350f, 1, 1), { roughness: 0.5 }), U_N);
-  const pInst = rt.inst(scene, new T.OctahedronGeometry(0.32, 0), rt.mat(null, { color: pal.accent || 0x38bdf8, emissive: pal.accent || 0x38bdf8, emissiveIntensity: 0.7 }), P_N);
+  const pInst = rt.inst(scene, new T.OctahedronGeometry(0.32, 0), rt.mat(towTex, { color: pal.accent || 0x38bdf8, emissive: pal.accent || 0x38bdf8, emissiveIntensity: 0.7 }), P_N);
   const units = Array.from({ length: U_N }, () => ({ on: false, seg: 0, t: 0, hp: 10, mhp: 10, spd: 1.4, x: 0, z: 0 }));
   const projs = Array.from({ length: P_N }, () => ({ on: false, x: 0, y: 1, z: 0, ui: -1, l: 0 }));
   const pads = [], built = new Map(), cols = [pal.hero || 0x38bdf8, pal.accent || 0xf59e0b, pal.secondary || 0xa855f7];
-  let path = [], res = 120, goal = 18, done = 0, sel = 0, cIdx = 0, spT = 0.6, camA = Math.PI * 0.25, navCd = 0, t = 0;
+  let path = [], padInst = null, res = 120, goal = 18, done = 0, sel = 0, cIdx = 0, spT = 0.6, camA = Math.PI * 0.25, navCd = 0, t = 0;
 
   function rebuild(st) {
     while (laneGrp.children.length) disposeTree(laneGrp.children.pop(), { mats: false });
     while (bldGrp.children.length) disposeTree(bldGrp.children.pop());
-    pads.length = 0; built.clear(); units.forEach((u) => { u.on = false; }); projs.forEach((p) => { p.on = false; });
+    pads.length = 0; padInst = null; built.clear(); units.forEach((u) => { u.on = false; }); projs.forEach((p) => { p.on = false; });
     const cells = [], mid = st === 1 ? 4 : st === 2 ? 2 : 6;
     for (let x = 0; x <= 3; x++) cells.push([x, 1]);
     for (let z = 2; z <= mid; z++) cells.push([3, z]);
@@ -428,12 +451,27 @@ export function createIsometricTacticalRig(ctx, cfg) {
     const pSet = new Set(cells.map(([x, z]) => `${x},${z}`));
     path = cells.map(([x, z]) => g2w(x, z, 0.55));
     const tg = new T.BoxGeometry(TL * 0.94, 0.22, TL * 0.94), pg = new T.BoxGeometry(TL * 0.78, 0.24, TL * 0.78);
-    for (const [x, z] of cells) { const m = new T.Mesh(tg, pathMat); m.position.copy(g2w(x, z, 0.08)); laneGrp.add(m); }
+    const pathInst = new T.InstancedMesh(tg, pathMat, cells.length);
+    cells.forEach(([x, z], idx) => {
+      dm.position.copy(g2w(x, z, 0.08)); dm.rotation.set(0, 0, 0); dm.scale.setScalar(1); dm.updateMatrix();
+      pathInst.setMatrixAt(idx, dm.matrix);
+    });
+    pathInst.instanceMatrix.needsUpdate = true;
+    laneGrp.add(pathInst);
     hqGrp.position.set(path[path.length - 1].x, 0, path[path.length - 1].z);
     for (let x = 1; x < G - 1; x++) for (let z = 1; z < G - 1; z++) {
       if (pSet.has(`${x},${z}`) || pads.length >= 16) continue;
       if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => pSet.has(`${x + dx},${z + dz}`))) continue;
-      const p = new T.Mesh(pg, padMat); p.position.copy(g2w(x, z, 0.12)); p.userData = { key: `${x},${z}` }; laneGrp.add(p); pads.push(p);
+      pads.push({ position: g2w(x, z, 0.12), userData: { key: `${x},${z}` } });
+    }
+    if (pads.length > 0) {
+      padInst = new T.InstancedMesh(pg, padMat, pads.length);
+      pads.forEach((p, idx) => {
+        dm.position.copy(p.position); dm.rotation.set(0, 0, 0); dm.scale.setScalar(1); dm.updateMatrix();
+        padInst.setMatrixAt(idx, dm.matrix);
+      });
+      padInst.instanceMatrix.needsUpdate = true;
+      laneGrp.add(padInst);
     }
     res = 120; done = 0; goal = 14 + st * 6; cIdx = 0; rt.setAtmo('voxel', st - 1);
   }
@@ -510,7 +548,15 @@ export function createIsometricTacticalRig(ctx, cfg) {
       const v = sub === 'factory' ? 'Shipped' : sub === 'colony' ? 'Powered' : 'Cleared';
       rt.hud(`${v} ${done}/${goal} · Energy ${res} · ${rt.score} pts`, `Pads ${built.size}/${pads.length} · Module #${sel + 1}`, cp?.position);
     },
-    ptr(x, y) { raycaster.setFromCamera(new T.Vector2(x, y), camera); const h = raycaster.intersectObjects(pads, false); if (h.length) { cIdx = pads.indexOf(h[0].object); place(h[0].object); } },
+    ptr(x, y) {
+      if (!padInst) return;
+      raycaster.setFromCamera(new T.Vector2(x, y), camera);
+      const h = raycaster.intersectObject(padInst, false);
+      if (h.length && typeof h[0].instanceId === 'number' && pads[h[0].instanceId]) {
+        cIdx = h[0].instanceId;
+        place(pads[cIdx]);
+      }
+    },
     key(c) { if (c === 'Space' || c === 'Enter') place(pads[cIdx]); else if (c === 'Digit1') sel = 0; else if (c === 'Digit2') sel = 1; else if (c === 'Digit3') sel = 2; },
     act(id) { if (id === 'build-pad') place(pads[cIdx]); else if (id === 'cycle-module') { sel = (sel + 1) % 3; rt.sfx('marimbaNote', sel + 2); } else if (id === 'wave-surge') { spawnU(); spawnU(); spawnU(); rt.sfx('chime', 1); } },
     reset: () => rebuild(rt.stage), next() { rt.stage = (rt.stage % rt.maxStage) + 1; rebuild(rt.stage); },
@@ -526,27 +572,45 @@ export function createActionHubRig(ctx, cfg) {
   if (!rt.gl) return rt.stub();
   const { scene, camera } = rt.studio, pal = cfg.palette || {}, sub = cfg.subMode || 'cozy_farm';
 
-  const fl = rt.mesh(scene, new T.PlaneGeometry(42, 42), rt.mat(rt.tex(sub === 'cozy_farm' ? 'grass' : sub === 'stealth_mystery' ? 'check' : 'stone', pal.ground || 0x4ea847, pal.groundAlt || 0x2f6c35, 10, 10), { roughness: 0.88 }));
+  const fl = rt.mesh(scene, new T.PlaneGeometry(42, 42), rt.mat(rt.tex(sub === 'cozy_farm' ? 'tile' : sub === 'stealth_mystery' ? 'check' : 'circuit', pal.ground || 0x4ea847, pal.groundAlt || 0x2f6c35, 10, 10), { roughness: 0.84 }));
   fl.rotation.x = -Math.PI / 2;
-  const wMat = rt.mat(rt.tex('stone', pal.wall || 0x64748b, 0x334155, 4, 2), { roughness: 0.8 }), pTex = rt.tex('crate', pal.accent || 0xf59e0b, 0x78350f, 1, 1);
+  const wMat = rt.mat(rt.tex('stone', pal.wall || 0x64748b, 0x334155, 4, 2), { roughness: 0.78 }), pTex = rt.tex('crate', pal.accent || 0xf59e0b, 0x78350f, 1, 1);
+  // Bright central plaza flagstones + perimeter PS2 pillars & scenic crates (1 InstancedMesh)
+  const plaza = rt.mesh(scene, new T.CylinderGeometry(8.5, 9.2, 0.16, 20), rt.mat(rt.tex('check', pal.accent || 0xfef08a, pal.wall || 0x64748b, 4, 4), { roughness: 0.72 }), 0, 0.08, -1.5);
+  const propInst = rt.inst(scene, new T.BoxGeometry(1.1, 1.1, 1.1), rt.mat(pTex, { roughness: 0.65 }), 12);
+  const propDm = new T.Object3D();
+  [
+    [-7.5, 0.55, 2.2], [-6.4, 0.55, 3.0], [-7.0, 1.65, 2.6],
+    [7.2, 0.55, 2.4], [6.1, 0.55, 3.2], [6.6, 1.65, 2.8],
+    [-8.2, 0.55, -5.5], [8.2, 0.55, -5.5], [-3.8, 0.55, -7.8], [3.8, 0.55, -7.8],
+    [-4.5, 0.55, 6.2], [4.5, 0.55, 6.2]
+  ].forEach(([px, py, pz], idx) => {
+    propDm.position.set(px, py, pz); propDm.rotation.set(0, idx * 0.45, 0); propDm.scale.setScalar(1); propDm.updateMatrix();
+    propInst.setMatrixAt(idx, propDm.matrix);
+  });
+  propInst.instanceMatrix.needsUpdate = true;
   const cols = [];
-  for (const [px, pz] of [[-11, -11], [11, -11], [-11, 11], [11, 11], [0, -13]]) {
-    rt.mesh(scene, new T.BoxGeometry(2.6, 3.2, 2.6), wMat, px, 1.6, pz);
-    cols.push({ minX: px - 1.3, maxX: px + 1.3, minY: 0, maxY: 3.2, minZ: pz - 1.3, maxZ: pz + 1.3 });
+  for (const [px, pz] of [[-11, -11], [11, -11], [-11, 11], [11, 11], [0, -13], [-12, 0], [12, 0]]) {
+    rt.mesh(scene, new T.BoxGeometry(2.6, 4.2, 2.6), wMat, px, 2.1, pz);
+    cols.push({ minX: px - 1.3, maxX: px + 1.3, minY: 0, maxY: 4.2, minZ: pz - 1.3, maxZ: pz + 1.3 });
   }
   const lm = new T.Group(); lm.position.set(0, 0, -6.5); scene.add(lm);
   const lmf = new T.Mesh(rt.geo(new T.OctahedronGeometry(1.35, 0)), rt.mat(pTex, { emissive: pal.accent || 0xfbbf24, emissiveIntensity: 0.45 })); lmf.position.y = 2;
-  rt.glbSlot(lm, cfg.glbSlot, { scale: 2.8, yOffset: 0.2, fallback: lmf });
+  rt.glbSlot(lm, cfg.glbSlot, { scale: 4.4, yOffset: 0.1, role: 'landmark', fallback: lmf });
 
-  const hero = sub === 'cozy_farm' ? Showcase3DCore.buildArticulatedFox(pal.hero || 0xea580c)
+  const hero = new T.Group();
+  const heroFb = sub === 'cozy_farm' ? Showcase3DCore.buildArticulatedFox(pal.hero || 0xea580c)
     : sub === 'horde_survivor' ? Showcase3DCore.buildArticulatedKnight(pal.hero || 0x38bdf8, pal.accent || 0xfbbf24)
     : Showcase3DCore.buildArticulatedMage(pal.hero || 0x8b5cf6, pal.accent || 0xfde047);
+  rt.glbSlot(hero, cfg.glbSlot, { scale: 2.3, yOffset: 0.05, role: 'hero', fallback: heroFb });
   const sh = createFootDropShadow(0.7); sh.position.y = 0.04; scene.add(hero, sh);
   const ring = rt.mesh(scene, new T.RingGeometry(0.6, 2.5, 24), rt.mat(null, { color: pal.accent || 0xfbbf24, emissive: pal.accent || 0xfbbf24, emissiveIntensity: 0.9, transparent: true, opacity: 0, side: T.DoubleSide }), 0, 0.14, 0);
   ring.rotation.x = -Math.PI / 2;
 
-  const npc = Showcase3DCore.buildArticulatedMage(0x14b8a6, 0xfef08a); npc.position.set(-5.2, 0, -4.8);
-  const halo = Showcase3DCore.createGlowHalo(0xfde047, 1.9); halo.position.set(-5.2, 2.35, -4.8); scene.add(npc, halo);
+  const npc = new T.Group(); npc.position.set(-5.2, 0, -4.8);
+  const npcFb = Showcase3DCore.buildArticulatedMage(0x14b8a6, 0xfef08a);
+  rt.glbSlot(npc, cfg.glbSlot, { scale: 2.2, yOffset: 0.05, role: 'companion', fallback: npcFb });
+  const halo = Showcase3DCore.createGlowHalo(0xfde047, 1.9); halo.position.set(-5.2, 2.55, -4.8); scene.add(npc, halo);
 
   const N = sub === 'horde_survivor' ? 40 : 12;
   const iInst = rt.inst(scene, sub === 'cozy_farm' ? new T.ConeGeometry(0.55, 1.3, 6) : new T.DodecahedronGeometry(0.55, 0), rt.mat(pTex, { color: pal.item || 0x34d399, emissive: pal.item || 0x10b981, emissiveIntensity: 0.25 }), N);
@@ -604,8 +668,8 @@ export function createActionHubRig(ctx, cfg) {
       if (got >= goal) { got = 0; rt.win(`${cfg.shortTitle}: Chapter ${rt.stage} Clear!`, banner); init(); }
 
       const rc = rt.juice.sampleCameraRig(dt, st === 'active' ? 0.35 : 0);
-      VA.set(body.x + body.vx * 0.22, 11.5, body.z + 12.2 + body.vz * 0.22);
-      camera.position.lerp(VA, Math.min(1, dt * 6.5)); camera.lookAt(body.x, 0.9, body.z); camera.rotation.z += rc.shakeRoll;
+      VA.set(body.x + body.vx * 0.22, 6.8, body.z + 11.4 + body.vz * 0.22);
+      camera.position.lerp(VA, Math.min(1, dt * 6.5)); camera.lookAt(body.x, 1.8, body.z - 4.2); camera.rotation.z += rc.shakeRoll;
       const lb = sub === 'cozy_farm' ? 'Harvest' : sub === 'horde_survivor' ? 'Swarm' : 'Clues';
       rt.hud(`${lb} ${got}/${goal} · ${rt.score} pts`, banner, npc.position);
     },
@@ -624,8 +688,18 @@ export function createSidePlaneRig(ctx, cfg) {
   if (!rt.gl) return rt.stub();
   const { scene, camera } = rt.studio, pal = cfg.palette || {}, blaster = cfg.subMode === 'blaster';
 
-  const pMat = rt.mat(rt.tex('stone', pal.platform || 0x475569, 0x1e293b, 3, 1), { roughness: 0.82 }), mTex = rt.tex('metal', pal.accent || 0x38bdf8, 0x0f172a, 2, 2);
-  rt.mesh(scene, new T.PlaneGeometry(78, 22), rt.mat(rt.tex('brick', pal.bg || 0x1e1b4b, 0x0f172a, 8, 3), { roughness: 0.9 }), 16, 6, -5.5);
+  const pMat = rt.mat(rt.tex('stone', pal.platform || 0x475569, 0x1e293b, 3, 1), { roughness: 0.78 }), mTex = rt.tex('metal', pal.accent || 0x38bdf8, 0x0f172a, 2, 2);
+  // Illuminated PS2 parallax arena wall + carved pillars + glowing catwalk trusses
+  rt.mesh(scene, new T.PlaneGeometry(86, 26), rt.mat(rt.tex('brick', pal.bg || 0x475569, pal.accent || 0x38bdf8, 12, 4), { roughness: 0.82, emissive: pal.bg || 0x1e293b, emissiveIntensity: 0.55 }), 16, 6.5, -5.5);
+  const bgColInst = rt.inst(scene, new T.BoxGeometry(1.4, 15, 1.4), rt.mat(mTex, { color: pal.accent || 0x38bdf8, emissive: pal.accent || 0x38bdf8, emissiveIntensity: 0.28 }), 12);
+  const bgDm = new T.Object3D();
+  for (let i = 0; i < 12; i++) {
+    bgDm.position.set(-10 + i * 6.2, 5.5, -4.2); bgDm.scale.setScalar(1); bgDm.updateMatrix();
+    bgColInst.setMatrixAt(i, bgDm.matrix);
+  }
+  bgColInst.instanceMatrix.needsUpdate = true;
+  rt.mesh(scene, new T.BoxGeometry(86, 0.55, 1.2), rt.mat(mTex, { color: pal.accent || 0xfacc15, emissive: pal.accent || 0xfacc15, emissiveIntensity: 0.48 }), 16, 8.6, -4.0);
+  rt.mesh(scene, new T.BoxGeometry(86, 0.45, 4.2), rt.mat(rt.tex('circuit', pal.accent || 0x38bdf8, 0x1e293b, 16, 1), { emissive: pal.accent || 0x38bdf8, emissiveIntensity: 0.35 }), 16, -2.2, -1.8);
 
   const aabbs = [];
   for (const p of [{ x: 0, y: -0.6, w: 14, h: 1.2 }, { x: 11, y: 1.6, w: 7, h: 1 }, { x: 20, y: 3.4, w: 7, h: 1 }, { x: 29, y: 1.4, w: 9, h: 1.2 }, { x: 39, y: 0, w: 12, h: 1.2 }]) {
@@ -633,11 +707,18 @@ export function createSidePlaneRig(ctx, cfg) {
     aabbs.push({ minX: p.x - p.w * 0.5, maxX: p.x + p.w * 0.5, minY: p.y - p.h * 0.5, maxY: p.y + p.h * 0.5, minZ: -1.8, maxZ: 1.8 });
   }
 
-  const hero = Showcase3DCore.buildArticulatedKnight(pal.hero || 0xef4444, pal.accent || 0x38bdf8), sh = createFootDropShadow(0.6); scene.add(hero, sh);
+  const hero = new T.Group();
+  const heroFb = Showcase3DCore.buildArticulatedKnight(pal.hero || 0xef4444, pal.accent || 0x38bdf8);
+  rt.glbSlot(hero, cfg.glbSlot, { scale: 2.2, yOffset: 0.02, role: 'hero', fallback: heroFb });
+  const sh = createFootDropShadow(0.6); scene.add(hero, sh);
+  const midLandmark = new T.Group(); midLandmark.position.set(2.5, 0.0, -2.6); scene.add(midLandmark);
+  rt.glbSlot(midLandmark, cfg.glbSlot, { scale: 4.6, yOffset: 0, role: 'landmark' });
+  const wingScout = new T.Group(); wingScout.position.set(-5.5, 2.2, -2.2); scene.add(wingScout);
+  rt.glbSlot(wingScout, cfg.glbSlot, { scale: 2.1, yOffset: 0, role: 'companion' });
   const keyM = rt.mesh(scene, new T.OctahedronGeometry(0.65, 0), rt.mat(mTex, { color: 0xfacc15, emissive: 0xfacc15, emissiveIntensity: 0.7 }), 20, 4.9, 0);
   const gate = new T.Group(); gate.position.set(42.5, 0.6, 0); scene.add(gate);
   const gf = new T.Mesh(rt.geo(new T.BoxGeometry(1.6, 4.4, 2.4)), rt.mat(mTex, { color: 0xf59e0b, emissive: 0x92400e, emissiveIntensity: 0.35 })); gf.position.y = 2.2;
-  rt.glbSlot(gate, cfg.glbSlot, { scale: 4.2, yOffset: 0, fallback: gf });
+  rt.glbSlot(gate, cfg.glbSlot, { scale: 4.2, yOffset: 0, role: 'landmark', fallback: gf });
 
   const fSpec = [{ x: 11, y: 2.8, hp: 3 }, { x: 29, y: 2.7, hp: 4 }, { x: 37, y: 1.3, hp: 5 }];
   const foes = fSpec.map((s) => ({ ...s, hx: s.x, vx: 0, on: true, m: rt.mesh(scene, new T.BoxGeometry(1.15, 1.5, 1.15), rt.mat(mTex, { color: pal.foe || 0xf43f5e, emissive: 0x4c0519, emissiveIntensity: 0.25 }), s.x, s.y, 0) }));
@@ -701,8 +782,8 @@ export function createSidePlaneRig(ctx, cfg) {
       if (hasKey && body.x > 41) { rt.win(`${cfg.shortTitle}: Vault ${rt.stage} Clear!`, `Score ${rt.score} · Key-Before-Lock Verified`); body.x = -3; body.y = 0.4; }
 
       const rc = rt.juice.sampleCameraRig(dt, 0);
-      VA.set(body.x + dir * 2.5, body.y + 3, 14.5); camera.position.lerp(VA, Math.min(1, dt * 7));
-      camera.lookAt(body.x + dir * 1.8, body.y + 1.6, 0); camera.rotation.z += rc.shakeRoll;
+      VA.set(body.x + dir * 2.4, body.y + 2.8, 12.6); camera.position.lerp(VA, Math.min(1, dt * 7));
+      camera.lookAt(body.x + dir * 1.6, body.y + 1.8, 0); camera.rotation.z += rc.shakeRoll;
       rt.hud(`${hasKey ? 'Key Held' : 'Find Key'} · Foes ${foes.filter((f) => f.on).length} · ${rt.score} pts`, `Corridor ${rt.stage}/${rt.maxStage} · Jump [Space] · ${blaster ? 'Fire' : 'Cleave'} [E/Click]`, hasKey ? gate.position : keyM.position);
     },
     key(c) { if (c === 'Space' || c === 'KeyW' || c === 'ArrowUp') jBuf = 125; else if (c === 'KeyE' || c === 'KeyF' || c === 'KeyQ') attack(); },
@@ -719,14 +800,28 @@ export function createTactileDioramaRig(ctx, cfg) {
   if (!rt.gl) return rt.stub();
   const { scene, camera, raycaster } = rt.studio, pal = cfg.palette || {}, sub = cfg.subMode || 'sokoban_portal';
 
-  const bTex = rt.tex(sub === 'deck_grid' ? 'check' : sub === 'cooking' ? 'wood' : 'tile', pal.board || 0x3b82f6, pal.boardAlt || 0x1e3a8a, 4, 4);
+  const bTex = rt.tex(sub === 'deck_grid' ? 'check' : sub === 'cooking' ? 'check' : 'check', 0xf8fafc, pal.boardAlt || 0x1e293b, 4, 4);
   const cTex = rt.tex('crate', pal.piece || 0xf59e0b, 0x78350f, 1, 1), gTex = rt.tex('metal', pal.accent || 0x22d3ee, 0x0e7490, 1, 1);
-  rt.mesh(scene, new T.BoxGeometry(15.5, 0.9, 15.5), rt.mat(bTex, { roughness: 0.72 }), 0, -0.45, 0);
-  rt.mesh(scene, new T.BoxGeometry(16.6, 0.7, 16.6), rt.mat(rt.tex('wood', pal.rim || 0x92400e, 0x451a03, 4, 1), { roughness: 0.8 }), 0, -0.62, 0);
+  // Crisp high-contrast illuminated PS2 diorama table + dark hardwood trim + bright surrounding sanctuary floor
+  rt.mesh(scene, new T.BoxGeometry(15.5, 0.9, 15.5), rt.mat(bTex, { roughness: 0.56, emissive: pal.board || 0x334155, emissiveIntensity: 0.18 }), 0, -0.45, 0);
+  rt.mesh(scene, new T.BoxGeometry(17.4, 0.72, 17.4), rt.mat(rt.tex('wood', 0x3b1f0b, 0x1c1917, 4, 1), { roughness: 0.78 }), 0, -0.62, 0);
+  const surFl = rt.mesh(scene, new T.PlaneGeometry(64, 64), rt.mat(rt.tex('tile', pal.skyMid || 0x93c5fd, 0x1e293b, 14, 14), { roughness: 0.85, emissive: pal.skyMid || 0x334155, emissiveIntensity: 0.14 }), 0, -1.05, 0);
+  surFl.rotation.x = -Math.PI / 2;
+  const colInst = rt.inst(scene, new T.CylinderGeometry(0.62, 0.76, 3.6, 8), rt.mat(gTex, { color: pal.accent || 0xfde047, emissive: pal.accent || 0x38bdf8, emissiveIntensity: 0.24 }), 8);
+  const colDm = new T.Object3D();
+  [[-8.8, -8.8], [8.8, -8.8], [-8.8, 8.8], [8.8, 8.8], [0, -10.5], [-10.5, 0], [10.5, 0], [0, 10.5]].forEach(([px, pz], idx) => {
+    colDm.position.set(px, 1.2, pz); colDm.scale.setScalar(1); colDm.updateMatrix();
+    colInst.setMatrixAt(idx, colDm.matrix);
+  });
+  colInst.instanceMatrix.needsUpdate = true;
 
   const deco = new T.Group(); deco.position.set(0, 0, -8.8); scene.add(deco);
   const df = new T.Mesh(rt.geo(new T.TorusKnotGeometry(0.75, 0.24, 32, 8)), rt.mat(gTex, { emissive: pal.accent || 0x22d3ee, emissiveIntensity: 0.35 })); df.position.y = 1.4;
-  rt.glbSlot(deco, cfg.glbSlot, { scale: 2.2, yOffset: 0.1, fallback: df });
+  rt.glbSlot(deco, cfg.glbSlot, { scale: 4.2, yOffset: 0.1, role: 'landmark', fallback: df });
+  const sideHost = new T.Group(); sideHost.position.set(-6.8, 0.05, -6.2); scene.add(sideHost);
+  rt.glbSlot(sideHost, cfg.glbSlot, { scale: 2.8, yOffset: 0.05, role: 'hero' });
+  const sideBuddy = new T.Group(); sideBuddy.position.set(6.8, 0.05, -6.2); scene.add(sideBuddy);
+  rt.glbSlot(sideBuddy, cfg.glbSlot, { scale: 2.6, yOffset: 0.05, role: 'companion' });
 
   const pA = rt.mesh(scene, new T.TorusGeometry(0.85, 0.14, 10, 20), rt.mat(null, { color: 0x22d3ee, emissive: 0x22d3ee, emissiveIntensity: 0.8 }), -4.5, 0.16, -2.5);
   const pB = rt.mesh(scene, new T.TorusGeometry(0.85, 0.14, 10, 20), rt.mat(null, { color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.8 }), 4.5, 0.16, 2.5);
@@ -793,7 +888,7 @@ export function createTactileDioramaRig(ctx, cfg) {
       if (solved >= goals.length && goals.length) { rt.score += 350; rt.win(`${cfg.shortTitle}: Diorama ${rt.stage} Solved!`, `${moves} moves · Zero-Timer Calm Ready`); build(rt.stage); }
 
       const rc = rt.juice.sampleCameraRig(dt, 0);
-      camera.position.set(Math.sin(orbA) * 19.5, 14.5, Math.cos(orbA) * 19.5); camera.lookAt(0, 0.5, 0); camera.rotation.z += rc.shakeRoll;
+      camera.position.set(Math.sin(orbA) * 16.8, 10.8, Math.cos(orbA) * 16.8); camera.lookAt(0, 1.1, -1.2); camera.rotation.z += rc.shakeRoll;
       rt.hud(`Goals ${solved}/${goals.length} · ${rt.score} pts`, `${rt.calm ? 'Calm Zero-Timer' : 'Moves ' + moves} · Click/Space Impulse · [Z] Undo`, tks[sel]?.m.position);
     },
     ptr(x, y) { raycaster.setFromCamera(new T.Vector2(x, y), camera); const h = raycaster.intersectObjects(tks.map((k) => k.m), false); if (h.length) sel = h[0].object.userData.idx || 0; push(); },
@@ -812,14 +907,28 @@ export function createCoopPhysicsArenaRig(ctx, cfg) {
   if (!rt.gl) return rt.stub();
   const { scene, camera } = rt.studio, pal = cfg.palette || {}, sub = cfg.subMode || 'coop_chaos';
 
-  const aTex = rt.tex(sub === 'rhythm_stage' ? 'circuit' : 'metal', pal.floor || 0x334155, pal.floorAlt || 0x1e293b, 8, 8), pTex = rt.tex('grid', pal.accent || 0x38bdf8, 0x0f172a, 1, 1);
-  rt.mesh(scene, new T.CylinderGeometry(16.5, 17.5, 1, 28), rt.mat(aTex, { roughness: 0.72 }), 0, -0.5, 0);
+  const aTex = rt.tex(sub === 'rhythm_stage' ? 'check' : 'circuit', pal.floor || 0x475569, pal.accent || 0x38bdf8, 8, 8), pTex = rt.tex('grid', pal.accent || 0x38bdf8, 0x0f172a, 1, 1);
+  rt.mesh(scene, new T.CylinderGeometry(16.5, 17.5, 1, 28), rt.mat(aTex, { roughness: 0.62, emissive: pal.floor || 0x1e293b, emissiveIntensity: 0.34 }), 0, -0.5, 0);
+  // Illuminated PS2 Stadium Perimeter Pillars & Arch Cornice (2 draw calls total!)
+  const rimRing = rt.mesh(scene, new T.TorusGeometry(16.2, 0.48, 8, 32), rt.mat(pTex, { color: pal.accent || 0xfacc15, emissive: pal.accent || 0xfacc15, emissiveIntensity: 0.42 }), 0, 0.3, 0);
+  rimRing.rotation.x = Math.PI / 2;
+  const stPilInst = rt.inst(scene, new T.CylinderGeometry(0.55, 0.72, 6.2, 8), rt.mat(pTex, { color: pal.partner || 0x38bdf8, emissive: pal.partner || 0x38bdf8, emissiveIntensity: 0.3 }), 12);
+  const stDm = new T.Object3D();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    stDm.position.set(Math.cos(a) * 16.4, 3.1, Math.sin(a) * 16.4); stDm.scale.setScalar(1); stDm.updateMatrix();
+    stPilInst.setMatrixAt(i, stDm.matrix);
+  }
+  stPilInst.instanceMatrix.needsUpdate = true;
   const core = new T.Group(); core.position.set(0, 0, -10.5); scene.add(core);
   const cf = new T.Mesh(rt.geo(new T.OctahedronGeometry(1.15, 0)), rt.mat(pTex, { color: pal.accent || 0xfbbf24, emissive: pal.accent || 0xfbbf24, emissiveIntensity: 0.6 })); cf.position.y = 2.6;
-  rt.glbSlot(core, cfg.glbSlot, { scale: 2.5, yOffset: 0.6, fallback: cf });
+  rt.glbSlot(core, cfg.glbSlot, { scale: 4.8, yOffset: 0.1, role: 'landmark', fallback: cf });
 
-  const m1 = Showcase3DCore.buildIkMechGlider(pal.hero || 0xef4444), m2 = Showcase3DCore.buildIkMechGlider(pal.partner || 0x38bdf8);
-  m1.scale.setScalar(0.85); m2.scale.setScalar(0.85);
+  const m1 = new T.Group(), m2 = new T.Group();
+  const m1Fb = Showcase3DCore.buildIkMechGlider(pal.hero || 0xef4444), m2Fb = Showcase3DCore.buildIkMechGlider(pal.partner || 0x38bdf8);
+  m1Fb.scale.setScalar(0.85); m2Fb.scale.setScalar(0.85);
+  rt.glbSlot(m1, cfg.glbSlot, { scale: 2.8, yOffset: 0.05, role: 'hero', fallback: m1Fb });
+  rt.glbSlot(m2, cfg.glbSlot, { scale: 2.8, yOffset: 0.05, role: 'companion', fallback: m2Fb });
   const s1 = createFootDropShadow(0.75), s2 = createFootDropShadow(0.75); scene.add(m1, m2, s1, s2);
   const tMat = new T.LineBasicMaterial({ color: pal.accent || 0x22d3ee }); rt.onClean(() => tMat.dispose());
   const tether = new T.Line(rt.geo(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()])), tMat); scene.add(tether);
@@ -893,7 +1002,7 @@ export function createCoopPhysicsArenaRig(ctx, cfg) {
       }
 
       const rc = rt.juice.sampleCameraRig(dt, 0), mx = (p1.x + p2.x) * 0.25, mz = (p1.z + p2.z) * 0.25;
-      VA.set(mx, 16.5, mz + 20.5); camera.position.lerp(VA, Math.min(1, dt * 5)); camera.lookAt(mx, 0.8, mz - 1.5); camera.rotation.z += rc.shakeRoll;
+      VA.set(mx, 11.2, mz + 18.8); camera.position.lerp(VA, Math.min(1, dt * 5)); camera.lookAt(mx, 1.8, mz - 3.0); camera.rotation.z += rc.shakeRoll;
       rt.hud(`Sync ${hits}/${goal} · ${rt.score} pts`, `${rt.coop ? '2P Co-Op' : '1P + Buddy AI'} · Atmo Ch.${atmo + 1} · Space Dash`, pA.m.position);
     },
     key(c) { if (c === 'Space') pulse(); else if (c === 'KeyV') { atmo = (atmo + 1) % 5; rt.setAtmo('platformer', atmo); rt.sfx('marimbaNote', atmo + 2); } },

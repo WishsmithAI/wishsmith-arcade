@@ -305,7 +305,7 @@ function createCalmSensoryAudio() {
       }
     }
     if (ctx && ctx.state === 'suspended') {
-      try { ctx.resume(); } catch (_e) {}
+      try { if (ctx.state === 'suspended') Promise.resolve(ctx.resume()).catch(() => {}); } catch (_e) {}
     }
     return ctx;
   }
@@ -427,7 +427,7 @@ function createCalmSensoryAudio() {
   function dispose() {
     try { breezeNode?.stop(); } catch (_e) {}
     try { breezeLfo?.stop(); } catch (_e) {}
-    try { ctx?.close(); } catch (_e) {}
+    try { if (ctx && ctx.state !== 'closed') Promise.resolve(ctx.close()).catch(() => {}); } catch (_e) {}
     breezeNode = null;
     breezeLfo = null;
     ctx = null;

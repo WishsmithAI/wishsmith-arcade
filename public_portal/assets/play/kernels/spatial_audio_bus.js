@@ -101,7 +101,7 @@ export function createSpatialAudioBus({ calmMode = false } = {}) {
       }
     }
     if (ctx && ctx.state === 'suspended') {
-      try { ctx.resume(); } catch (_e) {}
+      try { if (ctx.state === 'suspended') Promise.resolve(ctx.resume()).catch(() => {}); } catch (_e) {}
     }
     return ctx;
   }
@@ -201,7 +201,7 @@ export function createSpatialAudioBus({ calmMode = false } = {}) {
 
   function dispose() {
     try { windNode?.stop(); } catch (_e) {}
-    try { ctx?.close(); } catch (_e) {}
+    try { if (ctx && ctx.state !== 'closed') Promise.resolve(ctx.close()).catch(() => {}); } catch (_e) {}
     ctx = null;
   }
 
