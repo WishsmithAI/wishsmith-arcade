@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-name: Mobile Shell Build & Compliance Matrix (iOS 26 + Android API 35)
+name: Mobile Shell Build & Compliance Matrix (iOS 26 + Android API 35 + Fire OS No-GMS)
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
       - 'packages/native-billing/**'
       - 'scripts/bundle_offline_8_free_games.mjs'
       - 'scripts/verify_mobile_shell_compliance.mjs'
+      - 'scripts/apple_qa_lab/**'
       - '.github/workflows/mobile_build_matrix.yml'
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - 'packages/native-billing/**'
       - 'scripts/bundle_offline_8_free_games.mjs'
       - 'scripts/verify_mobile_shell_compliance.mjs'
+      - 'scripts/apple_qa_lab/**'
       - '.github/workflows/mobile_build_matrix.yml'
   workflow_dispatch:
 
@@ -43,11 +45,17 @@ jobs:
             node ./scripts/provenance_check.mjs
           fi
 
+      - name: Build Public Portal Pages (dist_public_pages/)
+        run: node ./scripts/build_public_pages.mjs
+
       - name: Bundle Offline 8 Free-Forever Games (< 140 MB Ceiling)
         run: node ./scripts/bundle_offline_8_free_games.mjs
 
       - name: Verify Mobile Shell Compliance & Real CDP Airplane Mode (iPhone / iPad / Pixel)
         run: node ./scripts/verify_mobile_shell_compliance.mjs
+
+      - name: Run Apple 24/7 QA Lab Self-Test (Memory Guard & StoreKit Config)
+        run: node ./scripts/apple_qa_lab/apple_24x7_qa_daemon.mjs --self-test
 
       - name: Upload Offline Bundle Integrity Manifest
         uses: actions/upload-artifact@v4
@@ -56,7 +64,7 @@ jobs:
           path: mobile_shell/www_offline/offline_bundle_manifest.json
 
   ios-26-xcode-validation:
-    name: iOS 26.0 SDK (Metal WebGPU WKWebView + StoreKit 2 Swift Check)
+    name: iOS 26.0 SDK (Metal WebGPU WKWebView Jetsam Recovery + StoreKit 2 Swift Check)
     runs-on: macos-latest
     needs: offline-bundle-and-compliance
     steps:
@@ -74,21 +82,24 @@ jobs:
           plutil -lint mobile_shell/ios/App/App/App.entitlements
           plutil -lint mobile_shell/ios/App/App/PrivacyInfo.xcprivacy
 
-      - name: Verify iOS 26.0 Deployment Target, Universal Links & Zero IDFA/ATT
+      - name: Verify iOS 26.0 Deployment Target, Universal Links, Jetsam Recovery & Zero IDFA/ATT
         run: |
           grep -q 'IPHONEOS_DEPLOYMENT_TARGET = 26.0' mobile_shell/ios/App/Config.xcconfig
           grep -q '<string>26.0</string>' mobile_shell/ios/App/App/Info.plist
           grep -q '<string>applinks:wishsmith.ai</string>' mobile_shell/ios/App/App/App.entitlements
           grep -q '<key>NSPrivacyTracking</key>' mobile_shell/ios/App/App/PrivacyInfo.xcprivacy
+          grep -q 'webViewWebContentProcessDidTerminate' mobile_shell/ios/App/App/AppDelegate.swift
+          grep -q 'wishsmith_qa_jetsam_terminations' mobile_shell/ios/App/App/AppDelegate.swift
+          grep -q 'cachedActiveEntitlements' packages/native-billing/ios/Plugin/WishsmithNativeBillingPlugin.swift
           ! grep -E 'NSUserTrackingUsageDescription|NSMicrophoneUsageDescription|NSCameraUsageDescription|NSLocationWhenInUseUsageDescription' mobile_shell/ios/App/App/Info.plist
 
-      - name: Parse-Check StoreKit 2 & CoreHaptics Swift Sources
+      - name: Parse-Check StoreKit 2, CoreHaptics & WKWebView Jetsam Recovery Swift Sources
         run: |
           swiftc -parse packages/native-billing/ios/Plugin/WishsmithNativeBillingPlugin.swift
           swiftc -parse mobile_shell/ios/App/App/AppDelegate.swift
 
   android-api35-jdk21-validation:
-    name: Android API 35 (JDK 21 + Play Billing v7+ + Zero AD_ID)
+    name: Android API 35 + Fire OS No-GMS + Leanback TV (JDK 21 + Play Billing v7+ + Zero AD_ID)
     runs-on: ubuntu-latest
     needs: offline-bundle-and-compliance
     steps:
@@ -102,7 +113,7 @@ jobs:
       - name: Verify JDK 21 Toolchain
         run: java -version
 
-      - name: Validate Android Manifest XML, App Links & AD_ID Stripping
+      - name: Validate Android Manifest XML, Leanback TV, App Links & AD_ID Stripping
         run: |
           xmllint --noout mobile_shell/android/app/src/main/AndroidManifest.xml
           xmllint --noout mobile_shell/android/app/src/main/res/values/strings.xml
@@ -110,16 +121,26 @@ jobs:
           grep -q 'com.google.android.gms.permission.AD_ID' mobile_shell/android/app/src/main/AndroidManifest.xml
           grep -q 'tools:node="remove"' mobile_shell/android/app/src/main/AndroidManifest.xml
           grep -q 'android:pathPrefix="/games/"' mobile_shell/android/app/src/main/AndroidManifest.xml
+          grep -q 'android.software.leanback' mobile_shell/android/app/src/main/AndroidManifest.xml
+          grep -q 'android.hardware.touchscreen' mobile_shell/android/app/src/main/AndroidManifest.xml
+          grep -q 'android.intent.category.LEANBACK_LAUNCHER' mobile_shell/android/app/src/main/AndroidManifest.xml
           ! grep -E 'android\.permission\.(CAMERA|RECORD_AUDIO|ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION)' mobile_shell/android/app/src/main/AndroidManifest.xml
 
-      - name: Validate Android Gradle SDK 35 & Play Billing v7+ Configuration
+      - name: Validate Android Gradle SDK 35, Fire OS No-GMS Flavor, Play Billing v7+ & KEYCODE_BACK Shield
         run: |
           grep -q 'compileSdk 35' mobile_shell/android/app/build.gradle
           grep -q 'targetSdk 35' mobile_shell/android/app/build.gradle
           grep -q 'minSdk 26' mobile_shell/android/app/build.gradle
+          grep -q 'fireosNoGms' mobile_shell/android/app/build.gradle
+          grep -q 'wishsmith-arcade-fireos-nogms.apk' mobile_shell/android/app/build.gradle
           grep -q 'com.android.billingclient:billing-ktx:7.' mobile_shell/android/app/build.gradle
           grep -q 'JavaVersion.VERSION_21' mobile_shell/android/app/build.gradle
           grep -q 'com.android.billingclient:billing-ktx:7.' packages/native-billing/android/build.gradle
           grep -q 'QueryProductDetailsParams' packages/native-billing/android/src/main/java/ai/wishsmith/billing/WishsmithNativeBillingPlugin.kt
           grep -q 'acknowledgePurchase' packages/native-billing/android/src/main/java/ai/wishsmith/billing/WishsmithNativeBillingPlugin.kt
           grep -q 'queryPurchasesAsync' packages/native-billing/android/src/main/java/ai/wishsmith/billing/WishsmithNativeBillingPlugin.kt
+          grep -q 'UI_MODE_TYPE_TELEVISION' packages/native-billing/android/src/main/java/ai/wishsmith/billing/WishsmithNativeBillingPlugin.kt
+          grep -q 'KEYCODE_BACK' packages/native-billing/android/src/main/java/ai/wishsmith/billing/WishsmithNativeBillingPlugin.kt
+          grep -q 'KEYCODE_BUTTON_B' packages/native-billing/android/src/main/java/ai/wishsmith/billing/WishsmithNativeBillingPlugin.kt
+          grep -q 'KEYCODE_BACK' mobile_shell/android/app/src/main/java/ai/wishsmith/chronoconsole/MainActivity.kt
+          grep -q 'UI_MODE_TYPE_TELEVISION' mobile_shell/android/app/src/main/java/ai/wishsmith/chronoconsole/MainActivity.kt

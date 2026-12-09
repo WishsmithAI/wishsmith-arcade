@@ -11,9 +11,39 @@ android {
         applicationId "ai.wishsmith.chronoconsole"
         minSdk 26
         targetSdk 35
-        versionCode 310
-        versionName "3.1.0"
+        versionCode 510
+        versionName "5.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    flavorDimensions "store"
+    productFlavors {
+        playStore {
+            dimension "store"
+            buildConfigField "boolean", "IS_FIREOS_NO_GMS", "false"
+            buildConfigField "int", "RAM_CEILING_MB", "1024"
+            buildConfigField "boolean", "ALLOW_OFFLINE_WSH1_QR_UNLOCK", "false"
+        }
+        fireosNoGms {
+            dimension "store"
+            applicationIdSuffix ".fireos"
+            versionNameSuffix "-fireos-nogms"
+            buildConfigField "boolean", "IS_FIREOS_NO_GMS", "true"
+            buildConfigField "int", "RAM_CEILING_MB", "350"
+            buildConfigField "boolean", "ALLOW_OFFLINE_WSH1_QR_UNLOCK", "true"
+        }
+    }
+
+    applicationVariants.all { variant ->
+        if (variant.flavorName == "fireosNoGms") {
+            variant.outputs.all {
+                outputFileName = "wishsmith-arcade-fireos-nogms.apk"
+            }
+        }
     }
 
     compileOptions {
@@ -33,11 +63,18 @@ android {
     }
 }
 
+configurations {
+    fireosNoGmsImplementation {
+        exclude group: 'com.google.android.gms'
+        exclude group: 'com.android.billingclient'
+    }
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.core:core-ktx:1.15.0'
     implementation 'androidx.webkit:webkit:1.12.1'
-    implementation 'com.android.billingclient:billing-ktx:7.1.1'
+    playStoreImplementation 'com.android.billingclient:billing-ktx:7.1.1'
     implementation project(':capacitor-android')
     implementation project(':wishsmith-native-billing')
 }

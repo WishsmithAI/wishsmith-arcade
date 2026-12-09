@@ -1,0 +1,63 @@
+{
+  "schema": "wishsmith.clean_threejs_skills/1",
+  "generated_at": "2026-12-09T22:25:15.670Z",
+  "spdx_license": "MIT OR Apache-2.0",
+  "copyright": "Copyright (c) 2026 Wishsmith AI",
+  "output_dir": "C:/Users/chand/antigravity_home/wishsmith_orchestrator/repos/wishsmith-arcade/.agents/skills",
+  "outside_public_portal": true,
+  "clean_threejs_skills_count": 7,
+  "clean_threejs_skills": [
+    "threejs-scene-architecture",
+    "threejs-pbr-materials-and-tsl",
+    "threejs-lighting-and-atmosphere",
+    "threejs-instancing-and-lod",
+    "threejs-physics-and-collision",
+    "threejs-postprocessing-and-shaders",
+    "threejs-hud-and-bilingual-renderlint"
+  ],
+  "motion_design_tables_count": 22,
+  "motion_design_tables": [
+    "tables/01_micro_button_press.md",
+    "tables/02_hud_badge_pop.md",
+    "tables/03_modal_entrance.md",
+    "tables/04_modal_exit.md",
+    "tables/05_drawer_slide.md",
+    "tables/06_card_flip_3d.md",
+    "tables/07_stage_transition_wipe.md",
+    "tables/08_toast_notification.md",
+    "tables/09_tooltip_reveal.md",
+    "tables/10_hitstop_impact.md",
+    "tables/11_squash_and_stretch.md",
+    "tables/12_camera_follow_damping.md",
+    "tables/13_camera_orbit_inertia.md",
+    "tables/14_collectible_magnet.md",
+    "tables/15_progress_bar_fill.md",
+    "tables/16_aac_tile_selection.md",
+    "tables/17_focus_ring_glide.md",
+    "tables/18_list_stagger_cascade.md",
+    "tables/19_victory_fanfare_card.md",
+    "tables/20_mercy_assist_prompt.md",
+    "tables/21_audio_gain_envelope.md",
+    "tables/22_reduced_motion_fallback.md"
+  ],
+  "stripped_and_remapped": [
+    {
+      "stripped_skill": "threejs-3d-generator",
+      "reason": "Stripped cloud/proprietary 3D generation endpoints to preserve 100% offline zero-telemetry clean-room charter.",
+      "remapped_to": "wishsmith-pantry",
+      "guidance": "Load verified CC0/MIT GLB props from wishsmith-pantry packs or build procedural Three.js / manifold CSG geometry locally."
+    },
+    {
+      "stripped_skill": "threejs-image-generator",
+      "reason": "Stripped cloud/proprietary image generation APIs to preserve 100% offline zero-telemetry clean-room charter.",
+      "remapped_to": "tsl-textures",
+      "guidance": "Synthesize deterministic procedural albedo, roughness, normal, and bump textures locally via MIT tsl-textures or OffscreenCanvas."
+    },
+    {
+      "stripped_skill": "threejs-audio-generator",
+      "reason": "Stripped cloud/proprietary audio/TTS APIs to preserve 100% offline zero-telemetry clean-room charter.",
+      "remapped_to": "Faust / ZzFXM",
+      "guidance": "Generate deterministic -23 LUFS / -1 dBFS calm sensory foley, pentatonic chimes, and music offline via Faust WebAudio DSP or MIT ZzFX / ZzFXM."
+    }
+  ]
+}

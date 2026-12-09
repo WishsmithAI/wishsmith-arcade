@@ -144,6 +144,14 @@ async function openCdp(chromeBin) {
   ];
   if (process.platform === 'win32') {
     args.push('--use-gl=angle', '--use-angle=d3d11');
+  } else if (process.env.CI === 'true' && process.platform === 'linux') {
+    args.push(
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--use-gl=angle',
+      '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader'
+    );
   } else {
     args.push('--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader');
   }
@@ -409,7 +417,9 @@ async function verifySafeguard1AndParentalGate() {
 
 async function verifyStaticAndSpdxCompliance() {
   const swiftPath = path.join(NATIVE_BILLING_DIR, 'ios', 'Plugin', 'WishsmithNativeBillingPlugin.swift');
+  const appDelegatePath = path.join(MOBILE_SHELL_DIR, 'ios', 'App', 'App', 'AppDelegate.swift');
   const kotlinPath = path.join(NATIVE_BILLING_DIR, 'android', 'src', 'main', 'java', 'ai', 'wishsmith', 'billing', 'WishsmithNativeBillingPlugin.kt');
+  const mainActivityPath = path.join(MOBILE_SHELL_DIR, 'android', 'app', 'src', 'main', 'java', 'ai', 'wishsmith', 'chronoconsole', 'MainActivity.kt');
   const infoPlistPath = path.join(MOBILE_SHELL_DIR, 'ios', 'App', 'App', 'Info.plist');
   const entitlementsPath = path.join(MOBILE_SHELL_DIR, 'ios', 'App', 'App', 'App.entitlements');
   const privacyPath = path.join(MOBILE_SHELL_DIR, 'ios', 'App', 'App', 'PrivacyInfo.xcprivacy');
@@ -425,7 +435,9 @@ async function verifyStaticAndSpdxCompliance() {
 
   const filesToInspect = [
     swiftPath,
+    appDelegatePath,
     kotlinPath,
+    mainActivityPath,
     infoPlistPath,
     entitlementsPath,
     privacyPath,
@@ -454,6 +466,9 @@ async function verifyStaticAndSpdxCompliance() {
   assert.ok(contents[swiftPath].includes('CHHapticEngine'), 'Swift missing CoreHaptics CHHapticEngine');
   assert.ok(contents[swiftPath].includes('setCategory(.ambient, options: [.mixWithOthers])'), 'Swift missing AVAudioSession .ambient');
   assert.ok(contents[swiftPath].includes('GCController'), 'Swift missing GameController bridge');
+  assert.ok(contents[swiftPath].includes('cachedActiveEntitlements'), 'Swift missing offline StoreKit 2 JWS entitlement cache');
+  assert.ok(contents[appDelegatePath].includes('webViewWebContentProcessDidTerminate'), 'AppDelegate missing WKWebView Jetsam recovery');
+  assert.ok(contents[appDelegatePath].includes('wishsmith_qa_jetsam_terminations'), 'AppDelegate missing QA jetsam counter');
 
   assert.ok(contents[kotlinPath].includes('BillingClient'), 'Kotlin missing Play Billing v7+ BillingClient');
   assert.ok(contents[kotlinPath].includes('QueryProductDetailsParams'), 'Kotlin missing QueryProductDetailsParams');
@@ -461,6 +476,10 @@ async function verifyStaticAndSpdxCompliance() {
   assert.ok(contents[kotlinPath].includes('queryPurchasesAsync'), 'Kotlin missing queryPurchasesAsync');
   assert.ok(contents[kotlinPath].includes('VibrationEffect'), 'Kotlin missing VibrationEffect');
   assert.ok(contents[kotlinPath].includes('InputManager'), 'Kotlin missing InputManager gamepad bridge');
+  assert.ok(contents[kotlinPath].includes('UI_MODE_TYPE_TELEVISION'), 'Kotlin missing isAndroidTv Leanback detector');
+  assert.ok(contents[kotlinPath].includes('KEYCODE_BACK') && contents[kotlinPath].includes('KEYCODE_BUTTON_B'), 'Kotlin missing Capacitor #762 back/B shield');
+  assert.ok(contents[mainActivityPath].includes('KEYCODE_BACK') && contents[mainActivityPath].includes('KEYCODE_BUTTON_B'), 'MainActivity missing Capacitor #762 back/B shield');
+  assert.ok(contents[mainActivityPath].includes('UI_MODE_TYPE_TELEVISION'), 'MainActivity missing Leanback TV detector');
 
   assert.ok(contents[xcconfigPath].includes('IPHONEOS_DEPLOYMENT_TARGET = 26.0'), 'Config.xcconfig missing iOS 26.0 target');
   assert.ok(contents[infoPlistPath].includes('<key>ITSAppUsesNonExemptEncryption</key>'), 'Info.plist missing ITSAppUsesNonExemptEncryption');
@@ -469,7 +488,10 @@ async function verifyStaticAndSpdxCompliance() {
   assert.ok(contents[privacyPath].includes('<key>NSPrivacyTracking</key>\n\t<false/>') || contents[privacyPath].includes('<key>NSPrivacyTracking</key>\r\n\t<false/>'), 'PrivacyInfo missing NSPrivacyTracking=false');
   assert.ok(contents[androidManifestPath].includes('com.google.android.gms.permission.AD_ID') && contents[androidManifestPath].includes('tools:node="remove"'), 'AndroidManifest must explicitly remove AD_ID');
   assert.ok(contents[androidManifestPath].includes('android:pathPrefix="/games/"'), 'AndroidManifest missing App Links /games/');
+  assert.ok(contents[androidManifestPath].includes('android.software.leanback') && contents[androidManifestPath].includes('LEANBACK_LAUNCHER'), 'AndroidManifest missing Leanback TV declarations');
+  assert.ok(contents[androidManifestPath].includes('android.hardware.touchscreen'), 'AndroidManifest missing non-required touchscreen declaration');
   assert.ok(contents[androidBuildGradlePath].includes('compileSdk 35') && contents[androidBuildGradlePath].includes('targetSdk 35') && contents[androidBuildGradlePath].includes('minSdk 26'), 'Android build.gradle SDK versions invalid');
+  assert.ok(contents[androidBuildGradlePath].includes('fireosNoGms') && contents[androidBuildGradlePath].includes('wishsmith-arcade-fireos-nogms.apk'), 'Android build.gradle missing fireosNoGms flavor');
 
   // Zero forbidden permissions / IDFA / ATT
   const forbiddenPermissions = [

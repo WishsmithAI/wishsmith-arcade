@@ -837,7 +837,17 @@ async function main() {
   stampClientCopyright(path.join(DIST_DIR, '_worker.js'));
   const distWorkerPath = path.join(DIST_DIR, '_worker.js');
   if (fs.existsSync(distWorkerPath)) {
-    fs.writeFileSync(distWorkerPath, scrubPublicUiTrademarks(fs.readFileSync(distWorkerPath, 'utf8')), 'utf8');
+    let workerSrc = scrubPublicUiTrademarks(fs.readFileSync(distWorkerPath, 'utf8'));
+    const ogEnginePath = path.join(REPO_ROOT, 'workers', 'og_card_resvg.mjs');
+    if (fs.existsSync(ogEnginePath) && workerSrc.includes('// __WISHSMITH_INLINE_OG_ENGINE__')) {
+      const ogRaw = fs
+        .readFileSync(ogEnginePath, 'utf8')
+        .replace(/^export\s+(?=const|async\s+function|function)/gm, '')
+        .replace(/export\s+default\s+\{[\s\S]*$/m, '')
+        .trim();
+      workerSrc = workerSrc.replace('// __WISHSMITH_INLINE_OG_ENGINE__', ogRaw);
+    }
+    fs.writeFileSync(distWorkerPath, workerSrc, 'utf8');
   }
 
   // Copy games_manifest_v1.json and .well-known Universal Link / App Links descriptors.

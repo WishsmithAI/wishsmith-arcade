@@ -1,0 +1,83 @@
+{
+  "schema": "wishsmith.apple_app_events/1",
+  "version": "5.1.0",
+  "spdx_license": "MIT OR Apache-2.0",
+  "limits": {
+    "badge_max": 30,
+    "name_max": 30,
+    "shortDescription_max": 50,
+    "longDescription_max": 120
+  },
+  "events": [
+    {
+      "drop_id": "V01",
+      "badge": "SPECIAL EVENT",
+      "name": "Five Shrines Lantern Trial",
+      "shortDescription": "Explore sunlit shrines and craft starforged gear.",
+      "longDescription": "Step into Voxel Realms for a fresh declarative shrine pack with calm -23 LUFS audio, 4-tier crafting, and zero ads."
+    },
+    {
+      "drop_id": "V02",
+      "badge": "MAJOR UPDATE",
+      "name": "Sunmeadow Harvest Festival",
+      "shortDescription": "Tend autumn gardens with bilingual EN/ES dialogue.",
+      "longDescription": "Celebrate cozy village life in Sunmeadow Town with seasonal crops, memory-aware villagers, and gentle no-timer play."
+    },
+    {
+      "drop_id": "V03",
+      "badge": "CHALLENGE",
+      "name": "Prism Vault Sector 95",
+      "shortDescription": "Master crisp 1994 32-bit kinetic vault arenas.",
+      "longDescription": "Test your timing across retro polygon chambers with forgiving coyote jumps and full USB or Bluetooth gamepad support."
+    },
+    {
+      "drop_id": "V04",
+      "badge": "NEW SEASON",
+      "name": "Hover-Park Twin Bridge",
+      "shortDescription": "Swing across elastic tethers in 2P local co-op.",
+      "longDescription": "Team up with a friend or Buddy AI in Tether Duo to unlock new hover-park puzzle chambers built for joyful teamwork."
+    },
+    {
+      "drop_id": "V05",
+      "badge": "SPECIAL EVENT",
+      "name": "Starling Coral Lagoon",
+      "shortDescription": "Befriend whimsical island creatures at your pace.",
+      "longDescription": "Orbit a sunlit 3D lagoon diorama, toss gentle treats, and collect friendly starlings with unlimited undo and calm mode."
+    },
+    {
+      "drop_id": "V06",
+      "badge": "MAJOR UPDATE",
+      "name": "Hearthside Solstice Menu",
+      "shortDescription": "Serve warm storybook dishes with calm shifts.",
+      "longDescription": "Slide sizzling trays across cozy wooden counters in Hearthside Bistro with optional no-timer shifts and tactile audio."
+    },
+    {
+      "drop_id": "V07",
+      "badge": "CHALLENGE",
+      "name": "Bramble Starlight Run",
+      "shortDescription": "Dash through classic corridor stages at 60 FPS.",
+      "longDescription": "Jump, spin, and glide across a brand-new declarative corridor pack for Bramble Odyssey with instant restart and saves."
+    },
+    {
+      "drop_id": "V08",
+      "badge": "COMPETITION",
+      "name": "Sunset Circuit Grand Cup",
+      "shortDescription": "Drift sunlit coastal curves in retro arcade style.",
+      "longDescription": "Race across three declarative coastal tracks in Sunset Circuit '94 featuring crisp 32-bit polygons and smooth handling."
+    },
+    {
+      "drop_id": "V09",
+      "badge": "PREMIERE",
+      "name": "Skybridge Canyon Glider",
+      "shortDescription": "Soar through thermal rings above sunlit canyons.",
+      "longDescription": "Pilot your wing across golden canyon arches in Skybridge Ace Wing with 120 Hz flight physics and soothing wind audio."
+    },
+    {
+      "drop_id": "V10",
+      "badge": "SPECIAL EVENT",
+      "name": "Whisperwood Calm Chimes",
+      "shortDescription": "Create soothing sand, chime, and AAC stories.",
+      "longDescription": "Unwind in Whisperwood Garden with new bilingual EN/ES AAC picture tiles, soft acoustic chimes, and zero sensory spikes."
+    }
+  ]
+}

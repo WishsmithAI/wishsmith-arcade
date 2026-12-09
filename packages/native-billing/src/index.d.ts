@@ -40,6 +40,9 @@ export interface WishsmithNativeBillingPlugin {
   triggerHaptic(opts?: { intensity?: number; sharpness?: number; duration?: number }): Promise<HapticResult>;
   configureCalmAudioSession(): Promise<{ configured: boolean; calmLufsTarget: number }>;
   getConnectedGamepads(): Promise<{ count: number; gamepads: Array<{ index?: number; vendorName: string }> }>;
+  isAndroidTv(): Promise<{ isAndroidTv: boolean; leanbackFeature: boolean; uiModeType: string; backShieldActive: boolean }>;
+  setGameplayBackShield(enabled: boolean): Promise<{ enabled: boolean; shieldedKeys: string[] }>;
+  getQaJetsamStats(): Promise<{ jetsam_terminations: number; cachedEntitlementCount: number; zeroTrackerPolicy: boolean }>;
   isCalmMode(): boolean;
   getCachedPolicy(): StorefrontCompliancePolicy | null;
 }

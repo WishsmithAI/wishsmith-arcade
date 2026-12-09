@@ -1,0 +1,11 @@
+drop_id,event_type,title,tagline,description,deep_link,age_rating,era_id
+V01,SPECIAL_EVENT,Five Shrines Lantern Trial,Craft starforged gear in sunlit voxel shrines,Explore a new declarative shrine pack in Voxel Realms with calm -23 LUFS audio and zero ads.,https://wishsmith.ai/games/g01/,4+,era_3_2015
+V02,MAJOR_UPDATE,Sunmeadow Harvest Festival,Tend cozy autumn gardens in English and Spanish,Celebrate seasonal village life in Sunmeadow Town with memory-aware villagers and zero timers.,https://wishsmith.ai/games/g02/,4+,era_3_2015
+V03,CHALLENGE,Prism Vault Sector 95,Master crisp 1994 32-bit kinetic vault arenas,Test your timing across retro polygon chambers with forgiving coyote jumps and gamepad support.,https://wishsmith.ai/games/g03/,9+,era_1_1994
+V04,NEW_SEASON,Hover-Park Twin Bridge,Swing across elastic tethers in 2P local co-op,Team up with a friend or Buddy AI in Tether Duo to unlock joyful physics puzzle chambers.,https://wishsmith.ai/games/g04/,4+,era_2_2002
+V05,SPECIAL_EVENT,Starling Coral Lagoon,Befriend whimsical island creatures at your pace,Orbit a sunlit 3D lagoon diorama and toss gentle treats with unlimited undo and calm mode.,https://wishsmith.ai/games/g05/,4+,era_2_2002
+V06,MAJOR_UPDATE,Hearthside Solstice Menu,Serve warm storybook dishes with calm shifts,Slide sizzling trays across cozy wooden counters in Hearthside Bistro with optional no-timer play.,https://wishsmith.ai/games/g06/,4+,era_4_2026
+V07,CHALLENGE,Bramble Starlight Run,Dash through classic corridor stages at 60 FPS,Jump and spin across a fresh declarative corridor pack for Bramble Odyssey with instant restarts.,https://wishsmith.ai/games/g07/,4+,era_2_2002
+V08,COMPETITION,Sunset Circuit Grand Cup,Drift sunlit coastal curves in retro arcade style,Race across three declarative coastal tracks in Sunset Circuit 94 with crisp 32-bit polygons.,https://wishsmith.ai/games/g12/,4+,era_1_1994
+V09,PREMIERE,Skybridge Canyon Glider,Soar through thermal rings above sunlit canyons,Pilot your wing across golden canyon arches in Skybridge Ace Wing with smooth flight physics.,https://wishsmith.ai/games/g19/,9+,era_2_2002
+V10,SPECIAL_EVENT,Whisperwood Calm Chimes,Create soothing sand chime and AAC stories,Unwind in Whisperwood Garden with bilingual EN/ES AAC picture tiles and soft acoustic chimes.,https://wishsmith.ai/games/g20/,4+,era_4_2026

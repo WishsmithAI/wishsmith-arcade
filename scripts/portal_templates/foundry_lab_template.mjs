@@ -552,6 +552,10 @@ ${renderFooter(cfg)}
   <script src="/assets/shared/wishsmith_cold_boot_v1.js" defer></script>
   <script src="/assets/shared/wsh_provenance_inspector.js" defer></script>
   <script src="/assets/shared/parental_gate_and_pass.js" defer></script>
+  <script src="/assets/net/wishlan_rtc.js" defer></script>
+  <script src="/assets/hub/digital_concierge_and_lrud.js" defer></script>
+  <script src="/assets/input/universal_input_bus.js" defer></script>
+  <script src="/assets/vault/wishvault_and_bitpack.js" defer></script>
   <script type="module" src="/assets/play/arcade_worlds.js"></script>
   <script src="/assets/play/console.js" defer></script>
 <!--/email_off-->

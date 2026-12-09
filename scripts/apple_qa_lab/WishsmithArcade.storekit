@@ -1,0 +1,75 @@
+{
+  "identifier": "F7A2B1C0-5100-4A9E-9C12-202605100001",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "2026051001",
+    "_developerTeamID": "WISHSMITHAI",
+    "_failTransactionsEnabled": false,
+    "_lastSynchronizedDate": 787000000.0,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "20260510",
+      "localizations": [
+        {
+          "description": "Unlock all 20 Wishsmith Arcade worlds with Apple Family Sharing across up to 6 family devices.",
+          "displayName": "Wishsmith All-Access Pass",
+          "locale": "en_US"
+        }
+      ],
+      "name": "Wishsmith All-Access Pass",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "202605101",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Monthly All-Access Pass for all 20 Wishsmith Arcade games on up to 6 family devices.",
+              "displayName": "Monthly All-Access Pass",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "ai.wishsmith.pass.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Wishsmith Monthly All-Access Pass",
+          "subscriptionGroupID": "20260510",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "29.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "202605102",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Annual All-Access Pass for all 20 Wishsmith Arcade games on up to 6 family devices (Best Value).",
+              "displayName": "Annual All-Access Pass",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "ai.wishsmith.pass.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Wishsmith Annual All-Access Pass",
+          "subscriptionGroupID": "20260510",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

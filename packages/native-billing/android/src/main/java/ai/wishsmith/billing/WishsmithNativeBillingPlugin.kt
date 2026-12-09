@@ -12,13 +12,16 @@
 
 package ai.wishsmith.billing
 
+import android.app.UiModeManager
 import android.content.Context
+import android.content.res.Configuration
 import android.hardware.input.InputManager
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.InputDevice
+import android.view.KeyEvent
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -55,6 +58,7 @@ class WishsmithNativeBillingPlugin : Plugin(), PurchasesUpdatedListener, InputMa
     private var cachedProducts: MutableMap<String, ProductDetails> = mutableMapOf()
     private var cachedCountryCode: String = ""
     private var calmModeEnabled: Boolean = false
+    private var gameplayBackShieldEnabled: Boolean = true
     private var inputManager: InputManager? = null
 
     override fun load() {
@@ -519,5 +523,51 @@ class WishsmithNativeBillingPlugin : Plugin(), PurchasesUpdatedListener, InputMa
 
     override fun onInputDeviceChanged(deviceId: Int) {
         // No-op: handled on connection state changes
+    }
+
+    // MARK: - Android TV / Fire TV Leanback Detector & KeyEvent Back/B Shield (Capacitor #762)
+
+    fun detectAndroidTv(): Boolean {
+        val ctx = context ?: return false
+        val uiModeManager = ctx.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
+        return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
+    }
+
+    @PluginMethod
+    fun isAndroidTv(call: PluginCall) {
+        val tv = detectAndroidTv()
+        val hasLeanback = context?.packageManager?.hasSystemFeature("android.software.leanback") ?: false
+        call.resolve(JSObject().apply {
+            put("isAndroidTv", tv)
+            put("leanbackFeature", hasLeanback)
+            put("uiModeType", if (tv) "UI_MODE_TYPE_TELEVISION" else "UI_MODE_TYPE_NORMAL")
+            put("backShieldActive", gameplayBackShieldEnabled)
+        })
+    }
+
+    @PluginMethod
+    fun setGameplayBackShield(call: PluginCall) {
+        gameplayBackShieldEnabled = call.getBoolean("enabled") ?: true
+        call.resolve(JSObject().apply {
+            put("enabled", gameplayBackShieldEnabled)
+            put("shieldedKeys", JSArray().apply {
+                put("KEYCODE_BACK")
+                put("KEYCODE_BUTTON_B")
+            })
+        })
+    }
+
+    fun handleGamepadBackKey(keyCode: Int): Boolean {
+        if (!gameplayBackShieldEnabled) return false
+        if (keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_BUTTON_B) {
+            notifyListeners("gamepadBackPressed", JSObject().apply {
+                put("keyCode", keyCode)
+                put("key", if (keyCode == KeyEvent.KEYCODE_BUTTON_B) "BUTTON_B" else "BACK")
+                put("isAndroidTv", detectAndroidTv())
+                put("preventedAppExit", true)
+            })
+            return true
+        }
+        return false
     }
 }

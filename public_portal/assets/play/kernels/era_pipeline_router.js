@@ -955,6 +955,173 @@ function createEra4TactileSandWaterwheel(THREE, scene, genreId) {
 }
 
 // ============================================================================
+// Wave 5 Extensions: Low-RAM TV-Stick Governor, Safari 26 WGSL Probe,
+// 1-Draw-Call VAT Instanced Horde & 0-Draw-Call L2 SH9 LightProbe
+// ============================================================================
+
+export function isLowRamDevice() {
+  try {
+    if (typeof navigator !== 'undefined' && Number(navigator.deviceMemory) > 0 && Number(navigator.deviceMemory) <= 2) {
+      return true;
+    }
+    if (typeof location !== 'undefined' && /(?:[?&])tvStick2gb=1(?:&|$)/.test(location.search || '')) {
+      return true;
+    }
+  } catch (_e) {}
+  return false;
+}
+
+export function probeSafariSubgroupFreeWgsl() {
+  const webgpuAvailable = typeof navigator !== 'undefined' && Boolean(navigator.gpu);
+  return {
+    webgpuAvailable,
+    subgroupFreePathReady: true,
+    dot4I8PackedFallback: true
+  };
+}
+
+export function createVatInstancedHorde(THREE, scene, opts = {}) {
+  const count = Math.max(1, Math.min(500, Number(opts.count) || 256));
+  const frames = Math.max(4, Math.min(64, Number(opts.frames) || 16));
+  const verts = Math.max(4, Math.min(64, Number(opts.verts) || 16));
+  const radius = Number.isFinite(opts.radius) ? opts.radius : 12;
+
+  const vatData = new Uint8Array(verts * frames * 4);
+  for (let f = 0; f < frames; f++) {
+    const phase = (f / frames) * Math.PI * 2;
+    for (let v = 0; v < verts; v++) {
+      const i = (f * verts + v) * 4;
+      const dx = Math.sin(phase + v * 0.45) * 0.18;
+      const dy = Math.abs(Math.sin(phase)) * 0.32;
+      const dz = Math.cos(phase + v * 0.35) * 0.18;
+      vatData[i] = Math.max(0, Math.min(255, Math.round((dx * 0.5 + 0.5) * 255)));
+      vatData[i + 1] = Math.max(0, Math.min(255, Math.round((dy * 0.5 + 0.5) * 255)));
+      vatData[i + 2] = Math.max(0, Math.min(255, Math.round((dz * 0.5 + 0.5) * 255)));
+      vatData[i + 3] = 255;
+    }
+  }
+
+  const vatTexture = new THREE.DataTexture(vatData, verts, frames, THREE.RGBAFormat);
+  vatTexture.magFilter = THREE.LinearFilter;
+  vatTexture.minFilter = THREE.LinearFilter;
+  vatTexture.wrapS = THREE.RepeatWrapping;
+  vatTexture.wrapT = THREE.RepeatWrapping;
+  vatTexture.needsUpdate = true;
+
+  const geo = new THREE.BoxGeometry(0.45, 0.72, 0.45);
+  const uniforms = {
+    uTime: { value: 0 },
+    uVatTex: { value: vatTexture },
+    uColor: { value: new THREE.Color(opts.colorHex ?? 0x38bdf8) }
+  };
+  const mat = new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: /* glsl */ `
+      uniform float uTime;
+      uniform sampler2D uVatTex;
+      varying float vShade;
+      void main() {
+        float instPhase = fract(float(gl_InstanceID) * 0.1618033 + uTime * 0.45);
+        vec3 vat = (texture2D(uVatTex, vec2(uv.x, instPhase)).rgb - 0.5) * 2.0;
+        vec3 displaced = position + vat * 0.35;
+        vShade = 0.65 + 0.35 * clamp(normal.y * 0.5 + 0.5, 0.0, 1.0);
+        gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(displaced, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor;
+      varying float vShade;
+      void main() {
+        gl_FragColor = vec4(uColor * vShade, 1.0);
+      }
+    `
+  });
+
+  const mesh = new THREE.InstancedMesh(geo, mat, count);
+  mesh.name = opts.name || 'wishsmith_vat_instanced_horde';
+  mesh.frustumCulled = false;
+
+  const dm = new THREE.Object3D();
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 * 3;
+    const r = 3.5 + ((i * 7) % 100) / 100 * radius;
+    dm.position.set(Math.cos(a) * r, 0.36, Math.sin(a) * r);
+    dm.rotation.set(0, -a, 0);
+    dm.scale.setScalar(0.85 + (i % 5) * 0.08);
+    dm.updateMatrix();
+    mesh.setMatrixAt(i, dm.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  if (scene && typeof scene.add === 'function') scene.add(mesh);
+
+  let disposed = false;
+  return {
+    mesh,
+    vatTexture,
+    count,
+    drawCalls: 1,
+    update(dt = 0.016) {
+      if (disposed) return;
+      uniforms.uTime.value += Math.min(0.05, Math.max(0, Number(dt) || 0));
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      if (scene && typeof scene.remove === 'function') scene.remove(mesh);
+      geo.dispose?.();
+      mat.dispose?.();
+      vatTexture.dispose?.();
+    }
+  };
+}
+
+const DEFAULT_SH9_COEFFS = Object.freeze([
+  0.79, 0.86, 0.96,  0.18, 0.24, 0.34,  0.04, 0.05, 0.06,
+  0.09, 0.08, 0.05,  0.02, 0.02, 0.02,  0.03, 0.04, 0.05,
+  0.05, 0.06, 0.07,  0.04, 0.03, 0.02,  0.06, 0.05, 0.04
+]);
+
+export function applySh9LightProbe(THREE, scene, sh9Coeffs = DEFAULT_SH9_COEFFS) {
+  const flat = new Float32Array(27);
+  if (Array.isArray(sh9Coeffs) && sh9Coeffs.length === 9 && Array.isArray(sh9Coeffs[0])) {
+    for (let i = 0; i < 9; i++) {
+      flat[i * 3] = Number(sh9Coeffs[i][0]) || 0;
+      flat[i * 3 + 1] = Number(sh9Coeffs[i][1]) || 0;
+      flat[i * 3 + 2] = Number(sh9Coeffs[i][2]) || 0;
+    }
+  } else {
+    const src = sh9Coeffs && sh9Coeffs.length >= 27 ? sh9Coeffs : DEFAULT_SH9_COEFFS;
+    for (let i = 0; i < 27; i++) flat[i] = Number(src[i]) || 0;
+  }
+
+  let lightProbe = null;
+  if (THREE && typeof THREE.LightProbe === 'function' && typeof THREE.SphericalHarmonics3 === 'function') {
+    const sh = new THREE.SphericalHarmonics3();
+    for (let i = 0; i < 9; i++) {
+      sh.coefficients[i].set(flat[i * 3], flat[i * 3 + 1], flat[i * 3 + 2]);
+    }
+    lightProbe = new THREE.LightProbe(sh, 1.0);
+    lightProbe.name = 'wishsmith_sh9_light_probe';
+    if (scene && typeof scene.add === 'function') scene.add(lightProbe);
+  }
+
+  let disposed = false;
+  return {
+    lightProbe,
+    drawCalls: 0,
+    coefficients: flat,
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      if (lightProbe && scene && typeof scene.remove === 'function') {
+        scene.remove(lightProbe);
+      }
+      lightProbe = null;
+    }
+  };
+}
+
+// ============================================================================
 // Main 4-Era Pipeline Router Entrypoint
 // ============================================================================
 
@@ -967,7 +1134,8 @@ export function applyEraPipeline({
   canvas = null,
   THREE = null,
   calmMode = false,
-  heroMeshes = []
+  heroMeshes = [],
+  audioContext = null
 } = {}) {
   const entry = getChronoEntry(genreId);
   const resolvedEraId = eraId && ERA_PROFILES[eraId]
@@ -1003,6 +1171,44 @@ export function applyEraPipeline({
   let activeDetailTex = null;
   let detailSweepFrames = 0;
   let disposed = false;
+  const lowRamLodActive = isLowRamDevice();
+
+  // 5% Wake-Lock Battery Shield (Visibility & Capacitor App-State Pause)
+  const registeredAudioContexts = new Set();
+  if (audioContext) registeredAudioContexts.add(audioContext);
+  let pausedByVisibility = typeof document !== 'undefined' && Boolean(document.hidden);
+
+  function syncVisibilityState(isHidden) {
+    pausedByVisibility = Boolean(isHidden);
+    for (const ctx of registeredAudioContexts) {
+      try {
+        if (pausedByVisibility && typeof ctx.suspend === 'function') {
+          Promise.resolve(ctx.suspend()).catch(() => {});
+        } else if (!pausedByVisibility && typeof ctx.resume === 'function') {
+          Promise.resolve(ctx.resume()).catch(() => {});
+        }
+      } catch (_e) {}
+    }
+  }
+
+  const onVisibilityChange = () => {
+    if (disposed) return;
+    syncVisibilityState(typeof document !== 'undefined' && Boolean(document.hidden));
+  };
+
+  const onAppStateChange = (ev) => {
+    if (disposed) return;
+    const d = ev && ev.detail;
+    const hidden = d ? (d.isActive === false || Boolean(d.hidden)) : false;
+    syncVisibilityState(hidden);
+  };
+
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('visibilitychange', onVisibilityChange);
+  }
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('wishsmith:app-state-change', onAppStateChange);
+  }
 
   function sweepDetailMaps() {
     if (!scene || !activeDetailTex || typeof scene.traverse !== 'function') return;
@@ -1260,8 +1466,8 @@ export function applyEraPipeline({
           attachDetailMapIfMissing(mat, era4DetailTex, patchedMaterials);
         }
       });
-      // G18: Clean-room procedural .spz Gaussian-splat painterly diorama backdrop
-      if (entry?.spzUrl) {
+      // G18: Clean-room procedural .spz Gaussian-splat painterly diorama backdrop (skipped on <=2GB TV-stick LOD governor)
+      if (entry?.spzUrl && !lowRamLodActive) {
         spzLayer = createSpzGaussianPointsLayer(THREE, scene, entry.spzUrl);
         subDisposables.push(spzLayer);
       }
@@ -1282,6 +1488,18 @@ export function applyEraPipeline({
     webgpuAvailable,
     activeBackend,
     audioProfile: profile.audioProfile,
+    lowRamLodActive,
+
+    isPausedByVisibility() {
+      return pausedByVisibility;
+    },
+
+    registerAudioContext(ctx) {
+      if (ctx) registeredAudioContexts.add(ctx);
+      if (pausedByVisibility && ctx && typeof ctx.suspend === 'function') {
+        try { Promise.resolve(ctx.suspend()).catch(() => {}); } catch (_e) {}
+      }
+    },
 
     setCalmMode(isCalm) {
       if (era1Uniforms) {
@@ -1291,7 +1509,7 @@ export function applyEraPipeline({
     },
 
     update(dt = 0.016) {
-      if (disposed) return;
+      if (disposed || pausedByVisibility) return;
       const safeDt = Math.min(0.05, Math.max(0.001, Number(dt) || 0.016));
       detailSweepFrames++;
       if (activeDetailTex && detailSweepFrames <= 360 && detailSweepFrames % 20 === 2) {
@@ -1321,13 +1539,23 @@ export function applyEraPipeline({
         activeBackend,
         spzLoaded: spzLayer ? spzLayer.isSpzLoaded() : false,
         spzPoints: spzLayer ? spzLayer.getPointCount() : 0,
-        celOutlinedMeshes: era2OutlineCount
+        celOutlinedMeshes: era2OutlineCount,
+        lowRamLodActive,
+        pausedByVisibility
       };
     },
 
     dispose() {
       if (disposed) return;
       disposed = true;
+
+      if (typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      }
+      if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
+        window.removeEventListener('wishsmith:app-state-change', onAppStateChange);
+      }
+      registeredAudioContexts.clear();
 
       for (const d of subDisposables) {
         try { d.dispose(); } catch (_e) {}

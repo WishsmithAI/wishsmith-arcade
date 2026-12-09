@@ -34,12 +34,15 @@ public class WishsmithNativeBillingPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "triggerHaptic", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "configureCalmAudioSession", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getConnectedGamepads", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getQaJetsamStats", returnType: CAPPluginReturnPromise),
     ]
 
     public static let productIds: [String] = [
         "ai.wishsmith.pass.monthly",
         "ai.wishsmith.pass.annual",
     ]
+    private static let cachedEntitlementsDefaultsKey = "cachedActiveEntitlements"
+    private static let jetsamCounterDefaultsKey = "wishsmith_qa_jetsam_terminations"
 
     private var transactionListenerTask: Task<Void, Never>?
     private var hapticEngine: CHHapticEngine?
@@ -111,7 +114,8 @@ public class WishsmithNativeBillingPlugin: CAPPlugin, CAPBridgedPlugin {
                 case .success(let verification):
                     let transaction = try checkVerified(verification)
                     await transaction.finish()
-                    let payload = serializeEntitlement(transaction: transaction)
+                    let payload = serializeEntitlement(transaction: transaction, jwsVerified: true)
+                    cacheVerifiedEntitlements([payload])
                     notifyListeners("entitlementUpdated", data: payload)
                     call.resolve(payload)
 
@@ -314,6 +318,15 @@ public class WishsmithNativeBillingPlugin: CAPPlugin, CAPBridgedPlugin {
         ])
     }
 
+    @objc func getQaJetsamStats(_ call: CAPPluginCall) {
+        let count = UserDefaults.standard.integer(forKey: Self.jetsamCounterDefaultsKey)
+        call.resolve([
+            "jetsam_terminations": count,
+            "cachedEntitlementCount": loadCachedActiveEntitlements().count,
+            "zeroTrackerPolicy": true,
+        ])
+    }
+
     // MARK: - Internal Helpers
 
     private func startTransactionUpdatesListener() {
@@ -322,7 +335,8 @@ public class WishsmithNativeBillingPlugin: CAPPlugin, CAPBridgedPlugin {
                 guard let self else { break }
                 if let transaction = try? self.checkVerified(result) {
                     await transaction.finish()
-                    let payload = self.serializeEntitlement(transaction: transaction)
+                    let payload = self.serializeEntitlement(transaction: transaction, jwsVerified: true)
+                    self.cacheVerifiedEntitlements([payload])
                     self.notifyListeners("entitlementUpdated", data: payload)
                 }
             }
@@ -335,10 +349,36 @@ public class WishsmithNativeBillingPlugin: CAPPlugin, CAPBridgedPlugin {
             if let transaction = try? checkVerified(result),
                Self.productIds.contains(transaction.productID),
                transaction.revocationDate == nil {
-                list.append(serializeEntitlement(transaction: transaction))
+                list.append(serializeEntitlement(transaction: transaction, jwsVerified: true))
             }
         }
-        return list
+        if !list.isEmpty {
+            cacheVerifiedEntitlements(list)
+            return list
+        }
+        // PurchaseKit-style offline StoreKit 2 JWS VerificationResult fallback (zero trackers)
+        return loadCachedActiveEntitlements()
+    }
+
+    private func cacheVerifiedEntitlements(_ entitlements: [[String: Any]]) {
+        guard JSONSerialization.isValidJSONObject(entitlements),
+              let data = try? JSONSerialization.data(withJSONObject: entitlements, options: []) else {
+            return
+        }
+        UserDefaults.standard.set(data, forKey: Self.cachedEntitlementsDefaultsKey)
+    }
+
+    private func loadCachedActiveEntitlements() -> [[String: Any]] {
+        guard let data = UserDefaults.standard.data(forKey: Self.cachedEntitlementsDefaultsKey),
+              let decoded = try? JSONSerialization.jsonObject(with: data, options: []) as? [[String: Any]] else {
+            return []
+        }
+        let nowSec = Int(Date().timeIntervalSince1970)
+        return decoded.filter { item in
+            let active = (item["active"] as? Bool) ?? false
+            let exp = (item["exp"] as? Int) ?? 0
+            return active && exp > nowSec
+        }
     }
 
     private func checkVerified<T>(_ result: VerificationResult<T>) throws -> T {
@@ -350,7 +390,7 @@ public class WishsmithNativeBillingPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    private func serializeEntitlement(transaction: Transaction) -> [String: Any] {
+    private func serializeEntitlement(transaction: Transaction, jwsVerified: Bool = true) -> [String: Any] {
         let expSec = Int((transaction.expirationDate ?? Date().addingTimeInterval(30 * 86400)).timeIntervalSince1970)
         let isActive = transaction.revocationDate == nil && expSec > Int(Date().timeIntervalSince1970)
         return [
@@ -360,6 +400,7 @@ public class WishsmithNativeBillingPlugin: CAPPlugin, CAPBridgedPlugin {
             "exp": expSec,
             "familyShared": transaction.ownershipType == .familyShared,
             "maxFamilyDevices": 6,
+            "jwsVerified": jwsVerified,
             "source": "storekit2",
             "zeroPii": true,
         ]

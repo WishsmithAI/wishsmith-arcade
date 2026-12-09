@@ -1,7 +1,10 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Cloudflare Pages Worker — True Stealth Console Foundry Gate + Canonical Redirect + COI Headers.
+// Cloudflare Pages Worker — True Stealth Console Foundry Gate + Canonical Redirect + COI Headers
+// + Dual-Route /s/<code> & Pure-MIT 1200x630 PNG /og/<code>.png Edge Renderer.
 // Embeds ONLY the public salt and SHA-256 hex digest (never the plaintext passcode).
+
+// __WISHSMITH_INLINE_OG_ENGINE__
 
 const FOUNDRY_PASSCODE_SALT = 'ws_foundry_v1_6f333c2dfa050b68ecdbeae0';
 const FOUNDRY_PASSCODE_SHA256_HEX = '23d9de99f2b82eaa3f7a0a569f1342c019c4d1c4d3e781b77244b8b524d9a8e2';
@@ -76,7 +79,7 @@ const STEALTH_LOCK_HTML = `<!DOCTYPE html>
   <main class="gate-card">
     <span class="gate-badge">Stealth Console Foundry · Private Gate</span>
     <h1>Founder Playtest Passcode Required</h1>
-    <p>This build bench is locked while Wishsmith AI finishes PS1/PS2-grade 3D campaign kernels. Enter your foundry passcode to unlock this session.</p>
+    <p>This build bench is locked while Wishsmith AI finishes 4-Era 3D campaign cartridges. Enter your foundry passcode to unlock this session.</p>
     <form id="foundry-gate-form" autocomplete="off">
       <label for="foundry-passcode-input">Foundry Passcode</label>
       <input id="foundry-passcode-input" name="passcode" type="password" autocomplete="current-password" required autofocus />
@@ -253,6 +256,84 @@ export default {
         status: assetResp.status,
         statusText: assetResp.statusText,
         headers,
+      });
+    }
+
+    // Dual-Route /og/<code>.png — Stateless 1200x630 RGB PNG OG Card (Pure-MIT, 0 KV, 0 logs).
+    if (pathname.startsWith('/og/') && pathname.length > 4 && typeof renderOgCardPng === 'function') {
+      const cleanCode = pathname.slice(4).replace(/\.png$/i, '').replace(/\/+$/, '').trim();
+      const decoded = typeof decodeBitpackCode === 'function' ? decodeBitpackCode(cleanCode) : null;
+      const png = await renderOgCardPng(
+        decoded || { gameIndex: 0, eraIndex: 2, seed: 2026, stage: 1, calmFlag: 1, code: 'WISHSMITH' }
+      );
+      return new Response(png, {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/png',
+          'Cache-Control': 'public, max-age=86400, immutable',
+          'Cross-Origin-Resource-Policy': 'cross-origin',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Wishsmith-Renderer': 'pure-mit-png-v5.1',
+        },
+      });
+    }
+
+    // Dual-Route /s/<code> — Crawler-visible OG meta card + instant redirect to /games/gXX/?r=<code>.
+    if (pathname.startsWith('/s/') && pathname.length > 3 && typeof decodeBitpackCode === 'function') {
+      const cleanCode = pathname.slice(3).replace(/\/+$/, '').trim();
+      const decoded = decodeBitpackCode(cleanCode);
+      const game = (typeof GAMES_CATALOG !== 'undefined' && GAMES_CATALOG[(decoded && decoded.gameIndex) || 0]) || { code: 'g01', title: 'VOXEL REALMS: FIVE SHRINES', era: 2, free: true };
+      const era = (typeof ERAS !== 'undefined' && ERAS[(decoded && decoded.eraIndex) != null ? decoded.eraIndex : game.era]) || { label: 'ERA III - 2015', name: '2015 HD INDIE PBR' };
+      const stage = (decoded && decoded.stage) || 1;
+      const seed = (decoded && decoded.seed) || 0;
+      const safeCode = decoded ? decoded.code : 'WISHSMITH';
+      const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const targetPath = `/games/${game.code}/?r=${encodeURIComponent(safeCode)}`;
+      const ogImageUrl = `https://wishsmith.ai/og/${encodeURIComponent(safeCode)}.png`;
+      const canonicalUrl = `https://wishsmith.ai/s/${encodeURIComponent(safeCode)}`;
+      const accessSummary = game.free ? 'Free Forever full game' : 'Stage 1 Free Forever, full campaign in All-Access Pass';
+      const title = `${game.title} — ${era.label} | Wishsmith Arcade`;
+      const description = `Play Stage ${stage} (Seed #${seed}) in ${era.name}. ${accessSummary}. WSH1 PQC Verified.`;
+      const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${esc(canonicalUrl)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Wishsmith Arcade" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${esc(canonicalUrl)}" />
+  <meta property="og:image" content="${esc(ogImageUrl)}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(ogImageUrl)}" />
+  <meta http-equiv="refresh" content="0;url=${esc(targetPath)}" />
+</head>
+<body style="background:#0e1220;color:#eef2ff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">
+  <main style="text-align:center;max-width:480px;padding:24px">
+    <p style="font-size:12px;letter-spacing:.12em;opacity:.8">${esc(era.label)} · WSH1 PQC VERIFIED</p>
+    <h1 style="margin:8px 0 12px">${esc(game.title)}</h1>
+    <p style="opacity:.85">${esc(description)}</p>
+    <p><a href="${esc(targetPath)}" style="color:#6ee7f9">Launch World Now &rarr;</a></p>
+  </main>
+</body>
+</html>`;
+      return new Response(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+        },
       });
     }
 

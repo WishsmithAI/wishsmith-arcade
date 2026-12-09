@@ -326,6 +326,31 @@ export function createNativeBillingBridge(env = {}) {
     return { count: list.length, gamepads: list };
   }
 
+  async function isAndroidTv() {
+    const plugin = getNativePlugin();
+    if (plugin && typeof plugin.isAndroidTv === 'function') {
+      return plugin.isAndroidTv();
+    }
+    return { isAndroidTv: false, leanbackFeature: false, uiModeType: 'UI_MODE_TYPE_NORMAL', backShieldActive: true };
+  }
+
+  async function setGameplayBackShield(enabled) {
+    const active = Boolean(enabled);
+    const plugin = getNativePlugin();
+    if (plugin && typeof plugin.setGameplayBackShield === 'function') {
+      return plugin.setGameplayBackShield({ enabled: active });
+    }
+    return { enabled: active, shieldedKeys: ['KEYCODE_BACK', 'KEYCODE_BUTTON_B'] };
+  }
+
+  async function getQaJetsamStats() {
+    const plugin = getNativePlugin();
+    if (plugin && typeof plugin.getQaJetsamStats === 'function') {
+      return plugin.getQaJetsamStats();
+    }
+    return { jetsam_terminations: 0, cachedEntitlementCount: 0, zeroTrackerPolicy: true };
+  }
+
   return Object.freeze({
     WISHSMITH_PASS_PRODUCTS,
     getProducts,
@@ -337,6 +362,9 @@ export function createNativeBillingBridge(env = {}) {
     triggerHaptic,
     configureCalmAudioSession,
     getConnectedGamepads,
+    isAndroidTv,
+    setGameplayBackShield,
+    getQaJetsamStats,
     isCalmMode: () => calmMode,
     getCachedPolicy: () => cachedPolicy,
   });
