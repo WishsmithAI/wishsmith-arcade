@@ -8,6 +8,7 @@ import {
   createSplineRacerRig, createIsometricTacticalRig, createActionHubRig,
   createSidePlaneRig, createTactileDioramaRig, createCoopPhysicsArenaRig, RIG_BUILDERS
 } from './shared_16genre_3d_rigs.js';
+import { CHRONO_CATALOG_BY_GENRE_ID } from './era_pipeline_router.js';
 
 export const RIG_CATALOG_6 = Object.freeze({
   rig_a: { id: 'rig_a', name: 'Rig A — Spline Arcade Kart / Outrun / Vehicle Racer', camera: 'Chase / Bumper +8 deg Boost FOV', genres: ['G12'] },
@@ -21,29 +22,45 @@ export const RIG_CATALOG_6 = Object.freeze({
 function defineGenreWorld(spec) {
   const builder = RIG_BUILDERS[spec.rigId];
   if (typeof builder !== 'function') throw new Error(`Unknown 3D rig '${spec.rigId}' for '${spec.genreId}'`);
+  const chrono = CHRONO_CATALOG_BY_GENRE_ID[spec.genreId];
+  if (!chrono) throw new Error(`Missing chronological catalog entry for '${spec.genreId}'`);
   const actions = [
     ...spec.actions,
     ...(spec.rigId === 'rig_c' ? [{ id: 'lang-toggle', label: '🌐 EN / ES' }] : []),
     { id: 'calm-toggle', label: spec.calmLabel || '🌿 Calm' },
     { id: 'next-stage', label: spec.nextLabel || '🗺 Next Stage' }
   ];
+  const enrichedSpec = {
+    ...spec,
+    title: chrono.title,
+    shortTitle: chrono.shortTitle,
+    eraId: chrono.eraId,
+    eraLabel: chrono.eraLabel,
+    accessTier: chrono.accessTier,
+    accessBadge: chrono.accessBadge,
+    audioProfile: chrono.audioProfile,
+    spzUrl: chrono.spzUrl
+  };
   return Object.freeze({
     slug: spec.slug, genreId: spec.genreId, canonicalGenre: spec.canonicalGenre,
     rigId: spec.rigId, rigName: RIG_CATALOG_6[spec.rigId].name,
-    title: spec.title, shortTitle: spec.shortTitle, badge: spec.badge,
+    title: chrono.title, shortTitle: chrono.shortTitle, badge: spec.badge,
+    eraId: chrono.eraId, eraLabel: chrono.eraLabel,
+    accessTier: chrono.accessTier, accessBadge: chrono.accessBadge,
+    audioProfile: chrono.audioProfile, spzUrl: chrono.spzUrl,
     category: spec.category, tagline: spec.tagline, engine: 'three-webgl2',
     players: spec.players, controls: spec.controls, controlsHint: spec.controls,
     aliases: Object.freeze(spec.aliases || [spec.canonicalGenre, spec.genreId.toLowerCase()]),
     actions: Object.freeze(actions), glbSlot: spec.glbSlot,
-    create(ctx) { return builder(ctx, spec); }
+    create(ctx) { return builder(ctx, enrichedSpec); }
   });
 }
 
 export const WORLD_G02_SUNMEADOW_VILLAGE = defineGenreWorld({
   slug: 'sunmeadow_cozy_village_3d', genreId: 'G02', canonicalGenre: 'cozy_lifesim_farming_villager',
-  rigId: 'rig_c', subMode: 'cozy_farm', title: 'Sunmeadow Village: Cozy Farm & Villager 3D', shortTitle: 'Sunmeadow Farm',
+  rigId: 'rig_c', subMode: 'cozy_farm', title: 'Sunmeadow Clockwork Town & Farm', shortTitle: 'Sunmeadow Town',
   badge: 'G02 · Cozy Life-Sim', category: '3D Cozy Life-Sim', players: '1P Cozy · Keyboard / Gamepad',
-  tagline: 'Tend sunlit 3D pixel gardens, craft gifts, and chat with Memory-Card-aware villagers.',
+  tagline: 'Tend sunlit 3D gardens, craft gifts, and chat with Memory-Card-aware villagers.',
   controls: 'WASD/Arrows Move · Space/Click Water & Harvest · T Talk Villager · EN/ES Toggle',
   aliases: ['cozy_lifesim_farming_villager', 'g02_cozy_farm'], npcId: 'sunmeadow_elder', hubBankId: 'voxel_village_elder', glbSlot: 'g02_windmill_shrine.glb',
   palette: { skyTop: 0x2563eb, skyMid: 0xbae6fd, skyBot: 0x3f8f4e, fog: 0xa7def7, ground: 0x52b04d, groundAlt: 0x3b8a3a, wall: 0xa16207, hero: 0xea580c, accent: 0xfbbf24, item: 0x22c55e },
@@ -52,7 +69,7 @@ export const WORLD_G02_SUNMEADOW_VILLAGE = defineGenreWorld({
 
 export const WORLD_G03_PRISM_ARENA_BLASTER = defineGenreWorld({
   slug: 'prism_arena_blaster_3d', genreId: 'G03', canonicalGenre: 'fps_arena_blaster_ballistics',
-  rigId: 'rig_d', subMode: 'blaster', title: 'Prism Arena: 3D Blaster Ballistics', shortTitle: 'Prism Blaster',
+  rigId: 'rig_d', subMode: 'blaster', title: "Star-Vector Prism Blaster '95", shortTitle: "Prism Blaster '95",
   badge: 'G03 · Arena Blaster', category: '2.5D/3D Arena Shooter', players: '1P · Keyboard / Mouse / Gamepad',
   tagline: 'Kinetic plasma bolts, Coyote/Buffer jumps, hitstop knockback, and key-card vault breaches.',
   controls: 'A/D Move · W/Space Jump · E/Click Plasma Bolt · Clear Drones & Unlock Vault',
@@ -63,7 +80,7 @@ export const WORLD_G03_PRISM_ARENA_BLASTER = defineGenreWorld({
 
 export const WORLD_G04_TETHER_DUO_FOUNDRY = defineGenreWorld({
   slug: 'tether_duo_foundry_3d', genreId: 'G04', canonicalGenre: 'coop_physics_chaos_choreographer',
-  rigId: 'rig_f', subMode: 'coop_chaos', title: 'Tether Duo: Co-Op Physics Chaos 3D', shortTitle: 'Tether Duo 3D',
+  rigId: 'rig_f', subMode: 'coop_chaos', title: 'Tether Duo: Hover-Park Co-Op', shortTitle: 'Tether Duo Co-Op',
   badge: 'G04 · Co-Op Physics', category: '3D Co-Op Physics Chaos', players: '1P + Buddy AI / 2P Co-Op · Gamepad',
   tagline: 'Synchronize articulated partner rigs across paired pressure plates and elastic physics tethers.',
   controls: 'P1 WASD · P2 Arrows (or Buddy AI) · Space Impulse Dash · V Chapter Atmosphere',
@@ -74,7 +91,7 @@ export const WORLD_G04_TETHER_DUO_FOUNDRY = defineGenreWorld({
 
 export const WORLD_G05_STARLING_SANCTUARY = defineGenreWorld({
   slug: 'starling_sanctuary_pets_3d', genreId: 'G05', canonicalGenre: 'creature_collector_pet_rpg',
-  rigId: 'rig_e', subMode: 'creature', title: 'Starling Sanctuary: Creature Collector 3D', shortTitle: 'Starling Pets',
+  rigId: 'rig_e', subMode: 'creature', title: 'Starling Isle Resort & Pets', shortTitle: 'Starling Resort',
   badge: 'G05 · Creature Collector', category: '3D Creature Diorama', players: '1P · Mouse / Keyboard / Gamepad',
   tagline: 'Toss tactile friendship impulses across an orbit-damped 3D sanctuary to befriend starlings.',
   controls: 'Click/Space Toss Treat · WASD Nudge · Q/E Orbit Diorama · Tab Next Pet · Z Undo',
@@ -85,7 +102,7 @@ export const WORLD_G05_STARLING_SANCTUARY = defineGenreWorld({
 
 export const WORLD_G06_HEARTHSIDE_KITCHEN = defineGenreWorld({
   slug: 'hearthside_kitchen_tycoon_3d', genreId: 'G06', canonicalGenre: 'tycoon_shopkeeper_cooking_coop',
-  rigId: 'rig_e', subMode: 'cooking', title: 'Hearthside Kitchen: Co-Op Shop & Cooking 3D', shortTitle: 'Hearthside Bistro',
+  rigId: 'rig_e', subMode: 'cooking', title: 'Hearthside Living Storybook Bistro', shortTitle: 'Hearthside Bistro',
   badge: 'G06 · Cooking Tycoon', category: '3D Tabletop Tycoon', players: '1P / Co-Op · Mouse / Keyboard',
   tagline: 'Slide sizzling dish trays across warm wooden 3D counters and teleport portals to serve tables.',
   controls: 'Click/Space Slide Dish · WASD Guide Tray · Q/E Orbit Kitchen · Tab Next Dish · Z Undo',
@@ -96,7 +113,7 @@ export const WORLD_G06_HEARTHSIDE_KITCHEN = defineGenreWorld({
 
 export const WORLD_G08_EMBER_CRYPT_ROGUELIKE = defineGenreWorld({
   slug: 'ember_crypt_lockkey_3d', genreId: 'G08', canonicalGenre: 'action_roguelike_dungeon_lockkey',
-  rigId: 'rig_d', subMode: 'roguelike', title: 'Ember Crypt: Lock-Key Action Roguelike 3D', shortTitle: 'Ember Crypt 3D',
+  rigId: 'rig_d', subMode: 'roguelike', title: "Pixel-Keep Ember Crypt '93", shortTitle: "Ember Crypt '93",
   badge: 'G08 · Action Roguelike', category: '2.5D/3D Lock-Key Dungeon', players: '1P · Keyboard / Mouse / Gamepad',
   tagline: 'Crisp melee cleave frames, hitstop + hit-flash knockback, and verified key-before-lock runs.',
   controls: 'A/D Move · W/Space Coyote Jump · E/Click Blade Cleave · Claim Key & Open Vault',
@@ -107,7 +124,7 @@ export const WORLD_G08_EMBER_CRYPT_ROGUELIKE = defineGenreWorld({
 
 export const WORLD_G09_STARFALL_HORDE_SURVIVOR = defineGenreWorld({
   slug: 'starfall_horde_survivor_3d', genreId: 'G09', canonicalGenre: 'bullet_heaven_horde_survivor',
-  rigId: 'rig_c', subMode: 'horde_survivor', title: 'Starfall Arena: 3D Horde Survivor', shortTitle: 'Starfall Horde',
+  rigId: 'rig_c', subMode: 'horde_survivor', title: 'Starfall Horde Survivor', shortTitle: 'Starfall Survivor',
   badge: 'G09 · Horde Survivor', category: '3D Twin-Stick Arena', players: '1P · Keyboard / Gamepad',
   tagline: 'Pooled InstancedMesh star-drone swarms, Startup/Active nova bursts, and 60 FPS clears.',
   controls: 'WASD/Arrows Weave · Space/Click Star Nova · T Mentor Advice · EN/ES Toggle',
@@ -118,7 +135,7 @@ export const WORLD_G09_STARFALL_HORDE_SURVIVOR = defineGenreWorld({
 
 export const WORLD_G10_GEARWORKS_FACTORY = defineGenreWorld({
   slug: 'gearworks_factory_belt_3d', genreId: 'G10', canonicalGenre: 'factory_contraption_automation',
-  rigId: 'rig_b', subMode: 'factory', title: 'Gearworks Foundry: 3D Factory Automation', shortTitle: 'Gearworks 3D',
+  rigId: 'rig_b', subMode: 'factory', title: 'Gearworks Contraption & Mech Foundry', shortTitle: 'Gearworks Foundry',
   badge: 'G10 · Factory Sim', category: 'Isometric 3D Factory', players: '1P · Mouse / Keyboard',
   tagline: '35 deg telephoto isometric factory floor with pooled InstancedMesh crates and booster pads.',
   controls: 'Click Pad or WASD + Space Build Booster · 1/2/3 Module · Q/E Orbit Isometric Cam',
@@ -129,7 +146,7 @@ export const WORLD_G10_GEARWORKS_FACTORY = defineGenreWorld({
 
 export const WORLD_G11_BASTION_TOWER_DEFENSE = defineGenreWorld({
   slug: 'bastion_lane_defense_3d', genreId: 'G11', canonicalGenre: 'tower_defense_lane_strategist',
-  rigId: 'rig_b', subMode: 'tower_defense', title: 'Bastion Ridge: 3D Tower Defense', shortTitle: 'Bastion TD 3D',
+  rigId: 'rig_b', subMode: 'tower_defense', title: 'Bastion Ridge Logic Defense', shortTitle: 'Bastion Defense',
   badge: 'G11 · Tower Defense', category: 'Isometric 3D Strategy', players: '1P · Mouse / Keyboard',
   tagline: 'Command a 35 deg telephoto 3D lane fortress with pooled InstancedMesh creeps and towers.',
   controls: 'Click Pad or WASD + Space Build/Upgrade Tower · 1/2/3 Tower Type · Q/E Orbit Cam',
@@ -140,18 +157,18 @@ export const WORLD_G11_BASTION_TOWER_DEFENSE = defineGenreWorld({
 
 export const WORLD_G12_SUNSET_CIRCUIT_KART = defineGenreWorld({
   slug: 'sunset_circuit_kart_3d', genreId: 'G12', canonicalGenre: 'kart_arcade_spline_racer',
-  rigId: 'rig_a', subMode: 'kart_spline', title: 'Sunset Circuit: Spline Arcade Kart 3D', shortTitle: 'Sunset Kart 3D',
+  rigId: 'rig_a', subMode: 'kart_spline', title: "Sunset Circuit '94", shortTitle: "Sunset Circuit '94",
   badge: 'G12 · Spline Racer', category: '3D Arcade Kart Racer', players: '1P · Keyboard / Gamepad',
   tagline: 'Closed Catmull-Rom banked 3D ribbon circuits with drift boost +8 deg FOV kick and Calm Cruise.',
   controls: 'A/D Steer & Bank · W/S Throttle · Space Turbo Boost · Q Drift · C Chase/Bumper',
   aliases: ['kart_arcade_spline_racer', 'g12_kart_racer'], glbSlot: 'g12_sunset_kart.glb',
-  palette: { skyTop: 0x3b1f6e, skyMid: 0xf97316, skyBot: 0x1e3a5f, fog: 0xe6a17c, water: 0x0e86b8, ground: 0x5f9e4f, groundAlt: 0x3a6b35, road: 0x374151, kerb: 0xef4444, pillar: 0xd6d3d1, hero: 0xef4444, accent: 0xfbbf24 },
+  palette: { skyTop: 0x170d38, skyMid: 0xf97316, skyBot: 0x0b1329, fog: 0xc26d4a, water: 0x0e86b8, ground: 0x5f9e4f, groundAlt: 0x3a6b35, road: 0x242b38, kerb: 0xef4444, pillar: 0xd6d3d1, hero: 0xef4444, accent: 0xfbbf24 },
   actions: [{ id: 'boost', label: '🔥 Turbo Boost' }, { id: 'cam-toggle', label: '🎥 Chase / Bumper' }], calmLabel: '🌿 Calm Cruise', nextLabel: '🏁 Next Circuit'
 });
 
 export const WORLD_G13_TURBO_MECH_SPORTS = defineGenreWorld({
   slug: 'turbo_mech_arena_sports_3d', genreId: 'G13', canonicalGenre: 'physics_arena_sports_brawler',
-  rigId: 'rig_f', subMode: 'mech_sports', title: 'Turbo Mech Bowl: 3D Physics Sports Arena', shortTitle: 'Mech Sports 3D',
+  rigId: 'rig_f', subMode: 'mech_sports', title: "Iron-Gear Mech Bowl '96", shortTitle: "Mech Bowl '96",
   badge: 'G13 · Physics Sports', category: '3D Mech Sports Arena', players: '1P + Buddy AI / 2P Co-Op · Gamepad',
   tagline: 'Articulated striker mechs, high-restitution energy sphere, boost plates, and goal rumble.',
   controls: 'WASD Drive Mech · Space Dash-Kick · P2 Arrows · V Stadium Atmosphere',
@@ -162,9 +179,9 @@ export const WORLD_G13_TURBO_MECH_SPORTS = defineGenreWorld({
 
 export const WORLD_G14_SOLARIS_COLONY_BUILDER = defineGenreWorld({
   slug: 'solaris_colony_builder_3d', genreId: 'G14', canonicalGenre: 'city_colony_sanctuary_builder',
-  rigId: 'rig_b', subMode: 'colony', title: 'Solaris Haven: 3D Colony Sanctuary Builder', shortTitle: 'Solaris Colony',
+  rigId: 'rig_b', subMode: 'colony', title: 'Solaris Tactile Sanctuary Builder', shortTitle: 'Solaris Sanctuary',
   badge: 'G14 · Colony Builder', category: 'Isometric 3D City Sim', players: '1P · Mouse / Keyboard',
-  tagline: 'Design a sunlit 3D sanctuary grid with Solar, Habitat, and Relay pads powering sky-drones.',
+  tagline: 'Design a sunlit 3D tactile sanctuary grid with Solar, Habitat, and Waterwheel relays powering sky-drones.',
   controls: 'Click Pad or WASD + Space Place Habitat/Solar · 1/2/3 Building · Q/E Orbit View',
   aliases: ['city_colony_sanctuary_builder', 'g14_colony_builder'], glbSlot: 'g14_solaris_dome.glb',
   palette: { skyTop: 0x0284c7, skyMid: 0xbae6fd, skyBot: 0x0f766e, fog: 0x99f6e4, ground: 0x14b8a6, groundAlt: 0x0f766e, path: 0xe2e8f0, pathAlt: 0x64748b, pad: 0xfbbf24, hero: 0x0ea5e9, accent: 0xfde047, secondary: 0x10b981, unit: 0x38bdf8 },
@@ -173,7 +190,7 @@ export const WORLD_G14_SOLARIS_COLONY_BUILDER = defineGenreWorld({
 
 export const WORLD_G15_RUNIC_TABLETOP_DECK = defineGenreWorld({
   slug: 'runic_tabletop_deck_3d', genreId: 'G15', canonicalGenre: 'deckbuilder_tactical_grid_rpg',
-  rigId: 'rig_e', subMode: 'deck_grid', title: 'Runic Gambit: 3D Tabletop Deckbuilder', shortTitle: 'Runic Deck 3D',
+  rigId: 'rig_e', subMode: 'deck_grid', title: 'Runic Gambit Island Tour', shortTitle: 'Runic Gambit',
   badge: 'G15 · Tactical Deck', category: '3D Tabletop Card RPG', players: '1P · Mouse / Keyboard',
   tagline: 'Slam carved 3D rune cards across an orbit-damped tactical board with zero-timer Calm support.',
   controls: 'Click/Space Play Rune Card · WASD Aim Tile · Q/E Orbit Table · Tab Next Card · Z Undo',
@@ -184,7 +201,7 @@ export const WORLD_G15_RUNIC_TABLETOP_DECK = defineGenreWorld({
 
 export const WORLD_G16_SPOTLIGHT_RHYTHM_STAGE = defineGenreWorld({
   slug: 'spotlight_rhythm_stage_3d', genreId: 'G16', canonicalGenre: 'party_gameshow_minigame_stage',
-  rigId: 'rig_f', subMode: 'rhythm_stage', title: 'Spotlight Stage: 3D Rhythm & Party Arena', shortTitle: 'Spotlight Party',
+  rigId: 'rig_f', subMode: 'rhythm_stage', title: "Chrono-Spotlight Arcade '95", shortTitle: "Spotlight '95",
   badge: 'G16 · Party Rhythm', category: '3D Co-Op Party Stage', players: '1P + Buddy AI / 2P Co-Op · Gamepad',
   tagline: 'Hit glowing 3D gameshow buzzer plates on the beat with articulated stage performers.',
   controls: 'WASD Step onto Lit Plates · Space Groove Dash · P2 Arrows · V Stage Lights',
@@ -195,7 +212,7 @@ export const WORLD_G16_SPOTLIGHT_RHYTHM_STAGE = defineGenreWorld({
 
 export const WORLD_G17_PORTAL_VAULT_SOKOBAN = defineGenreWorld({
   slug: 'portal_vault_sokoban_3d', genreId: 'G17', canonicalGenre: 'puzzle_logic_sokoban_portal',
-  rigId: 'rig_e', subMode: 'sokoban_portal', title: 'Portal Vault: 3D Logic & Sokoban Diorama', shortTitle: 'Portal Vault 3D',
+  rigId: 'rig_e', subMode: 'sokoban_portal', title: 'Portal Vault: Quantum Logic Diorama', shortTitle: 'Portal Vault',
   badge: 'G17 · Portal Puzzle', category: '3D Logic Diorama', players: '1P · Mouse / Keyboard',
   tagline: 'Push textured relic crates through linked cyan-amber teleport rings onto goals with undo.',
   controls: 'Click/Space Push Relic · WASD Steer · Q/E Orbit Vault · Tab Next Crate · Z Undo',
@@ -206,9 +223,9 @@ export const WORLD_G17_PORTAL_VAULT_SOKOBAN = defineGenreWorld({
 
 export const WORLD_G18_CLOCKTOWER_STEALTH_MYSTERY = defineGenreWorld({
   slug: 'clocktower_stealth_mystery_3d', genreId: 'G18', canonicalGenre: 'social_deduction_stealth_mystery',
-  rigId: 'rig_c', subMode: 'stealth_mystery', title: 'Clocktower Manor: 3D Stealth & Deduction Hub', shortTitle: 'Clocktower 3D',
-  badge: 'G18 · Stealth Mystery', category: '3D Stealth Deduction Hub', players: '1P · Keyboard / Gamepad',
-  tagline: 'Slip past sweeping 3D patrol lanterns, gather glowing clues, and question Hub NPC witnesses.',
+  rigId: 'rig_c', subMode: 'stealth_mystery', title: 'Clocktower Splat-Diorama Mystery', shortTitle: 'Clocktower Mystery',
+  badge: 'G18 · Stealth Mystery', category: '3D Splat-Diorama Stealth Hub', players: '1P · Keyboard / Gamepad',
+  tagline: 'Slip past sweeping 3D patrol lanterns inside a painterly Gaussian-splat manor and question witnesses.',
   controls: 'WASD/Arrows Sneak · Space/Click Clue Scan · T Question Witness · EN/ES Toggle',
   aliases: ['social_deduction_stealth_mystery', 'g18_stealth_mystery'], npcId: 'clocktower_witness', hubBankId: 'carrier_deck_officer', glbSlot: 'g18_clocktower_pendulum.glb',
   palette: { skyTop: 0x090d29, skyMid: 0x1e3a5f, skyBot: 0x020617, fog: 0x172554, ground: 0x475569, groundAlt: 0x1e293b, wall: 0x334155, hero: 0x8b5cf6, accent: 0xfde047, item: 0x38bdf8 },

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Six Reusable 60 FPS Three.js WebGL2 + Rapier3D Camera-and-Control Rigs (Rig A..F)
-// unifying Wishsmith Genres G02..G06 and G08..G18 with Console Juice Bus, 3D Spatial Audio,
-// PS2 Nearest-Neighbor Pixel Textures, IndexedDB Memory Card, and R2 Smart GLB Slots.
+// unifying Wishsmith Genres G02..G06 and G08..G18 with 4-Era Shader Router, Console Juice Bus,
+// 3D Spatial Audio, Nearest-Neighbor Pixel Textures, IndexedDB Memory Card, and R2 Smart GLB Slots.
 
 import { THREE as T, Showcase3DCore } from '../showcase_3d_engine.js';
 import { createPixelAtlasTexture, createFootDropShadow } from '../ps2_retro_pipeline.js';
@@ -15,6 +15,9 @@ import {
   clamp, lerp, evalCatmullRom3D, PS2_CHAPTER_ATMOSPHERE_PRESETS,
   interpolateAtmospherePreset, evaluateHubNpcDialogue as evalAbiNpc
 } from './campaign_cartridge_abi_v1.js';
+import {
+  applyEraPipeline, notifyPassGateStage1Complete, getChronoEntry, ERA_IDS
+} from './era_pipeline_router.js';
 
 const GENRE_HERO60_CAST = Object.freeze({
   G02: { landmark: HERO60_URLS.glasshouse_tree, hero: HERO60_URLS.capybara, companion: HERO60_URLS.red_panda },
@@ -193,10 +196,35 @@ function createRuntime(ctx, cfg) {
     return (npcLine = mRes?.line || aRes?.text || 'Welcome to Wishsmith 3D!');
   }
 
+  const chrono = getChronoEntry(cfg.genreId || cfg.slug);
+  let eraPipeline = null;
+
+  function initEra(heroMeshes = []) {
+    if (!studio.isWebGL2 || eraPipeline) return eraPipeline;
+    eraPipeline = applyEraPipeline({
+      eraId: cfg.eraId || chrono?.eraId,
+      genreId: cfg.genreId || chrono?.genreId,
+      renderer: studio.renderer,
+      scene: studio.scene,
+      camera: studio.camera,
+      canvas: sc.canvas,
+      THREE: T,
+      calmMode: calm,
+      heroMeshes
+    });
+    return eraPipeline;
+  }
+
   function sfx(name, arg, pos = null, mType = 'crystal') {
     const on = typeof sc.audio?.isEnabled === 'function' ? sc.audio.isEnabled() : false;
     spatial.setEnabled(on); sc.audio?.play(name, arg);
-    if (on && pos) spatial.playSpatialModalHit({ x: pos.x || 0, y: pos.y || 0, z: pos.z || 0, material: mType, impulse: 0.72 });
+    if (on && pos) {
+      const baseImpulse = typeof arg === 'number' && Number.isFinite(arg) ? arg : 0.72;
+      const imp = eraPipeline?.eraId === ERA_IDS.ERA_IV
+        ? Math.max(0.18, eraPipeline.computeFoleyVolume(baseImpulse * 4.5, 0.14) * 3.0)
+        : 0.72;
+      spatial.playSpatialModalHit({ x: pos.x || 0, y: pos.y || 0, z: pos.z || 0, material: mType, impulse: imp });
+    }
   }
 
   function hud(sText, sub, tPos = null) {
@@ -205,13 +233,29 @@ function createRuntime(ctx, cfg) {
       VA.copy(tPos).project(studio.camera);
       if (VA.z <= 1) targetScreenPos = { x: clamp((VA.x + 1) * 0.5, 0.06, 0.94), y: clamp((1 - VA.y) * 0.5, 0.06, 0.94) };
     }
-    sc.setHud?.({ score: sText, sub, stage, maxStage, stars, scoreNum: score, targetScreenPos });
+    sc.setHud?.({
+      score: sText, sub, stage, maxStage, stars, scoreNum: score, targetScreenPos,
+      eraId: cfg.eraId || chrono?.eraId || '',
+      eraLabel: cfg.eraLabel || chrono?.eraLabel || '',
+      accessTier: cfg.accessTier || chrono?.accessTier || '',
+      accessBadge: cfg.accessBadge || chrono?.accessBadge || ''
+    });
   }
 
   function win(title, summary) {
     stars = 3; sfx('victory', 1);
+    eraPipeline?.triggerParticleBurst?.({ x: 0, y: 1.5, z: 0 }, pal.accent || 0xfacc15);
     const save = sc.memoryCard?.saveCampaignState;
     if (typeof save === 'function') Promise.resolve(save(cfg.slug, { genreId: cfg.genreId, stage, stars, scoreNum: score, cleared: true, updatedAt: Date.now() })).catch(() => {});
+    if (stage === 1) {
+      notifyPassGateStage1Complete({
+        genreId: cfg.genreId || chrono?.genreId,
+        slug: cfg.slug,
+        title: cfg.title || chrono?.title || title,
+        eraId: cfg.eraId || chrono?.eraId,
+        stage
+      });
+    }
     sc.onStageComplete?.({ stage, maxStage, stars, scoreNum: score, title, summary });
   }
 
@@ -226,6 +270,11 @@ function createRuntime(ctx, cfg) {
     const mem = studio.isWebGL2 && studio.renderer?.info?.memory ? studio.renderer.info.memory : { geometries: 0, textures: 0 };
     return {
       slug: cfg.slug, genreId: cfg.genreId, rigId: cfg.rigId, webgl2: Boolean(studio.isWebGL2),
+      eraId: cfg.eraId || chrono?.eraId || '',
+      eraLabel: cfg.eraLabel || chrono?.eraLabel || '',
+      accessTier: cfg.accessTier || chrono?.accessTier || '',
+      accessBadge: cfg.accessBadge || chrono?.accessBadge || '',
+      eraTelemetry: eraPipeline ? eraPipeline.getTelemetry() : null,
       meshCount: studio.isWebGL2 ? studio.countMeshes() : 0, stage, maxStage, stars, scoreNum: score,
       comfortMode: calm, coopMode: coop, lang, rapierReady, npcLine, calls, triangles: tris,
       geometries: mem.geometries || 0, textures: mem.textures || 0,
@@ -235,12 +284,13 @@ function createRuntime(ctx, cfg) {
     };
   }
 
-  function setCalm(v) { calm = Boolean(v); juice.setCalmMode(calm); spatial.setCalmMode(calm); }
+  function setCalm(v) { calm = Boolean(v); juice.setCalmMode(calm); spatial.setCalmMode(calm); eraPipeline?.setCalmMode?.(calm); }
   function setCoop(v) { coop = Boolean(v); }
   function flipLang() { lang = lang === 'en' ? 'es' : 'en'; talkNpc(); sfx('marimbaNote', lang === 'es' ? 6 : 3); }
   function dispose() {
     if (dead) return; dead = true;
     for (const fn of cleanups) { try { fn(); } catch (_e) {} }
+    if (eraPipeline) { try { eraPipeline.dispose(); } catch (_e) {} eraPipeline = null; }
     debris.dispose(); juice.dispose(); spatial.dispose();
     if (studio.isWebGL2) studio.dispose();
     for (const s of [texs, mats, geos]) { for (const x of s) { try { x.dispose(); } catch (_e) {} } s.clear(); }
@@ -251,7 +301,8 @@ function createRuntime(ctx, cfg) {
   }
 
   return {
-    studio, juice, spatial, debris, tex, mat, geo, mesh, inst, onClean, glbSlot, setAtmo, talkNpc, sfx, hud, win, render, info, setCalm, setCoop, flipLang, dispose, stub,
+    studio, juice, spatial, debris, tex, mat, geo, mesh, inst, onClean, glbSlot, setAtmo, talkNpc, initEra, sfx, hud, win, render, info, setCalm, setCoop, flipLang, dispose, stub,
+    get eraPipeline() { return eraPipeline; },
     get gl() { return Boolean(studio.isWebGL2); }, get calm() { return calm; }, get coop() { return coop; },
     get stage() { return stage; }, set stage(v) { stage = clamp(v, 1, maxStage); }, get maxStage() { return maxStage; },
     get score() { return score; }, set score(v) { score = v; }
@@ -263,6 +314,7 @@ function wrapRig(rt, h) {
     const raw = clamp(Number(dt) || 0.016, 0.001, 0.05), fr = rt.juice.consumeFrameDt(raw);
     h.step(fr.simDt, inp || {}, raw, fr.frozen);
     rt.debris.update(fr.simDt);
+    rt.eraPipeline?.update(fr.simDt);
     if (rt.gl) {
       rt.studio.updateParticles?.(fr.simDt);
       rt.studio.camera.getWorldDirection(VF);
@@ -361,6 +413,7 @@ export function createSplineRacerRig(ctx, cfg) {
   let u = 0, lat = 0, spd = 0.024, drift = 0, boost = 0, lap = 1, cpIdx = 1, lapT = 0, bumpCam = false, t = 0;
   const reset = () => { u = 0; lat = 0; spd = 0.022; drift = 0; boost = 0; lap = 1; cpIdx = 1; lapT = 0; buildTrack(rt.stage); };
   reset();
+  rt.initEra([kv]);
 
   return wrapRig(rt, {
     step(dt, inp) {
@@ -494,6 +547,7 @@ export function createIsometricTacticalRig(ctx, cfg) {
     u.spd = (rt.calm ? 0.78 : 1.15) + rt.stage * 0.14; u.x = path[0].x; u.z = path[0].z;
   };
   rebuild(rt.stage);
+  rt.initEra([hqF]);
 
   return wrapRig(rt, {
     step(dt, inp) {
@@ -636,6 +690,7 @@ export function createActionHubRig(ctx, cfg) {
     if (Math.hypot(body.x - npc.position.x, body.z - npc.position.z) < 4.2) { banner = rt.talkNpc(cfg.npcId || 'lantern_keeper'); rt.sfx('chime', 1, npc.position, 'crystal'); }
   }
   init();
+  rt.initEra([heroFb, npcFb]);
 
   return wrapRig(rt, {
     step(dt, inp) {
@@ -749,6 +804,7 @@ export function createSidePlaneRig(ctx, cfg) {
     if (f.hp <= 0) { f.on = false; f.m.visible = false; rt.score += 220; rt.sfx('coin', 1, f.m.position, 'crystal'); }
   }
   reset();
+  rt.initEra([heroFb]);
 
   return wrapRig(rt, {
     step(dt, inp) {
@@ -860,6 +916,7 @@ export function createTactileDioramaRig(ctx, cfg) {
     rt.sfx('marimbaNote', 2);
   }
   build(rt.stage);
+  rt.initEra([df]);
 
   return wrapRig(rt, {
     step(dt, inp) {
@@ -956,6 +1013,7 @@ export function createCoopPhysicsArenaRig(ctx, cfg) {
     } else rt.sfx('jump', 0.9, m1.position, 'metal');
   }
   reset();
+  rt.initEra([m1Fb, m2Fb]);
 
   return wrapRig(rt, {
     step(dt, inp) {

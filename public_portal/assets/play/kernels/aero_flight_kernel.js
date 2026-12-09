@@ -28,6 +28,14 @@ import {
   createSmartGlbTracker,
   createPs2PixelAtlas
 } from './ps2_asset_loader.js';
+import {
+  applyEraPipeline,
+  notifyPassGateStage1Complete,
+  ERA_IDS,
+  ERA_PROFILES,
+  ACCESS_TIERS,
+  ACCESS_BADGES
+} from './era_pipeline_router.js';
 
 const MAX_WAYPOINT_RINGS = 12;
 const MAX_THERMALS = 8;
@@ -947,9 +955,14 @@ function createFlightInstrumentHud(renderer) {
 
 export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
   slug: 'skybridge_ace_wing_ps2',
-  aliases: ['ace_wing_ps2', 'skybridge_flight_ps2'],
-  title: 'Skybridge Ace Wing PS2 — 20-Sortie 4-Force Flight',
-  shortTitle: 'Ace Wing PS2',
+  genreId: 'G19',
+  aliases: ['ace_wing_ps2', 'skybridge_flight_ps2', 'skybridge_ace_wing'],
+  title: 'Skybridge Ace Wing',
+  shortTitle: 'Skybridge Ace Wing',
+  eraId: ERA_IDS.ERA_II,
+  eraLabel: ERA_PROFILES[ERA_IDS.ERA_II].label,
+  accessTier: ACCESS_TIERS.ALL_ACCESS_PASS,
+  accessBadge: ACCESS_BADGES.ALL_ACCESS_PASS,
   category: '3D 4-Force Flight Sim',
   engine: 'three-webgl2',
   players: '1P · Keyboard / Mouse / Gamepad',
@@ -1043,7 +1056,7 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
       return {
         update(dt) {
           elapsed += dt;
-          studio.renderFallback('Skybridge Ace Wing PS2', 'WebGL2 unavailable — 2.5D flight telemetry', elapsed);
+          studio.renderFallback('Skybridge Ace Wing', 'WebGL2 unavailable — 2.5D flight telemetry', elapsed);
           ctx.onHud?.({
             score: `${scoreNum} pts`,
             sub: `Sortie ${sortieIdx + 1}/20 · 2.5D Fallback`,
@@ -1268,8 +1281,19 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
     }
     scene.add(aircraftRig);
 
-    // 4. Diegetic PS2 Flight Instrument HUD
+    // 4. Diegetic Flight Instrument HUD + Era II Shader Pipeline
     const flightHud = createFlightInstrumentHud(renderer);
+    const eraPipeline = applyEraPipeline({
+      eraId: ERA_IDS.ERA_II,
+      genreId: 'G19',
+      renderer,
+      scene,
+      camera,
+      canvas: ctx.canvas,
+      THREE,
+      calmMode: comfortMode,
+      heroMeshes: [aircraftRig]
+    });
 
     // 5. Flight State & Atmosphere Interpolation State
     const flightState = {
@@ -1471,6 +1495,16 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
 
       ctx.audio?.play('victory');
       juice.triggerGamepadRumble({ durationMs: 140, weakMagnitude: 0.4, strongMagnitude: 0.65 });
+
+      if (currentSortie.sortieNumber === 1) {
+        notifyPassGateStage1Complete({
+          genreId: 'G19',
+          slug: 'skybridge_ace_wing_ps2',
+          title: 'Skybridge Ace Wing',
+          eraId: ERA_IDS.ERA_II,
+          stage: 1
+        });
+      }
 
       ctx.onStageComplete?.({
         stage: currentSortie.sortieNumber,
@@ -1850,8 +1884,9 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
           !flightState.onGround || flightState.speed > 18
         );
 
-        // 10. Step Pooled Debris + Render Main 3D Scene + Diegetic PS2 Flight Instrument HUD (20 Hz texture upload)
+        // 10. Step Pooled Debris + Era II Pipeline + Render Main 3D Scene + Flight Instrument HUD
         debrisBurst.update(clampedRawDt);
+        eraPipeline.update(clampedRawDt);
         updateParticles(clampedRawDt);
         renderer.render(scene, camera);
         lastMainCalls = renderer.info?.render?.calls || 0;
@@ -1981,6 +2016,12 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
         const triangles = lastMainTris + 2;
         return {
           webgl2: studio.isWebGL2,
+          genreId: 'G19',
+          eraId: ERA_IDS.ERA_II,
+          eraLabel: ERA_PROFILES[ERA_IDS.ERA_II].label,
+          accessTier: ACCESS_TIERS.ALL_ACCESS_PASS,
+          accessBadge: ACCESS_BADGES.ALL_ACCESS_PASS,
+          eraTelemetry: eraPipeline.getTelemetry(),
           meshCount: studio.countMeshes(),
           stage: currentSortie.sortieNumber,
           maxStage: campaign.totalSorties,
@@ -2006,6 +2047,7 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
       },
 
       dispose() {
+        eraPipeline.dispose();
         flightHud.dispose();
         debrisBurst.dispose();
         leftTrail.dispose();

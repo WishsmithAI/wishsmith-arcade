@@ -5,6 +5,18 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://wishsmith.ai/parents/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/trust/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/training-data/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://wishsmith.ai/curriculum/</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -14,6 +26,86 @@
   </url>
   <url>
     <loc>https://wishsmith.ai/disclosures/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g01/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g02/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g03/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g04/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g05/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g06/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g07/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g08/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g09/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g10/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g11/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g12/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g13/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g14/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g15/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g16/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g17/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g18/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g19/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://wishsmith.ai/games/g20/</loc>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>

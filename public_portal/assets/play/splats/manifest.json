@@ -1,0 +1,25 @@
+{
+  "schema": "wishsmith.cleanroom.spz.v1",
+  "license": "MIT OR Apache-2.0",
+  "provenance": "100% clean-room procedural mathematical synthesis (zero closed APIs, zero third-party scans)",
+  "generatedBy": "scripts/bake_cleanroom_spz_dioramas.mjs",
+  "budgetBytesMax": 184320,
+  "assets": {
+    "G18": {
+      "genreId": "G18",
+      "slug": "clocktower_stealth_mystery_3d",
+      "eraId": "ERA_IV_2026_NEXTGEN_WEBGPU_SPLAT",
+      "file": "g18_clocktower_diorama.spz",
+      "url": "/assets/play/splats/g18_clocktower_diorama.spz",
+      "numPoints": 6264,
+      "bytesRaw": 68928,
+      "bytesGzip": 62741,
+      "bounds": [
+        -28,
+        28
+      ],
+      "seed": 20260418,
+      "sha256": "55872c35f21a5a8abb91906c563b9c6e6ad6d9c3b1fa6ad5cb5ae1b4477ccb35"
+    }
+  }
+}

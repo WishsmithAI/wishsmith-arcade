@@ -27,6 +27,13 @@ import {
   createSmartGlbTracker,
   createPs2PixelAtlas
 } from './ps2_asset_loader.js';
+import {
+  applyEraPipeline,
+  ERA_IDS,
+  ERA_PROFILES,
+  ACCESS_TIERS,
+  ACCESS_BADGES
+} from './era_pipeline_router.js';
 
 const SLUG = 'bramble_warp_hub_ps1';
 const STORAGE_KEY = 'wishsmith_mc_' + SLUG;
@@ -575,9 +582,14 @@ function buildPresetWaterPlane() {
 
 export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
   slug: SLUG,
+  genreId: 'G07',
   aliases: ['bramble_warp_hub', 'corridor_platformer_ps1', 'bramble_platformer_3d'],
-  title: 'Bramble Warp Hub: 25-Level PS1 Platformer 3D',
-  shortTitle: 'Bramble Warp 3D',
+  title: 'Bramble Warp-Hub Odyssey',
+  shortTitle: 'Bramble Odyssey',
+  eraId: ERA_IDS.ERA_II,
+  eraLabel: ERA_PROFILES[ERA_IDS.ERA_II].label,
+  accessTier: ACCESS_TIERS.FREE_FOREVER,
+  accessBadge: ACCESS_BADGES.FREE_FOREVER,
   category: '3D Platformer · 25 Levels',
   engine: 'three-webgl2',
   players: '1P · Keys / Gamepad / Click',
@@ -585,7 +597,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
   actions: [
     { id: 'return-hub', label: '🏛 Warp Hub' },
     { id: 'next-world', label: '🌍 World W1→W5' },
-    { id: 'psx-shader', label: '📺 PS1 Vertex Snap' },
+    { id: 'psx-shader', label: '📺 Retro Vertex Snap' },
     { id: 'hardcore-relic', label: '🏆 Hardcore Relic' },
     { id: 'toggle-lang', label: 'EN / ES' }
   ],
@@ -2720,7 +2732,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
             ? (bossState.fsm === 'vulnerable' ? 'BOSS DIZZY — SPIN ATTACK NOW!' : 'Jump Shockwave · Wait for Opening')
             : `Time ${levelTime.toFixed(1)}s / Relic ${activeLevel.timeRelicTargetS}s`;
         const flags = [
-          psxShaderOn ? 'PS1-Snap' : '',
+          psxShaderOn ? 'Retro-Snap' : '',
           hardcoreRelic ? 'Hardcore' : (mercyAssistActive ? 'Mercy-Shield' : '')
         ].filter(Boolean).join(' · ');
         subText = statusBannerT > 0 ? statusBanner : (flags ? `${modeTag} · ${flags}` : modeTag);
@@ -2740,6 +2752,18 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     // Boot cleanly into the 3D Warp Room Hub
     loadMemoryCard();
     enterHub(true);
+
+    const eraPipeline = applyEraPipeline({
+      eraId: ERA_IDS.ERA_II,
+      genreId: 'G07',
+      renderer,
+      scene,
+      camera,
+      canvas: ctx.canvas,
+      THREE,
+      calmMode: comfortMode,
+      heroMeshes: [hero]
+    });
 
     // ========================================================================
     // 14. Public World Instance Interface
@@ -2801,6 +2825,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
         }
 
         // Hero visual transform + squash-and-stretch + ribbon trail
+        eraPipeline.update(simDt);
         squashY = lerp(squashY, 1.0, clamp(rawDt * 12, 0, 1));
         hero.position.set(body.x, body.y, body.z);
         hero.rotation.y = heroYaw;
@@ -2912,7 +2937,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
           psxShaderOn = !psxShaderOn;
           psxUniforms.uPsxSnap.value = psxShaderOn ? 1.0 : 0.0;
           ctx.audio?.play('putt', 0.9);
-          showBanner(psxShaderOn ? 'PS1 320x240 Vertex Snap: ON' : 'PS2 Smooth Shading: ON', 1.8);
+          showBanner(psxShaderOn ? '320x240 Vertex Snap: ON' : '6th-Gen Smooth Shading: ON', 1.8);
         } else if (actionId === 'hardcore-relic') {
           hardcoreRelic = !hardcoreRelic;
           if (hardcoreRelic) {
@@ -2981,6 +3006,12 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
         const totalRelics = Object.keys(saveState.relics).length;
         return {
           webgl2: studio.isWebGL2,
+          genreId: 'G07',
+          eraId: ERA_IDS.ERA_II,
+          eraLabel: ERA_PROFILES[ERA_IDS.ERA_II].label,
+          accessTier: ACCESS_TIERS.FREE_FOREVER,
+          accessBadge: ACCESS_BADGES.FREE_FOREVER,
+          eraTelemetry: eraPipeline.getTelemetry(),
           meshCount: studio.countMeshes(),
           mode,
           activeWorld,
@@ -3013,6 +3044,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       },
 
       dispose() {
+        eraPipeline.dispose();
         debrisPool.dispose();
         ribbonTrail.dispose();
         juice.dispose();

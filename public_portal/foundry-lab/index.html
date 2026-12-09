@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="wishsmith-kid-safe" content="true" />
-  <meta name="description" content="Wishsmith AI Private Console Foundry Playtest Lab — PS1/PS2 Flagship 3D Kernels, 3-Slot Memory Card, Calm Sensory -18 LUFS &amp; Bilingual AAC." />
+  <meta name="description" content="Wishsmith AI Private Console Foundry Playtest Lab — 4-Era Flagship 3D Kernels (1994 to 2026), 3-Slot Memory Card, Calm Sensory -23 LUFS &amp; Bilingual AAC." />
   <title>Foundry Lab Console — Wishsmith AI</title>
   <link rel="icon" type="image/png" href="https://packs.wishsmith.ai/brand/wishsmith_mark_512.png" crossorigin="anonymous" />
   <link rel="apple-touch-icon" href="https://packs.wishsmith.ai/brand/wishsmith_mark_512.png" crossorigin="anonymous" />
@@ -38,14 +38,14 @@
       justify-content: space-between; gap: 0.5rem; align-items: center;
     }
     .play-selector-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 0.55rem; margin-bottom: 0.85rem;
     }
     .play-pill {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.18rem;
       text-align: left; padding: 0.56rem 0.74rem; border-radius: 10px;
       background: var(--panel-alt); border: 1px solid var(--border); color: var(--fg);
-      cursor: pointer; min-width: 0;
+      cursor: pointer; min-width: 0; white-space: normal; overflow-wrap: anywhere;
     }
     .play-pill.is-active {
       border-color: var(--gold);
@@ -58,6 +58,16 @@
     }
     .play-pill-title { font-size: 0.86rem; font-weight: 700; color: var(--fg); }
     .play-pill.is-active .play-pill-title { color: var(--gold); }
+    .play-pill-tier {
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .play-pill-tier.tier-free { color: var(--mint); }
+    .play-pill-tier.tier-pass { color: var(--gold); }
+    .era-shelf-block { margin-top: 0.75rem; }
+    .era-shelf-title {
+      font-size: 0.8rem; font-weight: 700; color: var(--cyan);
+      margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.03em;
+    }
     .play-hud-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 0.65rem; padding: 0.7rem 0.9rem; background: #0d152a;
@@ -73,7 +83,7 @@
     #play-hud-score { color: var(--mint); font-weight: 700; }
     #play-hud-sub { color: var(--muted); }
     .play-hud-actions { display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; }
-    .play-hud-actions button { padding: 0.35rem 0.65rem; font-size: 0.77rem; }
+    .play-hud-actions button { padding: 0.35rem 0.65rem; font-size: 0.77rem; white-space: normal; }
     .play-hud-actions button.is-on { border-color: var(--mint); color: var(--mint); background: #143642; }
     .play-toolbar-row {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -147,8 +157,8 @@
     }
     .legacy-bench-drawer summary { cursor: pointer; font-weight: 700; color: var(--muted); }
     .legacy-bench-grid {
-      margin-top: 0.75rem; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.45rem;
+      margin-top: 0.55rem; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 0.45rem;
     }
     body.is-calm-mode * {
       transition-duration: 0.01ms !important;
@@ -163,25 +173,26 @@
       <a class="brand-mark" href="/"><img class="brand-logo" src="https://packs.wishsmith.ai/brand/wishsmith_mark_512.png" width="26" height="26" alt="" crossorigin="anonymous" /><span>Wishsmith AI · Foundry Lab</span></a>
       <nav class="site-nav" aria-label="Foundry Navigation">
         <a href="/">Public Overview</a>
+        <a href="/parents/">Parents</a>
+        <a href="/trust/">Trust</a>
+        <a href="/training-data/">AB 2013</a>
         <a href="/curriculum/">K-8 Curriculum</a>
-        <a href="/compliance/">Compliance</a>
-        <a href="/disclosures/">Prior Art</a>
       </nav>
     </div>
     <div class="badge-row">
       <span class="badge gold">Private Console Foundry · Authenticated Session</span>
       <span class="badge mint" data-coi-badge>COI: Verifying SharedArrayBuffer...</span>
-      <span class="badge" id="calm-audio-badge">Audio: Standard (-18 LUFS Ready)</span>
-      <span class="badge" id="play-gamepad-pill">Gamepad: Ready (Xbox / DualShock / Switch)</span>
+      <span class="badge" id="calm-audio-badge">Audio: Calm -23 LUFS Ready</span>
+      <span class="badge" id="play-gamepad-pill">Gamepad: Ready (USB / Bluetooth Gamepad)</span>
     </div>
-    <h1>PS1 / PS2 3D Flagship Kernel Playtest Bench</h1>
+    <h1>4-Era 3D Flagship Console Playtest Bench</h1>
   </header>
 
   <main>
-    <section class="wing" id="foundry-memory-card" aria-label="3-Slot PS2 Memory Card Manager">
+    <section class="wing" id="foundry-memory-card" aria-label="3-Slot Console Memory Card Manager">
       <div class="mc-bar">
-        <div class="mc-group" role="group" aria-label="Select PS2 Memory Card Slot">
-          <span class="badge gold">PS2 Memory Card</span>
+        <div class="mc-group" role="group" aria-label="Select Console Memory Card Slot">
+          <span class="badge gold">3-Slot Memory Card</span>
           <button type="button" class="mc-slot-btn is-active" id="btn-mc-slot-1" data-mc-slot="slot_1" aria-pressed="true">Slot 1</button>
           <button type="button" class="mc-slot-btn" id="btn-mc-slot-2" data-mc-slot="slot_2" aria-pressed="false">Slot 2</button>
           <button type="button" class="mc-slot-btn" id="btn-mc-slot-3" data-mc-slot="slot_3" aria-pressed="false">Slot 3</button>
@@ -194,6 +205,8 @@
           <input type="file" id="input-mc-import" accept=".wsh,text/plain" hidden />
           <button type="button" id="btn-hardcore-relic" aria-pressed="false">Hardcore Relic: OFF</button>
           <button type="button" id="btn-mc-clear">Clear Slot</button>
+          <button type="button" id="btn-wsh1-pqc-inspect" data-wsh1-pqc-trigger="1" aria-label="Verify WSH1 post-quantum provenance certificate">[WSH1 PQC VERIFIED &#10003;]</button>
+          <button type="button" id="btn-parent-pass-drawer" data-open-parent-drawer="true">Parent Pass</button>
         </div>
         <div class="mc-npc-strip">
           <span id="mc-npc-dialogue">Hub Keeper: Welcome to Memory Card Slot 1. Select any flagship 3D portal to begin.</span>
@@ -202,35 +215,39 @@
       </div>
     </section>
 
-    <section class="wing" id="playable-deck" aria-label="Primary PS1/PS2 Flagship Kernels">
+    <section class="wing" id="playable-deck" aria-label="Primary 4-Era Flagship Kernels">
       <div class="wing-header">
         <h2>Primary Flagship 3D Kernels (<code>CampaignCartridgeABI v1</code>)</h2>
-        <span class="wing-tag">G01 Voxel · G07 Platformer · G19 Flight · G20 Calm AAC</span>
+        <span class="wing-tag">8 Free-Forever Full Games · 12 Stage-1-Free Pass Campaigns</span>
       </div>
 
       <div class="play-selector-strip" role="group" aria-label="Select Primary Flagship Kernel">
-          <button type="button" class="play-pill flagship-pill is-active" data-game-slug="voxel_frontier_ps2" aria-pressed="true">
-            <span class="play-pill-cat">G01 · PS2 Voxel Survival</span>
-            <span class="play-pill-title">Voxel Frontier PS2</span>
+          <button type="button" class="play-pill flagship-pill is-active" data-game-slug="voxel_frontier_ps2" data-game-id="G01" aria-pressed="true">
+            <span class="play-pill-cat">G01 · 2015 HD PBR Voxel</span>
+            <span class="play-pill-title">Voxel Realms</span>
+            <span class="play-pill-tier tier-free">FREE FOREVER • FULL GAME</span>
           </button>
-          <button type="button" class="play-pill flagship-pill" data-game-slug="bramble_warp_hub_ps1" aria-pressed="false">
-            <span class="play-pill-cat">G07 · PS1 Corridor Platformer</span>
-            <span class="play-pill-title">Bramble Warp Hub PS1</span>
+          <button type="button" class="play-pill flagship-pill" data-game-slug="bramble_warp_hub_ps1" data-game-id="G07" aria-pressed="false">
+            <span class="play-pill-cat">G07 · 2002 6th-Gen Platformer</span>
+            <span class="play-pill-title">Bramble Odyssey</span>
+            <span class="play-pill-tier tier-free">FREE FOREVER • FULL GAME</span>
           </button>
-          <button type="button" class="play-pill flagship-pill" data-game-slug="skybridge_ace_wing_ps2" aria-pressed="false">
+          <button type="button" class="play-pill flagship-pill" data-game-slug="skybridge_ace_wing_ps2" data-game-id="G19" aria-pressed="false">
             <span class="play-pill-cat">G19 · 120Hz 4-Force Flight</span>
-            <span class="play-pill-title">Skybridge Ace Wing PS2</span>
+            <span class="play-pill-title">Skybridge Ace Wing</span>
+            <span class="play-pill-tier tier-pass">STAGE 1 FREE • FULL CAMPAIGN IN PASS</span>
           </button>
-          <button type="button" class="play-pill flagship-pill" data-game-slug="calm_aac_discovery_island" aria-pressed="false">
-            <span class="play-pill-cat">G20 · -18 LUFS · EN/ES AAC</span>
-            <span class="play-pill-title">Calm AAC Island</span>
+          <button type="button" class="play-pill flagship-pill" data-game-slug="calm_aac_discovery_island" data-game-id="G20" aria-pressed="false">
+            <span class="play-pill-cat">G20 · -23 LUFS · EN/ES AAC</span>
+            <span class="play-pill-title">Whisperwood Garden</span>
+            <span class="play-pill-tier tier-free">FREE FOREVER • FULL GAME</span>
           </button>
       </div>
 
       <div class="play-hud-bar">
         <div class="play-hud-meta">
           <div class="play-hud-title-row">
-            <h3 class="play-hud-title" id="play-hud-title">Voxel Frontier PS2 — 3D Survival Kernel</h3>
+            <h3 class="play-hud-title" id="play-hud-title">Voxel Realms: Five Shrines</h3>
             <span class="badge" id="play-stage-badge">Stage 1</span>
             <span class="badge gold" id="play-medal-badge">&#9734;&#9734;&#9734;</span>
           </div>
@@ -241,8 +258,8 @@
         </div>
         <div class="play-hud-actions">
           <button type="button" id="btn-play-audio" aria-pressed="false">&#9835; Sound</button>
-          <button type="button" id="btn-play-comfort" aria-pressed="false">Calm Sensory (-18 LUFS)</button>
-          <button type="button" id="btn-aac-dock" aria-pressed="false">Bilingual AAC Dock</button>
+          <button type="button" id="btn-play-comfort" aria-pressed="false">Calm (-23 LUFS)</button>
+          <button type="button" id="btn-aac-dock" aria-pressed="false">Bilingual AAC</button>
           <button type="button" id="btn-play-coop" aria-pressed="false">1P / 2P</button>
           <button type="button" id="btn-play-reset">Reset</button>
           <button type="button" id="btn-play-remix">Share #r=</button>
@@ -261,7 +278,7 @@
             <div class="play-victory-card">
               <div class="victory-stars" id="victory-stars">&#9733;&#9733;&#9733;</div>
               <h4 id="victory-title">Stage Complete!</h4>
-              <p id="victory-summary">Saved automatically to active PS2 Memory Card slot.</p>
+              <p id="victory-summary">Saved automatically to active 3-Slot Console Memory Card.</p>
               <div class="play-victory-btns">
                 <button type="button" class="btn-primary" id="btn-victory-next">Next Stage &rarr;</button>
                 <button type="button" id="btn-victory-replay">Replay</button>
@@ -316,72 +333,106 @@
       <div class="play-remix-banner" id="play-remix-status" aria-live="polite"></div>
 
       <details class="legacy-bench-drawer" id="genre-20-gallery-drawer">
-        <summary>20-Genre 3D Cartridge Switcher Gallery (G02..G18 · 6 Shared WebGL2 + Rapier3D Rigs · Zero Canvas2D)</summary>
-        <div class="legacy-bench-grid" role="group" aria-label="16 Unified 3D Genre Worlds">
-          <button type="button" class="play-pill legacy-pill" data-game-slug="sunmeadow_cozy_village_3d" aria-pressed="false">
-            <span class="play-pill-cat">G02 · Cozy Life-Sim</span>
-            <span class="play-pill-title">Sunmeadow Farm</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="prism_arena_blaster_3d" aria-pressed="false">
-            <span class="play-pill-cat">G03 · Arena Blaster</span>
-            <span class="play-pill-title">Prism Blaster</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="tether_duo_foundry_3d" aria-pressed="false">
-            <span class="play-pill-cat">G04 · Co-Op Physics</span>
-            <span class="play-pill-title">Tether Duo 3D</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="starling_sanctuary_pets_3d" aria-pressed="false">
-            <span class="play-pill-cat">G05 · Creature RPG</span>
-            <span class="play-pill-title">Starling Pets</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="hearthside_kitchen_tycoon_3d" aria-pressed="false">
-            <span class="play-pill-cat">G06 · Cooking Tycoon</span>
-            <span class="play-pill-title">Hearthside Kitchen</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="ember_crypt_lockkey_3d" aria-pressed="false">
-            <span class="play-pill-cat">G08 · Action Roguelike</span>
-            <span class="play-pill-title">Ember Crypt</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="starfall_horde_survivor_3d" aria-pressed="false">
-            <span class="play-pill-cat">G09 · Bullet Heaven</span>
-            <span class="play-pill-title">Starfall Survivor</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="gearworks_factory_belt_3d" aria-pressed="false">
-            <span class="play-pill-cat">G10 · Automation</span>
-            <span class="play-pill-title">Gearworks Factory</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="bastion_lane_defense_3d" aria-pressed="false">
-            <span class="play-pill-cat">G11 · Tower Defense</span>
-            <span class="play-pill-title">Bastion Defense</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="sunset_circuit_kart_3d" aria-pressed="false">
-            <span class="play-pill-cat">G12 · Spline Racer</span>
-            <span class="play-pill-title">Sunset Kart 3D</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="turbo_mech_arena_sports_3d" aria-pressed="false">
-            <span class="play-pill-cat">G13 · Arena Sports</span>
-            <span class="play-pill-title">Turbo Mech Sports</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="solaris_colony_builder_3d" aria-pressed="false">
-            <span class="play-pill-cat">G14 · Colony Builder</span>
-            <span class="play-pill-title">Solaris Colony</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="runic_tabletop_deck_3d" aria-pressed="false">
-            <span class="play-pill-cat">G15 · Tactical Deck</span>
-            <span class="play-pill-title">Runic Deck Grid</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="spotlight_rhythm_stage_3d" aria-pressed="false">
-            <span class="play-pill-cat">G16 · Party Rhythm</span>
-            <span class="play-pill-title">Spotlight Rhythm</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="portal_vault_sokoban_3d" aria-pressed="false">
-            <span class="play-pill-cat">G17 · Portal Sokoban</span>
-            <span class="play-pill-title">Portal Vault</span>
-          </button>
-          <button type="button" class="play-pill legacy-pill" data-game-slug="clocktower_stealth_mystery_3d" aria-pressed="false">
-            <span class="play-pill-cat">G18 · Stealth Mystery</span>
-            <span class="play-pill-title">Clocktower Mystery</span>
-          </button>
+        <summary>4 Historical Era Shelves (All 20 3D Worlds · Era I 1994 to Era IV 2026)</summary>
+        <div class="era-shelf-block" data-era-id="era_1_1994">
+          <div class="era-shelf-title">Era I · 1994 32-Bit Polygon (2 Free · 3 Pass)</div>
+          <div class="legacy-bench-grid" role="group" aria-label="Era I · 1994 32-Bit Polygon (2 Free · 3 Pass)">
+            <button type="button" class="play-pill legacy-pill" data-game-slug="sunset_circuit_kart_3d" data-game-id="G12" aria-pressed="false">
+              <span class="play-pill-cat">G12 · FREE FOREVER</span>
+              <span class="play-pill-title">Sunset Circuit &#39;94</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="ember_crypt_lockkey_3d" data-game-id="G08" aria-pressed="false">
+              <span class="play-pill-cat">G08 · FREE FOREVER</span>
+              <span class="play-pill-title">Ember Crypt &#39;93</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="prism_arena_blaster_3d" data-game-id="G03" aria-pressed="false">
+              <span class="play-pill-cat">G03 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Prism Blaster &#39;95</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="turbo_mech_arena_sports_3d" data-game-id="G13" aria-pressed="false">
+              <span class="play-pill-cat">G13 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Mech Bowl &#39;96</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="spotlight_rhythm_stage_3d" data-game-id="G16" aria-pressed="false">
+              <span class="play-pill-cat">G16 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Spotlight &#39;95</span>
+            </button>
+          </div>
+        </div>
+        <div class="era-shelf-block" data-era-id="era_2_2002">
+          <div class="era-shelf-title">Era II · 2002 6th-Gen Shader (2 Free · 3 Pass)</div>
+          <div class="legacy-bench-grid" role="group" aria-label="Era II · 2002 6th-Gen Shader (2 Free · 3 Pass)">
+            <button type="button" class="play-pill legacy-pill" data-game-slug="bramble_warp_hub_ps1" data-game-id="G07" aria-pressed="false">
+              <span class="play-pill-cat">G07 · FREE FOREVER</span>
+              <span class="play-pill-title">Bramble Odyssey</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="tether_duo_foundry_3d" data-game-id="G04" aria-pressed="false">
+              <span class="play-pill-cat">G04 · FREE FOREVER</span>
+              <span class="play-pill-title">Tether Duo Co-Op</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="skybridge_ace_wing_ps2" data-game-id="G19" aria-pressed="false">
+              <span class="play-pill-cat">G19 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Skybridge Ace Wing</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="starling_sanctuary_pets_3d" data-game-id="G05" aria-pressed="false">
+              <span class="play-pill-cat">G05 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Starling Resort</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="runic_tabletop_deck_3d" data-game-id="G15" aria-pressed="false">
+              <span class="play-pill-cat">G15 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Runic Gambit</span>
+            </button>
+          </div>
+        </div>
+        <div class="era-shelf-block" data-era-id="era_3_2015">
+          <div class="era-shelf-title">Era III · 2015 HD Indie PBR (2 Free · 3 Pass)</div>
+          <div class="legacy-bench-grid" role="group" aria-label="Era III · 2015 HD Indie PBR (2 Free · 3 Pass)">
+            <button type="button" class="play-pill legacy-pill" data-game-slug="voxel_frontier_ps2" data-game-id="G01" aria-pressed="false">
+              <span class="play-pill-cat">G01 · FREE FOREVER</span>
+              <span class="play-pill-title">Voxel Realms</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="sunmeadow_cozy_village_3d" data-game-id="G02" aria-pressed="false">
+              <span class="play-pill-cat">G02 · FREE FOREVER</span>
+              <span class="play-pill-title">Sunmeadow Town</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="bastion_lane_defense_3d" data-game-id="G11" aria-pressed="false">
+              <span class="play-pill-cat">G11 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Bastion Defense</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="starfall_horde_survivor_3d" data-game-id="G09" aria-pressed="false">
+              <span class="play-pill-cat">G09 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Starfall Survivor</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="gearworks_factory_belt_3d" data-game-id="G10" aria-pressed="false">
+              <span class="play-pill-cat">G10 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Gearworks Foundry</span>
+            </button>
+          </div>
+        </div>
+        <div class="era-shelf-block" data-era-id="era_4_2026">
+          <div class="era-shelf-title">Era IV · 2026 Next-Gen Splat &amp; Sensory (2 Free · 3 Pass)</div>
+          <div class="legacy-bench-grid" role="group" aria-label="Era IV · 2026 Next-Gen Splat &amp; Sensory (2 Free · 3 Pass)">
+            <button type="button" class="play-pill legacy-pill" data-game-slug="calm_aac_discovery_island" data-game-id="G20" aria-pressed="false">
+              <span class="play-pill-cat">G20 · FREE FOREVER</span>
+              <span class="play-pill-title">Whisperwood Garden</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="solaris_colony_builder_3d" data-game-id="G14" aria-pressed="false">
+              <span class="play-pill-cat">G14 · FREE FOREVER</span>
+              <span class="play-pill-title">Solaris Sanctuary</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="clocktower_stealth_mystery_3d" data-game-id="G18" aria-pressed="false">
+              <span class="play-pill-cat">G18 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Clocktower Mystery</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="portal_vault_sokoban_3d" data-game-id="G17" aria-pressed="false">
+              <span class="play-pill-cat">G17 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Portal Vault</span>
+            </button>
+            <button type="button" class="play-pill legacy-pill" data-game-slug="hearthside_kitchen_tycoon_3d" data-game-id="G06" aria-pressed="false">
+              <span class="play-pill-cat">G06 · STAGE 1 FREE • PASS</span>
+              <span class="play-pill-title">Hearthside Bistro</span>
+            </button>
+          </div>
         </div>
       </details>
 
@@ -445,7 +496,7 @@
           </table>
           <div class="controls">
             <button type="button" id="btn-probe-packs">Re-Probe R2 HTTP 206 Range</button>
-            <a class="btn-link" href="/disclosures/PROVENANCE.json">Inspect WSH1 Provenance</a>
+            <a class="btn-link" href="/trust/">Trust &amp; WSH1 Provenance</a>
           </div>
         </div>
         <div class="card">
@@ -462,6 +513,9 @@
       Copyright &copy; 2026 Wishsmith AI. Portal runtime &amp; scripts licensed <code>MIT OR Apache-2.0</code>; creator export templates <code>MIT / CC0-1.0</code>; <code>TR-01..TR-09</code> defensive disclosures <code>CC-BY-4.0</code>. Zero third-party cookies, zero trackers, zero external CDNs.
     </div>
     <div class="contact-strip">
+      <span><a href="/parents/">Parents &amp; Calm Portal</a></span>
+      <span><a href="/trust/">Trust Center</a></span>
+      <span><a href="/training-data/">AB 2013 Training Data</a></span>
       <span>Support: <a href="mailto:support@wishsmith.ai">support@wishsmith.ai</a></span>
       <span>Legal: <a href="mailto:legal@wishsmith.ai">legal@wishsmith.ai</a></span>
       <span>DMCA Agent: <a href="mailto:dmca@wishsmith.ai">dmca@wishsmith.ai</a></span>
@@ -470,8 +524,11 @@
     </div>
   </footer>
   <script src="/assets/shared/edge_guard.js?v=fe5b7b9d" defer></script>
-  <script type="module" src="/assets/play/arcade_worlds.js?v=0b140a51"></script>
-  <script src="/assets/play/console.js?v=f1f8f598" defer></script>
+  <script src="/assets/shared/wishsmith_cold_boot_v1.js?v=87cf5fa4" defer></script>
+  <script src="/assets/shared/wsh_provenance_inspector.js?v=e31fdc2f" defer></script>
+  <script src="/assets/shared/parental_gate_and_pass.js?v=fd925bf4" defer></script>
+  <script type="module" src="/assets/play/arcade_worlds.js?v=df3fa06a"></script>
+  <script src="/assets/play/console.js?v=343f1088" defer></script>
 <!--/email_off-->
 </body>
 </html>

@@ -1,0 +1,31 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["WISHSMITH1.ai.wishsmith.arcade"],
+        "components": [
+          {
+            "/": "/games/g*",
+            "comment": "Canonical G01..G20 Universal Link game landing pages"
+          },
+          {
+            "/": "/parents/*",
+            "comment": "Neurodivergent Sensory and Homeschool Parent Portal"
+          },
+          {
+            "/": "/trust/*",
+            "comment": "Clean-Room Provenance and COPPA Zero-Telemetry Trust Center"
+          },
+          {
+            "/": "/training-data/*",
+            "comment": "California AB 2013 Statutory Training Data Transparency Disclosure"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["WISHSMITH1.ai.wishsmith.arcade"]
+  }
+}

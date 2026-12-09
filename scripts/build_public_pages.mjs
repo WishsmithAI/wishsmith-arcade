@@ -9,6 +9,10 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { renderHomeHtml } from './portal_templates/home_template.mjs';
 import { renderCurriculumHtml } from './portal_templates/curriculum_template.mjs';
+import { renderParentsHtml } from './portal_templates/parents_portal_template.mjs';
+import { renderTrustHtml, renderTrainingDataAb2013Html } from './portal_templates/trust_and_ab2013_templates.mjs';
+import { renderGameLandingHtml } from './portal_templates/game_landing_template.mjs';
+import { renderPublicConsoleHtml } from './portal_templates/public_console_template.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +34,25 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+function scrubPublicUiTrademarks(text) {
+  return String(text || '')
+    .replaceAll('PlayStation 1 &amp; PlayStation 2-era', '1994 32-Bit &amp; 2002 6th-Gen')
+    .replaceAll('PlayStation 1 & PlayStation 2-era', '1994 32-Bit & 2002 6th-Gen')
+    .replaceAll('PlayStation 1/2', '1994 32-Bit & 2002 6th-Gen')
+    .replaceAll('PS1 / PS2', '1994 / 2002 Classic 3D')
+    .replaceAll('PS1/PS2-grade', '4-Era 3D')
+    .replaceAll('PS1/PS2-Grade', '4-Era 3D')
+    .replaceAll('PS1/PS2', '4-Era 3D')
+    .replaceAll('Voxel Frontier PS2', 'Voxel Frontier (2002 6th-Gen)')
+    .replaceAll('Bramble Warp Hub PS1', 'Bramble Warp Hub (1994 32-Bit)')
+    .replaceAll('Skybridge Ace Wing PS2', 'Skybridge Ace Wing (2002 6th-Gen)')
+    .replaceAll('voxel-frontier-ps2', 'voxel-frontier-6thgen')
+    .replaceAll('bramble-warp-hub-ps1', 'bramble-warp-hub-32bit')
+    .replaceAll('skybridge-ace-wing-ps2', 'skybridge-ace-wing-6thgen')
+    .replaceAll('Xbox / DualShock / Switch Pro', 'USB / Bluetooth Gamepad')
+    .replaceAll('Xbox / DualShock / Switch', 'USB / Bluetooth Gamepad');
+}
+
 function readSiteConfig() {
   const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
   const cfg = JSON.parse(raw);
@@ -38,7 +61,23 @@ function readSiteConfig() {
   if (!cfg.floridaSunbizActive && /\bLLC\b/i.test(entityName)) {
     throw new Error('Pre-LLC entity guard triggered: floridaSunbizActive is false but entityName includes LLC.');
   }
-  return { ...cfg, entityName };
+  const launchMode = cfg.launchMode === 'public_console' ? 'public_console' : 'stealth_foundry';
+  return { ...cfg, entityName, launchMode };
+}
+
+function readGamesManifest() {
+  const manifestPath = path.join(SRC_DIR, 'games_manifest_v1.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const games = Array.isArray(manifest.games) ? manifest.games : [];
+  if (games.length !== 20) {
+    throw new Error(`Expected 20 games in games_manifest_v1.json, got ${games.length}`);
+  }
+  const freeCount = games.filter((g) => g.isFreeForever === true).length;
+  const passCount = games.filter((g) => g.isFreeForever === false).length;
+  if (freeCount !== 8 || passCount !== 12) {
+    throw new Error(`Expected 8 Free-Forever and 12 Pass games, got ${freeCount}/${passCount}`);
+  }
+  return manifest;
 }
 
 function ensureDir(dirPath) {
@@ -75,9 +114,12 @@ function renderTopNav(cfg, activeRoute) {
   const logoUrl = `${packsOrigin}${escapeHtml(logoPath.startsWith('/') ? logoPath : '/' + logoPath)}`;
   const links = [
     { href: '/', label: 'Home', key: 'home' },
+    { href: '/parents/', label: 'Parents', key: 'parents' },
+    { href: '/trust/', label: 'Trust', key: 'trust' },
+    { href: '/training-data/', label: 'AB 2013', key: 'training-data' },
     { href: '/curriculum/', label: 'K-8 Curriculum', key: 'curriculum' },
     { href: '/compliance/', label: 'Compliance', key: 'compliance' },
-    { href: '/disclosures/', label: 'Prior Art (TR-01..09)', key: 'disclosures' }
+    { href: '/disclosures/', label: 'Prior Art', key: 'disclosures' }
   ];
   const navItems = links
     .map((item) => {
@@ -218,6 +260,9 @@ function renderFooter(cfg) {
       Copyright &copy; 2026 ${e}. Portal runtime &amp; scripts licensed <code>MIT OR Apache-2.0</code>; creator export templates <code>MIT / CC0-1.0</code>; <code>TR-01..TR-09</code> defensive disclosures <code>CC-BY-4.0</code>. Zero third-party cookies, zero trackers, zero external CDNs.
     </div>
     <div class="contact-strip">
+      <span><a href="/parents/">Parents &amp; Calm Portal</a></span>
+      <span><a href="/trust/">Trust Center</a></span>
+      <span><a href="/training-data/">AB 2013 Training Data</a></span>
       <span>Support: <a href="mailto:${escapeHtml(c.support)}">${escapeHtml(c.support)}</a></span>
       <span>Legal: <a href="mailto:${escapeHtml(c.legal)}">${escapeHtml(c.legal)}</a></span>
       <span>DMCA Agent: <a href="mailto:${escapeHtml(c.dmca)}">${escapeHtml(c.dmca)}</a></span>
@@ -383,7 +428,7 @@ ${renderTopNav(cfg, 'compliance')}
         <span class="wing-tag">Manifest SHA-256: da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</span>
       </div>
       <p class="section-note">
-        Published pursuant to California Civil Code § 3111 (AB 2013). All training rows used for ${e} adapter cartridges are cryptographically audited in our clean-room manifest (<code>3,868</code> locked shards, <code>0/181</code> contamination leaks).
+        Published pursuant to California Civil Code § 3111 (AB 2013). See our full 12-heading statutory breakdown at <a href="/training-data/"><code>/training-data/</code></a> and our 194-rule clean-room provenance report at <a href="/trust/"><code>/trust/</code></a>. All training rows used for ${e} adapter cartridges are cryptographically audited in our clean-room manifest (<code>3,868</code> locked shards, <code>0/181</code> contamination leaks).
       </p>
       <div class="table-wrap">
         <table>
@@ -590,9 +635,19 @@ function renderRobotsTxt(cfg) {
   ].join('\n');
 }
 
-function renderSitemapXml(cfg) {
+function renderSitemapXml(cfg, manifest) {
   const base = cfg.canonicalOrigin.replace(/\/+$/, '');
-  const routes = ['/', '/curriculum/', '/compliance/', '/disclosures/'];
+  const gameRoutes = (manifest?.games || []).map((g) => g.canonicalPath);
+  const routes = [
+    '/',
+    '/parents/',
+    '/trust/',
+    '/training-data/',
+    '/curriculum/',
+    '/compliance/',
+    '/disclosures/',
+    ...gameRoutes
+  ];
   const urls = routes
     .map(
       (r) => `  <url>\n    <loc>${base}${r}</loc>\n    <changefreq>weekly</changefreq>\n  </url>`
@@ -780,6 +835,22 @@ async function main() {
     stampClientCopyright(path.join(DIST_DIR, 'assets', rel));
   }
   stampClientCopyright(path.join(DIST_DIR, '_worker.js'));
+  const distWorkerPath = path.join(DIST_DIR, '_worker.js');
+  if (fs.existsSync(distWorkerPath)) {
+    fs.writeFileSync(distWorkerPath, scrubPublicUiTrademarks(fs.readFileSync(distWorkerPath, 'utf8')), 'utf8');
+  }
+
+  // Copy games_manifest_v1.json and .well-known Universal Link / App Links descriptors.
+  const manifest = readGamesManifest();
+  fs.copyFileSync(path.join(SRC_DIR, 'games_manifest_v1.json'), path.join(DIST_DIR, 'games_manifest_v1.json'));
+  ensureDir(path.join(DIST_DIR, '.well-known'));
+  for (const wkFile of ['apple-app-site-association', 'assetlinks.json']) {
+    const srcWk = path.join(SRC_DIR, '.well-known', wkFile);
+    if (!fs.existsSync(srcWk)) {
+      throw new Error(`Missing required .well-known file: ${srcWk}`);
+    }
+    fs.copyFileSync(srcWk, path.join(DIST_DIR, '.well-known', wkFile));
+  }
 
   // Stamp deterministic ?v=<sha8> on relative ES module imports in dist_public_pages/assets/play/*.js
   // so Cloudflare immutable edge caching always serves the latest 3D world modules.
@@ -834,6 +905,7 @@ async function main() {
       };
       const allKernelDeps = [
         'campaign_cartridge_abi_v1.js',
+        'era_pipeline_router.js',
         'rapier3d_runtime.js',
         'console_juice_bus.js',
         'spatial_audio_bus.js',
@@ -903,19 +975,32 @@ async function main() {
     }
   }
   if (homepageMode === 'launch_portal') {
-    writeBoth('index.html', stampAssetUrls(renderHomeHtml(cfg, templateHelpers)));
+    const renderedHome =
+      cfg.launchMode === 'public_console'
+        ? renderPublicConsoleHtml(cfg, templateHelpers)
+        : scrubPublicUiTrademarks(renderHomeHtml(cfg, templateHelpers));
+    writeBoth('index.html', stampAssetUrls(renderedHome));
   }
 
-  // Render private gated Foundry Lab console + reserved statutory, curriculum, and edge discovery routes.
+  // Render private gated Foundry Lab console + reserved statutory, parents, trust, AB 2013, game landings, and edge discovery routes.
   const labHtml = stampAssetUrls(renderFoundryLabHtml(cfg, templateHelpers));
   writeBoth('foundry-lab/index.html', labHtml);
   writeBoth('play/index.html', labHtml);
+  writeBoth('parents/index.html', stampAssetUrls(renderParentsHtml(cfg, templateHelpers)));
+  writeBoth('trust/index.html', stampAssetUrls(renderTrustHtml(cfg, templateHelpers)));
+  writeBoth('training-data/index.html', stampAssetUrls(renderTrainingDataAb2013Html(cfg, templateHelpers)));
   writeBoth('curriculum/index.html', stampAssetUrls(renderCurriculumHtml(cfg, templateHelpers)));
   writeBoth('compliance/index.html', stampAssetUrls(renderComplianceHtml(cfg)));
   writeBoth('disclosures/index.html', stampAssetUrls(renderDisclosuresHtml(cfg)));
+  for (const game of manifest.games) {
+    writeBoth(
+      `games/${game.code}/index.html`,
+      stampAssetUrls(renderGameLandingHtml(cfg, game, manifest, templateHelpers))
+    );
+  }
   writeBoth('.well-known/security.txt', renderSecurityTxt(cfg));
   writeBoth('robots.txt', renderRobotsTxt(cfg));
-  writeBoth('sitemap.xml', renderSitemapXml(cfg));
+  writeBoth('sitemap.xml', renderSitemapXml(cfg, manifest));
 
   // Sign entire dist_public_pages/ manifest with WSH1 (Ed25519 + ML-DSA-65).
   const provenance = buildSignedProvenance(cfg, DIST_DIR);

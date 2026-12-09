@@ -442,6 +442,55 @@
     }
   }
 
+  var SLUG_TO_CHRONO = {
+    voxel_frontier_ps2: { id: 'G01', eraId: 'ERA_III_2015_HD_PBR', free: true },
+    sunmeadow_cozy_village_3d: { id: 'G02', eraId: 'ERA_III_2015_HD_PBR', free: true },
+    prism_arena_blaster_3d: { id: 'G03', eraId: 'ERA_I_1994_32BIT_POLYGON', free: false },
+    tether_duo_foundry_3d: { id: 'G04', eraId: 'ERA_II_2002_6THGEN_SHADER', free: true },
+    starling_sanctuary_pets_3d: { id: 'G05', eraId: 'ERA_II_2002_6THGEN_SHADER', free: false },
+    hearthside_kitchen_tycoon_3d: { id: 'G06', eraId: 'ERA_IV_2026_NEXTGEN_WEBGPU_SPLAT', free: false },
+    bramble_warp_hub_ps1: { id: 'G07', eraId: 'ERA_II_2002_6THGEN_SHADER', free: true },
+    ember_crypt_lockkey_3d: { id: 'G08', eraId: 'ERA_I_1994_32BIT_POLYGON', free: true },
+    starfall_horde_survivor_3d: { id: 'G09', eraId: 'ERA_III_2015_HD_PBR', free: false },
+    gearworks_factory_belt_3d: { id: 'G10', eraId: 'ERA_III_2015_HD_PBR', free: false },
+    bastion_lane_defense_3d: { id: 'G11', eraId: 'ERA_III_2015_HD_PBR', free: false },
+    sunset_circuit_kart_3d: { id: 'G12', eraId: 'ERA_I_1994_32BIT_POLYGON', free: true },
+    turbo_mech_arena_sports_3d: { id: 'G13', eraId: 'ERA_I_1994_32BIT_POLYGON', free: false },
+    solaris_colony_builder_3d: { id: 'G14', eraId: 'ERA_IV_2026_NEXTGEN_WEBGPU_SPLAT', free: true },
+    runic_tabletop_deck_3d: { id: 'G15', eraId: 'ERA_II_2002_6THGEN_SHADER', free: false },
+    spotlight_rhythm_stage_3d: { id: 'G16', eraId: 'ERA_I_1994_32BIT_POLYGON', free: false },
+    portal_vault_sokoban_3d: { id: 'G17', eraId: 'ERA_IV_2026_NEXTGEN_WEBGPU_SPLAT', free: false },
+    clocktower_stealth_mystery_3d: { id: 'G18', eraId: 'ERA_IV_2026_NEXTGEN_WEBGPU_SPLAT', free: false },
+    skybridge_ace_wing_ps2: { id: 'G19', eraId: 'ERA_II_2002_6THGEN_SHADER', free: false },
+    calm_aac_discovery_island: { id: 'G20', eraId: 'ERA_IV_2026_NEXTGEN_WEBGPU_SPLAT', free: true }
+  };
+
+  function shouldRunInteractiveColdBoot() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      if (params.get('skipBoot') === '1' || params.get('fastBoot') === '1') return false;
+      if (params.get('forceBoot') === '1') return true;
+      if (navigator && navigator.webdriver) return false;
+    } catch (_e) {}
+    return true;
+  }
+
+  function triggerEraColdBoot(meta, stageContainer) {
+    if (!shouldRunInteractiveColdBoot()) return;
+    if (!window.WishsmithColdBoot || typeof window.WishsmithColdBoot.play !== 'function') return;
+    var slug = meta && meta.slug ? meta.slug : DEFAULT_WORLD_SLUG;
+    var entry = SLUG_TO_CHRONO[slug] || { id: 'G01', eraId: 'ERA_III_2015_HD_PBR', free: true };
+    try {
+      window.WishsmithColdBoot.play({
+        container: stageContainer || document.getElementById('play-stage-container') || document.body,
+        eraId: entry.eraId,
+        gameId: entry.id,
+        title: (meta && meta.title) || 'WISHSMITH AI',
+        calmMode: document.body.classList.contains('is-calm-mode')
+      });
+    } catch (_e) {}
+  }
+
   // =========================================================================
   // Deck Boot & UI Binding
   // =========================================================================
@@ -462,6 +511,7 @@
 
     var lastHudScore = '';
     var lastHudSub = '';
+    var activeGameId = 'G01';
     var initialSlug = getRequestedSlug(deck);
     var stageContainer = document.getElementById('play-stage-container');
 
@@ -482,15 +532,36 @@
       onWorldChanged: function (meta, packRes) {
         hideVictoryOverlay();
         updatePillStates(meta.slug);
+        var chrono = SLUG_TO_CHRONO[meta.slug];
+        if (chrono) activeGameId = chrono.id;
         setText('play-hud-title', meta.title);
         setText('play-controls-hint', meta.controlsHint || meta.mode || '');
         if (!packRes) {
           renderWorldToolbars(meta, deck);
+          triggerEraColdBoot(meta, stageContainer);
         } else if (packRes.ok && packRes.data) {
           setText('play-remix-status', 'R2 Pack Verified: games/' + meta.slug + '/pack.json (' + (packRes.data.license || 'MIT OR CC0-1.0') + ')');
         }
       },
       onStageComplete: function (info) {
+        var curInfo = deck.getActiveRendererInfo ? deck.getActiveRendererInfo() : {};
+        var chrono = SLUG_TO_CHRONO[curInfo.slug || ''];
+        var stageNum = (info && typeof info.stage === 'number') ? info.stage : (curInfo.stage || 1);
+        var passGate = window.WishsmithPassGate;
+        if (chrono && !chrono.free && stageNum <= 1 && passGate && typeof passGate.showStage1CampfireVictory === 'function' && (!passGate.isPassActive || !passGate.isPassActive())) {
+          passGate.showStage1CampfireVictory({
+            gameId: chrono.id,
+            title: (info && info.title) || curInfo.title || 'Stage 1 Complete!',
+            stars: (info && typeof info.stars === 'number') ? info.stars : 3,
+            onPlayFreeGame: function (freeSlug) {
+              if (freeSlug) {
+                deck.loadWorld(freeSlug);
+                syncUrlSlug(freeSlug);
+              }
+            }
+          });
+          return;
+        }
         showVictoryOverlay(info);
       },
       onGamepadStatus: function (connected, label) {
@@ -558,12 +629,22 @@
         document.body.classList.toggle('is-calm-mode', calm);
         btnComfort.classList.toggle('is-on', calm);
         btnComfort.setAttribute('aria-pressed', calm ? 'true' : 'false');
-        btnComfort.textContent = calm ? 'Calm Sensory (-18 LUFS): ON' : 'Calm Sensory (-18 LUFS)';
-        setText('calm-audio-badge', calm ? 'Audio: Calm Sensory (-18 LUFS · Haptics Muted)' : 'Audio: Standard (-18 LUFS Ready)');
+        btnComfort.textContent = calm ? 'Calm Sensory (-23 LUFS): ON' : 'Calm (-23 LUFS)';
+        setText('calm-audio-badge', calm ? 'Audio: Calm Sensory (-23 LUFS · Haptics Muted)' : 'Audio: Calm -23 LUFS Ready');
       });
     }
 
-    // Wire 3-Slot PS2 Memory Card UI Bar + Bilingual Core-Word AAC Dock
+    // Wire [WSH1 PQC VERIFIED] Provenance Inspector trigger
+    var btnPqc = document.getElementById('btn-wsh1-pqc-inspect');
+    if (btnPqc) {
+      btnPqc.addEventListener('click', function () {
+        if (window.WishsmithProvenanceInspector && typeof window.WishsmithProvenanceInspector.open === 'function') {
+          window.WishsmithProvenanceInspector.open(activeGameId || 'G01');
+        }
+      });
+    }
+
+    // Wire 3-Slot Console Memory Card UI Bar + Bilingual Core-Word AAC Dock
     wireMemoryCardAndAacBar(deck);
 
     var btnReset = document.getElementById('btn-play-reset');
@@ -674,7 +755,7 @@
           if (!sid) return;
           activeSlot = deck.setActiveMemorySlot ? deck.setActiveMemorySlot(sid) : sid;
           refreshSlotUi();
-          setText('play-remix-status', 'Switched PS2 Memory Card to ' + activeSlot.replace('slot_', 'Slot ') + '.');
+          setText('play-remix-status', 'Switched Console Memory Card to ' + activeSlot.replace('slot_', 'Slot ') + '.');
         });
       })(slotBtns[s]);
     }
@@ -690,7 +771,7 @@
           scoreNum: info.scoreNum || 0
         }).then(function () {
           refreshSlotUi();
-          setText('play-remix-status', 'Saved progress to PS2 Memory Card (' + activeSlot + ').');
+          setText('play-remix-status', 'Saved progress to Console Memory Card (' + activeSlot + ').');
         }).catch(function () {});
       });
     }

@@ -34,6 +34,13 @@ import {
   createSmartGlbTracker,
   createPs2PixelAtlas
 } from './ps2_asset_loader.js';
+import {
+  applyEraPipeline,
+  ERA_IDS,
+  ERA_PROFILES,
+  ACCESS_TIERS,
+  ACCESS_BADGES
+} from './era_pipeline_router.js';
 
 const CX = VOXEL_ABI.CHUNK_X; // 16
 const CY = VOXEL_ABI.CHUNK_Y; // 64
@@ -1372,9 +1379,14 @@ function buildShrineBossRig(atlases) {
 
 export const WORLD_VOXEL_FRONTIER_PS2 = {
   slug: 'voxel_frontier_ps2',
-  aliases: ['voxel_survival_ps2', 'voxel_frontier'],
-  title: 'Voxel Frontier PS2: Five-Shrine Survival',
-  shortTitle: 'Voxel Frontier',
+  genreId: 'G01',
+  aliases: ['voxel_survival_ps2', 'voxel_frontier', 'voxel_realms'],
+  title: 'Voxel Realms: Five Shrines',
+  shortTitle: 'Voxel Realms',
+  eraId: ERA_IDS.ERA_III,
+  eraLabel: ERA_PROFILES[ERA_IDS.ERA_III].label,
+  accessTier: ACCESS_TIERS.FREE_FOREVER,
+  accessBadge: ACCESS_BADGES.FREE_FOREVER,
   category: '3D Voxel Survival',
   engine: 'three-webgl2',
   players: '1P · First/3rd-Person · WebWorker Greedy Voxels',
@@ -1421,7 +1433,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       return {
         update(dt) {
           elapsed += dt;
-          studio.renderFallback('Voxel Frontier PS2', 'WebGL2 unavailable — 2.5D survival preview', elapsed);
+          studio.renderFallback('Voxel Realms: Five Shrines', 'WebGL2 unavailable — 2.5D survival preview', elapsed);
           ctx.onHud?.({
             score: '0/5 Sigils',
             sub: '2.5D Fallback',
@@ -1647,6 +1659,17 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
 
     // Voxel Village Elder Hub NPC (Elder Rowan — Hero-60 Wise Owl Smart GLB over articulated Frame-0 silhouette)
     const elderRig = buildElderNpcRig(ps2Atlases);
+    const eraPipeline = applyEraPipeline({
+      eraId: ERA_IDS.ERA_III,
+      genreId: 'G01',
+      renderer,
+      scene,
+      camera,
+      canvas: ctx.canvas,
+      THREE,
+      calmMode: comfortMode,
+      heroMeshes: [playerRig]
+    });
     const elderX = -4.5;
     const elderZ = -5.5;
     const elderY = Math.max(VOXEL_ABI.SEA_LEVEL + 3, 22) + 1;
@@ -3233,6 +3256,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
         updateActiveBoss(simDt);
         updateOnboardingGlyphs(simDt);
         debrisBurst.update(cDt);
+        eraPipeline.update(cDt);
         updateParticles(cDt);
 
         // Optional PS2 post-processing pipeline hook if host supplies one
@@ -3310,7 +3334,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
         if (code === 'KeyC') craftNextUnlocked();
         else if (code === 'KeyV') {
           thirdPerson = !thirdPerson;
-          showBanner(thirdPerson ? 'Camera: 3rd-Person PS2' : 'Camera: First-Person');
+          showBanner(thirdPerson ? 'Camera: 3rd-Person' : 'Camera: First-Person');
         } else if (code === 'KeyB' || code === 'KeyP') placeFromHotbar();
         else if (code === 'KeyF') triggerPrimarySwing();
         else if (code === 'KeyR') awakenNearestShrineBoss();
@@ -3326,7 +3350,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
         if (id === 'craft-next' || id === 'KeyC') craftNextUnlocked();
         else if (id === 'toggle-cam' || id === 'KeyV') {
           thirdPerson = !thirdPerson;
-          showBanner(thirdPerson ? 'Camera: 3rd-Person PS2' : 'Camera: First-Person');
+          showBanner(thirdPerson ? 'Camera: 3rd-Person' : 'Camera: First-Person');
         } else if (id === 'summon-boss') awakenNearestShrineBoss();
         else if (id === 'place-block' || id === 'KeyB') placeFromHotbar();
         else if (id === 'save-card') saveMemoryCard(false);
@@ -3365,6 +3389,12 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
         const rInfo = renderer.info;
         return {
           webgl2: studio.isWebGL2,
+          genreId: 'G01',
+          eraId: ERA_IDS.ERA_III,
+          eraLabel: ERA_PROFILES[ERA_IDS.ERA_III].label,
+          accessTier: ACCESS_TIERS.FREE_FOREVER,
+          accessBadge: ACCESS_BADGES.FREE_FOREVER,
+          eraTelemetry: eraPipeline.getTelemetry(),
           meshCount: studio.countMeshes(),
           stage,
           maxStage,
@@ -3398,6 +3428,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       },
 
       dispose() {
+        eraPipeline.dispose();
         meshWorker.dispose();
         clearAllChunks();
         debrisBurst.dispose();

@@ -38,6 +38,13 @@ import {
   createSmartGlbTracker,
   HERO60_URLS
 } from './ps2_asset_loader.js';
+import {
+  applyEraPipeline,
+  ERA_IDS,
+  ERA_PROFILES,
+  ACCESS_TIERS,
+  ACCESS_BADGES
+} from './era_pipeline_router.js';
 
 export {
   AAC_LEXICON_COUNT,
@@ -1187,9 +1194,14 @@ function buildOrigamiSkyGlider() {
 
 export const WORLD_CALM_AAC_SANCTUARY_G20 = {
   slug: 'calm_aac_discovery_island',
-  aliases: ['calm_sanctuary_g20', 'aac_discovery_island'],
-  title: 'Calm Tidepool & 1,200+ Bilingual AAC Discovery Island (G20)',
-  shortTitle: 'Calm AAC Island',
+  genreId: 'G20',
+  aliases: ['calm_sanctuary_g20', 'aac_discovery_island', 'whisperwood_story_garden'],
+  title: 'Whisperwood Sound, Sand & Story Garden',
+  shortTitle: 'Whisperwood Garden',
+  eraId: ERA_IDS.ERA_IV,
+  eraLabel: ERA_PROFILES[ERA_IDS.ERA_IV].label,
+  accessTier: ACCESS_TIERS.FREE_FOREVER,
+  accessBadge: ACCESS_BADGES.FREE_FOREVER,
   category: 'Calm Sensory Wellness & Inclusive Play · G20',
   engine: 'three-webgl2',
   players: '1P / Co-Play Caregiver & Child',
@@ -1388,6 +1400,17 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
     const pier = new THREE.Mesh(pierGeo, pierMat);
     pier.position.set(0, 0.12, 7.6);
     scene.add(pier);
+
+    const eraPipeline = applyEraPipeline({
+      eraId: ERA_IDS.ERA_IV,
+      genreId: 'G20',
+      renderer,
+      scene,
+      camera,
+      canvas: ctx.canvas,
+      THREE,
+      calmMode: sensoryProfile === 'calm'
+    });
 
     // Sunlit shallow tidepool water with crisp PS2 NearestFilter caustic ripples (gentle 0.45x drift)
     const waterGeo = new THREE.PlaneGeometry(36, 36, 20, 20);
@@ -1962,6 +1985,7 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
         spatialAudio.updateListener([camera.position.x, camera.position.y, camera.position.z], [0, -0.45, -0.89], [0, 1, 0]);
 
         updateParticles(simDt);
+        eraPipeline.update(simDt);
         renderer.render(scene, camera);
 
         ctx.onHud?.({
@@ -2067,6 +2091,12 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
         const ren = renderer.info?.render || { calls: 0, triangles: 0 };
         return {
           webgl2: studio.isWebGL2,
+          genreId: 'G20',
+          eraId: ERA_IDS.ERA_IV,
+          eraLabel: ERA_PROFILES[ERA_IDS.ERA_IV].label,
+          accessTier: ACCESS_TIERS.FREE_FOREVER,
+          accessBadge: ACCESS_BADGES.FREE_FOREVER,
+          eraTelemetry: eraPipeline.getTelemetry(),
           meshCount: studio.countMeshes(),
           zeroTimers: true,
           zeroFailureBuzzers: true,
@@ -2096,6 +2126,7 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
 
       dispose() {
         disposed = true;
+        eraPipeline.dispose();
         dockHandle?.unmount();
         if (autoCreatedDockWrap && autoCreatedDockWrap.parentNode) {
           autoCreatedDockWrap.parentNode.removeChild(autoCreatedDockWrap);

@@ -621,14 +621,36 @@ export function decodeRleChunkDelta(rle) {
   return out;
 }
 
+export function buildMemoryCardProvenanceStamp(slotId = 'slot_1', slot = null) {
+  const safeSlot = String(slotId || 'slot_1').replace(/[^a-z0-9_-]/gi, '_');
+  const gameRef = String((slot && slot.lastGameSlug) || 'arcade_memory_card').replace(/[^a-z0-9_-]/gi, '_');
+  return {
+    schema: 'wishsmith.provenance.v1',
+    publisher: 'Wishsmith AI',
+    zero_personal_founder_names: true,
+    c2pa_manifest_urn: `urn:c2pa:wishsmith:2026:v301:memory_card:${safeSlot}:${gameRef}`,
+    spdx_code_license: 'MIT AND Apache-2.0',
+    spdx_gate_19_rules_passed: 194,
+    artifact_kind: 'wshmc_memory_card',
+    wsh1_suite_id: 1,
+    clean_room: {
+      zero_scraped_art: true,
+      zero_ads: true,
+      zero_pii_telemetry: true,
+    },
+  };
+}
+
 export async function exportWshMemoryCard(slotId) {
   assertValidSlotId(slotId);
   const slot = await loadSlot(slotId);
+  const provenance = buildMemoryCardProvenanceStamp(slotId, slot);
   const payloadObj = {
     magic: WSHMC_HEADER,
     version: 1,
     exportedAt: new Date().toISOString(),
     slotId,
+    provenance,
     slot,
   };
   const payloadJson = JSON.stringify(payloadObj);
@@ -636,7 +658,7 @@ export async function exportWshMemoryCard(slotId) {
   const text = `${WSHMC_HEADER}\nsha256:${sha256}\n${payloadJson}\n`;
   const bytes = new TextEncoder().encode(text).length;
   const filename = `wishsmith_${slotId}_memory_card.wsh`;
-  return { filename, text, sha256, bytes };
+  return { filename, text, sha256, bytes, provenance };
 }
 
 export async function importWshMemoryCard(text, targetSlotId = null) {
@@ -664,11 +686,16 @@ export async function importWshMemoryCard(text, targetSlotId = null) {
   const normalized = normalizeSlot(resolvedSlotId, parsed.slot);
   normalized.updatedAt = new Date().toISOString();
   await idbPut(normalized);
+  const provenance =
+    parsed.provenance && parsed.provenance.schema === 'wishsmith.provenance.v1'
+      ? parsed.provenance
+      : buildMemoryCardProvenanceStamp(resolvedSlotId, normalized);
   return {
     ok: true,
     slotId: resolvedSlotId,
     sha256: actualSha,
     slot: normalized,
+    provenance,
   };
 }
 
