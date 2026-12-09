@@ -1,0 +1,32 @@
+{
+  "appId": "ai.wishsmith.chronoconsole",
+  "appName": "Wishsmith Chrono-Console",
+  "webDir": "www_offline",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "hostname": "localhost",
+    "cleartext": false
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": true,
+    "preferredContentMode": "mobile",
+    "contentInset": "automatic",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "WishsmithNativeBilling": {
+      "monthlyProductId": "ai.wishsmith.pass.monthly",
+      "annualProductId": "ai.wishsmith.pass.annual",
+      "maxFamilyDevices": 6,
+      "calmLufsTarget": -23
+    }
+  }
+}

@@ -1,0 +1,14 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
+// SPDX-License-Identifier: MIT
+// iOS 26.0 target enables default Metal WebGPU inside WKWebView
+
+PRODUCT_NAME = Wishsmith Chrono-Console
+PRODUCT_BUNDLE_IDENTIFIER = ai.wishsmith.chronoconsole
+IPHONEOS_DEPLOYMENT_TARGET = 26.0
+SWIFT_VERSION = 6.0
+INFOPLIST_FILE = App/Info.plist
+CODE_SIGN_ENTITLEMENTS = App/App.entitlements
+MARKETING_VERSION = 3.1.0
+CURRENT_PROJECT_VERSION = 310
+TARGETED_DEVICE_FAMILY = 1,2
+ENABLE_BITCODE = NO

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI -->
+<!-- SPDX-License-Identifier: MIT -->
+<resources>
+    <string name="app_name">Wishsmith Chrono-Console</string>
+    <string name="title_activity_main">Wishsmith Chrono-Console</string>
+    <string name="package_name">ai.wishsmith.chronoconsole</string>
+    <string name="custom_url_scheme">ai.wishsmith.chronoconsole</string>
+    <string name="store_tagline">8 Free-Forever 3D Worlds Offline · Calm -23 LUFS · Zero Ads · Zero Trackers</string>
+</resources>

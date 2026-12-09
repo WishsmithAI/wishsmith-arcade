@@ -1,0 +1,26 @@
+{
+  "name": "@wishsmith/mobile-shell",
+  "version": "3.1.0",
+  "description": "Wishsmith Chrono-Console offline-first MIT Capacitor shell for iOS 26 (Metal WebGPU WKWebView + StoreKit 2) and Android API 35 (Play Billing v7+), zero trackers, zero ads.",
+  "license": "MIT",
+  "author": "Wishsmith AI",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle:offline": "node ../scripts/bundle_offline_8_free_games.mjs",
+    "verify:compliance": "node ../scripts/verify_mobile_shell_compliance.mjs",
+    "cap:sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/core": "^7.2.0",
+    "@capacitor/ios": "^7.2.0",
+    "@wishsmith/native-billing": "file:../packages/native-billing"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@wishsmith/native-billing",
+  "version": "1.0.0",
+  "description": "Clean-room MIT Capacitor plugin for first-party StoreKit 2, Google Play Billing v7+, Calm Mode haptics muting, AVAudioSession ambient audio, and MFi/Bluetooth gamepad bridging.",
+  "license": "MIT",
+  "author": "Wishsmith AI",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./src/index.d.ts"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "src/",
+    "ios/",
+    "android/",
+    "WishsmithNativeBilling.podspec"
+  ],
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "ios",
+    "android",
+    "storekit2",
+    "play-billing",
+    "haptics",
+    "gamecontroller",
+    "mit",
+    "zero-tracker"
+  ],
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=6.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

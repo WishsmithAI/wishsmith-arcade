@@ -1,0 +1,78 @@
+{
+  "schema": "wishsmith.mobile_app_store_compliance/1",
+  "version": "3.1.0",
+  "copyright": "Copyright (c) 2026 Wishsmith AI",
+  "license": "MIT",
+  "app_identity": {
+    "app_id": "ai.wishsmith.chronoconsole",
+    "app_name": "Wishsmith Chrono-Console",
+    "ios_deployment_target": "26.0",
+    "ios_webgpu_metal_default": true,
+    "android_compile_sdk": 35,
+    "android_target_sdk": 35,
+    "android_min_sdk": 26,
+    "offline_bundle_ceiling_bytes": 146800640
+  },
+  "apple_app_review_guidelines": {
+    "guideline_4_2_minimum_functionality": {
+      "status": "compliant",
+      "offline_first_airplane_mode": true,
+      "bundled_free_forever_game_ids": ["G12", "G08", "G07", "G04", "G01", "G02", "G20", "G14"],
+      "pass_campaign_game_ids": ["G03", "G13", "G16", "G19", "G05", "G15", "G11", "G09", "G10", "G18", "G17", "G06"],
+      "native_hardware_bridges": [
+        "CoreHaptics (CHHapticEngine, hard-muted to 0.0 in Calm Mode)",
+        "AVAudioSession (.ambient + .mixWithOthers respecting silent switch)",
+        "GameController (GCController MFi/Bluetooth gamepad bridge)",
+        "StoreKit 2 native subscription & Apple Family Sharing"
+      ]
+    },
+    "guideline_4_7_4_universal_links": {
+      "status": "compliant",
+      "ios_associated_domains": ["applinks:wishsmith.ai"],
+      "ios_app_bound_domains": ["wishsmith.ai", "localhost"],
+      "android_app_links_prefixes": ["https://wishsmith.ai/games/", "https://wishsmith.ai/parents/"]
+    },
+    "guideline_1_3_kids_category": {
+      "status": "compliant",
+      "non_bypassable_parental_gate": "2-second continuous press-and-hold + randomized word-math arithmetic",
+      "third_party_ads": false,
+      "third_party_analytics": false,
+      "idfa_or_att_requested": false,
+      "camera_mic_location_permissions": false,
+      "privacy_manifest_tracking": false,
+      "privacy_manifest_collected_data_types": []
+    },
+    "guideline_3_1_1_and_3_1_3_b_billing_shield": {
+      "status": "compliant",
+      "primary_ios_iap": "First-party StoreKit 2",
+      "primary_android_iap": "First-party Google Play Billing Library v7+",
+      "products": [
+        { "productId": "ai.wishsmith.pass.monthly", "priceUsd": 3.99, "familySharing": true, "maxDevices": 6 },
+        { "productId": "ai.wishsmith.pass.annual", "priceUsd": 29.99, "familySharing": true, "maxDevices": 6 }
+      ],
+      "ios_manual_web_license_key_input_hidden": true,
+      "ios_external_web_checkout_link_usa_only_behind_parental_gate": true,
+      "outward_wsh1_web_sync_qr_export_allowed": true,
+      "one_tap_restore_purchases": true
+    },
+    "guideline_3_1_2_c_meltdown_free_stage1_campfire": {
+      "status": "compliant",
+      "stage_1_free_forever_across_all_20_games": true,
+      "campfire_trophy_primary_cta": "Play Another Free Game",
+      "zero_countdown_timers": true,
+      "zero_guilt_copy": true
+    }
+  },
+  "store_fee_tiers": {
+    "apple_small_business_program_pct": 15,
+    "google_play_subscription_tier_pct": 15
+  },
+  "supply_chain_and_ip": {
+    "capacitor_core_license": "MIT",
+    "native_billing_plugin_license": "MIT",
+    "zero_copyleft_or_weak_copyleft_plugins": true,
+    "android_ad_id_explicitly_removed": true,
+    "zero_console_trademarks": true,
+    "zero_personal_founder_names": true
+  }
+}

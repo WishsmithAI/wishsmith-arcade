@@ -1,0 +1,31 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
+// SPDX-License-Identifier: MIT
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+android {
+    namespace "ai.wishsmith.billing"
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 35
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+
+    kotlinOptions {
+        jvmTarget = "21"
+    }
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation 'androidx.core:core-ktx:1.15.0'
+    implementation 'com.android.billingclient:billing-ktx:7.1.1'
+}

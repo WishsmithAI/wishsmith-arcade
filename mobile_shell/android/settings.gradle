@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
+// SPDX-License-Identifier: MIT
+
+rootProject.name = "WishsmithChronoConsole"
+include ':app'
+include ':capacitor-android'
+project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')
+include ':wishsmith-native-billing'
+project(':wishsmith-native-billing').projectDir = new File('../../packages/native-billing/android')
