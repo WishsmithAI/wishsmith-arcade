@@ -53,7 +53,23 @@ export const HERO60_URLS = Object.freeze({
   chef_otter: `${HERO60_R2_BASE}hero_studio_chef_otter.glb`,
   detective_crow: `${HERO60_R2_BASE}hero_studio_detective_crow.glb`,
   mechanic_raccoon: `${HERO60_R2_BASE}hero_studio_mechanic_raccoon.glb`,
-  professor_badger: `${HERO60_R2_BASE}hero_studio_professor_badger.glb`
+  professor_badger: `${HERO60_R2_BASE}hero_studio_professor_badger.glb`,
+  allosaurus: `${HERO60_R2_BASE}hero_dino_allosaurus.glb`,
+  brachiosaurus: `${HERO60_R2_BASE}hero_dino_brachiosaurus.glb`,
+  carnotaurus: `${HERO60_R2_BASE}hero_dino_carnotaurus.glb`,
+  diplodocus: `${HERO60_R2_BASE}hero_dino_diplodocus.glb`,
+  mosasaurus: `${HERO60_R2_BASE}hero_dino_mosasaurus.glb`,
+  pachycephalosaurus: `${HERO60_R2_BASE}hero_dino_pachycephalosaurus.glb`,
+  parasaurolophus: `${HERO60_R2_BASE}hero_dino_parasaurolophus.glb`,
+  badger: `${HERO60_R2_BASE}hero_story_badger.glb`,
+  crow: `${HERO60_R2_BASE}hero_story_crow.glb`,
+  field_mouse: `${HERO60_R2_BASE}hero_story_field_mouse.glb`,
+  hedgehog: `${HERO60_R2_BASE}hero_story_hedgehog.glb`,
+  lion: `${HERO60_R2_BASE}hero_story_lion.glb`,
+  meadow_frog: `${HERO60_R2_BASE}hero_story_meadow_frog.glb`,
+  otter: `${HERO60_R2_BASE}hero_story_otter.glb`,
+  tortoise: `${HERO60_R2_BASE}hero_story_tortoise.glb`,
+  show_host: `${HERO60_R2_BASE}hero_studio_charismatic_show_host.glb`
 });
 
 // ============================================================================
