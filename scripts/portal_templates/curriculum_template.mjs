@@ -3,9 +3,17 @@
 // Secular K-8 Curriculum & Itemized Fee Schedule route (/curriculum/) for wishsmith.ai.
 
 export function renderCurriculumHtml(cfg, helpers) {
-  const { renderTopNav, renderFooter, escapeHtml } = helpers;
+  const { renderTopNav, renderFooter, renderBrandIcons, renderSocialMetaTags, escapeHtml } = helpers;
   const e = escapeHtml(cfg.entityName);
   const supportEmail = escapeHtml(cfg.contacts.support);
+  const iconTags = typeof renderBrandIcons === 'function' ? renderBrandIcons(cfg) : '';
+  const socialTags = typeof renderSocialMetaTags === 'function'
+    ? renderSocialMetaTags(cfg, {
+        title: `K-8 Secular STEM & Reading Curriculum — ${cfg.entityName}`,
+        description: `${cfg.entityName} Secular K-8 STEM, Computer Science, Mathematics, and Bilingual EN/ES Reading Curriculum and non-discriminatory itemized fee schedule for Florida Step Up For Students (FES-UA, PEP, FTC, EMA) review.`,
+        urlPath: '/curriculum/'
+      })
+    : '';
 
   return `<!DOCTYPE html>
 <!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${e} -->
@@ -18,6 +26,8 @@ export function renderCurriculumHtml(cfg, helpers) {
   <meta name="description" content="${e} Secular K-8 STEM, Computer Science, Mathematics, and Bilingual EN/ES Reading Curriculum and non-discriminatory itemized fee schedule for Florida Step Up For Students (FES-UA, PEP, FTC, EMA) review." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/curriculum/" />
   <title>K-8 Secular STEM &amp; Reading Curriculum — ${e}</title>
+${iconTags}
+${socialTags}
   <link rel="stylesheet" href="/assets/home/styles.css" />
 </head>
 <body>

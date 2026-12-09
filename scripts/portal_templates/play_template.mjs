@@ -102,12 +102,13 @@ export const PLAYABLE_WORLDS_META = [
 ];
 
 export function renderPlayHtml(cfg, helpers) {
-  const { renderTopNav, renderFooter, renderSocialMetaTags, renderKnowledgeGraphJsonLd, escapeHtml } = helpers;
+  const { renderTopNav, renderFooter, renderBrandIcons, renderSocialMetaTags, renderKnowledgeGraphJsonLd, escapeHtml } = helpers;
   const e = escapeHtml(cfg.entityName);
   const canonicalOrigin = escapeHtml(cfg.canonicalOrigin);
   const packsOrigin = escapeHtml(cfg.packsCdnOrigin);
   const playTitle = `Play 3D Virtual Console — ${cfg.entityName}`;
   const playDesc = `Play 8 hardware-accelerated Three.js WebGL2 3D worlds and the Godot 4.4.1 WASM Bramble Isles slice directly in your browser — 100% free, zero ads, zero tracking.`;
+  const iconTags = typeof renderBrandIcons === 'function' ? renderBrandIcons(cfg) : '';
   const socialTags = typeof renderSocialMetaTags === 'function'
     ? renderSocialMetaTags(cfg, {
         title: playTitle,
@@ -142,6 +143,7 @@ export function renderPlayHtml(cfg, helpers) {
   <meta name="description" content="${e} Cross-Origin Isolated Three.js WebGL2 3D &amp; Godot 4.4.1 WASM Playable Virtual Console powered by zero-egress R2 packs." />
   <link rel="canonical" href="${canonicalOrigin}/play/" />
   <title>Play 3D Virtual Console — ${e}</title>
+${iconTags}
 ${socialTags}
 ${jsonLdTag}
   <link rel="stylesheet" href="/assets/home/styles.css" />

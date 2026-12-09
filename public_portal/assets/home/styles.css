@@ -55,6 +55,14 @@ header {
   text-decoration: none;
   letter-spacing: -0.01em;
 }
+.brand-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(246, 201, 93, 0.38);
+}
 .brand-dot {
   width: 11px;
   height: 11px;
@@ -275,7 +283,39 @@ section.wing {
   color: var(--muted);
 }
 
-/* 8-World Responsive Showcase Grid */
+/* 8-World Responsive Showcase Grid + Genre Filter Pills */
+.showcase-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.95rem;
+}
+.filter-pill {
+  white-space: nowrap;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.filter-pill:hover,
+.filter-pill:focus-visible {
+  border-color: var(--cyan);
+  color: var(--fg);
+  outline: none;
+}
+.filter-pill.is-active {
+  background: linear-gradient(135deg, rgba(246, 201, 93, 0.22), rgba(110, 231, 249, 0.16));
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.game-card.is-filtered-out {
+  display: none;
+}
 .arcade-grid {
   display: grid;
   gap: 1rem;

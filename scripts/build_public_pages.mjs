@@ -59,7 +59,20 @@ function copyDirRecursive(src, dst) {
   }
 }
 
+function renderBrandIcons(cfg) {
+  const packsOrigin = escapeHtml(String(cfg.packsCdnOrigin || 'https://packs.wishsmith.ai').replace(/\/+$/, ''));
+  const logoPath = String(cfg.brandLogoPath || '/brand/wishsmith_mark_512.png');
+  const logoUrl = `${packsOrigin}${escapeHtml(logoPath.startsWith('/') ? logoPath : '/' + logoPath)}`;
+  return [
+    `  <link rel="icon" type="image/png" href="${logoUrl}" crossorigin="anonymous" />`,
+    `  <link rel="apple-touch-icon" href="${logoUrl}" crossorigin="anonymous" />`
+  ].join('\n');
+}
+
 function renderTopNav(cfg, activeRoute) {
+  const packsOrigin = escapeHtml(String(cfg.packsCdnOrigin || 'https://packs.wishsmith.ai').replace(/\/+$/, ''));
+  const logoPath = String(cfg.brandLogoPath || '/brand/wishsmith_mark_512.png');
+  const logoUrl = `${packsOrigin}${escapeHtml(logoPath.startsWith('/') ? logoPath : '/' + logoPath)}`;
   const links = [
     { href: '/', label: 'Home', key: 'home' },
     { href: '/play/', label: 'Play Console', key: 'play' },
@@ -75,7 +88,7 @@ function renderTopNav(cfg, activeRoute) {
     .join('\n        ');
 
   return `    <div class="top-bar">
-      <a class="brand-mark" href="/"><span class="brand-dot" aria-hidden="true"></span><span>${escapeHtml(cfg.entityName)}</span></a>
+      <a class="brand-mark" href="/"><img class="brand-logo" src="${logoUrl}" width="26" height="26" alt="" crossorigin="anonymous" /><span>${escapeHtml(cfg.entityName)}</span></a>
       <nav class="site-nav" aria-label="Primary Navigation">
         ${navItems}
       </nav>
@@ -228,6 +241,7 @@ function renderPlayHtmlFallback(cfg) {
   <meta name="description" content="${e} Cross-Origin Isolated WebGL2 / WASM / .wish Virtual Console." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/play/" />
   <title>Play Virtual Console — ${e}</title>
+${renderBrandIcons(cfg)}
 ${renderSocialMetaTags(cfg, {
   title: `Play 3D Virtual Console — ${cfg.entityName}`,
   description: `Play 8 hardware-accelerated Three.js WebGL2 3D worlds and the Godot 4.4.1 WASM Bramble Isles slice directly in your browser — 100% free, zero ads, zero tracking.`,
@@ -338,6 +352,12 @@ ${regRows}
   <meta name="description" content="${e} Statutory Compliance: California AB 2013 Training Data Transparency, EU AI Act Article 50, Amended COPPA Privacy Architecture, and 17 U.S.C. 512 DMCA Agent." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/compliance/" />
   <title>Statutory Compliance &amp; AI Transparency — ${e}</title>
+${renderBrandIcons(cfg)}
+${renderSocialMetaTags(cfg, {
+  title: `Statutory Compliance & AI Transparency — ${cfg.entityName}`,
+  description: `${cfg.entityName} Statutory Compliance: California AB 2013 Training Data Transparency, EU AI Act Article 50, Amended COPPA Privacy Architecture, and 17 U.S.C. 512 DMCA Agent.`,
+  urlPath: '/compliance/'
+})}
   <link rel="stylesheet" href="/assets/home/styles.css" />
 </head>
 <body>
@@ -476,6 +496,12 @@ function renderDisclosuresHtml(cfg) {
   <meta name="description" content="${e} TR-01..TR-09 Cross-Multimedia Enabling Disclosures establishing global 35 U.S.C. 102(a)(1) defensive prior art with WSH1 Ed25519 + ML-DSA-65 signatures." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/disclosures/" />
   <title>TR-01..TR-09 Prior-Art Disclosures — ${e}</title>
+${renderBrandIcons(cfg)}
+${renderSocialMetaTags(cfg, {
+  title: `TR-01..TR-09 Prior-Art Disclosures — ${cfg.entityName}`,
+  description: `${cfg.entityName} TR-01..TR-09 Cross-Multimedia Enabling Disclosures establishing global 35 U.S.C. 102(a)(1) defensive prior art with WSH1 Ed25519 + ML-DSA-65 signatures.`,
+  urlPath: '/disclosures/'
+})}
   <link rel="stylesheet" href="/assets/home/styles.css" />
 </head>
 <body>
@@ -707,6 +733,7 @@ async function main() {
   const templateHelpers = {
     renderTopNav,
     renderFooter,
+    renderBrandIcons,
     renderSocialMetaTags,
     renderKnowledgeGraphJsonLd,
     escapeHtml,

@@ -5,6 +5,7 @@
 const SHOWCASE_GAMES = [
   {
     slug: 'lantern_fox_reading_town',
+    group: 'coop',
     title: 'Bramble Isles: Lantern Harbor Co-Op 3D',
     tag: '3D Cozy Co-Op · EN/ES (tú)',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -12,6 +13,7 @@ const SHOWCASE_GAMES = [
   },
   {
     slug: 'skybridge_ik_mech_3d',
+    group: 'action',
     title: 'Skybridge IK Mech Arena 3D',
     tag: '3D WebGL2 · Shader Flight',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -19,6 +21,7 @@ const SHOWCASE_GAMES = [
   },
   {
     slug: 'canyon_drift_kart',
+    group: 'action',
     title: 'Canyon Drift Turbo Kart 3D',
     tag: '3D Arcade Racing · Drift Physics',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -26,6 +29,7 @@ const SHOWCASE_GAMES = [
   },
   {
     slug: 'castle_fortress_voxel',
+    group: 'sandbox',
     title: 'Castle Fortress Voxel Architect',
     tag: '3D Voxel · Creative Builder',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -33,6 +37,7 @@ const SHOWCASE_GAMES = [
   },
   {
     slug: 'clockwork_domino_foundry',
+    group: 'sandbox',
     title: 'Clockwork Domino Foundry 3D',
     tag: '3D Physics Sandbox · Contraptions',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -40,6 +45,7 @@ const SHOWCASE_GAMES = [
   },
   {
     slug: 'starlight_coop_joust',
+    group: 'coop',
     title: 'Starlight Co-Op Joust Arena',
     tag: '3D Couch Co-Op · Elastic Tether',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -47,6 +53,7 @@ const SHOWCASE_GAMES = [
   },
   {
     slug: 'math_quarry_fractions',
+    group: 'stem',
     title: 'Math Quarry Fractions 3D Lab',
     tag: '3D K-8 STEM · Grades 2–6 Math',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -54,6 +61,7 @@ const SHOWCASE_GAMES = [
   },
   {
     slug: 'biology_food_web_lab',
+    group: 'stem',
     title: 'Coral Reef Food-Web 3D Lab',
     tag: '3D K-8 STEM · Grades 3–8 Ecology',
     badge: '1P / 2P Couch Co-Op · Gamepad Ready',
@@ -81,11 +89,12 @@ const CARTRIDGES = [
 ];
 
 export function renderHomeHtml(cfg, helpers) {
-  const { renderTopNav, renderFooter, renderSocialMetaTags, renderKnowledgeGraphJsonLd, escapeHtml, launchMarker } = helpers;
+  const { renderTopNav, renderFooter, renderBrandIcons, renderSocialMetaTags, renderKnowledgeGraphJsonLd, escapeHtml, launchMarker } = helpers;
   const e = escapeHtml(cfg.entityName);
   const packsOrigin = escapeHtml((cfg.packsCdnOrigin || 'https://packs.wishsmith.ai').replace(/\/+$/, ''));
   const homeTitle = `${cfg.entityName} — Build, Play & Print Magical 3D Worlds Together`;
   const homeDesc = `${cfg.entityName} — Build, play, and print magical 3D worlds, K-8 STEM labs, and bilingual storybooks together — 100% free forever with zero ads and zero child data collected.`;
+  const iconTags = typeof renderBrandIcons === 'function' ? renderBrandIcons(cfg) : '';
   const socialTags = typeof renderSocialMetaTags === 'function'
     ? renderSocialMetaTags(cfg, {
         title: homeTitle,
@@ -99,7 +108,7 @@ export function renderHomeHtml(cfg, helpers) {
     : '';
 
   const gameCards = SHOWCASE_GAMES.map(
-    (g) => `        <a class="game-card" href="/play/?game=${encodeURIComponent(g.slug)}">
+    (g) => `        <a class="game-card" data-genre-group="${escapeHtml(g.group)}" href="/play/?game=${encodeURIComponent(g.slug)}">
           <div class="game-card-media">
             <img src="${packsOrigin}/thumbs/${encodeURIComponent(g.slug)}.png?v=3d20261208" crossorigin="anonymous" loading="lazy" alt="${escapeHtml(g.title)} — ${escapeHtml(g.tag)}" class="game-card-thumb" width="640" height="360" />
           </div>
@@ -130,6 +139,7 @@ ${launchMarker}
   <meta name="description" content="${e} — Build, play, and print magical 3D worlds, K-8 STEM labs, and bilingual storybooks together — 100% free forever with zero ads and zero child data collected." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/" />
   <title>${e} — Build, Play &amp; Print Magical 3D Worlds Together</title>
+${iconTags}
 ${socialTags}
 ${jsonLdTag}
   <link rel="stylesheet" href="/assets/home/styles.css" />
@@ -177,6 +187,13 @@ ${renderTopNav(cfg, 'home')}
       <div class="wing-header">
         <h2>Flagship 3D Worlds — Instant Browser Play</h2>
         <span class="wing-tag">8 Live 3D Worlds · 60 FPS WebGL2 · Zero Login · Gamepad &amp; Touch Ready</span>
+      </div>
+      <div class="showcase-filter-bar" role="group" aria-label="Filter 3D Worlds by Genre">
+        <button type="button" class="filter-pill is-active" data-filter-genre="all" aria-pressed="true">All 8 Worlds</button>
+        <button type="button" class="filter-pill" data-filter-genre="coop" aria-pressed="false">3D Co-Op</button>
+        <button type="button" class="filter-pill" data-filter-genre="action" aria-pressed="false">Flight &amp; Kart Racing</button>
+        <button type="button" class="filter-pill" data-filter-genre="sandbox" aria-pressed="false">Voxel &amp; Physics</button>
+        <button type="button" class="filter-pill" data-filter-genre="stem" aria-pressed="false">K-8 STEM Labs</button>
       </div>
       <div class="arcade-grid">
 ${gameCards}

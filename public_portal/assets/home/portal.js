@@ -288,6 +288,26 @@
         updateCrdtView('op=move(meadow->oak_lantern) REJECTED (cycle_guard=' + (!ok) + ')');
       });
     }
+
+    var filterBtns = document.querySelectorAll('[data-filter-genre]');
+    var showcaseCards = document.querySelectorAll('.game-card[data-genre-group]');
+    if (filterBtns.length > 0 && showcaseCards.length > 0) {
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter-genre') || 'all';
+          filterBtns.forEach(function (other) {
+            var active = other === btn;
+            other.classList.toggle('is-active', active);
+            other.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          showcaseCards.forEach(function (card) {
+            var grp = card.getAttribute('data-genre-group') || '';
+            var hide = target !== 'all' && grp !== target;
+            card.classList.toggle('is-filtered-out', hide);
+          });
+        });
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
