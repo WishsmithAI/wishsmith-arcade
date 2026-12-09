@@ -6,11 +6,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { performance } from 'node:perf_hooks';
 
-const ARCADE_ROOT = path.resolve('C:/Users/chand/antigravity_home/wishsmith_orchestrator/repos/wishsmith-arcade');
-const RECEIPT_PATH = path.resolve('C:/Users/chand/antigravity_home/wishsmith_orchestrator/repos/wishsmith-forge/logs/wave5_vault_and_workers_receipt.json');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ARCADE_ROOT = path.resolve(__dirname, '..');
+const RECEIPT_PATH = path.resolve(ARCADE_ROOT, '..', 'wishsmith-forge', 'logs', 'wave5_vault_and_workers_receipt.json');
 
 const VAULT_JS_PATH = path.join(ARCADE_ROOT, 'public_portal/assets/vault/wishvault_and_bitpack.js');
 await import(pathToFileURL(VAULT_JS_PATH).href);

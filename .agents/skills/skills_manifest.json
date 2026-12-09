@@ -3,7 +3,7 @@
   "generated_at": "2026-12-09T22:25:15.670Z",
   "spdx_license": "MIT OR Apache-2.0",
   "copyright": "Copyright (c) 2026 Wishsmith AI",
-  "output_dir": "C:/Users/chand/antigravity_home/wishsmith_orchestrator/repos/wishsmith-arcade/.agents/skills",
+  "output_dir": ".agents/skills",
   "outside_public_portal": true,
   "clean_threejs_skills_count": 7,
   "clean_threejs_skills": [
