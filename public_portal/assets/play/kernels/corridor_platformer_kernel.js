@@ -22,6 +22,11 @@ import {
 import { initRapier3D, resolveSweptCapsuleAabbs } from './rapier3d_runtime.js';
 import { createConsoleJuiceBus, createActionFrameWindow } from './console_juice_bus.js';
 import { createSpatialAudioBus } from './spatial_audio_bus.js';
+import {
+  HERO60_URLS,
+  createSmartGlbTracker,
+  createPs2PixelAtlas
+} from './ps2_asset_loader.js';
 
 const SLUG = 'bramble_warp_hub_ps1';
 const STORAGE_KEY = 'wishsmith_mc_' + SLUG;
@@ -69,139 +74,22 @@ function makePixelTexture(size, drawFn) {
 }
 
 function buildCrateTextures() {
-  const drawWoodFrame = (g, s, baseHex, borderHex, plankHex) => {
-    g.fillStyle = baseHex;
-    g.fillRect(0, 0, s, s);
-    g.fillStyle = plankHex;
-    for (let y = 4; y < s - 4; y += 6) {
-      g.fillRect(3, y, s - 6, 2);
-    }
-    g.fillStyle = borderHex;
-    g.fillRect(0, 0, s, 4);
-    g.fillRect(0, s - 4, s, 4);
-    g.fillRect(0, 0, 4, s);
-    g.fillRect(s - 4, 0, 4, s);
-    // Corner nails
-    g.fillStyle = '#3b2412';
-    g.fillRect(1, 1, 2, 2);
-    g.fillRect(s - 3, 1, 2, 2);
-    g.fillRect(1, s - 3, 2, 2);
-    g.fillRect(s - 3, s - 3, 2, 2);
+  return {
+    wood: createPs2PixelAtlas('crate_wood'),
+    fruit: createPs2PixelAtlas('crate_fruit'),
+    bounce: createPs2PixelAtlas('crate_bounce'),
+    fuse_3s: createPs2PixelAtlas('crate_tnt'),
+    checkpoint: createPs2PixelAtlas('crate_checkpoint'),
+    iron: createPs2PixelAtlas('crate_iron')
   };
-
-  const fruit = makePixelTexture(32, (g, s) => {
-    drawWoodFrame(g, s, '#b87430', '#7c4716', '#9a5d22');
-    // Diagonal cross slat + glowing lantern fruit icon
-    g.strokeStyle = '#6b3b10';
-    g.lineWidth = 3;
-    g.beginPath();
-    g.moveTo(4, 4); g.lineTo(s - 4, s - 4);
-    g.stroke();
-    g.fillStyle = '#f97316';
-    g.fillRect(11, 12, 10, 10);
-    g.fillStyle = '#fde047';
-    g.fillRect(13, 14, 6, 6);
-    g.fillStyle = '#22c55e';
-    g.fillRect(14, 9, 4, 3);
-  });
-
-  const bounce = makePixelTexture(32, (g, s) => {
-    drawWoodFrame(g, s, '#c97d28', '#854d0e', '#a8641c');
-    // Bold upward chevron arrow
-    g.fillStyle = '#fef08a';
-    g.fillRect(14, 7, 4, 18);
-    g.fillRect(10, 11, 12, 4);
-    g.fillRect(8, 13, 4, 4);
-    g.fillRect(20, 13, 4, 4);
-    g.fillStyle = '#ea580c';
-    g.fillRect(6, 22, 20, 3);
-  });
-
-  const fuse_3s = makePixelTexture(32, (g, s) => {
-    drawWoodFrame(g, s, '#b91c1c', '#7f1d1d', '#991b1b');
-    // Warning yellow stripe & "3" fuse emblem
-    g.fillStyle = '#facc15';
-    g.fillRect(5, 5, 22, 4);
-    g.fillRect(5, 23, 22, 4);
-    g.fillStyle = '#fef9c3';
-    g.fillRect(11, 11, 10, 2);
-    g.fillRect(19, 13, 2, 3);
-    g.fillRect(13, 15, 8, 2);
-    g.fillRect(19, 17, 2, 3);
-    g.fillRect(11, 19, 10, 2);
-  });
-
-  const checkpoint = makePixelTexture(32, (g, s) => {
-    drawWoodFrame(g, s, '#0f766e', '#115e59', '#0d9488');
-    // Crisp [C] emblem
-    g.fillStyle = '#fef08a';
-    g.fillRect(10, 8, 12, 3);
-    g.fillRect(10, 21, 12, 3);
-    g.fillRect(10, 8, 3, 16);
-    g.fillStyle = '#ffffff';
-    g.fillRect(6, 8, 2, 16);
-    g.fillRect(24, 8, 2, 16);
-  });
-
-  const iron = makePixelTexture(32, (g, s) => {
-    drawWoodFrame(g, s, '#64748b', '#334155', '#475569');
-    // Riveted steel cross plates
-    g.fillStyle = '#94a3b8';
-    g.fillRect(6, 6, 20, 20);
-    g.fillStyle = '#475569';
-    g.fillRect(8, 8, 16, 16);
-    g.fillStyle = '#cbd5e1';
-    g.fillRect(9, 9, 3, 3);
-    g.fillRect(20, 9, 3, 3);
-    g.fillRect(9, 20, 3, 3);
-    g.fillRect(20, 20, 3, 3);
-    g.fillRect(14, 14, 4, 4);
-  });
-
-  return { fruit, bounce, fuse_3s, checkpoint, iron };
 }
 
 function buildStoneFloorTexture() {
-  return makePixelTexture(32, (g, s) => {
-    g.fillStyle = '#6b7280';
-    g.fillRect(0, 0, s, s);
-    g.fillStyle = '#8b95a5';
-    g.fillRect(1, 1, 14, 14);
-    g.fillRect(17, 1, 14, 14);
-    g.fillRect(1, 17, 14, 14);
-    g.fillRect(17, 17, 14, 14);
-    g.fillStyle = '#4b5563';
-    g.fillRect(0, 15, s, 2);
-    g.fillRect(15, 0, 2, s);
-    // Subtle PS1 pixel grain
-    g.fillStyle = '#9ca3af';
-    g.fillRect(3, 4, 3, 2);
-    g.fillRect(20, 21, 4, 2);
-    g.fillRect(6, 24, 2, 2);
-  });
+  return createPs2PixelAtlas('voxel_terrain_sheet');
 }
 
 function buildHubFloorTexture() {
-  return makePixelTexture(64, (g, s) => {
-    g.fillStyle = '#334155';
-    g.fillRect(0, 0, s, s);
-    g.strokeStyle = '#64748b';
-    g.lineWidth = 2;
-    g.strokeRect(2, 2, s - 4, s - 4);
-    g.strokeStyle = '#38bdf8';
-    g.beginPath();
-    g.arc(s / 2, s / 2, s * 0.38, 0, Math.PI * 2);
-    g.stroke();
-    g.strokeStyle = '#f59e0b';
-    g.beginPath();
-    g.arc(s / 2, s / 2, s * 0.22, 0, Math.PI * 2);
-    g.stroke();
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      g.fillStyle = '#94a3b8';
-      g.fillRect(Math.round(s / 2 + Math.cos(a) * 20) - 2, Math.round(s / 2 + Math.sin(a) * 20) - 2, 4, 4);
-    }
-  });
+  return createPs2PixelAtlas('warp_stone');
 }
 
 function buildDropShadowTexture() {
@@ -517,10 +405,10 @@ function buildPs1HeroRig(psxUniforms) {
   return root;
 }
 
-function buildWarpGuideNpc(psxUniforms) {
+function buildWarpGuideNpc(psxUniforms, warpTex) {
   const grp = new THREE.Group();
   const robeMat = applyPsxVertexSnap(
-    new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.7, flatShading: true }),
+    new THREE.MeshStandardMaterial({ color: 0x4338ca, map: warpTex || null, roughness: 0.7, flatShading: true }),
     psxUniforms
   );
   const trimMat = applyPsxVertexSnap(
@@ -534,6 +422,7 @@ function buildWarpGuideNpc(psxUniforms) {
     roughness: 0.25
   });
 
+  const fallbackGroup = new THREE.Group();
   const robe = new THREE.Mesh(new THREE.ConeGeometry(0.52, 1.25, 7), robeMat);
   robe.position.y = 0.62;
   robe.castShadow = true;
@@ -543,17 +432,19 @@ function buildWarpGuideNpc(psxUniforms) {
   hat.position.y = 1.84;
   const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 1.75, 5), trimMat);
   staff.position.set(0.56, 0.9, 0.12);
+  fallbackGroup.add(robe, head, hat, staff);
   const lantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), lanternMat);
   lantern.position.set(0.56, 1.82, 0.18);
-  grp.add(robe, head, hat, staff, lantern);
+  grp.add(fallbackGroup, lantern);
   grp.userData.lantern = lantern;
+  grp.userData.fallbackGroup = fallbackGroup;
   return grp;
 }
 
-function buildMultiPhaseBossRig(psxUniforms) {
+function buildMultiPhaseBossRig(psxUniforms, bossRuneTex) {
   const grp = new THREE.Group();
   const armorMat = applyPsxVertexSnap(
-    new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.45, metalness: 0.42, flatShading: true }),
+    new THREE.MeshStandardMaterial({ color: 0x64748b, map: bossRuneTex || null, roughness: 0.45, metalness: 0.42, flatShading: true }),
     psxUniforms
   );
   const coreMat = new THREE.MeshStandardMaterial({
@@ -564,10 +455,11 @@ function buildMultiPhaseBossRig(psxUniforms) {
     flatShading: true
   });
   const crownMat = applyPsxVertexSnap(
-    new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.55, flatShading: true }),
+    new THREE.MeshStandardMaterial({ color: 0xf59e0b, map: bossRuneTex || null, roughness: 0.35, metalness: 0.55, flatShading: true }),
     psxUniforms
   );
 
+  const fallbackGroup = new THREE.Group();
   const torso = new THREE.Mesh(new THREE.DodecahedronGeometry(1.35, 0), armorMat);
   torso.position.y = 1.7;
   torso.castShadow = true;
@@ -590,6 +482,7 @@ function buildMultiPhaseBossRig(psxUniforms) {
   armRMesh.position.y = -0.65;
   armRMesh.castShadow = true;
   armR.add(armRMesh);
+  fallbackGroup.add(torso, core, crown, armL, armR);
 
   // Telegraph & shockwave rings (reused zero-alloc)
   const telegraphMat = new THREE.MeshBasicMaterial({
@@ -614,8 +507,21 @@ function buildMultiPhaseBossRig(psxUniforms) {
   shockRing.rotation.x = -Math.PI / 2;
   shockRing.position.y = 0.14;
 
-  grp.add(torso, core, crown, armL, armR, telegraphRing, shockRing);
-  grp.userData = { torso, core, crown, armL, armR, armorMat, coreMat, crownMat, telegraphRing, telegraphMat, shockRing, shockMat };
+  const worldSlots = [];
+  for (let w = 0; w < 5; w++) {
+    const slot = new THREE.Group();
+    slot.visible = false;
+    slot.userData = { loaded: false, meshes: [] };
+    grp.add(slot);
+    worldSlots.push(slot);
+  }
+
+  grp.add(fallbackGroup, telegraphRing, shockRing);
+  grp.userData = {
+    torso, core, crown, armL, armR, armorMat, coreMat, crownMat,
+    telegraphRing, telegraphMat, shockRing, shockMat,
+    fallbackGroup, worldSlots, activeWorldIdx: 0
+  };
   return grp;
 }
 
@@ -850,14 +756,18 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     // ========================================================================
     // 6. One-Time Asset Allocation (Zero Allocations Across 20+ Level Loads!)
     // ========================================================================
+    const glbTracker = createSmartGlbTracker();
     const crateTextures = buildCrateTextures();
     const stoneFloorTex = buildStoneFloorTexture();
     const hubFloorTex = buildHubFloorTexture();
+    hubFloorTex.repeat.set(4, 4);
+    const bossRuneTex = createPs2PixelAtlas('boss_rune');
     const dropShadowTex = buildDropShadowTexture();
     const stageBadgeTextures = buildStageBadgeTextures();
     const diegeticGlyphTextures = buildDiegeticGlyphTextures();
 
     const extraTexturesToDispose = [
+      crateTextures.wood,
       crateTextures.fruit,
       crateTextures.bounce,
       crateTextures.fuse_3s,
@@ -865,6 +775,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       crateTextures.iron,
       stoneFloorTex,
       hubFloorTex,
+      bossRuneTex,
       dropShadowTex,
       ...stageBadgeTextures,
       ...diegeticGlyphTextures
@@ -896,9 +807,15 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     weatherPoints.frustumCulled = false;
     scene.add(weatherPoints);
 
-    // Hero Rig + Always-Visible Circular Contact Drop Shadow + Rescue Mask + Jump-Arc Guide
+    // Hero Rig + Hero-60 Lantern Fox Smart GLB + Always-Visible Circular Contact Drop Shadow
     const hero = buildPs1HeroRig(psxUniforms);
     scene.add(hero);
+    glbTracker.attach(hero, HERO60_URLS.lantern_fox, {
+      targetHeight: 1.48,
+      psxSnap: psxUniforms,
+      mountParent: hero.userData.parts.squashPivot,
+      fallbackNodes: [hero.userData.parts.bodyPivot, hero.userData.parts.legL, hero.userData.parts.legR]
+    });
 
     const dropShadowGeo = new THREE.PlaneGeometry(1.18, 1.18);
     dropShadowGeo.rotateX(-Math.PI / 2);
@@ -916,8 +833,8 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
 
     // Aku-style Dynamic Mercy Assist Guardian Mask (orbits hero when Mercy Shield > 0)
     const rescueMaskGroup = new THREE.Group();
-    const maskWoodMat = new THREE.MeshStandardMaterial({ color: 0xb45309, emissive: 0x78350f, emissiveIntensity: 0.4, flatShading: true });
-    const maskFeatherMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.7, flatShading: true });
+    const maskWoodMat = new THREE.MeshStandardMaterial({ color: 0xd97706, map: crateTextures.wood, emissive: 0x78350f, emissiveIntensity: 0.4, flatShading: true });
+    const maskFeatherMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, map: bossRuneTex, emissive: 0xca8a04, emissiveIntensity: 0.7, flatShading: true });
     const maskFace = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 0.14), maskWoodMat);
     const maskFeather1 = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.28, 4), maskFeatherMat);
     maskFeather1.position.set(-0.1, 0.3, 0); maskFeather1.rotation.z = 0.25;
@@ -979,7 +896,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     hubGroup.add(hubFloor);
 
     const hubRimMat = applyPsxVertexSnap(
-      new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.72, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, map: hubFloorTex, roughness: 0.72, flatShading: true }),
       psxUniforms
     );
     const hubCenterDais = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.0, 0.08, 12), hubRimMat);
@@ -989,6 +906,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
 
     const worldCrystalMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
+      map: bossRuneTex,
       emissive: 0x0284c7,
       emissiveIntensity: 0.85,
       roughness: 0.2,
@@ -999,7 +917,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     worldCrystal.position.set(0, 2.6, 0);
     hubGroup.add(worldCrystal);
 
-    // 8 Stone Temple Columns around Hub perimeter (1 InstancedMesh = 1 draw call)
+    // 8 Stone Temple Columns + Upper Carved Cornice Ring around Hub perimeter
     const hubPillarGeo = new THREE.CylinderGeometry(0.46, 0.58, 5.4, 7);
     const hubPillarsInst = new THREE.InstancedMesh(hubPillarGeo, hubRimMat, 8);
     const tmpDummy = new THREE.Object3D();
@@ -1015,6 +933,21 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     hubPillarsInst.receiveShadow = true;
     hubGroup.add(hubPillarsInst);
 
+    const hubCornice = new THREE.Mesh(
+      new THREE.TorusGeometry(HUB_RADIUS - 0.65, 0.34, 6, 32),
+      hubRimMat
+    );
+    hubCornice.rotation.x = Math.PI / 2;
+    hubCornice.position.y = 5.35;
+    hubGroup.add(hubCornice);
+
+    const hubOuterWall = new THREE.Mesh(
+      new THREE.CylinderGeometry(HUB_RADIUS + 0.15, HUB_RADIUS + 0.35, 1.35, 24, 1, true),
+      hubRimMat
+    );
+    hubOuterWall.position.y = 0.65;
+    hubGroup.add(hubOuterWall);
+
     // 5 World Chamber Selector Pads (W1..W5) arranged on the south side of the central dais
     const worldPads = [];
     const worldPadGeo = new THREE.CylinderGeometry(0.62, 0.7, 0.08, 8);
@@ -1024,8 +957,9 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       const wz = Math.sin(ang) * 4.05;
       const mat = new THREE.MeshStandardMaterial({
         color: PLATFORMER_ABI.WORLDS[w].palette.accent,
+        map: bossRuneTex,
         emissive: PLATFORMER_ABI.WORLDS[w].palette.accent,
-        emissiveIntensity: 0.25,
+        emissiveIntensity: 0.28,
         roughness: 0.4,
         flatShading: true
       });
@@ -1054,7 +988,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       pGroup.lookAt(0, 0, 0);
 
       const baseMat = applyPsxVertexSnap(
-        new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.65, flatShading: true }),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, map: hubFloorTex, roughness: 0.65, flatShading: true }),
         psxUniforms
       );
       const base = new THREE.Mesh(pedestalGeo, baseMat);
@@ -1063,6 +997,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
 
       const archMat = new THREE.MeshStandardMaterial({
         color: s === 4 ? 0xfb7185 : 0x38bdf8,
+        map: bossRuneTex,
         emissive: s === 4 ? 0x9f1239 : 0x0369a1,
         emissiveIntensity: 0.55,
         roughness: 0.3,
@@ -1073,8 +1008,9 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
 
       const swirlMat = new THREE.MeshBasicMaterial({
         color: s === 4 ? 0xf43f5e : 0x38bdf8,
+        map: bossRuneTex,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.62,
         side: THREE.DoubleSide
       });
       const swirl = new THREE.Mesh(swirlGeo, swirlMat);
@@ -1085,9 +1021,9 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       badge.position.y = 2.68;
 
       // Trophy indicator crystals above pedestal (Crystal / Crate-Gem / Relic)
-      const crystalMat = new THREE.MeshStandardMaterial({ color: 0xe879f9, emissive: 0xa21caf, emissiveIntensity: 0.85, flatShading: true });
-      const gemMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x15803d, emissiveIntensity: 0.85, flatShading: true });
-      const relicMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.85, flatShading: true });
+      const crystalMat = new THREE.MeshStandardMaterial({ color: 0xe879f9, map: bossRuneTex, emissive: 0xa21caf, emissiveIntensity: 0.85, flatShading: true });
+      const gemMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, map: bossRuneTex, emissive: 0x15803d, emissiveIntensity: 0.85, flatShading: true });
+      const relicMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, map: bossRuneTex, emissive: 0xca8a04, emissiveIntensity: 0.85, flatShading: true });
       const tCrystal = new THREE.Mesh(trophyGeo, crystalMat); tCrystal.position.set(-0.55, 3.32, 0);
       const tGem = new THREE.Mesh(trophyGeo, gemMat); tGem.position.set(0, 3.45, 0);
       const tRelic = new THREE.Mesh(trophyGeo, relicMat); tRelic.position.set(0.55, 3.32, 0);
@@ -1097,6 +1033,14 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       badge.userData = { portalStageIdx: s };
 
       pGroup.add(base, arch, swirl, badge, tCrystal, tGem, tRelic);
+      if (s === 0 || s === 4) {
+        glbTracker.attach(pGroup, HERO60_URLS.crystal_arch, {
+          targetHeight: s === 4 ? 3.25 : 2.95,
+          yOffset: 0.25,
+          psxSnap: psxUniforms,
+          fallbackNodes: [arch]
+        });
+      }
       hubGroup.add(pGroup);
       warpPortals.push({
         stageIdx: s,
@@ -1114,11 +1058,55 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       });
     }
 
-    // Warp-Room Guide Hub NPC ("Lantern Keeper")
-    const hubNpc = buildWarpGuideNpc(psxUniforms);
+    // Warp-Room Guide Hub NPC ("Lantern Keeper" — Hero-60 Wise Owl Smart GLB + Hub Landmarks)
+    const hubNpc = buildWarpGuideNpc(psxUniforms, hubFloorTex);
     hubNpc.position.set(-3.4, 0, 1.8);
     hubNpc.lookAt(0, 0, 2.5);
     hubGroup.add(hubNpc);
+    glbTracker.attach(hubNpc, HERO60_URLS.wise_owl, {
+      targetHeight: 1.95,
+      psxSnap: psxUniforms,
+      fallbackNodes: [hubNpc.userData.fallbackGroup]
+    });
+
+    const hubDomeLandmark = new THREE.Group();
+    hubDomeLandmark.position.set(0, 4.4, 0);
+    hubGroup.add(hubDomeLandmark);
+    glbTracker.attach(hubDomeLandmark, HERO60_URLS.observatory_dome, {
+      targetHeight: 3.6,
+      psxSnap: psxUniforms
+    });
+
+    const hubOakLandmark = new THREE.Group();
+    hubOakLandmark.position.set(7.6, 0, 4.6);
+    hubOakLandmark.rotation.y = -0.8;
+    hubGroup.add(hubOakLandmark);
+    glbTracker.attach(hubOakLandmark, HERO60_URLS.hollow_oak, {
+      targetHeight: 4.8,
+      psxSnap: psxUniforms
+    });
+
+    // Iconic PS1 Warp-Room Decorative Fruit & Wood Crate Clusters (1 InstancedMesh = 1 draw call!)
+    const hubCrateGeo = new THREE.BoxGeometry(0.92, 0.92, 0.92);
+    const hubCrateMat = applyPsxVertexSnap(
+      new THREE.MeshStandardMaterial({ map: crateTextures.fruit, roughness: 0.65, flatShading: true }),
+      psxUniforms
+    );
+    const hubCrateInst = new THREE.InstancedMesh(hubCrateGeo, hubCrateMat, 10);
+    [
+      [-6.2, 0.46, 3.8, 0.25], [-5.2, 0.46, 4.4, -0.18], [-5.7, 1.38, 4.1, 0.4],
+      [5.8, 0.46, 3.5, -0.32], [6.6, 0.46, 2.7, 0.14], [6.2, 1.38, 3.1, 0.55],
+      [-7.4, 0.46, -1.6, 0.12], [7.4, 0.46, -1.8, -0.22],
+      [-2.8, 0.46, 5.4, 0.3], [2.8, 0.46, 5.4, -0.3]
+    ].forEach(([cx, cy, cz, rotY], idx) => {
+      tmpDummy.position.set(cx, cy, cz);
+      tmpDummy.rotation.set(0, rotY, 0);
+      tmpDummy.scale.set(1, 1, 1);
+      tmpDummy.updateMatrix();
+      hubCrateInst.setMatrixAt(idx, tmpDummy.matrix);
+    });
+    hubCrateInst.instanceMatrix.needsUpdate = true;
+    hubGroup.add(hubCrateInst);
 
     // ========================================================================
     // 8. Pre-Allocated Level Scene Pools (Zero GC & Zero GPU Delta on Load!)
@@ -1180,10 +1168,10 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     fruitInst.frustumCulled = false;
     levelGroup.add(fruitInst);
 
-    // InstancedMesh for Flanking Corridor Pillars/Spires (1 draw call!)
+    // InstancedMesh for Flanking Corridor Pillars/Spires (1 draw call, textured with crisp warp_stone!)
     const sceneryGeo = new THREE.ConeGeometry(0.85, 5.2, 6);
     const sceneryMat = applyPsxVertexSnap(
-      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: 0x64748b, map: hubFloorTex, roughness: 0.85, flatShading: true }),
       psxUniforms
     );
     const sceneryInst = new THREE.InstancedMesh(sceneryGeo, sceneryMat, MAX_SCENERY);
@@ -1225,10 +1213,34 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
     boulderGroup.visible = false;
     levelGroup.add(boulderGroup);
 
-    // Multi-Phase Boss Rig (visible in boss_arena stages)
-    const bossRig = buildMultiPhaseBossRig(psxUniforms);
+    // Multi-Phase Boss Rig (visible in boss_arena stages, backed by 5 World Hero-60 Smart GLBs)
+    const bossRig = buildMultiPhaseBossRig(psxUniforms, bossRuneTex);
     bossRig.visible = false;
     levelGroup.add(bossRig);
+    const WORLD_BOSS_GLBS = [
+      { url: HERO60_URLS.triceratops, targetHeight: 3.35 },
+      { url: HERO60_URLS.magma_golem, targetHeight: 3.55 },
+      { url: HERO60_URLS.frost_mammoth, targetHeight: 3.55 },
+      { url: HERO60_URLS.clockwork_griffin, targetHeight: 3.55 },
+      { url: HERO60_URLS.sunbeam_phoenix, targetHeight: 3.75 }
+    ];
+    for (let wi = 0; wi < WORLD_BOSS_GLBS.length; wi++) {
+      const slot = bossRig.userData.worldSlots[wi];
+      const specGlb = WORLD_BOSS_GLBS[wi];
+      glbTracker.attach(bossRig, specGlb.url, {
+        targetHeight: specGlb.targetHeight,
+        psxSnap: psxUniforms,
+        mountParent: slot,
+        onLoaded(_wrapper, meta) {
+          slot.userData.loaded = true;
+          slot.userData.meshes = meta.meshes;
+          if (bossRig.userData.activeWorldIdx === wi) {
+            slot.visible = true;
+            bossRig.userData.fallbackGroup.visible = false;
+          }
+        }
+      });
+    }
 
     // Goal Power Crystal & Warp Exit Pad
     const goalGroup = new THREE.Group();
@@ -1691,7 +1703,17 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
         bossState.shockRadius = 0;
         bossState.shockActive = false;
         bossState.shockHitThisWave = false;
-        bossRig.userData.armorMat.color.setHex(lvl.palette.ground).lerp(scratchColor.setHex(0x334155), 0.55);
+        const wIdx = clamp((lvl.world || 1) - 1, 0, 4);
+        bossRig.userData.activeWorldIdx = wIdx;
+        let bossGlbShown = false;
+        for (let wi = 0; wi < bossRig.userData.worldSlots.length; wi++) {
+          const s = bossRig.userData.worldSlots[wi];
+          const show = wi === wIdx && s.userData.loaded;
+          s.visible = show;
+          if (show) bossGlbShown = true;
+        }
+        bossRig.userData.fallbackGroup.visible = !bossGlbShown;
+        bossRig.userData.armorMat.color.setHex(lvl.palette.ground).lerp(scratchColor.setHex(0x64748b), 0.55);
         bossRig.userData.crownMat.color.setHex(lvl.palette.accent);
         bossRig.position.set(bossState.x, bossState.y, bossState.z);
         bossRig.visible = true;
@@ -2224,8 +2246,15 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       bossState.hp--;
       juice.triggerHitstop(68);
       juice.addTrauma(0.6);
-      juice.triggerHitFlash(bossRig.userData.torso, 60);
-      juice.triggerHitFlash(bossRig.userData.core, 60);
+      const activeBossSlot = bossRig.userData.worldSlots[bossRig.userData.activeWorldIdx];
+      if (activeBossSlot && activeBossSlot.userData.loaded && activeBossSlot.userData.meshes.length > 0) {
+        for (let mi = 0; mi < activeBossSlot.userData.meshes.length; mi++) {
+          juice.triggerHitFlash(activeBossSlot.userData.meshes[mi], 60);
+        }
+      } else {
+        juice.triggerHitFlash(bossRig.userData.torso, 60);
+        juice.triggerHitFlash(bossRig.userData.core, 60);
+      }
       juice.triggerGamepadRumble({ durationMs: 160, weakMagnitude: 0.65, strongMagnitude: 0.9 });
       debrisPool.spawn({ x: bossState.x, y: bossState.y + 1.6, z: bossState.z }, 0xf59e0b, 22, 7.5);
       spatialAudio.playSpatialModalHit({ x: bossState.x, y: bossState.y + 1.5, z: bossState.z, material: 'crystal', impulse: 1.0 });
@@ -2976,6 +3005,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
           textures: mem.textures,
           calls: ren.calls,
           triangles: ren.triangles,
+          activeGlbCount: glbTracker.getLoadedCount(),
           memory: { geometries: mem.geometries, textures: mem.textures },
           render: { calls: ren.calls, triangles: ren.triangles },
           targetScreenPos: computeTargetScreenPos()
@@ -2987,6 +3017,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
         ribbonTrail.dispose();
         juice.dispose();
         spatialAudio.dispose();
+        glbTracker.dispose();
         for (const tex of extraTexturesToDispose) {
           if (tex && typeof tex.dispose === 'function') tex.dispose();
         }

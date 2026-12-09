@@ -1,12 +1,14 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// G20 Neuro-Safe Calm Sensory (-18 LUFS) & Bilingual Core-Word AAC Module:
-// 1. mountCalmAacDock(containerEl, opts): Clean-room Wishsmith MIT geometric inline SVG
-//    bilingual (EN / ES tu) 16-core-word AAC communication bar with -18 LUFS pentatonic
-//    marimba chimes and strictly local offline Web Speech synthesis.
+// G20 Calm Sensory (-18 LUFS / -1.0 dBFS) & 1,200+ Bilingual (EN / ES tú) AAC Module:
+// 1. mountCalmAacDock(containerEl, opts): Clean-room MIT geometric inline SVG + Unicode
+//    Fitzgerald-keyed 1,200+ bilingual AAC communication dock (Core-36 quick bar, category
+//    tabs, accent-insensitive live search, tap-to-build sentence strip, EN / ES tú toggle,
+//    live 1-click Calm / Standard / Arcade HUD sensory switcher, and offline -18 LUFS voice).
 // 2. WORLD_CALM_AAC_SANCTUARY_G20 (slug: 'calm_aac_discovery_island'): Tranquil 3D Three.js
-//    WebGL2 Sunlit Tidepool & Joint-Attention Discovery Island (zero timers, zero failure
-//    buzzers, predictable spring physics, warm pink-noise ocean breeze & pentatonic chimes).
+//    WebGL2 Sunlit Tidepool & Joint-Attention Discovery Island with NearestFilter procedural
+//    textures, graceful R2 Smart GLB companion hook, zero timers, zero failure buzzers,
+//    and non-medical general wellness inclusive educational play framing.
 
 import { THREE, Showcase3DCore } from '../showcase_3d_engine.js';
 import {
@@ -16,21 +18,141 @@ import {
   lerp
 } from './campaign_cartridge_abi_v1.js';
 import { createSpatialAudioBus } from './spatial_audio_bus.js';
+import {
+  AAC_LEXICON_COUNT,
+  FITZGERALD_CATEGORIES,
+  FITZGERALD_CATEGORY_ORDER,
+  CORE_36_IDS,
+  getAacLexicon,
+  getAacEntryById,
+  getAacCategoryCounts,
+  getCore36Entries,
+  searchAacLexicon,
+  buildSentenceStrip
+} from './g20_aac_lexicon_1200.js';
+import {
+  createLufs18VoiceBank,
+  getVoiceBankMetrics
+} from './g20_voice_bank_lufs18.js';
+import {
+  createSmartGlbTracker,
+  HERO60_URLS
+} from './ps2_asset_loader.js';
+
+export {
+  AAC_LEXICON_COUNT,
+  FITZGERALD_CATEGORIES,
+  CORE_36_IDS,
+  getAacLexicon,
+  searchAacLexicon,
+  buildSentenceStrip,
+  createLufs18VoiceBank,
+  getVoiceBankMetrics
+};
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
-// Category palette tuned for calm high-contrast readability without neon glare
-const CATEGORY_STYLES = Object.freeze({
-  joint_attention: { bg: '#e0f2fe', border: '#0284c7', ink: '#0c4a6e' },
-  turn_taking: { bg: '#fef3c7', border: '#d97706', ink: '#78350f' },
-  request: { bg: '#fce7f3', border: '#db2777', ink: '#831843' },
-  regulation: { bg: '#dcfce7', border: '#16a34a', ink: '#14532d' },
-  action: { bg: '#ede9fe', border: '#7c3aed', ink: '#4c1d95' },
-  feeling: { bg: '#ffedd5', border: '#ea580c', ink: '#7c2d12' }
-});
+const DEFAULT_R2_COMPANION_GLB_URL = '';
 
 // ============================================================================
-// 1. Clean-Room Wishsmith MIT Geometric SVG Pictogram Builder (16 Core Words)
+// 1. Live 1-Click Calm / Standard / Arcade Sensory Profile Matrix
+//    Guarantees exact 0 shake, 0 hit-flash, 0 Bayer dither, 0 rumble, 0 fail-timers in Calm
+// ============================================================================
+
+export const SENSORY_PROFILES = Object.freeze({
+  calm: Object.freeze({
+    id: 'calm',
+    labelEn: 'Calm',
+    labelEs: 'Calma',
+    badgeEn: 'Calm · -18 LUFS',
+    badgeEs: 'Calma · -18 LUFS',
+    shake: 0,
+    hitFlash: 0,
+    bayerDither: 0,
+    rumble: 0,
+    failTimers: 0,
+    zeroTimers: true,
+    audioCeilingLufs: -18,
+    truePeakDbfs: -1.0,
+    motionScale: 0.72,
+    particleScale: 0.65,
+    gliderSpeedScale: 0.85
+  }),
+  standard: Object.freeze({
+    id: 'standard',
+    labelEn: 'Standard',
+    labelEs: 'Estándar',
+    badgeEn: 'Standard',
+    badgeEs: 'Estándar',
+    shake: 0.35,
+    hitFlash: 0.35,
+    bayerDither: 0.25,
+    rumble: 0.35,
+    failTimers: 0,
+    zeroTimers: true,
+    audioCeilingLufs: -16.5,
+    truePeakDbfs: -1.0,
+    motionScale: 1.0,
+    particleScale: 1.0,
+    gliderSpeedScale: 1.0
+  }),
+  arcade: Object.freeze({
+    id: 'arcade',
+    labelEn: 'Arcade',
+    labelEs: 'Arcade',
+    badgeEn: 'Arcade',
+    badgeEs: 'Arcade',
+    shake: 0.75,
+    hitFlash: 0.75,
+    bayerDither: 0.55,
+    rumble: 0.7,
+    failTimers: 0,
+    zeroTimers: true,
+    audioCeilingLufs: -15.5,
+    truePeakDbfs: -1.0,
+    motionScale: 1.22,
+    particleScale: 1.3,
+    gliderSpeedScale: 1.25
+  })
+});
+
+let activeGlobalSensoryProfile = 'calm';
+
+export function resolveSensoryProfile(profileId) {
+  const key = String(profileId || 'calm').toLowerCase();
+  return SENSORY_PROFILES[key] || SENSORY_PROFILES.calm;
+}
+
+export function setSensoryProfile(profileId) {
+  const spec = resolveSensoryProfile(profileId);
+  activeGlobalSensoryProfile = spec.id;
+  return spec;
+}
+
+export function getActiveSensoryProfile() {
+  return SENSORY_PROFILES[activeGlobalSensoryProfile] || SENSORY_PROFILES.calm;
+}
+
+// Legacy category palette fallback for any direct CALM_AAC_CONFIG_V1 entries
+const LEGACY_CATEGORY_STYLES = Object.freeze({
+  joint_attention: { bg: '#fce7f3', border: '#db2777', ink: '#831843' },
+  turn_taking: { bg: '#fef9c3', border: '#ca8a04', ink: '#713f12' },
+  request: { bg: '#fce7f3', border: '#db2777', ink: '#831843' },
+  regulation: { bg: '#dbeafe', border: '#2563eb', ink: '#1e3a8a' },
+  action: { bg: '#dcfce7', border: '#16a34a', ink: '#14532d' },
+  feeling: { bg: '#fce7f3', border: '#db2777', ink: '#831843' }
+});
+
+function getEntryPalette(entry) {
+  if (entry && entry.bg && entry.border && entry.ink) {
+    return { bg: entry.bg, border: entry.border, ink: entry.ink };
+  }
+  const fitz = entry && FITZGERALD_CATEGORIES[entry.category];
+  if (fitz) return { bg: fitz.bg, border: fitz.border, ink: fitz.ink };
+  return LEGACY_CATEGORY_STYLES[entry?.category] || FITZGERALD_CATEGORIES.social_feelings;
+}
+
+// ============================================================================
+// 2. Clean-Room Wishsmith MIT Geometric SVG Pictogram Builder
 // ============================================================================
 
 function svgEl(tag, attrs = {}) {
@@ -41,11 +163,11 @@ function svgEl(tag, attrs = {}) {
   return node;
 }
 
-function buildCleanroomSvgIcon(iconName, strokeColor = '#0f172a') {
+function buildCleanroomSvgIcon(iconName, strokeColor = '#0f172a', sizePx = 24) {
   const svg = svgEl('svg', {
     viewBox: '0 0 36 36',
-    width: '28',
-    height: '28',
+    width: String(sizePx),
+    height: String(sizePx),
     fill: 'none',
     stroke: strokeColor,
     'stroke-width': '2.4',
@@ -132,7 +254,7 @@ function buildCleanroomSvgIcon(iconName, strokeColor = '#0f172a') {
 }
 
 // ============================================================================
-// 2. Gentle -18 LUFS Calm Marimba, Pink-Noise Ocean Breeze & Local Offline TTS
+// 3. Gentle -18 LUFS Ambient Ocean Breeze & Marimba Windchime Synthesizer
 // ============================================================================
 
 function createCalmSensoryAudio() {
@@ -241,13 +363,12 @@ function createCalmSensoryAudio() {
     const now = ac.currentTime;
     const f = clamp(Number(freqHz) || 440, 180, 1200);
 
-    // Warm marimba fundamental + gentle wood fifth overtone
     const osc1 = ac.createOscillator();
     const g1 = ac.createGain();
     osc1.type = 'sine';
     osc1.frequency.setValueAtTime(f, now);
     g1.gain.setValueAtTime(0.0001, now);
-    g1.gain.linearRampToValueAtTime(0.32, now + 0.015);
+    g1.gain.linearRampToValueAtTime(0.3, now + 0.015);
     g1.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc1.connect(g1);
     g1.connect(masterIn);
@@ -259,7 +380,7 @@ function createCalmSensoryAudio() {
     osc2.type = 'triangle';
     osc2.frequency.setValueAtTime(f * 2, now);
     g2.gain.setValueAtTime(0.0001, now);
-    g2.gain.linearRampToValueAtTime(0.08, now + 0.01);
+    g2.gain.linearRampToValueAtTime(0.075, now + 0.01);
     g2.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.45);
     osc2.connect(g2);
     g2.connect(masterIn);
@@ -280,7 +401,7 @@ function createCalmSensoryAudio() {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(baseHz * r, start);
       g.gain.setValueAtTime(0.0001, start);
-      g.gain.linearRampToValueAtTime(0.18, start + 0.02);
+      g.gain.linearRampToValueAtTime(0.16, start + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, start + 0.72);
       osc.connect(g);
       g.connect(masterIn);
@@ -323,76 +444,204 @@ function createCalmSensoryAudio() {
   };
 }
 
-function speakLocalOffline(text, lang = 'en') {
-  if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
-    return false;
-  }
-  try {
-    const synth = window.speechSynthesis;
-    const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : [];
-    const targetPrefix = lang === 'es' ? 'es' : 'en';
-    // Strictly select local offline voices only (never remote/network TTS)
-    const localVoices = voices.filter((v) => v && v.localService !== false);
-    const matched = localVoices.find((v) => String(v.lang || '').toLowerCase().startsWith(targetPrefix));
-    if (voices.length > 0 && !matched && localVoices.length === 0) {
-      return false;
+// ============================================================================
+// 4. Crisp Procedural NearestFilter Pixel Textures for G20 Sanctuary Island
+// ============================================================================
+
+function seededRand(seed) {
+  let a = (seed >>> 0) || 1;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function createCalmPixelTexture(kind = 'sand') {
+  const size = 256;
+  const data = new Uint8Array(size * size * 4);
+  const rng = seededRand(kind.split('').reduce((acc, c) => ((acc * 33 + c.charCodeAt(0)) >>> 0), 0x2026aacc));
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const idx = (y * size + x) * 4;
+      const n = (rng() - 0.5) * 18;
+      let r = 240, g = 224, b = 188;
+
+      if (kind === 'sand') {
+        const wave = Math.sin((x + y * 0.5) * 0.32) * 8;
+        const pebble = ((x * 7 + y * 13) % 37 === 0) ? -16 : 0;
+        r = 243 + n + wave + pebble;
+        g = 226 + n + wave + pebble;
+        b = 190 + n + wave * 0.8 + pebble;
+      } else if (kind === 'stone') {
+        const ring = Math.hypot(x - size * 0.5, y - size * 0.5);
+        const rim = ring > size * 0.41 ? -24 : ring > size * 0.36 ? 14 : 0;
+        const fleck = ((x ^ y) % 11 === 0) ? 10 : 0;
+        r = 216 + n + rim + fleck;
+        g = 228 + n + rim + fleck;
+        b = 238 + n + rim + fleck;
+      } else if (kind === 'moss') {
+        const tuft = ((x * 5 + y * 3) % 13 === 0) ? 16 : 0;
+        r = 104 + n * 0.8 + tuft * 0.4;
+        g = 216 + n + tuft;
+        b = 174 + n * 0.8 + tuft * 0.5;
+      } else if (kind === 'water') {
+        // Shimmering PS2 sunlit lagoon caustics (crisp NearestFilter pixel water)
+        const c1 = Math.sin(x * 0.14 + Math.cos(y * 0.12) * 2.2);
+        const c2 = Math.cos(y * 0.16 - Math.sin(x * 0.11) * 2.0);
+        const caustic = Math.pow(Math.max(0, (c1 + c2) * 0.5), 2.2);
+        const gridLine = ((x % 32 === 0 || y % 32 === 0) && ((x + y) % 8 < 3)) ? 14 : 0;
+        const sparkle = caustic > 0.48 ? 54 : caustic > 0.24 ? 22 : 0;
+        r = 38 + n * 0.4 + sparkle + gridLine * 0.5;
+        g = 174 + n * 0.5 + sparkle * 1.15 + gridLine;
+        b = 226 + n * 0.4 + sparkle * 0.8 + gridLine;
+      } else {
+        // 'cairn' pastel speckled river stone
+        const stripe = Math.sin(y * 0.45) * 10;
+        r = 226 + n + stripe;
+        g = 232 + n + stripe;
+        b = 238 + n + stripe;
+      }
+
+      data[idx] = clamp(Math.round(r), 0, 255);
+      data[idx + 1] = clamp(Math.round(g), 0, 255);
+      data[idx + 2] = clamp(Math.round(b), 0, 255);
+      data[idx + 3] = 255;
     }
-    synth.cancel();
-    const utt = new window.SpeechSynthesisUtterance(String(text));
-    utt.lang = lang === 'es' ? 'es-MX' : 'en-US';
-    utt.rate = 0.88;
-    utt.pitch = 1.02;
-    utt.volume = 0.65;
-    if (matched) utt.voice = matched;
-    synth.speak(utt);
-    return true;
-  } catch (_e) {
-    return false;
   }
+
+  const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function disposeThreeSubtree(root) {
+  if (!root || typeof root.traverse !== 'function') return;
+  root.traverse((obj) => {
+    if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+      obj.geometry.dispose();
+    }
+    const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
+    for (const m of mats) {
+      if (!m) continue;
+      for (const prop of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
+        if (m[prop] && typeof m[prop].dispose === 'function') {
+          m[prop].dispose();
+        }
+      }
+      if (typeof m.dispose === 'function') m.dispose();
+    }
+  });
 }
 
 // ============================================================================
-// 3. Export 1: mountCalmAacDock(containerEl, opts)
+// 5. Export 1: mountCalmAacDock(containerEl, opts)
+//    1,200+ Fitzgerald Bilingual AAC Dock + Core-36 + Live Search + Sentence Strip
+//    + Live 1-Click Calm / Standard / Arcade HUD Mode Switcher
 // ============================================================================
 
 export function mountCalmAacDock(containerEl, opts = {}) {
-  const words = CALM_AAC_CONFIG_V1.coreWords;
   let lang = opts.lang === 'es' ? 'es' : 'en';
   let voiceEnabled = opts.voiceEnabled !== false;
   let muted = Boolean(opts.muted);
-  const stripHistory = [];
+  let sensoryProfile = resolveSensoryProfile(opts.sensoryProfile || activeGlobalSensoryProfile).id;
+  let activeTab = 'core36';
+  let searchQuery = '';
+  let visibleLimit = 48;
+  const stripIds = [];
+
   const audio = opts.sharedAudio || createCalmSensoryAudio();
   const ownsAudio = !opts.sharedAudio;
+  const voiceBank = opts.sharedVoiceBank || createLufs18VoiceBank({
+    mode: sensoryProfile,
+    muted,
+    voiceEnabled,
+    assumeGestureUnlocked: false
+  });
+  const ownsVoiceBank = !opts.sharedVoiceBank;
 
+  const categoryCounts = getAacCategoryCounts();
+
+  function lookupWord(wordId) {
+    return getAacEntryById(wordId)
+      || CALM_AAC_CONFIG_V1.coreWords.find((item) => item.id === wordId)
+      || null;
+  }
+
+  function applySensoryProfileState(nextProfile) {
+    const spec = setSensoryProfile(nextProfile);
+    sensoryProfile = spec.id;
+    voiceBank.setMode(sensoryProfile);
+    opts.onSensoryProfileChange?.(spec);
+    return spec;
+  }
+
+  // Headless / Node-safe API when no DOM container is provided
   if (!containerEl || typeof document === 'undefined') {
     return {
       setLang(next) { lang = next === 'es' ? 'es' : 'en'; },
       getLang: () => lang,
+      setSensoryProfile: applySensoryProfileState,
+      getSensoryProfile: () => sensoryProfile,
+      getSensoryProfileSpec: () => resolveSensoryProfile(sensoryProfile),
       triggerWord(wordId) {
-        const w = words.find((item) => item.id === wordId);
+        const w = lookupWord(wordId);
         if (!w) return null;
-        if (!muted) audio.playMarimba(w.toneHz, 0.38);
+        stripIds.push(w.id);
+        if (stripIds.length > 8) stripIds.shift();
+        if (!muted) {
+          audio.playMarimba(w.toneHz || 440, 0.38);
+          voiceBank.speakAacEntry(w, lang, sensoryProfile);
+        }
         opts.onCoreWord?.(w, lang);
         return w;
       },
-      setMuted(v) { muted = Boolean(v); audio.setMuted(muted); },
-      setVoiceEnabled(v) { voiceEnabled = Boolean(v); },
-      getConfig: () => CALM_AAC_CONFIG_V1,
-      unmount() { if (ownsAudio) audio.dispose(); }
+      getSentenceStrip: () => buildSentenceStrip(stripIds, lang),
+      playSentenceStrip() {
+        const strip = buildSentenceStrip(stripIds, lang);
+        return voiceBank.speakSentenceStrip(strip.entries, lang, sensoryProfile);
+      },
+      clearSentenceStrip() { stripIds.length = 0; },
+      search: (q, cat = 'all') => searchAacLexicon(q, cat, lang),
+      getLexiconCount: () => AAC_LEXICON_COUNT,
+      speakNpcCue(npcId = 'tidepool_guide', deeds = {}) {
+        return voiceBank.speakHubNpcLine(npcId, deeds, lang, sensoryProfile);
+      },
+      getVoiceBankMetrics: () => voiceBank.getVoiceBankMetrics(),
+      setMuted(v) { muted = Boolean(v); audio.setMuted(muted); voiceBank.setMuted(muted); },
+      setVoiceEnabled(v) { voiceEnabled = Boolean(v); voiceBank.setVoiceEnabled(voiceEnabled); },
+      getConfig: () => ({
+        ...CALM_AAC_CONFIG_V1,
+        lexiconCount: AAC_LEXICON_COUNT,
+        core36Count: CORE_36_IDS.length,
+        sensoryProfile: resolveSensoryProfile(sensoryProfile)
+      }),
+      unmount() {
+        if (ownsVoiceBank) voiceBank.dispose();
+        if (ownsAudio) audio.dispose();
+      }
     };
   }
 
   const root = document.createElement('section');
   root.className = 'wishsmith-g20-aac-dock';
-  root.setAttribute('aria-label', 'Bilingual Calm Core-Word Communication Bar');
+  root.setAttribute('aria-label', 'Bilingual Fitzgerald AAC Communication Bar & Calm Sensory Switcher');
   root.style.cssText = [
     'box-sizing:border-box',
     'width:100%',
     'padding:10px 12px',
     'border-radius:14px',
-    'background:rgba(248,250,252,0.94)',
+    'background:rgba(248,250,252,0.96)',
     'border:2px solid #bae6fd',
-    'box-shadow:0 8px 24px rgba(15,23,42,0.12)',
+    'box-shadow:0 8px 24px rgba(15,23,42,0.10)',
     'font-family:system-ui,-apple-system,Segoe UI,sans-serif',
     'color:#0f172a',
     'display:flex',
@@ -401,205 +650,475 @@ export function mountCalmAacDock(containerEl, opts = {}) {
     'user-select:none'
   ].join(';');
 
-  // Top header row: Sentence Echo Strip + EN/ES tu toggle + Local Voice toggle + Clear
-  const headerRow = document.createElement('div');
-  headerRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;';
+  function makePillBtn(label, borderHex = '#0284c7', inkHex = '#0c4a6e', bgHex = '#ffffff') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.style.cssText = [
+      'padding:5px 10px',
+      'border-radius:999px',
+      `border:1.5px solid ${borderHex}`,
+      `background:${bgHex}`,
+      `color:${inkHex}`,
+      'font-weight:700',
+      'font-size:12px',
+      'cursor:pointer',
+      'white-space:nowrap'
+    ].join(';');
+    return b;
+  }
+
+  // Row 1: Live 1-click Calm / Standard / Arcade HUD Mode Switcher + EN/ES + Local Voice + Guide Cue
+  const topBar = document.createElement('div');
+  topBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;';
+
+  const modeWrap = document.createElement('div');
+  modeWrap.setAttribute('role', 'group');
+  modeWrap.setAttribute('aria-label', 'Sensory Profile Switcher');
+  modeWrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:#e2e8f0;';
+
+  const modeBtns = {};
+  for (const modeId of ['calm', 'standard', 'arcade']) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-sensory-mode', modeId);
+    b.style.cssText = 'padding:4px 10px;border-radius:999px;border:none;font-size:12px;font-weight:800;cursor:pointer;';
+    b.addEventListener('click', () => {
+      voiceBank.noteUserGesture();
+      applySensoryProfileState(modeId);
+      refreshAllUi();
+      if (!muted) audio.playMarimba(modeId === 'calm' ? 392 : modeId === 'standard' ? 440 : 523.25, 0.24);
+    });
+    modeWrap.appendChild(b);
+    modeBtns[modeId] = b;
+  }
+
+  const calmGuaranteeBadge = document.createElement('span');
+  calmGuaranteeBadge.style.cssText = 'font-size:11px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:4px 8px;border-radius:999px;';
+
+  const rightControls = document.createElement('div');
+  rightControls.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
+
+  const langBtn = makePillBtn('');
+  const voiceBtn = makePillBtn('');
+  const npcBtn = makePillBtn('', '#0d9488', '#134e4a', '#f0fdfa');
+  rightControls.append(langBtn, voiceBtn, npcBtn);
+
+  topBar.append(modeWrap, calmGuaranteeBadge, rightControls);
+  root.appendChild(topBar);
+
+  // Row 2: Interactive Sentence Strip + Speak / Back / Clear
+  const stripRow = document.createElement('div');
+  stripRow.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
 
   const echoStrip = document.createElement('div');
   echoStrip.setAttribute('role', 'status');
   echoStrip.setAttribute('aria-live', 'polite');
   echoStrip.style.cssText = [
-    'flex:1 1 200px',
-    'min-height:32px',
-    'padding:5px 10px',
+    'flex:1 1 240px',
+    'min-height:36px',
+    'padding:4px 8px',
     'border-radius:10px',
     'background:#f1f5f9',
-    'border:1px solid #cbd5e1',
-    'font-size:14px',
+    'border:1.5px solid #cbd5e1',
+    'font-size:13px',
     'font-weight:700',
     'color:#0c4a6e',
     'display:flex',
-    'align-items:center'
+    'align-items:center',
+    'flex-wrap:wrap',
+    'gap:5px'
   ].join(';');
 
-  const controlsWrap = document.createElement('div');
-  controlsWrap.style.cssText = 'display:flex;align-items:center;gap:6px;';
+  const playStripBtn = makePillBtn('', '#16a34a', '#14532d', '#dcfce7');
+  const backStripBtn = makePillBtn('⌫', '#64748b', '#334155', '#f8fafc');
+  const clearBtn = makePillBtn('', '#dc2626', '#7f1d1d', '#fef2f2');
+  stripRow.append(echoStrip, playStripBtn, backStripBtn, clearBtn);
+  root.appendChild(stripRow);
 
-  function makePillBtn(label) {
+  // Row 3: Live Bilingual Search Input across all 1,200+ words + Match Counter
+  const searchRow = document.createElement('div');
+  searchRow.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
+
+  const searchInput = document.createElement('input');
+  searchInput.type = 'search';
+  searchInput.setAttribute('aria-label', 'Search bilingual AAC vocabulary');
+  searchInput.style.cssText = [
+    'flex:1 1 200px',
+    'padding:6px 10px',
+    'border-radius:10px',
+    'border:1.5px solid #94a3b8',
+    'background:#ffffff',
+    'color:#0f172a',
+    'font-size:13px',
+    'font-weight:600',
+    'outline:none'
+  ].join(';');
+
+  const searchCountBadge = document.createElement('span');
+  searchCountBadge.style.cssText = 'font-size:11px;font-weight:700;color:#475569;padding:4px 8px;border-radius:8px;background:#f1f5f9;';
+  searchRow.append(searchInput, searchCountBadge);
+  root.appendChild(searchRow);
+
+  // Row 4: Fitzgerald Color-Coded Category Tabs
+  const tabRow = document.createElement('div');
+  tabRow.setAttribute('role', 'tablist');
+  tabRow.style.cssText = 'display:flex;align-items:center;gap:5px;flex-wrap:wrap;';
+
+  const tabSpecs = [
+    { key: 'core36', en: `Core 36`, es: `Básicas 36`, bg: '#e0f2fe', border: '#0284c7', ink: '#0c4a6e' },
+    ...FITZGERALD_CATEGORY_ORDER.map((k) => {
+      const c = FITZGERALD_CATEGORIES[k];
+      return { key: k, en: `${c.en} (${categoryCounts[k] || 0})`, es: `${c.es} (${categoryCounts[k] || 0})`, bg: c.bg, border: c.border, ink: c.ink };
+    }),
+    { key: 'all', en: `All (${AAC_LEXICON_COUNT})`, es: `Todas (${AAC_LEXICON_COUNT})`, bg: '#f1f5f9', border: '#475569', ink: '#0f172a' }
+  ];
+
+  const tabBtns = {};
+  for (const t of tabSpecs) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = label;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('data-aac-tab', t.key);
     b.style.cssText = [
-      'padding:6px 10px',
+      'padding:4px 9px',
       'border-radius:999px',
-      'border:1.5px solid #0284c7',
-      'background:#ffffff',
-      'color:#0c4a6e',
-      'font-weight:700',
-      'font-size:12px',
+      `border:1.5px solid ${t.border}`,
+      `background:${t.bg}`,
+      `color:${t.ink}`,
+      'font-size:11px',
+      'font-weight:800',
       'cursor:pointer'
     ].join(';');
-    return b;
+    b.addEventListener('click', () => {
+      activeTab = t.key;
+      visibleLimit = 48;
+      refreshTabsAndGrid();
+    });
+    tabRow.appendChild(b);
+    tabBtns[t.key] = { btn: b, spec: t };
   }
+  root.appendChild(tabRow);
 
-  const langBtn = makePillBtn('');
-  const voiceBtn = makePillBtn('');
-  const clearBtn = makePillBtn('');
-
-  controlsWrap.appendChild(langBtn);
-  controlsWrap.appendChild(voiceBtn);
-  controlsWrap.appendChild(clearBtn);
-  headerRow.appendChild(echoStrip);
-  headerRow.appendChild(controlsWrap);
-  root.appendChild(headerRow);
-
-  // Core-word 16-tile grid
+  // Row 5: Fitzgerald Tile Grid + Load More Button
   const grid = document.createElement('div');
-  grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;';
+  grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;max-height:260px;overflow-y:auto;padding:2px;';
+  root.appendChild(grid);
 
-  const tileRefs = [];
+  const loadMoreBtn = makePillBtn('', '#0284c7', '#0c4a6e', '#f0f9ff');
+  loadMoreBtn.style.alignSelf = 'center';
+  loadMoreBtn.style.display = 'none';
+  loadMoreBtn.addEventListener('click', () => {
+    visibleLimit += 48;
+    renderGrid();
+  });
+  root.appendChild(loadMoreBtn);
 
   function renderStrip() {
-    if (stripHistory.length === 0) {
-      echoStrip.textContent = lang === 'es'
-        ? 'Toca una palabra para explorar juntos'
-        : 'Tap any word to explore together';
-    } else {
-      echoStrip.textContent = stripHistory.map((w) => (lang === 'es' ? w.es : w.en)).join(' · ');
+    echoStrip.innerHTML = '';
+    const strip = buildSentenceStrip(stripIds, lang);
+    if (strip.wordCount === 0) {
+      const hint = document.createElement('span');
+      hint.style.opacity = '0.8';
+      hint.textContent = lang === 'es'
+        ? `Toca palabras (${AAC_LEXICON_COUNT} disponibles) para armar tu frase`
+        : `Tap words (${AAC_LEXICON_COUNT} available) to build a sentence`;
+      echoStrip.appendChild(hint);
+      return;
     }
+    strip.entries.forEach((entry, idx) => {
+      const pal = getEntryPalette(entry);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.title = lang === 'es' ? 'Toca para quitar' : 'Tap to remove';
+      chip.textContent = `${entry.glyph || ''} ${lang === 'es' ? entry.es : entry.en}`.trim();
+      chip.style.cssText = [
+        'padding:3px 8px',
+        'border-radius:999px',
+        `background:${pal.bg}`,
+        `border:1.5px solid ${pal.border}`,
+        `color:${pal.ink}`,
+        'font-size:12px',
+        'font-weight:800',
+        'cursor:pointer'
+      ].join(';');
+      chip.addEventListener('click', () => {
+        stripIds.splice(idx, 1);
+        renderStrip();
+      });
+      echoStrip.appendChild(chip);
+    });
   }
 
-  function refreshLabels() {
-    langBtn.textContent = lang === 'es' ? '🌐 ES (tú) → EN' : '🌐 EN → ES (tú)';
-    voiceBtn.textContent = voiceEnabled
-      ? (lang === 'es' ? '🔊 Voz local' : '🔊 Local Voice')
-      : (lang === 'es' ? '🔇 Solo campana' : '🔇 Chime Only');
-    clearBtn.textContent = lang === 'es' ? 'Limpiar' : 'Clear';
-    for (const ref of tileRefs) {
-      const labelText = lang === 'es' ? ref.word.es : ref.word.en;
-      ref.labelEl.textContent = labelText;
-      ref.btn.setAttribute('aria-label', labelText);
-    }
-    renderStrip();
-  }
-
-  function activateWord(word) {
+  function activateWord(word, tileBtn = null) {
     if (!word) return;
+    voiceBank.noteUserGesture();
     if (word.id === 'calm') {
-      audio.setWhisper(!audio.isWhisper());
+      const nextWhisper = !audio.isWhisper();
+      audio.setWhisper(nextWhisper);
+      voiceBank.setWhisperMode(nextWhisper);
     }
     if (!muted) {
-      audio.playMarimba(word.toneHz, 0.42);
+      voiceBank.speakAacEntry(word, lang, sensoryProfile);
     }
-    if (voiceEnabled && !muted) {
-      speakLocalOffline(lang === 'es' ? word.es : word.en, lang);
-    }
-    stripHistory.push(word);
-    if (stripHistory.length > 4) stripHistory.shift();
+
+    stripIds.push(word.id);
+    if (stripIds.length > 8) stripIds.shift();
     renderStrip();
 
-    // Soft visual acknowledgment on tapped tile (no harsh blink)
-    const ref = tileRefs.find((r) => r.word.id === word.id);
-    if (ref) {
-      ref.btn.style.transform = 'scale(0.96)';
-      ref.btn.style.boxShadow = '0 0 0 3px rgba(56,189,248,0.45)';
+    // Soft visual acknowledgment on tapped tile (zero harsh strobe/flash in Calm)
+    const btnEl = tileBtn || grid.querySelector(`[data-aac-word="${word.id}"]`);
+    if (btnEl) {
+      btnEl.style.boxShadow = '0 0 0 3px rgba(56,189,248,0.48)';
+      if (sensoryProfile !== 'calm') {
+        btnEl.style.transform = 'scale(0.96)';
+      }
       setTimeout(() => {
-        ref.btn.style.transform = 'scale(1)';
-        ref.btn.style.boxShadow = 'none';
-      }, 220);
+        btnEl.style.transform = 'scale(1)';
+        btnEl.style.boxShadow = 'none';
+      }, 200);
     }
 
     opts.onCoreWord?.(word, lang);
   }
 
-  for (const word of words) {
-    const palette = CATEGORY_STYLES[word.category] || CATEGORY_STYLES.joint_attention;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.setAttribute('data-aac-word', word.id);
-    btn.style.cssText = [
-      'display:flex',
-      'flex-direction:column',
-      'align-items:center',
-      'justify-content:center',
-      'gap:4px',
-      'padding:7px 5px',
-      'border-radius:12px',
-      `background:${palette.bg}`,
-      `border:2px solid ${palette.border}`,
-      `color:${palette.ink}`,
-      'cursor:pointer',
-      'transition:transform 0.14s ease, box-shadow 0.18s ease',
-      'min-height:62px'
-    ].join(';');
+  function renderGrid() {
+    const query = searchQuery.trim();
+    const effectiveCategory = query ? (activeTab === 'core36' ? 'all' : activeTab) : activeTab;
+    const matches = query
+      ? searchAacLexicon(query, effectiveCategory, lang)
+      : (activeTab === 'core36' ? getCore36Entries() : searchAacLexicon('', activeTab, lang));
 
-    const svgIcon = buildCleanroomSvgIcon(word.icon, palette.ink);
-    const labelEl = document.createElement('span');
-    labelEl.style.cssText = 'font-size:12px;font-weight:800;line-height:1.15;text-align:center;';
+    searchCountBadge.textContent = lang === 'es'
+      ? `${matches.length} / ${AAC_LEXICON_COUNT} palabras`
+      : `${matches.length} / ${AAC_LEXICON_COUNT} words`;
 
-    btn.appendChild(svgIcon);
-    btn.appendChild(labelEl);
-    btn.addEventListener('click', () => activateWord(word));
+    grid.innerHTML = '';
+    const slice = matches.slice(0, visibleLimit);
+    const frag = document.createDocumentFragment();
 
-    grid.appendChild(btn);
-    tileRefs.push({ word, btn, labelEl });
+    for (const word of slice) {
+      const pal = getEntryPalette(word);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-aac-word', word.id);
+      btn.setAttribute('data-aac-category', word.category || '');
+      const labelText = lang === 'es' ? word.es : word.en;
+      btn.setAttribute('aria-label', labelText);
+      btn.style.cssText = [
+        'display:flex',
+        'flex-direction:column',
+        'align-items:center',
+        'justify-content:center',
+        'gap:3px',
+        'padding:6px 4px',
+        'border-radius:11px',
+        `background:${pal.bg}`,
+        `border:2px solid ${pal.border}`,
+        `color:${pal.ink}`,
+        'cursor:pointer',
+        'transition:box-shadow 0.16s ease, transform 0.12s ease',
+        'min-height:60px'
+      ].join(';');
+
+      if (word.isCore36) {
+        btn.appendChild(buildCleanroomSvgIcon(word.icon, pal.ink, 22));
+      } else {
+        const glyphEl = document.createElement('span');
+        glyphEl.setAttribute('aria-hidden', 'true');
+        glyphEl.textContent = word.glyph || '✨';
+        glyphEl.style.cssText = 'font-size:18px;line-height:1.1;';
+        btn.appendChild(glyphEl);
+      }
+
+      const labelEl = document.createElement('span');
+      labelEl.textContent = labelText;
+      labelEl.style.cssText = 'font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;word-break:break-word;';
+      btn.appendChild(labelEl);
+
+      btn.addEventListener('click', () => activateWord(word, btn));
+      frag.appendChild(btn);
+    }
+
+    grid.appendChild(frag);
+
+    if (matches.length > visibleLimit) {
+      const rem = matches.length - visibleLimit;
+      loadMoreBtn.style.display = 'inline-block';
+      loadMoreBtn.textContent = lang === 'es'
+        ? `Mostrar más (${rem} restantes)`
+        : `Show more (${rem} remaining)`;
+    } else {
+      loadMoreBtn.style.display = 'none';
+    }
+  }
+
+  function refreshTabsAndGrid() {
+    for (const [key, ref] of Object.entries(tabBtns)) {
+      const active = key === activeTab;
+      ref.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      ref.btn.textContent = lang === 'es' ? ref.spec.es : ref.spec.en;
+      ref.btn.style.boxShadow = active ? `0 0 0 2px ${ref.spec.border}` : 'none';
+      ref.btn.style.opacity = active ? '1' : '0.84';
+    }
+    renderGrid();
+  }
+
+  function refreshAllUi() {
+    const spec = resolveSensoryProfile(sensoryProfile);
+    for (const modeId of ['calm', 'standard', 'arcade']) {
+      const b = modeBtns[modeId];
+      const prof = SENSORY_PROFILES[modeId];
+      const isActive = modeId === sensoryProfile;
+      b.textContent = modeId === 'calm'
+        ? `🌊 ${lang === 'es' ? prof.labelEs : prof.labelEn}`
+        : modeId === 'standard'
+          ? `✨ ${lang === 'es' ? prof.labelEs : prof.labelEn}`
+          : `🕹️ ${lang === 'es' ? prof.labelEs : prof.labelEn}`;
+      b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      b.style.background = isActive
+        ? (modeId === 'calm' ? '#0284c7' : modeId === 'standard' ? '#2563eb' : '#7c3aed')
+        : 'transparent';
+      b.style.color = isActive ? '#ffffff' : '#334155';
+    }
+
+    calmGuaranteeBadge.textContent = sensoryProfile === 'calm'
+      ? (lang === 'es'
+        ? '0 sacudida · 0 destello · 0 tramado · 0 reloj · -18 LUFS'
+        : '0 shake · 0 flash · 0 dither · 0 rumble · 0 timers · -18 LUFS')
+      : (lang === 'es'
+        ? `Modo ${spec.labelEs} · Sin reloj punitivo · ${spec.audioCeilingLufs} LUFS`
+        : `${spec.labelEn} Mode · Zero Fail Timers · ${spec.audioCeilingLufs} LUFS`);
+
+    langBtn.textContent = lang === 'es' ? '🌐 ES (tú) → EN' : '🌐 EN → ES (tú)';
+    voiceBtn.textContent = voiceEnabled
+      ? (lang === 'es' ? '🔊 Voz local' : '🔊 Local Voice')
+      : (lang === 'es' ? '🔇 Solo campana' : '🔇 Chime Only');
+    npcBtn.textContent = lang === 'es' ? '🐢 Guía' : '🐢 Guide';
+    playStripBtn.textContent = lang === 'es' ? '▶ Leer frase' : '▶ Speak Strip';
+    clearBtn.textContent = lang === 'es' ? 'Limpiar' : 'Clear';
+    searchInput.placeholder = lang === 'es'
+      ? `Buscar en ${AAC_LEXICON_COUNT} palabras (ES tú / EN)...`
+      : `Search ${AAC_LEXICON_COUNT} words (EN / ES tú)...`;
+
+    renderStrip();
+    refreshTabsAndGrid();
   }
 
   langBtn.addEventListener('click', () => {
+    voiceBank.noteUserGesture();
     lang = lang === 'en' ? 'es' : 'en';
-    refreshLabels();
+    refreshAllUi();
     if (!muted) audio.playMarimba(523.25, 0.25);
     opts.onLangChange?.(lang);
   });
 
   voiceBtn.addEventListener('click', () => {
+    voiceBank.noteUserGesture();
     voiceEnabled = !voiceEnabled;
-    refreshLabels();
+    voiceBank.setVoiceEnabled(voiceEnabled);
+    refreshAllUi();
     if (!muted) audio.playMarimba(440, 0.22);
   });
 
+  npcBtn.addEventListener('click', () => {
+    voiceBank.noteUserGesture();
+    const res = voiceBank.speakHubNpcLine('tidepool_guide', opts.getDeeds?.() || {}, lang, sensoryProfile);
+    opts.onNpcLine?.(res);
+  });
+
+  playStripBtn.addEventListener('click', () => {
+    voiceBank.noteUserGesture();
+    const strip = buildSentenceStrip(stripIds, lang);
+    if (strip.wordCount > 0 && !muted) {
+      voiceBank.speakSentenceStrip(strip.entries, lang, sensoryProfile);
+    }
+    opts.onSentencePlay?.(strip);
+  });
+
+  backStripBtn.addEventListener('click', () => {
+    stripIds.pop();
+    renderStrip();
+    if (!muted) audio.playMarimba(349.23, 0.18);
+  });
+
   clearBtn.addEventListener('click', () => {
-    stripHistory.length = 0;
+    stripIds.length = 0;
     renderStrip();
     if (!muted) audio.playMarimba(329.63, 0.22);
   });
 
-  root.appendChild(grid);
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value || '';
+    visibleLimit = 48;
+    renderGrid();
+  });
+
   containerEl.appendChild(root);
-  refreshLabels();
+  refreshAllUi();
 
   return {
     el: root,
     setLang(next) {
       lang = next === 'es' ? 'es' : 'en';
-      refreshLabels();
+      refreshAllUi();
     },
     getLang: () => lang,
+    setSensoryProfile(next) {
+      const spec = applySensoryProfileState(next);
+      refreshAllUi();
+      return spec;
+    },
+    getSensoryProfile: () => sensoryProfile,
+    getSensoryProfileSpec: () => resolveSensoryProfile(sensoryProfile),
     triggerWord(wordId) {
-      const w = words.find((item) => item.id === wordId);
+      const w = lookupWord(wordId);
       if (w) activateWord(w);
       return w || null;
     },
+    getSentenceStrip: () => buildSentenceStrip(stripIds, lang),
+    playSentenceStrip() {
+      const strip = buildSentenceStrip(stripIds, lang);
+      return voiceBank.speakSentenceStrip(strip.entries, lang, sensoryProfile);
+    },
+    clearSentenceStrip() {
+      stripIds.length = 0;
+      renderStrip();
+    },
+    search: (q, cat = 'all') => searchAacLexicon(q, cat, lang),
+    getLexiconCount: () => AAC_LEXICON_COUNT,
+    speakNpcCue(npcId = 'tidepool_guide', deeds = {}) {
+      return voiceBank.speakHubNpcLine(npcId, deeds, lang, sensoryProfile);
+    },
+    getVoiceBankMetrics: () => voiceBank.getVoiceBankMetrics(),
     setMuted(v) {
       muted = Boolean(v);
       audio.setMuted(muted);
+      voiceBank.setMuted(muted);
     },
     setVoiceEnabled(v) {
       voiceEnabled = Boolean(v);
-      refreshLabels();
+      voiceBank.setVoiceEnabled(voiceEnabled);
+      refreshAllUi();
     },
-    getConfig: () => CALM_AAC_CONFIG_V1,
+    getConfig: () => ({
+      ...CALM_AAC_CONFIG_V1,
+      lexiconCount: AAC_LEXICON_COUNT,
+      core36Count: CORE_36_IDS.length,
+      sensoryProfile: resolveSensoryProfile(sensoryProfile)
+    }),
     unmount() {
       if (root.parentNode === containerEl) {
         containerEl.removeChild(root);
       }
+      if (ownsVoiceBank) voiceBank.dispose();
       if (ownsAudio) audio.dispose();
     }
   };
 }
 
 // ============================================================================
-// 4. 3D Companion Helpers for Calm Tidepool & Joint-Attention Sanctuary
+// 6. 3D Companion Helpers for Calm Tidepool & Joint-Attention Sanctuary
 // ============================================================================
 
 function buildCalmExplorerBuddy(cloakHex, hatHex) {
@@ -663,21 +1182,22 @@ function buildOrigamiSkyGlider() {
 }
 
 // ============================================================================
-// 5. Export 2: WORLD_CALM_AAC_SANCTUARY_G20 (slug: 'calm_aac_discovery_island')
+// 7. Export 2: WORLD_CALM_AAC_SANCTUARY_G20 (slug: 'calm_aac_discovery_island')
 // ============================================================================
 
 export const WORLD_CALM_AAC_SANCTUARY_G20 = {
   slug: 'calm_aac_discovery_island',
   aliases: ['calm_sanctuary_g20', 'aac_discovery_island'],
-  title: 'Calm Tidepool & Core-Word Discovery Island (G20)',
+  title: 'Calm Tidepool & 1,200+ Bilingual AAC Discovery Island (G20)',
   shortTitle: 'Calm AAC Island',
-  category: 'Neuro-Safe Calm Sanctuary · G20',
+  category: 'Calm Sensory Wellness & Inclusive Play · G20',
   engine: 'three-webgl2',
   players: '1P / Co-Play Caregiver & Child',
   zeroTimers: true,
   zeroFailureBuzzers: true,
   audioFloorLufs: CALM_AAC_CONFIG_V1.audioFloorLufs,
-  controlsHint: 'Tap stepping stones or Core-Word bar · WASD/Arrows gentle stroll · Space Ripple · L EN/ES tú',
+  lexiconCount: AAC_LEXICON_COUNT,
+  controlsHint: 'Tap stepping stones or 1,200+ AAC dock · WASD/Arrows gentle stroll · Space Ripple · L EN/ES tú',
   actions: [
     { id: 'aac-look', label: '👁 Look! / ¡Mira!' },
     { id: 'aac-together', label: '🤝 Together / Juntos' },
@@ -685,7 +1205,10 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
     { id: 'aac-fly', label: '🕊 Fly / Volar' },
     { id: 'aac-celebrate', label: '✨ We did it!' },
     { id: 'lang-toggle', label: '🌐 EN / ES tú' },
-    { id: 'quiet-sound', label: '🌊 Quiet Sound' }
+    { id: 'quiet-sound', label: '🌊 Quiet Sound' },
+    { id: 'mode-calm', label: '🌊 Calm Mode' },
+    { id: 'mode-standard', label: '✨ Standard' },
+    { id: 'mode-arcade', label: '🕹️ Arcade' }
   ],
 
   create(ctx) {
@@ -705,46 +1228,87 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       shadowExtent: 26,
       exposure: 1.08
     });
+    if (studio.sun) studio.sun.castShadow = false;
+    if (studio.renderer) {
+      studio.renderer.shadowMap.enabled = false;
+      studio.renderer.setPixelRatio(1);
+    }
+    const glbTracker = createSmartGlbTracker();
 
+    let disposed = false;
     let elapsed = 0;
     let paused = false;
     let lang = 'en';
     let discoveries = 0;
     let cairnHeight = 0;
-    let activeMessage = 'Tap Look! or any glowing stone';
+    let celebrated = false;
+    let activeMessage = 'Tap Look! or any word on the bilingual bar';
     let onboardingBeat = 0; // DIEGETIC_ONBOARDING_V1.byGenre.G20 (3 calm beats, zero timers)
+    let sensoryProfile = resolveSensoryProfile(ctx.sensoryProfile || 'calm').id;
+    let r2GlbCompanionLoaded = false;
+    let r2GlbRoot = null;
+
     const calmAudio = createCalmSensoryAudio();
-    const spatialAudio = createSpatialAudioBus({ calmMode: true });
+    const voiceBank = createLufs18VoiceBank({ mode: sensoryProfile });
+    const spatialAudio = createSpatialAudioBus({ calmMode: sensoryProfile === 'calm' });
+    const ownedTextures = [];
+    const ownedGeometries = [];
+    const ownedMaterials = [];
 
     let dockHandle = null;
     let autoCreatedDockWrap = null;
+
+    function applyWorldSensoryProfile(nextId, fromDock = false) {
+      const spec = setSensoryProfile(nextId);
+      sensoryProfile = spec.id;
+      voiceBank.setMode(sensoryProfile);
+      spatialAudio.setCalmMode(sensoryProfile === 'calm');
+      if (!fromDock && dockHandle) {
+        dockHandle.setSensoryProfile(sensoryProfile);
+      }
+      activeMessage = sensoryProfile === 'calm'
+        ? (lang === 'es' ? 'Modo Calma · -18 LUFS · 0 sacudida · 0 destello' : 'Calm Mode · -18 LUFS · 0 shake · 0 flash')
+        : (lang === 'es' ? `Modo ${spec.labelEs} · Sin reloj punitivo` : `${spec.labelEn} Mode · Zero Fail Timers`);
+      ctx.onSensoryProfileChange?.(spec);
+      return spec;
+    }
 
     if (!studio.isWebGL2) {
       return {
         update(dt) {
           elapsed += dt;
-          studio.renderFallback('Calm Tidepool Discovery Island', 'Neuro-Safe Sanctuary (Zero Timers · -18 LUFS)', elapsed);
+          studio.renderFallback('Calm Tidepool Discovery Island', `Inclusive Play (${AAC_LEXICON_COUNT} AAC Words · -18 LUFS)`, elapsed);
           ctx.onHud?.({
             score: `${discoveries} Discoveries`,
             sub: activeMessage,
             stage: 1,
             maxStage: 1,
             stars: Math.min(3, Math.floor(discoveries / 3)),
-            medal: 'Calm',
+            medal: resolveSensoryProfile(sensoryProfile).labelEn,
             victory: false
           });
         },
+        setSensoryProfile: applyWorldSensoryProfile,
+        getSensoryProfile: () => sensoryProfile,
         getStats: () => ({
           webgl2: false,
           meshCount: 0,
           zeroTimers: true,
           zeroFailureBuzzers: true,
           audioFloorLufs: -18,
+          lexiconCount: AAC_LEXICON_COUNT,
+          sensoryProfile,
+          sensoryGuarantees: resolveSensoryProfile(sensoryProfile),
+          voiceBankMetrics: voiceBank.getVoiceBankMetrics(),
+          r2GlbCompanionLoaded: false,
+          nearestFilterTexturesCount: 0,
           lang,
           discoveries,
           cairnHeight
         }),
         dispose() {
+          disposed = true;
+          voiceBank.dispose();
           calmAudio.dispose();
           spatialAudio.dispose();
           studio.dispose();
@@ -754,13 +1318,26 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
 
     const { scene, camera, renderer, raycaster, spawnBurst, updateParticles } = studio;
 
-    // 1. Sunlit Sandy Cove Island & Tranquil Turquoise Tidepool
-    const sandMat = Showcase3DCore.createRimMaterial(0xf3e2be, { roughness: 0.88, flatShading: true });
-    const grassMat = Showcase3DCore.createRimMaterial(0x6ee7b7, { roughness: 0.78, flatShading: true });
-    const rockMat = Showcase3DCore.createRimMaterial(0x94a3b8, { roughness: 0.76, flatShading: true });
+    // 1. Crisp Procedural NearestFilter Pixel Textures (zero mipmaps, crisp tactile charm)
+    const sandTex = createCalmPixelTexture('sand');
+    sandTex.repeat.set(6, 6);
+    const stoneTex = createCalmPixelTexture('stone');
+    const mossTex = createCalmPixelTexture('moss');
+    mossTex.repeat.set(3, 3);
+    const waterTex = createCalmPixelTexture('water');
+    waterTex.repeat.set(5, 5);
+    const cairnTex = createCalmPixelTexture('cairn');
+    ownedTextures.push(sandTex, stoneTex, mossTex, waterTex, cairnTex);
+
+    const sandMat = Showcase3DCore.createRimMaterial(0xf3e2be, { roughness: 0.88, flatShading: true, map: sandTex });
+    const grassMat = Showcase3DCore.createRimMaterial(0x6ee7b7, { roughness: 0.78, flatShading: true, map: mossTex });
+    const rockMat = Showcase3DCore.createRimMaterial(0x94a3b8, { roughness: 0.76, flatShading: true, map: stoneTex });
+    ownedMaterials.push(sandMat, grassMat, rockMat);
 
     // Outer gentle sand atoll ring
-    const islandRing = new THREE.Mesh(new THREE.TorusGeometry(13.5, 4.4, 10, 32), sandMat);
+    const ringGeo = new THREE.TorusGeometry(13.5, 4.4, 10, 32);
+    ownedGeometries.push(ringGeo);
+    const islandRing = new THREE.Mesh(ringGeo, sandMat);
     islandRing.rotation.x = Math.PI / 2;
     islandRing.scale.set(1, 1, 0.34);
     islandRing.position.y = -0.35;
@@ -768,7 +1345,9 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
     scene.add(islandRing);
 
     // Submerged warm tidepool basin floor
-    const basinFloor = new THREE.Mesh(new THREE.CylinderGeometry(13.8, 13.8, 0.6, 28), sandMat);
+    const basinGeo = new THREE.CylinderGeometry(13.8, 13.8, 0.6, 28);
+    ownedGeometries.push(basinGeo);
+    const basinFloor = new THREE.Mesh(basinGeo, sandMat);
     basinFloor.position.y = -0.82;
     basinFloor.receiveShadow = true;
     scene.add(basinFloor);
@@ -776,33 +1355,88 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
     // Soft mossy shore mounds
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2 + 0.35;
-      const mound = new THREE.Mesh(new THREE.SphereGeometry(2.8 + (i % 2) * 0.9, 10, 8), i % 2 === 0 ? grassMat : rockMat);
+      const moundGeo = new THREE.SphereGeometry(2.8 + (i % 2) * 0.9, 10, 8);
+      ownedGeometries.push(moundGeo);
+      const mound = new THREE.Mesh(moundGeo, i % 2 === 0 ? grassMat : rockMat);
       mound.scale.set(1.2, 0.48, 1.0);
       mound.position.set(Math.cos(ang) * 14.2, 0.25, Math.sin(ang) * 14.2);
       mound.receiveShadow = true;
       scene.add(mound);
     }
 
-    // Gentle swaying willow trees around the perimeter
+    // Gentle swaying willow trees around the perimeter (textured with crisp NearestFilter moss/stone)
     const trees = [];
-    for (let i = 0; i < 5; i++) {
-      const ang = (i / 5) * Math.PI * 2 + 0.2;
-      const tree = Showcase3DCore.createWindSwayTree(0x8b6b4d, 0x34d399, 1.05 + (i % 2) * 0.22);
-      tree.position.set(Math.cos(ang) * 14.8, 0.35, Math.sin(ang) * 14.8);
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2 + 0.2;
+      const tree = Showcase3DCore.createWindSwayTree(0x8b6b4d, 0x34d399, 1.15 + (i % 2) * 0.25);
+      tree.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          obj.material.map = mossTex;
+          obj.material.needsUpdate = true;
+        }
+      });
+      tree.position.set(Math.cos(ang) * 11.4, 0.25, Math.sin(ang) * 11.4);
       scene.add(tree);
       trees.push(tree);
     }
 
-    // Sunlit shallow tidepool water (gentle 0.45x speed)
-    const tidepoolWater = Showcase3DCore.createWaterMesh(36, 36, 0x38bdf8);
-    tidepoolWater.position.set(0, -0.08, 0);
+    // Textured Wooden Boardwalk Pier & Sanctuary Lantern Posts (adds rich foreground PS2 detail)
+    const pierGeo = new THREE.BoxGeometry(2.6, 0.26, 6.2);
+    const pierMat = Showcase3DCore.createRimMaterial(0xd4a373, { roughness: 0.82, flatShading: true, map: cairnTex });
+    ownedGeometries.push(pierGeo);
+    ownedMaterials.push(pierMat);
+    const pier = new THREE.Mesh(pierGeo, pierMat);
+    pier.position.set(0, 0.12, 7.6);
+    scene.add(pier);
+
+    // Sunlit shallow tidepool water with crisp PS2 NearestFilter caustic ripples (gentle 0.45x drift)
+    const waterGeo = new THREE.PlaneGeometry(36, 36, 20, 20);
+    waterGeo.rotateX(-Math.PI / 2);
+    const waterMat = new THREE.MeshStandardMaterial({
+      color: 0xbef2ff,
+      map: waterTex,
+      roughness: 0.34,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0.88,
+      flatShading: true
+    });
+    ownedGeometries.push(waterGeo);
+    ownedMaterials.push(waterMat);
+    const tidepoolWater = new THREE.Mesh(waterGeo, waterMat);
+    tidepoolWater.position.set(0, -0.06, 0);
+    tidepoolWater.update = (t) => {
+      waterTex.offset.set(t * 0.035, Math.sin(t * 0.4) * 0.025);
+    };
     scene.add(tidepoolWater);
 
-    // 2. Glowing Stepping Stones (8 calm lagoon stones in an easy spiral)
+    // Floating PS2 Textured Lily Pads & Tidepool Blooms (single InstancedMesh — 1 draw call!)
+    const lilyGeo = new THREE.CylinderGeometry(0.68, 0.72, 0.06, 10);
+    const lilyMat = Showcase3DCore.createRimMaterial(0x4ade80, { roughness: 0.62, flatShading: true, map: mossTex });
+    ownedGeometries.push(lilyGeo);
+    ownedMaterials.push(lilyMat);
+    const lilyInst = new THREE.InstancedMesh(lilyGeo, lilyMat, 10);
+    const lilyDummy = new THREE.Object3D();
+    [
+      [-4.2, 2.8, 1.05], [-2.4, 3.6, 0.85], [2.6, 3.4, 1.0], [4.5, 2.4, 0.92],
+      [-5.6, -0.4, 0.88], [5.8, -0.2, 0.96], [-1.2, 1.6, 0.78], [1.4, 2.2, 0.82],
+      [-3.1, -2.6, 0.9], [3.4, -2.2, 0.84]
+    ].forEach(([lx, lz, sc], idx) => {
+      lilyDummy.position.set(lx, 0.01, lz);
+      lilyDummy.rotation.set(0, idx * 0.9, 0);
+      lilyDummy.scale.set(sc, 1, sc * 0.92);
+      lilyDummy.updateMatrix();
+      lilyInst.setMatrixAt(idx, lilyDummy.matrix);
+    });
+    lilyInst.instanceMatrix.needsUpdate = true;
+    scene.add(lilyInst);
+
+    // 2. Glowing Stepping Stones (8 calm lagoon stones with NearestFilter stone texture)
     const PENTATONIC = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
     const steppingStones = [];
     const stoneMeshes = [];
     const stoneGeo = new THREE.CylinderGeometry(1.15, 1.32, 0.42, 12);
+    ownedGeometries.push(stoneGeo);
 
     for (let i = 0; i < 8; i++) {
       const ang = (i / 8) * Math.PI * 1.85 - Math.PI * 0.85;
@@ -811,9 +1445,11 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       const sz = Math.sin(ang) * rad;
       const mat = Showcase3DCore.createRimMaterial(0xe2e8f0, {
         roughness: 0.52,
+        map: stoneTex,
         emissive: 0x0284c7,
         emissiveIntensity: 0.14
       });
+      ownedMaterials.push(mat);
       const mesh = new THREE.Mesh(stoneGeo, mat);
       mesh.position.set(sx, 0.06, sz);
       mesh.receiveShadow = true;
@@ -821,13 +1457,17 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
 
       const halo = Showcase3DCore.createGlowHalo(0x7dd3fc, 2.5);
       halo.position.set(sx, 0.42, sz);
+      if (halo.material && !halo.material.map) {
+        halo.material.map = stoneTex;
+        halo.material.needsUpdate = true;
+      }
       scene.add(mesh, halo);
 
       steppingStones.push({ idx: i, mesh, mat, halo, x: sx, z: sz, glow: 0.14, freq: PENTATONIC[i] });
       stoneMeshes.push(mesh);
     }
 
-    // 3. Calm Stacking Pebble Cairn (Pre-allocated 10 pastel stones — predictable easing, never topples)
+    // 3. Calm Stacking Pebble Cairn (Pre-allocated 10 pastel NearestFilter stones — never topples)
     const CAIRN_MAX = 10;
     const cairnBase = new THREE.Vector3(-4.2, 0.1, -3.6);
     const cairnStones = [];
@@ -836,7 +1476,12 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       const r = Math.max(0.32, 0.92 - i * 0.055);
       const geo = new THREE.SphereGeometry(r, 12, 8);
       geo.scale(1.18, 0.48, 1.12);
-      const mat = Showcase3DCore.createRimMaterial(cairnColors[i % cairnColors.length], { roughness: 0.48 });
+      const mat = Showcase3DCore.createRimMaterial(cairnColors[i % cairnColors.length], {
+        roughness: 0.48,
+        map: cairnTex
+      });
+      ownedGeometries.push(geo);
+      ownedMaterials.push(mat);
       const mesh = new THREE.Mesh(geo, mat);
       mesh.visible = false;
       mesh.position.set(cairnBase.x, cairnBase.y + 0.35 + i * 0.44, cairnBase.z);
@@ -844,15 +1489,55 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       cairnStones.push({ mesh, targetY: cairnBase.y + 0.35 + i * 0.44 });
     }
 
-    // 4. Friendly Sea Turtle (responds to "Look! / ¡Mira!")
+    // 4. Friendly Sea Turtle Companion + Graceful R2 Smart GLB Upgrade Hook
     const seaTurtle = Showcase3DCore.buildSeaTurtle3D();
+    seaTurtle.traverse((obj) => {
+      if (obj.isMesh && obj.material && !obj.material.map) {
+        obj.material.map = mossTex;
+        obj.material.needsUpdate = true;
+      }
+    });
     seaTurtle.position.set(2.2, -0.15, -1.6);
     seaTurtle.scale.setScalar(0.9);
     scene.add(seaTurtle);
     let turtleGlowTimer = 0;
 
+    if (ctx.enableR2Glb !== false && typeof window !== 'undefined' && typeof Showcase3DCore.loadPantryGlb === 'function') {
+      const glbUrl = typeof ctx.companionGlbUrl === 'string' && ctx.companionGlbUrl.trim()
+        ? ctx.companionGlbUrl.trim()
+        : DEFAULT_R2_COMPANION_GLB_URL;
+      Showcase3DCore.loadPantryGlb(glbUrl).then((loadedScene) => {
+        if (!loadedScene) return; // Graceful fallback: keep procedural seaTurtle when GLB not yet on R2
+        if (disposed) {
+          disposeThreeSubtree(loadedScene);
+          return;
+        }
+        // Normalize loaded GLB companion to match procedural sea turtle bounds
+        const box = new THREE.Box3().setFromObject(loadedScene);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+        const normScale = 1.65 / maxDim;
+        loadedScene.scale.setScalar(normScale);
+        for (const child of seaTurtle.children) {
+          child.visible = false;
+        }
+        seaTurtle.add(loadedScene);
+        r2GlbRoot = loadedScene;
+        r2GlbCompanionLoaded = true;
+      }).catch(() => {
+        // Silent graceful fallback to procedural companion
+      });
+    }
+
     // 5. Origami Sky-Glider (responds to "Fly / Volar")
     const glider = buildOrigamiSkyGlider();
+    glider.grp.traverse((obj) => {
+      if (obj.isMesh && obj.material && !obj.material.map) {
+        obj.material.map = cairnTex;
+        obj.material.needsUpdate = true;
+      }
+    });
     glider.grp.position.set(0, 4.6, -2.5);
     scene.add(glider.grp);
     let gliderBoost = 0;
@@ -865,7 +1550,10 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       side: THREE.DoubleSide,
       depthWrite: false
     });
-    const rippleRing = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.0, 32), rippleMat);
+    const rippleGeo = new THREE.RingGeometry(0.85, 1.0, 32);
+    ownedGeometries.push(rippleGeo);
+    ownedMaterials.push(rippleMat);
+    const rippleRing = new THREE.Mesh(rippleGeo, rippleMat);
     rippleRing.rotation.x = -Math.PI / 2;
     rippleRing.position.set(0, 0.14, 0);
     scene.add(rippleRing);
@@ -876,25 +1564,87 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
     const FIREFLY_COUNT = 18;
     const fireflies = [];
     const fireflyGeo = new THREE.SphereGeometry(0.14, 8, 6);
-    const fireflyMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    const fireflyMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, map: cairnTex });
+    ownedGeometries.push(fireflyGeo);
+    ownedMaterials.push(fireflyMat);
+    const fireflyInst = new THREE.InstancedMesh(fireflyGeo, fireflyMat, FIREFLY_COUNT);
+    const fireflyDummy = new THREE.Object3D();
+    scene.add(fireflyInst);
     for (let i = 0; i < FIREFLY_COUNT; i++) {
-      const m = new THREE.Mesh(fireflyGeo, fireflyMat);
       const ang = (i / FIREFLY_COUNT) * Math.PI * 2;
       const rad = 2.8 + (i % 5) * 2.1;
       const baseY = 1.4 + (i % 4) * 0.85;
-      m.position.set(Math.cos(ang) * rad, baseY, Math.sin(ang) * rad);
-      scene.add(m);
-      fireflies.push({ mesh: m, ang, rad, baseY, phase: i * 0.72, boostY: 0 });
+      fireflyDummy.position.set(Math.cos(ang) * rad, baseY, Math.sin(ang) * rad);
+      fireflyDummy.scale.setScalar(1);
+      fireflyDummy.updateMatrix();
+      fireflyInst.setMatrixAt(i, fireflyDummy.matrix);
+      fireflies.push({ idx: i, ang, rad, baseY, phase: i * 0.72, boostY: 0 });
     }
+    fireflyInst.instanceMatrix.needsUpdate = true;
 
-    // 8. Explorer & Joint-Attention Caregiver Buddy
+    // 8. Explorer & Joint-Attention Caregiver Buddy + Hero-60 Smart GLBs
     const explorer = buildCalmExplorerBuddy(0x38bdf8, 0xfbbf24);
     explorer.grp.position.set(steppingStones[0].x, 0.25, steppingStones[0].z);
     scene.add(explorer.grp);
+    glbTracker.attach(explorer.grp, HERO60_URLS.lantern_fox, {
+      targetHeight: 2.2,
+      castShadow: false,
+      receiveShadow: false,
+      fallbackNodes: [...explorer.grp.children]
+    });
 
     const buddy = buildCalmExplorerBuddy(0x34d399, 0xf472b6);
     buddy.grp.position.set(steppingStones[1].x, 0.25, steppingStones[1].z);
     scene.add(buddy.grp);
+    glbTracker.attach(buddy.grp, HERO60_URLS.wise_owl, {
+      targetHeight: 2.1,
+      castShadow: false,
+      receiveShadow: false,
+      fallbackNodes: [...buddy.grp.children]
+    });
+
+    const oakAnchor = new THREE.Group();
+    oakAnchor.position.set(-5.4, 0.15, -5.6);
+    scene.add(oakAnchor);
+    glbTracker.attach(oakAnchor, HERO60_URLS.hollow_oak, {
+      targetHeight: 5.8,
+      castShadow: false,
+      receiveShadow: false
+    });
+
+    const archAnchor = new THREE.Group();
+    archAnchor.position.set(0.4, 0.1, -6.0);
+    scene.add(archAnchor);
+    glbTracker.attach(archAnchor, HERO60_URLS.crystal_arch, {
+      targetHeight: 5.2,
+      castShadow: false,
+      receiveShadow: false
+    });
+
+    const domeAnchor = new THREE.Group();
+    domeAnchor.position.set(5.4, 0.15, -4.8);
+    scene.add(domeAnchor);
+    glbTracker.attach(domeAnchor, HERO60_URLS.observatory_dome, {
+      targetHeight: 4.8,
+      castShadow: false,
+      receiveShadow: false
+    });
+
+    // Textured stepping-stone boardwalk posts framing the sunlit lagoon foreground
+    const postGeo = new THREE.CylinderGeometry(0.22, 0.26, 1.35, 8);
+    const postMat = Showcase3DCore.createRimMaterial(0xc89b6e, { roughness: 0.78, flatShading: true, map: cairnTex });
+    ownedGeometries.push(postGeo);
+    ownedMaterials.push(postMat);
+    const postInst = new THREE.InstancedMesh(postGeo, postMat, 6);
+    const postDummy = new THREE.Object3D();
+    [[-3.6, 4.4], [-1.6, 5.2], [1.6, 5.2], [3.6, 4.4], [-6.8, 1.2], [6.8, 1.2]].forEach(([px, pz], idx) => {
+      postDummy.position.set(px, 0.55, pz);
+      postDummy.scale.setScalar(1);
+      postDummy.updateMatrix();
+      postInst.setMatrixAt(idx, postDummy.matrix);
+    });
+    postInst.instanceMatrix.needsUpdate = true;
+    scene.add(postInst);
 
     const sharedOrb = Showcase3DCore.createGlowHalo(0xfde047, 3.2);
     sharedOrb.position.set(0, 2.2, 0);
@@ -924,6 +1674,11 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       rippleAlpha = 0.85;
     }
 
+    function emitCalmBurst(pos, hex, baseCount, speed) {
+      const pScale = resolveSensoryProfile(sensoryProfile).particleScale;
+      spawnBurst(pos, hex, Math.max(6, Math.round(baseCount * pScale)), speed);
+    }
+
     function stepOnStone(idx) {
       const stone = steppingStones[clamp(idx, 0, steppingStones.length - 1)];
       if (!stone) return;
@@ -938,7 +1693,7 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       if (onboardingBeat === 1) onboardingBeat = 2;
     }
 
-    // Handle all 16 Bilingual Core Words with gentle joint-attention responses
+    // Handle all 16 legacy core words + category-aware responses for all 1,200+ bilingual entries
     function handleCoreWord(wordObj, activeLang = lang) {
       if (!wordObj) return;
       lang = activeLang === 'es' ? 'es' : 'en';
@@ -951,13 +1706,13 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
         case 'look':
           turtleGlowTimer = 4.2;
           triggerRippleAt(seaTurtle.position.x, seaTurtle.position.z);
-          spawnBurst(seaTurtle.position, 0x7dd3fc, 14, 2.8);
+          emitCalmBurst(seaTurtle.position, 0x7dd3fc, 14, 2.8);
           if (onboardingBeat === 0) onboardingBeat = 1;
           break;
         case 'together':
           togetherTimer = 5.0;
           buddyTarget.set(playerPos.x + 1.15, 0.25, playerPos.z + 0.65);
-          spawnBurst(playerPos, 0xfde047, 16, 2.6);
+          emitCalmBurst(playerPos, 0xfde047, 16, 2.6);
           if (onboardingBeat === 2) onboardingBeat = 3;
           break;
         case 'my_turn':
@@ -977,7 +1732,7 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
           break;
         case 'more':
           celebrationLift = Math.min(2.2, celebrationLift + 0.9);
-          spawnBurst(new THREE.Vector3(0, 1.8, 0), 0xbae6fd, 14, 2.4);
+          emitCalmBurst(new THREE.Vector3(0, 1.8, 0), 0xbae6fd, 14, 2.4);
           break;
         case 'stop':
           paused = !paused;
@@ -985,12 +1740,15 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
             ? (lang === 'es' ? 'Pausa tranquila' : 'Gentle Pause')
             : (lang === 'es' ? 'Continuamos despacio' : 'Resuming gently');
           break;
-        case 'calm':
-          calmAudio.setWhisper(!calmAudio.isWhisper());
-          activeMessage = calmAudio.isWhisper()
+        case 'calm': {
+          const nextWhisper = !calmAudio.isWhisper();
+          calmAudio.setWhisper(nextWhisper);
+          voiceBank.setWhisperMode(nextWhisper);
+          activeMessage = nextWhisper
             ? (lang === 'es' ? 'Sonido muy suave (-24 LUFS)' : 'Whisper Sound (-24 LUFS)')
             : (lang === 'es' ? 'Brisa suave (-18 LUFS)' : 'Gentle Breeze (-18 LUFS)');
           break;
+        }
         case 'go':
           paused = false;
           stepOnStone((activeStoneIdx + 1) % steppingStones.length);
@@ -1006,12 +1764,12 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
               st.mesh.visible = false;
             }
           }
-          spawnBurst(cairnBase, 0xa7f3d0, 14, 2.5);
+          emitCalmBurst(cairnBase, 0xa7f3d0, 14, 2.5);
           break;
         }
         case 'fly':
           gliderBoost = 5.5;
-          spawnBurst(glider.grp.position, 0xfef08a, 14, 3.0);
+          emitCalmBurst(glider.grp.position, 0xfef08a, 14, 3.0);
           break;
         case 'jump':
           hopPhase = 1.0;
@@ -1031,47 +1789,73 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
           calmAudio.playWindchimeArpeggio(261.63);
           break;
         case 'celebrate':
+          celebrated = true;
           celebrationLift = 2.6;
           calmAudio.playWindchimeArpeggio(392.0);
-          spawnBurst(new THREE.Vector3(0, 2.4, 0), 0xfde047, 22, 3.2);
+          emitCalmBurst(new THREE.Vector3(0, 2.4, 0), 0xfde047, 22, 3.2);
           if (onboardingBeat === 2) onboardingBeat = 3;
           break;
-        default:
-          triggerRippleAt(0, 0);
+        default: {
+          // Fitzgerald category-aware gentle island reaction for all 1,200+ vocabulary words
+          const cat = wordObj.category || '';
+          if (cat === 'verbs') {
+            hopPhase = 0.65;
+            gliderBoost = Math.max(gliderBoost, 2.0);
+            triggerRippleAt(playerPos.x, playerPos.z);
+          } else if (cat === 'nouns_nature_play') {
+            turtleGlowTimer = 3.0;
+            celebrationLift = Math.min(1.8, celebrationLift + 0.55);
+            emitCalmBurst(seaTurtle.position, 0x99f6e4, 10, 2.2);
+          } else if (cat === 'social_feelings' || cat === 'pronouns') {
+            togetherTimer = Math.max(togetherTimer, 3.6);
+            emitCalmBurst(sharedOrb.position, 0xfbcfe8, 10, 2.1);
+          } else if (cat === 'stem_school') {
+            const st = steppingStones[discoveries % steppingStones.length];
+            st.glow = 0.92;
+            triggerRippleAt(st.x, st.z);
+          } else {
+            triggerRippleAt(0, 0);
+            emitCalmBurst(new THREE.Vector3(0, 1.4, 0), 0xbae6fd, 10, 2.2);
+          }
           break;
+        }
       }
     }
 
-    // Mount clean-room Bilingual AAC Dock if requested/available
+    // Mount clean-room 1,200+ Bilingual Fitzgerald AAC Dock if requested/available
     if (typeof document !== 'undefined' && ctx.mountAacDock !== false) {
+      const dockOpts = {
+        lang,
+        sensoryProfile,
+        sharedAudio: calmAudio,
+        sharedVoiceBank: voiceBank,
+        onCoreWord: handleCoreWord,
+        onLangChange(nextLang) { lang = nextLang; },
+        onSensoryProfileChange(spec) { applyWorldSensoryProfile(spec.id, true); },
+        onNpcLine(res) { if (res && res.text) activeMessage = res.text; },
+        getDeeds: () => ({ discoveries, cairnHeight, celebrated })
+      };
       const targetContainer = ctx.aacContainer || null;
       if (targetContainer) {
-        dockHandle = mountCalmAacDock(targetContainer, {
-          lang,
-          sharedAudio: calmAudio,
-          onCoreWord: handleCoreWord,
-          onLangChange(nextLang) { lang = nextLang; }
-        });
+        dockHandle = mountCalmAacDock(targetContainer, dockOpts);
       } else if (ctx.canvas && ctx.canvas.parentElement && !ctx.canvas.parentElement.querySelector('.wishsmith-g20-aac-dock')) {
         autoCreatedDockWrap = document.createElement('div');
         autoCreatedDockWrap.style.cssText = 'position:relative;width:100%;margin-top:8px;z-index:4;';
         ctx.canvas.parentElement.appendChild(autoCreatedDockWrap);
-        dockHandle = mountCalmAacDock(autoCreatedDockWrap, {
-          lang,
-          sharedAudio: calmAudio,
-          onCoreWord: handleCoreWord,
-          onLangChange(nextLang) { lang = nextLang; }
-        });
+        dockHandle = mountCalmAacDock(autoCreatedDockWrap, dockOpts);
       }
     }
 
     const pointerNdc = new THREE.Vector2();
-    const camGoal = new THREE.Vector3(0, 11.2, 17.5);
+    const camGoal = new THREE.Vector3(0, 6.0, 10.2);
+    camera.position.copy(camGoal);
+    camera.lookAt(0, 1.1, -1.5);
 
     return {
       update(rawDt, input = {}) {
         const dt = clamp(rawDt || 0.016, 0.001, 0.05);
-        const simDt = paused ? dt * 0.08 : dt;
+        const prof = resolveSensoryProfile(sensoryProfile);
+        const simDt = (paused ? dt * 0.08 : dt) * prof.motionScale;
         elapsed += simDt;
 
         // Gentle keyboard / thumbstick stroll across the sunlit cove (predictable smooth velocity)
@@ -1104,11 +1888,11 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
         );
         sharedOrb.material.opacity = togetherTimer > 0 ? 0.85 : 0.22;
 
-        // Animate stepping stones & onboarding guide glow
+        // Animate stepping stones & onboarding guide glow (zero harsh flashing in Calm)
         for (let i = 0; i < steppingStones.length; i++) {
           const st = steppingStones[i];
           const isGuideStone = onboardingBeat === 1 && i === (activeStoneIdx + 1) % steppingStones.length;
-          const targetGlow = isGuideStone ? 0.45 + Math.sin(elapsed * 2.6) * 0.18 : 0.14;
+          const targetGlow = isGuideStone ? 0.45 + Math.sin(elapsed * 2.0) * 0.14 : 0.14;
           st.glow = lerp(st.glow, targetGlow, clamp(simDt * 2.5, 0, 1));
           st.mat.emissiveIntensity = st.glow;
           st.halo.pulse(elapsed + i * 0.5, 1.5, 0.1);
@@ -1130,7 +1914,7 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
 
         // Animate origami sky-glider serene orbit
         if (gliderBoost > 0) gliderBoost = Math.max(0, gliderBoost - simDt);
-        const gliderSpeed = 0.42 + (gliderBoost > 0 ? 0.55 : 0);
+        const gliderSpeed = (0.42 + (gliderBoost > 0 ? 0.55 : 0)) * prof.gliderSpeedScale;
         const gAng = elapsed * gliderSpeed;
         const gRad = 5.4 + Math.sin(elapsed * 0.6) * 1.4;
         glider.grp.position.set(
@@ -1139,19 +1923,23 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
           Math.sin(gAng) * gRad
         );
         glider.grp.rotation.y = -gAng;
-        glider.leftWing.rotation.x = Math.sin(elapsed * 4.5) * 0.18;
-        glider.rightWing.rotation.x = -Math.sin(elapsed * 4.5) * 0.18;
+        glider.leftWing.rotation.x = Math.sin(elapsed * 4.2) * 0.18;
+        glider.rightWing.rotation.x = -Math.sin(elapsed * 4.2) * 0.18;
 
-        // Animate floating lantern fireflies (slow <= 0.4 Hz calm drift)
+        // Animate floating lantern fireflies (slow <= 0.4 Hz calm drift, single InstancedMesh)
         if (celebrationLift > 0) celebrationLift = Math.max(0, celebrationLift - simDt * 0.45);
         for (const f of fireflies) {
           const a = f.ang + elapsed * 0.14;
-          f.mesh.position.set(
+          fireflyDummy.position.set(
             Math.cos(a) * f.rad,
             f.baseY + Math.sin(elapsed * 0.9 + f.phase) * 0.35 + celebrationLift * 0.8,
             Math.sin(a) * f.rad
           );
+          fireflyDummy.scale.setScalar(1);
+          fireflyDummy.updateMatrix();
+          fireflyInst.setMatrixAt(f.idx, fireflyDummy.matrix);
         }
+        fireflyInst.instanceMatrix.needsUpdate = true;
 
         // Animate gentle tidepool ripple ring
         if (rippleAlpha > 0.01) {
@@ -1167,7 +1955,7 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
         }
         tidepoolWater.update(elapsed * 0.45);
 
-        // Predictable calm camera gently framing the sunlit tidepool
+        // Predictable zero-shake calm camera framing the sunlit tidepool
         camera.position.lerp(camGoal, clamp(dt * 2.4, 0, 1));
         camera.lookAt(0, 0.8, -0.5);
 
@@ -1178,16 +1966,17 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
 
         ctx.onHud?.({
           score: `${discoveries} ${lang === 'es' ? 'Descubrimientos' : 'Discoveries'} · ${cairnHeight} ${lang === 'es' ? 'Piedras' : 'Cairn'}`,
-          sub: `${activeMessage} · -18 LUFS · ${lang === 'es' ? 'Sin reloj' : 'Zero Timers'}`,
+          sub: `${activeMessage} · ${prof.audioCeilingLufs} LUFS · ${lang === 'es' ? 'Sin reloj' : 'Zero Timers'}`,
           stage: 1,
           maxStage: 1,
           stars: Math.min(3, Math.floor(discoveries / 3)),
-          medal: 'Calm',
+          medal: lang === 'es' ? prof.labelEs : prof.labelEn,
           victory: false
         });
       },
 
       onPointerDown(ndcX, ndcY) {
+        voiceBank.noteUserGesture();
         ensureCalmSoundStarted();
         pointerNdc.set(ndcX, ndcY);
         raycaster.setFromCamera(pointerNdc, camera);
@@ -1196,14 +1985,15 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
           stepOnStone(hits[0].object.userData.stoneIdx);
         } else {
           // Gentle tidepool ripple on any water tap (zero wrong clicks!)
-          const w = CALM_AAC_CONFIG_V1.coreWords[0]; // 'look'
+          const w = getAacEntryById('look') || CALM_AAC_CONFIG_V1.coreWords[0];
           handleCoreWord(w, lang);
         }
       },
 
       onKeyDown(code) {
         if (code === 'Space') {
-          handleCoreWord(CALM_AAC_CONFIG_V1.coreWords[0], lang);
+          const w = getAacEntryById('look') || CALM_AAC_CONFIG_V1.coreWords[0];
+          handleCoreWord(w, lang);
         } else if (code === 'KeyL') {
           lang = lang === 'en' ? 'es' : 'en';
           dockHandle?.setLang(lang);
@@ -1211,13 +2001,26 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       },
 
       onAction(actionId) {
+        voiceBank.noteUserGesture();
+        if (actionId === 'mode-calm') {
+          applyWorldSensoryProfile('calm');
+          return;
+        }
+        if (actionId === 'mode-standard') {
+          applyWorldSensoryProfile('standard');
+          return;
+        }
+        if (actionId === 'mode-arcade') {
+          applyWorldSensoryProfile('arcade');
+          return;
+        }
         if (actionId === 'lang-toggle') {
           lang = lang === 'en' ? 'es' : 'en';
           dockHandle?.setLang(lang);
           return;
         }
         if (actionId === 'quiet-sound') {
-          const w = CALM_AAC_CONFIG_V1.coreWords.find((c) => c.id === 'calm');
+          const w = getAacEntryById('calm') || CALM_AAC_CONFIG_V1.coreWords.find((c) => c.id === 'calm');
           handleCoreWord(w, lang);
           return;
         }
@@ -1229,20 +2032,22 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
           'aac-celebrate': 'celebrate'
         };
         const wordId = map[actionId] || actionId;
-        const found = CALM_AAC_CONFIG_V1.coreWords.find((c) => c.id === wordId);
+        const found = getAacEntryById(wordId) || CALM_AAC_CONFIG_V1.coreWords.find((c) => c.id === wordId);
         if (found) {
           if (dockHandle) dockHandle.triggerWord(found.id);
           else handleCoreWord(found, lang);
         }
       },
 
-      setComfort() {
-        // Sanctuary is always Neuro-Safe Calm Mode (-18 LUFS, zero timers)
-        spatialAudio.setCalmMode(true);
+      setSensoryProfile: applyWorldSensoryProfile,
+      getSensoryProfile: () => sensoryProfile,
+
+      setComfort(isCalm = true) {
+        applyWorldSensoryProfile(isCalm ? 'calm' : 'standard');
       },
 
       triggerCoreWord(wordId) {
-        const found = CALM_AAC_CONFIG_V1.coreWords.find((c) => c.id === wordId);
+        const found = getAacEntryById(wordId) || CALM_AAC_CONFIG_V1.coreWords.find((c) => c.id === wordId);
         if (found) handleCoreWord(found, lang);
       },
 
@@ -1268,6 +2073,13 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
           zeroAds: true,
           audioFloorLufs: CALM_AAC_CONFIG_V1.audioFloorLufs,
           symbolOrigin: CALM_AAC_CONFIG_V1.symbolOrigin,
+          lexiconCount: AAC_LEXICON_COUNT,
+          sensoryProfile,
+          sensoryGuarantees: resolveSensoryProfile(sensoryProfile),
+          voiceBankMetrics: voiceBank.getVoiceBankMetrics(),
+          r2GlbCompanionLoaded: r2GlbCompanionLoaded || glbTracker.getLoadedCount() > 0,
+          activeGlbCount: glbTracker.getLoadedCount() + (r2GlbCompanionLoaded ? 1 : 0),
+          nearestFilterTexturesCount: ownedTextures.length,
           lang,
           discoveries,
           cairnHeight,
@@ -1283,10 +2095,25 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       },
 
       dispose() {
+        disposed = true;
         dockHandle?.unmount();
         if (autoCreatedDockWrap && autoCreatedDockWrap.parentNode) {
           autoCreatedDockWrap.parentNode.removeChild(autoCreatedDockWrap);
         }
+        glbTracker.dispose();
+        if (r2GlbRoot) {
+          seaTurtle.remove(r2GlbRoot);
+          disposeThreeSubtree(r2GlbRoot);
+          r2GlbRoot = null;
+        }
+        for (const tex of ownedTextures) tex.dispose();
+        ownedTextures.length = 0;
+        for (const geo of ownedGeometries) geo.dispose();
+        ownedGeometries.length = 0;
+        for (const mat of ownedMaterials) mat.dispose();
+        ownedMaterials.length = 0;
+
+        voiceBank.dispose();
         calmAudio.dispose();
         spatialAudio.dispose();
         studio.dispose();

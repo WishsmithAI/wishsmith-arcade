@@ -23,6 +23,11 @@ import {
 } from './campaign_cartridge_abi_v1.js';
 import { createConsoleJuiceBus } from './console_juice_bus.js';
 import { createSpatialAudioBus } from './spatial_audio_bus.js';
+import {
+  HERO60_URLS,
+  createSmartGlbTracker,
+  createPs2PixelAtlas
+} from './ps2_asset_loader.js';
 
 const MAX_WAYPOINT_RINGS = 12;
 const MAX_THERMALS = 8;
@@ -50,7 +55,7 @@ function calcMedal(stars) {
 // 1. 30 km Archipelago Heightmap & Gerstner Ocean Builders
 // ============================================================================
 
-function buildArchipelagoTerrainMesh() {
+function buildArchipelagoTerrainMesh(terrainTex = null) {
   const segs = 112;
   const geo = new THREE.PlaneGeometry(ARCHIPELAGO_SIZE, ARCHIPELAGO_SIZE, segs, segs);
   geo.rotateX(-Math.PI / 2);
@@ -94,6 +99,7 @@ function buildArchipelagoTerrainMesh() {
 
   const mat = new THREE.MeshStandardMaterial({
     vertexColors: true,
+    map: terrainTex || null,
     roughness: 0.86,
     metalness: 0.04,
     flatShading: true
@@ -180,13 +186,35 @@ function buildGerstnerOceanMesh() {
 // 2. Paved Runways, Glowing PAPI Glideslope Beacons & Carrier Deck Officer NPC
 // ============================================================================
 
-function buildRunwaysAndCarrierNpc(scene) {
+function buildRunwaysAndCarrierNpc(scene, atlases, glbTracker) {
   const runwayGroup = new THREE.Group();
-  const tarmacMat = new THREE.MeshStandardMaterial({ color: 0x2a3441, roughness: 0.85, metalness: 0.08 });
+  const tarmacMat = new THREE.MeshStandardMaterial({
+    color: 0xdbe4ee,
+    map: atlases?.runwayTex || null,
+    roughness: 0.85,
+    metalness: 0.08
+  });
   const stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
-  const accentMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45, emissive: 0x78350f, emissiveIntensity: 0.35 });
-  const hangarMat = Showcase3DCore.createRimMaterial(0x475569, { roughness: 0.55, metalness: 0.25, flatShading: true });
-  const roofMat = Showcase3DCore.createRimMaterial(0x0ea5e9, { roughness: 0.4, metalness: 0.2 });
+  const accentMat = new THREE.MeshStandardMaterial({
+    color: 0xf59e0b,
+    map: atlases?.warpStoneTex || null,
+    roughness: 0.45,
+    emissive: 0x78350f,
+    emissiveIntensity: 0.35
+  });
+  const hangarMat = Showcase3DCore.createRimMaterial(0x94a3b8, { roughness: 0.55, metalness: 0.25, flatShading: true });
+  const roofMat = Showcase3DCore.createRimMaterial(0x38bdf8, { roughness: 0.4, metalness: 0.2 });
+  if (atlases?.liveryTex) {
+    hangarMat.map = atlases.liveryTex;
+    hangarMat.needsUpdate = true;
+    roofMat.map = atlases.liveryTex;
+    roofMat.needsUpdate = true;
+  }
+  const towerMat = Showcase3DCore.createRimMaterial(0x94a3b8, { roughness: 0.6, metalness: 0.2, flatShading: true });
+  if (atlases?.warpStoneTex) {
+    towerMat.map = atlases.warpStoneTex;
+    towerMat.needsUpdate = true;
+  }
 
   const papiMatrices = [];
   const papiColors = [];
@@ -232,9 +260,28 @@ function buildRunwaysAndCarrierNpc(scene) {
       roof.position.set(rw.width * 0.5 + 16, 9.6, 12);
       grp.add(roof);
 
-      const tower = new THREE.Mesh(new THREE.BoxGeometry(7, 22, 7), hangarMat);
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(7, 22, 7), towerMat);
       tower.position.set(rw.width * 0.5 + 14, 11, -18);
       grp.add(tower);
+
+      if (glbTracker) {
+        if (rw.id === 'runway_alpha') {
+          const domeAnchor = new THREE.Group();
+          domeAnchor.position.set(rw.width * 0.5 + 14, 21.5, -18);
+          grp.add(domeAnchor);
+          glbTracker.attach(domeAnchor, HERO60_URLS.observatory_dome, { targetHeight: 16 });
+
+          const oakAnchor = new THREE.Group();
+          oakAnchor.position.set(-(rw.width * 0.5 + 26), 0, -28);
+          grp.add(oakAnchor);
+          glbTracker.attach(oakAnchor, HERO60_URLS.hollow_oak, { targetHeight: 22 });
+        } else if (rw.id === 'carrier_spire') {
+          const archAnchor = new THREE.Group();
+          archAnchor.position.set(0, 0, -rw.length * 0.48);
+          grp.add(archAnchor);
+          glbTracker.attach(archAnchor, HERO60_URLS.crystal_arch, { targetHeight: 34 });
+        }
+      }
     }
 
     runwayGroup.add(grp);
@@ -286,23 +333,38 @@ function buildRunwaysAndCarrierNpc(scene) {
   if (beaconInst.instanceColor) beaconInst.instanceColor.needsUpdate = true;
   runwayGroup.add(beaconInst);
 
-  // Carrier Deck Officer Vance Hub NPC standing on apron beside Runway Alpha
+  // Carrier Deck Officer Vance Hub NPC standing on apron beside Runway Alpha (Hero-60 Stagehand Bot Smart GLB)
   const npcGroup = new THREE.Group();
   npcGroup.position.set(27, AERO_RUNWAYS[0].y + 0.1, 24);
   const npcVestMat = Showcase3DCore.createRimMaterial(0xfacc15, { roughness: 0.45, emissive: 0x854d0e, emissiveIntensity: 0.35 });
   const npcSuitMat = Showcase3DCore.createRimMaterial(0x1e3a5f, { roughness: 0.6 });
   const npcHelmetMat = Showcase3DCore.createRimMaterial(0xf8fafc, { roughness: 0.35 });
+  if (atlases?.liveryTex) {
+    npcVestMat.map = atlases.liveryTex;
+    npcVestMat.needsUpdate = true;
+    npcSuitMat.map = atlases.liveryTex;
+    npcSuitMat.needsUpdate = true;
+  }
   const npcWandMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
 
+  const npcFallback = new THREE.Group();
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 1.6, 8), npcVestMat);
   body.position.y = 1.65;
-  npcGroup.add(body);
+  npcFallback.add(body);
   const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.55, 1.0, 8), npcSuitMat);
   legs.position.y = 0.5;
-  npcGroup.add(legs);
+  npcFallback.add(legs);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 8), npcHelmetMat);
   head.position.y = 2.8;
-  npcGroup.add(head);
+  npcFallback.add(head);
+  npcGroup.add(npcFallback);
+
+  if (glbTracker) {
+    glbTracker.attach(npcGroup, HERO60_URLS.stagehand_bot, {
+      targetHeight: 3.15,
+      fallbackNodes: [npcFallback]
+    });
+  }
 
   const leftArm = new THREE.Group();
   leftArm.position.set(-0.75, 2.2, 0);
@@ -336,7 +398,7 @@ function buildRunwaysAndCarrierNpc(scene) {
 // 3. Crisp Low-Poly PS2 Meshes for All 4 Unlockable Aircraft
 // ============================================================================
 
-function buildAircraftMesh(aircraftId) {
+function buildAircraftMesh(aircraftId, liveryTex) {
   const group = new THREE.Group();
   let prop = null;
   let afterburner = null;
@@ -344,6 +406,13 @@ function buildAircraftMesh(aircraftId) {
   const rightAileron = new THREE.Group();
   let wingSpanHalf = 5.1;
   let cockpitOffset = new THREE.Vector3(0, 1.15, -0.45);
+  const applyLivery = (mat) => {
+    if (liveryTex && mat) {
+      mat.map = liveryTex;
+      mat.needsUpdate = true;
+    }
+    return mat;
+  };
 
   const glassMat = Showcase3DCore.createRimMaterial(0x38bdf8, {
     roughness: 0.14,
@@ -351,14 +420,14 @@ function buildAircraftMesh(aircraftId) {
     rimColor: 0xe0f2fe,
     rimStrength: 0.55
   });
-  const darkMat = Showcase3DCore.createRimMaterial(0x1e293b, { roughness: 0.6, metalness: 0.3 });
-  const aileronMat = Showcase3DCore.createRimMaterial(0xfacc15, { roughness: 0.42, flatShading: true });
+  const darkMat = applyLivery(Showcase3DCore.createRimMaterial(0x334155, { roughness: 0.6, metalness: 0.3 }));
+  const aileronMat = applyLivery(Showcase3DCore.createRimMaterial(0xfacc15, { roughness: 0.42, flatShading: true }));
 
   if (aircraftId === 'coral_biplane') {
     wingSpanHalf = 5.1;
     cockpitOffset.set(0, 1.35, -0.2);
-    const bodyMat = Showcase3DCore.createRimMaterial(0xe11d48, { roughness: 0.42, flatShading: true });
-    const wingMat = Showcase3DCore.createRimMaterial(0xfef3c7, { roughness: 0.48, flatShading: true });
+    const bodyMat = applyLivery(Showcase3DCore.createRimMaterial(0xe11d48, { roughness: 0.42, flatShading: true }));
+    const wingMat = applyLivery(Showcase3DCore.createRimMaterial(0xfef3c7, { roughness: 0.48, flatShading: true }));
 
     const fuselage = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.1, 6.2), bodyMat);
     fuselage.castShadow = true;
@@ -421,8 +490,8 @@ function buildAircraftMesh(aircraftId) {
   } else if (aircraftId === 'canyon_interceptor') {
     wingSpanHalf = 5.7;
     cockpitOffset.set(0, 1.05, -0.95);
-    const hullMat = Showcase3DCore.createRimMaterial(0xf97316, { roughness: 0.36, metalness: 0.22, flatShading: true });
-    const trimMat = Showcase3DCore.createRimMaterial(0x334155, { roughness: 0.45, metalness: 0.4, flatShading: true });
+    const hullMat = applyLivery(Showcase3DCore.createRimMaterial(0xf97316, { roughness: 0.36, metalness: 0.22, flatShading: true }));
+    const trimMat = applyLivery(Showcase3DCore.createRimMaterial(0x475569, { roughness: 0.45, metalness: 0.4, flatShading: true }));
 
     const fuselage = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.92, 7.6), hullMat);
     fuselage.castShadow = true;
@@ -472,8 +541,8 @@ function buildAircraftMesh(aircraftId) {
   } else if (aircraftId === 'sea_rescue_amphibian') {
     wingSpanHalf = 7.4;
     cockpitOffset.set(0, 1.15, -1.25);
-    const hullMat = Showcase3DCore.createRimMaterial(0xfacc15, { roughness: 0.42, flatShading: true });
-    const whiteMat = Showcase3DCore.createRimMaterial(0xf8fafc, { roughness: 0.46, flatShading: true });
+    const hullMat = applyLivery(Showcase3DCore.createRimMaterial(0xfacc15, { roughness: 0.42, flatShading: true }));
+    const whiteMat = applyLivery(Showcase3DCore.createRimMaterial(0xf8fafc, { roughness: 0.46, flatShading: true }));
 
     const boatHull = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.3, 7.8), whiteMat);
     boatHull.position.y = -0.25;
@@ -530,8 +599,8 @@ function buildAircraftMesh(aircraftId) {
     // supersonic_striker ("Starforged Delta Striker")
     wingSpanHalf = 5.4;
     cockpitOffset.set(0, 0.95, -1.35);
-    const deltaMat = Showcase3DCore.createRimMaterial(0x1e1b4b, { roughness: 0.28, metalness: 0.45, rimColor: 0x38bdf8, rimStrength: 0.48, flatShading: true });
-    const goldMat = Showcase3DCore.createRimMaterial(0xfacc15, { roughness: 0.3, metalness: 0.6, flatShading: true });
+    const deltaMat = applyLivery(Showcase3DCore.createRimMaterial(0x312e81, { roughness: 0.28, metalness: 0.45, rimColor: 0x38bdf8, rimStrength: 0.48, flatShading: true }));
+    const goldMat = applyLivery(Showcase3DCore.createRimMaterial(0xfacc15, { roughness: 0.3, metalness: 0.6, flatShading: true }));
 
     const fuselage = new THREE.Mesh(new THREE.ConeGeometry(0.95, 9.2, 6), deltaMat);
     fuselage.rotation.x = -Math.PI / 2;
@@ -837,16 +906,18 @@ function createFlightInstrumentHud(renderer) {
     // 10. Carrier Deck Officer Vance compact radio strip (fades cleanly)
     if (info.radioLine && info.radioTimer > 0) {
       const alpha = clamp(info.radioTimer, 0, 1);
+      const boxX = 166;
+      const boxW = Math.max(240, hudW - 332);
       g.save();
       g.globalAlpha = alpha;
-      g.fillStyle = 'rgba(15, 23, 42, 0.74)';
-      g.fillRect(174, hudH - 42, hudW - 284, 26);
+      g.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      g.fillRect(boxX, hudH - 42, boxW, 26);
       g.strokeStyle = '#38bdf8';
-      g.strokeRect(174, hudH - 42, hudW - 284, 26);
+      g.strokeRect(boxX, hudH - 42, boxW, 26);
       g.fillStyle = '#f8fafc';
       g.textAlign = 'center';
-      g.font = '600 11px system-ui, sans-serif';
-      g.fillText(info.radioLine.slice(0, 68), 174 + (hudW - 284) * 0.5, hudH - 25);
+      g.font = '600 10.5px system-ui, sans-serif';
+      g.fillText(info.radioLine.slice(0, 54), boxX + boxW * 0.5, hudH - 25);
       g.restore();
     }
 
@@ -1020,13 +1091,50 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
     const rightTrail = juice.createRibbonTrail(THREE, scene, 0xe0f2fe, 22);
 
     // 2. World Environment (Allocated ONCE — 0 allocations on sortie reload)
-    const terrainMesh = buildArchipelagoTerrainMesh();
+    const glbTracker = createSmartGlbTracker();
+    const runwayTex = createPs2PixelAtlas('runway_asphalt');
+    runwayTex.repeat.set(1, 14);
+    const liveryTex = createPs2PixelAtlas('aircraft_livery');
+    const warpStoneTex = createPs2PixelAtlas('warp_stone');
+    const bossRuneTex = createPs2PixelAtlas('boss_rune');
+    const terrainTex = createPs2PixelAtlas('voxel_terrain_sheet');
+    terrainTex.repeat.set(42, 42);
+    const ps2Atlases = { runwayTex, liveryTex, warpStoneTex, bossRuneTex, terrainTex };
+
+    const terrainMesh = buildArchipelagoTerrainMesh(terrainTex);
     scene.add(terrainMesh);
 
     const ocean = buildGerstnerOceanMesh();
     scene.add(ocean.mesh);
 
-    const { npcRig } = buildRunwaysAndCarrierNpc(scene);
+    const { npcRig } = buildRunwaysAndCarrierNpc(scene, ps2Atlases, glbTracker);
+
+    // Pre-allocated Aerial Escort Wingmen / Sky Guardians (Hero-60 Wyvern, Griffin, Phoenix Smart GLBs)
+    const escortSpecs = [
+      { url: HERO60_URLS.cloud_wyvern, targetHeight: 9.5, cx: 45, cy: 96, cz: -380, rad: 155, speed: 0.32, phase: 0.2, tint: 0xe0f2fe },
+      { url: HERO60_URLS.clockwork_griffin, targetHeight: 9.0, cx: -140, cy: 112, cz: -920, rad: 185, speed: -0.28, phase: 2.1, tint: 0xfef3c7 },
+      { url: HERO60_URLS.sunbeam_phoenix, targetHeight: 11.5, cx: 220, cy: 138, cz: -1750, rad: 210, speed: 0.24, phase: 4.0, tint: 0xffedd5 }
+    ];
+    const escortFallbackMat = Showcase3DCore.createRimMaterial(0xf8fafc, { roughness: 0.42, flatShading: true });
+    escortFallbackMat.map = liveryTex;
+    escortFallbackMat.needsUpdate = true;
+    const escortWingGeo = new THREE.BoxGeometry(10.5, 0.32, 2.2);
+    const escortBodyGeo = new THREE.ConeGeometry(0.85, 6.2, 6);
+    escortBodyGeo.rotateX(-Math.PI / 2);
+    const escortCraft = escortSpecs.map((spec) => {
+      const grp = new THREE.Group();
+      const fb = new THREE.Group();
+      fb.add(new THREE.Mesh(escortWingGeo, escortFallbackMat), new THREE.Mesh(escortBodyGeo, escortFallbackMat));
+      grp.add(fb);
+      grp.position.set(spec.cx, spec.cy, spec.cz);
+      scene.add(grp);
+      glbTracker.attach(grp, spec.url, {
+        targetHeight: spec.targetHeight,
+        tint: spec.tint,
+        fallbackNodes: [fb]
+      });
+      return { grp, ...spec };
+    });
 
     // Volumetric cloud rings / puffs (1 InstancedMesh)
     const cloudRng = createDetRng(9091);
@@ -1036,7 +1144,7 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
       roughness: 0.92,
       metalness: 0.0,
       transparent: true,
-      opacity: 0.84,
+      opacity: 0.86,
       flatShading: true
     });
     const cloudInst = new THREE.InstancedMesh(cloudGeo, cloudMat, CLOUD_PUFF_COUNT);
@@ -1061,12 +1169,16 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
     cloudInst.instanceMatrix.needsUpdate = true;
     scene.add(cloudInst);
 
-    // Pre-allocated Convoy Ships (2 InstancedMeshes: hulls + bridges)
+    // Pre-allocated Convoy Ships (2 InstancedMeshes: hulls + bridges, textured with crisp aircraft_livery!)
     const shipHullGeo = new THREE.BoxGeometry(14, 5, 48);
-    const shipHullMat = Showcase3DCore.createRimMaterial(0x475569, { roughness: 0.65, flatShading: true });
+    const shipHullMat = Showcase3DCore.createRimMaterial(0x64748b, { roughness: 0.65, flatShading: true });
+    shipHullMat.map = liveryTex;
+    shipHullMat.needsUpdate = true;
     const shipHullInst = new THREE.InstancedMesh(shipHullGeo, shipHullMat, CONVOY_SHIP_COUNT);
     const shipBridgeGeo = new THREE.BoxGeometry(8, 8, 12);
     const shipBridgeMat = Showcase3DCore.createRimMaterial(0xf8fafc, { roughness: 0.55, flatShading: true });
+    shipBridgeMat.map = warpStoneTex;
+    shipBridgeMat.needsUpdate = true;
     const shipBridgeInst = new THREE.InstancedMesh(shipBridgeGeo, shipBridgeMat, CONVOY_SHIP_COUNT);
     const convoyShips = [];
     for (let i = 0; i < CONVOY_SHIP_COUNT; i++) {
@@ -1087,14 +1199,16 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
       const grp = new THREE.Group();
       const outerMat = new THREE.MeshStandardMaterial({
         color: 0xfacc15,
+        map: bossRuneTex,
         emissive: 0xd97706,
         emissiveIntensity: 0.65,
         roughness: 0.3
       });
       const innerMat = new THREE.MeshBasicMaterial({
         color: 0xfef08a,
+        map: bossRuneTex,
         transparent: true,
-        opacity: 0.72
+        opacity: 0.78
       });
       const outer = new THREE.Mesh(ringOuterGeo, outerMat);
       const inner = new THREE.Mesh(ringInnerGeo, innerMat);
@@ -1143,11 +1257,11 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
     rainPoints.visible = false;
     scene.add(rainPoints);
 
-    // 3. Pre-allocated 4 Unlockable Aircraft Models inside 1 Player Rig
+    // 3. Pre-allocated 4 Unlockable Aircraft Models inside 1 Player Rig (PS2 Livery Textured)
     const aircraftRig = new THREE.Group();
     const aircraftModels = new Map();
     for (const spec of AERO_AIRCRAFT_ROSTER) {
-      const built = buildAircraftMesh(spec.id);
+      const built = buildAircraftMesh(spec.id, liveryTex);
       built.group.visible = false;
       aircraftRig.add(built.group);
       aircraftModels.set(spec.id, built);
@@ -1644,10 +1758,21 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
         shipHullInst.instanceMatrix.needsUpdate = true;
         shipBridgeInst.instanceMatrix.needsUpdate = true;
 
-        // Animate Carrier Deck Officer Vance marshaling wands
+        // Animate Carrier Deck Officer Vance marshaling wands & Aerial Escort Wingmen
         npcRig.leftArm.rotation.z = 0.45 + Math.sin(elapsed * 3.8) * 0.42;
         npcRig.rightArm.rotation.z = -0.45 - Math.sin(elapsed * 3.8) * 0.42;
         npcRig.halo.pulse(elapsed, 2.4, 0.14);
+
+        for (let ei = 0; ei < escortCraft.length; ei++) {
+          const esc = escortCraft[ei];
+          const ang = elapsed * esc.speed + esc.phase;
+          const ex = esc.cx + Math.cos(ang) * esc.rad;
+          const ez = esc.cz + Math.sin(ang) * esc.rad;
+          const ey = esc.cy + Math.sin(elapsed * 1.3 + ei * 2.1) * 8.5;
+          esc.grp.position.set(ex, ey, ez);
+          const dirSign = esc.speed >= 0 ? 1 : -1;
+          esc.grp.rotation.set(0, -ang + (dirSign > 0 ? 0 : Math.PI), dirSign * 0.24);
+        }
 
         // Animate rain streaks around aircraft when in rain acts (Acts 3–4)
         if (rainPoints.visible) {
@@ -1875,7 +2000,8 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
           geometries: mem.geometries,
           textures: mem.textures,
           calls,
-          triangles
+          triangles,
+          activeGlbCount: glbTracker.getLoadedCount()
         };
       },
 
@@ -1886,6 +2012,12 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
         rightTrail.dispose();
         juice.dispose();
         spatialAudio.dispose();
+        glbTracker.dispose();
+        runwayTex.dispose();
+        liveryTex.dispose();
+        warpStoneTex.dispose();
+        bossRuneTex.dispose();
+        terrainTex.dispose();
         studio.dispose();
       }
     };

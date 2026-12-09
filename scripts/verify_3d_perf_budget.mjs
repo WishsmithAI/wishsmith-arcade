@@ -127,8 +127,10 @@ function startLocalPreviewServer(secret) {
 
       if (pathname === '/foundry-lab' || pathname === '/foundry-lab/' || pathname === '/foundry-lab/index.html') {
         const keyHeader = String(req.headers['x-wishsmith-foundry-key'] || '').trim();
-        const digest = crypto.createHash('sha256').update(secret.salt + keyHeader, 'utf8').digest('hex');
-        if (!keyHeader || digest !== secret.sha256Hex) {
+        const cookieHdr = String(req.headers.cookie || '');
+        const cookieOk = cookieHdr.includes(`ws_foundry_auth=${secret.sha256Hex}`);
+        const digest = keyHeader ? crypto.createHash('sha256').update(secret.salt + keyHeader, 'utf8').digest('hex') : '';
+        if (!cookieOk && (!keyHeader || digest !== secret.sha256Hex)) {
           res.writeHead(401, { ...baseHeaders, 'Content-Type': 'text/html; charset=utf-8' });
           res.end('<!DOCTYPE html><title>401 Unauthorized</title><p>Foundry passcode required.</p>');
           return;
@@ -411,8 +413,14 @@ export async function runPerfBudgetGate(cliOpts = {}) {
     await cdp.send('Page.enable');
     await cdp.send('Network.enable');
     await cdp.send('Runtime.enable');
-    await cdp.send('Network.setExtraHTTPHeaders', {
-      headers: { 'X-Wishsmith-Foundry-Key': secret.passcode },
+    await cdp.send('Network.setCookie', {
+      name: 'ws_foundry_auth',
+      value: secret.sha256Hex,
+      url: targetOrigin,
+      path: '/',
+      httpOnly: true,
+      secure: targetOrigin.startsWith('https:'),
+      sameSite: 'Strict',
     });
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: WEBGL_INSTRUMENTATION_SCRIPT });
 

@@ -29,6 +29,11 @@ import {
   createActionFrameWindow
 } from './console_juice_bus.js';
 import { createSpatialAudioBus } from './spatial_audio_bus.js';
+import {
+  HERO60_URLS,
+  createSmartGlbTracker,
+  createPs2PixelAtlas
+} from './ps2_asset_loader.js';
 
 const CX = VOXEL_ABI.CHUNK_X; // 16
 const CY = VOXEL_ABI.CHUNK_Y; // 64
@@ -1163,28 +1168,42 @@ function generateChunkBlocks(cx, cz, deltaEdits) {
 // 5. RIG BUILDERS (EXPLORER, VILLAGE ELDER, NOCTURNAL CREATURES, SHRINE BOSS)
 // ============================================================================
 
-function buildVoxelExplorerRig() {
+function buildVoxelExplorerRig(atlases) {
   const root = new THREE.Group();
   const cloakMat = Showcase3DCore.createRimMaterial(0x0284c7, { roughness: 0.58, rimColor: 0x7dd3fc });
   const skinMat = Showcase3DCore.createRimMaterial(0xfde68a, { roughness: 0.65 });
-  const bootMat = Showcase3DCore.createRimMaterial(0x451a03, { roughness: 0.8 });
+  const bootMat = Showcase3DCore.createRimMaterial(0x8a5a32, { roughness: 0.8 });
   const pickMat = Showcase3DCore.createRimMaterial(0xf59e0b, { roughness: 0.42, metalness: 0.35 });
+  if (atlases?.warpStoneTex) {
+    cloakMat.map = atlases.warpStoneTex;
+    cloakMat.needsUpdate = true;
+  }
+  if (atlases?.woodTex) {
+    bootMat.map = atlases.woodTex;
+    bootMat.needsUpdate = true;
+  }
+  if (atlases?.runeTex) {
+    pickMat.map = atlases.runeTex;
+    pickMat.needsUpdate = true;
+  }
 
+  const fallbackBody = new THREE.Group();
   const torso = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.66, 0.32), cloakMat);
   torso.position.y = 0.92;
   torso.castShadow = true;
-  root.add(torso);
+  fallbackBody.add(torso);
 
   const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), skinMat);
   head.position.y = 1.48;
   head.castShadow = true;
-  root.add(head);
+  fallbackBody.add(head);
 
   const legL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.56, 0.22), bootMat);
   legL.position.set(-0.14, 0.3, 0);
   const legR = legL.clone();
   legR.position.x = 0.14;
-  root.add(legL, legR);
+  fallbackBody.add(legL, legR);
+  root.add(fallbackBody);
 
   const armPivot = new THREE.Group();
   armPivot.position.set(0.36, 1.15, 0);
@@ -1200,46 +1219,59 @@ function buildVoxelExplorerRig() {
   armPivot.add(pickHandle, pickHead);
   root.add(armPivot);
 
-  root.userData = { legL, legR, armPivot, pickHead, pickMat };
+  root.userData = { legL, legR, armPivot, pickHead, pickMat, fallbackBody };
   return root;
 }
 
-function buildElderNpcRig() {
+function buildElderNpcRig(atlases) {
   const root = new THREE.Group();
-  const robeMat = Showcase3DCore.createRimMaterial(0x166534, { roughness: 0.68, rimColor: 0xa7f3d0 });
+  const robeMat = Showcase3DCore.createRimMaterial(0x2d8a56, { roughness: 0.68, rimColor: 0xa7f3d0 });
   const beardMat = Showcase3DCore.createRimMaterial(0xf8fafc, { roughness: 0.72 });
-  const hatMat = Showcase3DCore.createRimMaterial(0x78350f, { roughness: 0.75 });
+  const hatMat = Showcase3DCore.createRimMaterial(0xa16207, { roughness: 0.75 });
   const lanternMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 1.3 });
+  if (atlases?.warpStoneTex) {
+    robeMat.map = atlases.warpStoneTex;
+    robeMat.needsUpdate = true;
+  }
+  if (atlases?.woodTex) {
+    hatMat.map = atlases.woodTex;
+    hatMat.needsUpdate = true;
+    lanternMat.map = atlases.woodTex;
+    lanternMat.needsUpdate = true;
+  }
 
+  const fallbackGroup = new THREE.Group();
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.42, 1.05, 8), robeMat);
   body.position.y = 0.54;
   body.castShadow = true;
-  root.add(body);
+  fallbackGroup.add(body);
 
   const head = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), beardMat);
   head.position.y = 1.28;
-  root.add(head);
+  fallbackGroup.add(head);
 
   const hat = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.42, 7), hatMat);
   hat.position.y = 1.66;
-  root.add(hat);
+  fallbackGroup.add(hat);
+  root.add(fallbackGroup);
 
   const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.22), lanternMat);
-  lantern.position.set(0.44, 1.05, 0.2);
+  lantern.position.set(0.48, 1.05, 0.24);
   root.add(lantern);
 
   const halo = Showcase3DCore.createGlowHalo(0xfbbf24, 1.65);
-  halo.position.set(0.44, 1.05, 0.2);
+  halo.position.set(0.48, 1.05, 0.24);
   root.add(halo);
 
-  root.userData = { halo, lantern };
+  root.userData = { halo, lantern, fallbackGroup };
   return root;
 }
 
-function buildNocturnalMobRig() {
+function buildNocturnalMobRig(atlases) {
   const root = new THREE.Group();
   const bodyMat = new THREE.MeshStandardMaterial({
-    color: 0x312e81,
+    color: 0x6366f1,
+    map: atlases?.runeTex || null,
     emissive: 0x1e1b4b,
     emissiveIntensity: 0.45,
     roughness: 0.55
@@ -1249,25 +1281,28 @@ function buildNocturnalMobRig() {
     emissive: 0xf43f5e,
     emissiveIntensity: 1.5
   });
+  const fallbackGroup = new THREE.Group();
   const body = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.84, 0.74), bodyMat);
   body.position.y = 0.68;
   body.castShadow = true;
-  root.add(body);
+  fallbackGroup.add(body);
 
   const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.08), eyeMat);
   eyeL.position.set(-0.18, 0.82, 0.37);
   const eyeR = eyeL.clone();
   eyeR.position.x = 0.18;
-  root.add(eyeL, eyeR);
+  fallbackGroup.add(eyeL, eyeR);
+  root.add(fallbackGroup);
 
-  root.userData = { hitMesh: body, bodyMat };
+  root.userData = { hitMesh: body, bodyMat, fallbackGroup };
   return root;
 }
 
-function buildShrineBossRig() {
+function buildShrineBossRig(atlases) {
   const root = new THREE.Group();
   const coreMat = new THREE.MeshStandardMaterial({
     color: 0xa855f7,
+    map: atlases?.runeTex || null,
     emissive: 0x4c1d95,
     emissiveIntensity: 0.55,
     roughness: 0.42,
@@ -1275,29 +1310,32 @@ function buildShrineBossRig() {
   });
   const crownMat = new THREE.MeshStandardMaterial({
     color: 0xfacc15,
+    map: atlases?.warpStoneTex || null,
     emissive: 0xd97706,
     emissiveIntensity: 0.85,
     roughness: 0.35
   });
 
+  const fallbackGroup = new THREE.Group();
   const torso = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.05, 1.45), coreMat);
   torso.position.y = 1.55;
   torso.castShadow = true;
-  root.add(torso);
+  fallbackGroup.add(torso);
 
   const head = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.95, 1.05), coreMat);
   head.position.y = 3.05;
-  root.add(head);
-
-  const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.48, 0), crownMat);
-  crown.position.y = 3.85;
-  root.add(crown);
+  fallbackGroup.add(head);
 
   const armL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.65, 0.55), coreMat);
   armL.position.set(-1.35, 1.65, 0);
   const armR = armL.clone();
   armR.position.x = 1.35;
-  root.add(armL, armR);
+  fallbackGroup.add(armL, armR);
+  root.add(fallbackGroup);
+
+  const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.48, 0), crownMat);
+  crown.position.y = 4.25;
+  root.add(crown);
 
   // Telegraph shockwave ground ring (glows during 18-frame telegraph)
   const ringMat = new THREE.MeshBasicMaterial({
@@ -1312,7 +1350,19 @@ function buildShrineBossRig() {
   telegraphRing.position.y = 0.08;
   root.add(telegraphRing);
 
-  root.userData = { torso, head, crown, armL, armR, coreMat, crownMat, telegraphRing, ringMat };
+  const biomeSlots = [];
+  for (let i = 0; i < 5; i++) {
+    const slot = new THREE.Group();
+    slot.visible = false;
+    slot.userData = { loaded: false, meshes: [] };
+    root.add(slot);
+    biomeSlots.push(slot);
+  }
+
+  root.userData = {
+    torso, head, crown, armL, armR, coreMat, crownMat,
+    telegraphRing, ringMat, fallbackGroup, biomeSlots, activeBiomeIdx: 0
+  };
   return root;
 }
 
@@ -1351,6 +1401,11 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       exposure: 1.08,
       far: 240
     });
+    if (studio.sun) studio.sun.castShadow = false;
+    if (studio.renderer) {
+      studio.renderer.shadowMap.enabled = false;
+      studio.renderer.setPixelRatio(1);
+    }
 
     let elapsed = 0;
     let stage = 1;
@@ -1432,8 +1487,13 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
     let meshSeq = 0;
     let lastMeshMs = 0;
 
-    // Shared pixel-snapped NearestFilter voxel material with dynamic day/night uSunLevel
-    const voxelTex = createPixelSnappedVoxelTexture();
+    // Shared crisp 128x128 NearestFilter PS1/PS2 pixel-snapped atlases (created ONCE, disposed cleanly)
+    const glbTracker = createSmartGlbTracker();
+    const voxelTex = createPs2PixelAtlas('voxel_terrain_sheet');
+    const woodTex = createPs2PixelAtlas('crate_wood');
+    const runeTex = createPs2PixelAtlas('boss_rune');
+    const warpStoneTex = createPs2PixelAtlas('warp_stone');
+    const ps2Atlases = { voxelTex, woodTex, runeTex, warpStoneTex };
     const sunUniform = { value: 1.0 };
     const chunkMat = new THREE.MeshLambertMaterial({
       map: voxelTex,
@@ -1499,8 +1559,9 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
     const torchGeo = new THREE.BoxGeometry(0.18, 0.62, 0.18);
     const torchMat = new THREE.MeshStandardMaterial({
       color: 0xfde047,
+      map: woodTex,
       emissive: 0xf59e0b,
-      emissiveIntensity: 1.55,
+      emissiveIntensity: 1.35,
       roughness: 0.4
     });
     const torchInst = new THREE.InstancedMesh(torchGeo, torchMat, MAX_TORCHES);
@@ -1551,18 +1612,23 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
     mineOverlay.visible = false;
     scene.add(mineOverlay);
 
-    // Player Explorer Rig (visible in 3rd-person) + First-Person Held Tool
-    const playerRig = buildVoxelExplorerRig();
+    // Player Explorer Rig (visible in 3rd-person) + First-Person Held Tool (PS2 pixel-snapped + Hero-60 Lantern Fox GLB)
+    const playerRig = buildVoxelExplorerRig(ps2Atlases);
     scene.add(playerRig);
+    glbTracker.attach(playerRig, HERO60_URLS.lantern_fox, {
+      targetHeight: 1.72,
+      rotationY: Math.PI,
+      fallbackNodes: [playerRig.userData.fallbackBody]
+    });
 
     const fpToolGroup = new THREE.Group();
     const fpHandle = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 0.42, 0.06),
-      new THREE.MeshLambertMaterial({ color: 0x78350f })
+      new THREE.MeshLambertMaterial({ color: 0xd99b52, map: woodTex })
     );
     fpHandle.position.set(0.36, -0.32, -0.58);
     fpHandle.rotation.set(-0.35, 0.15, 0.18);
-    const fpHeadMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4, metalness: 0.35 });
+    const fpHeadMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, map: runeTex, roughness: 0.4, metalness: 0.35 });
     const fpHead = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.09, 0.09), fpHeadMat);
     fpHead.position.set(0.34, -0.14, -0.66);
     fpHead.rotation.set(-0.25, 0.25, 0.12);
@@ -1572,20 +1638,55 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
 
     // Mercy Assist Guardian Lantern Ward visual (orbiting shield + ore compass beam)
     const wardGroup = new THREE.Group();
-    const wardMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 1.4 });
+    const wardMat = new THREE.MeshStandardMaterial({ color: 0xfde047, map: runeTex, emissive: 0xf59e0b, emissiveIntensity: 1.4 });
     const wardOrb = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), wardMat);
     const wardHalo = Showcase3DCore.createGlowHalo(0xfde047, 1.4);
     wardGroup.add(wardOrb, wardHalo);
     wardGroup.visible = false;
     scene.add(wardGroup);
 
-    // Voxel Village Elder Hub NPC (Elder Rowan)
-    const elderRig = buildElderNpcRig();
+    // Voxel Village Elder Hub NPC (Elder Rowan — Hero-60 Wise Owl Smart GLB over articulated Frame-0 silhouette)
+    const elderRig = buildElderNpcRig(ps2Atlases);
     const elderX = -4.5;
     const elderZ = -5.5;
     const elderY = Math.max(VOXEL_ABI.SEA_LEVEL + 3, 22) + 1;
     elderRig.position.set(elderX, elderY, elderZ);
     scene.add(elderRig);
+    glbTracker.attach(elderRig, HERO60_URLS.wise_owl, {
+      targetHeight: 2.1,
+      fallbackNodes: [elderRig.userData.fallbackGroup]
+    });
+
+    // Textured PS2 Village Crafting Bench + Workshop Stagehand Bot & Iconic Biome Landmarks
+    const benchGroup = new THREE.Group();
+    benchGroup.position.set(-2.5, elderY, -5.5);
+    const benchBaseMat = new THREE.MeshStandardMaterial({ map: warpStoneTex, roughness: 0.72 });
+    const benchTopMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.62 });
+    const benchBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.68, 0.92), benchBaseMat);
+    benchBase.position.y = 0.34;
+    const benchTop = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.18, 1.08), benchTopMat);
+    benchTop.position.y = 0.76;
+    const benchAnvil = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 0.26), new THREE.MeshStandardMaterial({ map: runeTex, roughness: 0.45, metalness: 0.4 }));
+    benchAnvil.position.set(0.26, 0.96, 0);
+    benchGroup.add(benchBase, benchTop, benchAnvil);
+    scene.add(benchGroup);
+
+    const smithyBotGroup = new THREE.Group();
+    smithyBotGroup.position.set(-1.35, elderY, -5.6);
+    smithyBotGroup.rotation.y = -0.35;
+    scene.add(smithyBotGroup);
+    glbTracker.attach(smithyBotGroup, HERO60_URLS.stagehand_bot, { targetHeight: 1.55 });
+
+    const hollowOakLandmark = new THREE.Group();
+    hollowOakLandmark.position.set(-7.5, elderY - 0.15, -11.2);
+    scene.add(hollowOakLandmark);
+    glbTracker.attach(hollowOakLandmark, HERO60_URLS.hollow_oak, { targetHeight: 6.4 });
+
+    const shrine0SurfY = Math.max(VOXEL_ABI.SEA_LEVEL + 2, sampleVoxelTerrainHeight(SHRINE_LOCATIONS[0].wx, SHRINE_LOCATIONS[0].wz, WORLD_SEED)) + 1;
+    const shrineArchGroup = new THREE.Group();
+    shrineArchGroup.position.set(SHRINE_LOCATIONS[0].wx + 0.5, shrine0SurfY, SHRINE_LOCATIONS[0].wz - 2.6);
+    scene.add(shrineArchGroup);
+    glbTracker.attach(shrineArchGroup, HERO60_URLS.crystal_arch, { targetHeight: 5.6 });
 
     // Stage-1 Zero-Text Diegetic 3-Beat Onboarding Glyphs (reused across reset, disposed in dispose)
     const glyphTexMine = createGlyphTexture('⛏', '#d97706', '#ffffff');
@@ -1606,13 +1707,26 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
     glyphSprite3.position.set(6.5, oakSurfY + 2.8, -3.5);
     scene.add(glyphSprite1, glyphSprite2, glyphSprite3);
 
-    // Pooled Nocturnal Creatures (4 rigs, reused cleanly)
+    // Pooled Nocturnal Creatures (4 rigs, reused cleanly + Hero-60 Smart GLBs)
     const MOB_POOL_SIZE = 4;
+    const MOB_GLB_URLS = [
+      HERO60_URLS.triceratops,
+      HERO60_URLS.clockwork_griffin,
+      HERO60_URLS.frost_mammoth,
+      HERO60_URLS.magma_golem
+    ];
     const mobs = [];
     for (let i = 0; i < MOB_POOL_SIZE; i++) {
-      const rig = buildNocturnalMobRig();
+      const rig = buildNocturnalMobRig(ps2Atlases);
       rig.visible = false;
       scene.add(rig);
+      glbTracker.attach(rig, MOB_GLB_URLS[i % MOB_GLB_URLS.length], {
+        targetHeight: 1.6,
+        tint: 0x9aa8ff,
+        emissive: 0x1e1b4b,
+        emissiveIntensity: 0.25,
+        fallbackNodes: [rig.userData.fallbackGroup]
+      });
       mobs.push({
         active: false,
         x: 0,
@@ -1628,10 +1742,33 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       });
     }
 
-    // Active Biome Shrine Boss Rig (reused across all 5 bosses)
-    const bossRig = buildShrineBossRig();
+    // Active Biome Shrine Boss Rig (reused across all 5 bosses, each biome backed by its Hero-60 Smart GLB)
+    const bossRig = buildShrineBossRig(ps2Atlases);
     bossRig.visible = false;
     scene.add(bossRig);
+    const SHRINE_BOSS_GLBS = [
+      { url: HERO60_URLS.triceratops, targetHeight: 3.6 },
+      { url: HERO60_URLS.magma_golem, targetHeight: 3.8 },
+      { url: HERO60_URLS.frost_mammoth, targetHeight: 3.8 },
+      { url: HERO60_URLS.cloud_wyvern, targetHeight: 3.9 },
+      { url: HERO60_URLS.sunbeam_phoenix, targetHeight: 4.1 }
+    ];
+    for (let bi = 0; bi < SHRINE_BOSS_GLBS.length; bi++) {
+      const slot = bossRig.userData.biomeSlots[bi];
+      const specGlb = SHRINE_BOSS_GLBS[bi];
+      glbTracker.attach(bossRig, specGlb.url, {
+        targetHeight: specGlb.targetHeight,
+        mountParent: slot,
+        onLoaded(_wrapper, meta) {
+          slot.userData.loaded = true;
+          slot.userData.meshes = meta.meshes;
+          if (bossRig.userData.activeBiomeIdx === bi) {
+            slot.visible = true;
+            bossRig.userData.fallbackGroup.visible = false;
+          }
+        }
+      });
+    }
 
     // ========================================================================
     // WORLD CHUNK STATE & CELLULAR-AUTOMATA WATER QUEUE
@@ -2305,8 +2442,15 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
           // 60ms hitstop + 60ms white emissive hit-flash + trauma shake + rumble + debris!
           juiceBus.triggerHitstop(62);
           juiceBus.addTrauma(0.42);
-          juiceBus.triggerHitFlash(bossRig.userData.torso, 60);
-          juiceBus.triggerHitFlash(bossRig.userData.head, 60);
+          const activeSlotObj = bossRig.userData.biomeSlots[bossRig.userData.activeBiomeIdx];
+          if (activeSlotObj && activeSlotObj.userData.loaded && activeSlotObj.userData.meshes.length > 0) {
+            for (let mi = 0; mi < activeSlotObj.userData.meshes.length; mi++) {
+              juiceBus.triggerHitFlash(activeSlotObj.userData.meshes[mi], 60);
+            }
+          } else {
+            juiceBus.triggerHitFlash(bossRig.userData.torso, 60);
+            juiceBus.triggerHitFlash(bossRig.userData.head, 60);
+          }
           juiceBus.triggerGamepadRumble({ durationMs: 110, weakMagnitude: 0.45, strongMagnitude: 0.72 });
           debrisBurst.spawn({ x: activeBoss.x, y: activeBoss.y + 1.8, z: activeBoss.z }, 0xfacc15, 16, 6.2);
           playVoxelSpatialSfx(activeBoss.x, activeBoss.y + 1.5, activeBoss.z, 15, 1.0);
@@ -2332,7 +2476,12 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
           hitAny = true;
           juiceBus.triggerHitstop(48);
           juiceBus.addTrauma(0.28);
-          juiceBus.triggerHitFlash(m.rig.userData.hitMesh, 60);
+          const mobGlbMeshes = m.rig.userData.smartGlbMeshes;
+          if (mobGlbMeshes && mobGlbMeshes.length > 0) {
+            juiceBus.triggerHitFlash(mobGlbMeshes[0], 60);
+          } else {
+            juiceBus.triggerHitFlash(m.rig.userData.hitMesh, 60);
+          }
           juiceBus.triggerGamepadRumble({ durationMs: 80, weakMagnitude: 0.35, strongMagnitude: 0.45 });
           debrisBurst.spawn({ x: m.x, y: m.y + 0.8, z: m.z }, 0xf43f5e, 12, 5.2);
           playVoxelSpatialSfx(m.x, m.y + 0.8, m.z, 11, 0.85);
@@ -2428,6 +2577,15 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
 
       const bossPalettes = [0x22c55e, 0xf59e0b, 0x38bdf8, 0x10b981, 0xa855f7];
       bossRig.userData.coreMat.color.setHex(bossPalettes[bestIdx] || 0xa855f7);
+      bossRig.userData.activeBiomeIdx = bestIdx;
+      let hasLoadedGlb = false;
+      for (let bi = 0; bi < bossRig.userData.biomeSlots.length; bi++) {
+        const s = bossRig.userData.biomeSlots[bi];
+        const show = bi === bestIdx && s.userData.loaded;
+        s.visible = show;
+        if (show) hasLoadedGlb = true;
+      }
+      bossRig.userData.fallbackGroup.visible = !hasLoadedGlb;
       bossRig.position.set(activeBoss.x, activeBoss.y, activeBoss.z);
       bossRig.visible = true;
 
@@ -3229,6 +3387,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
           triangles: rInfo.render.triangles,
           geometries: rInfo.memory.geometries,
           textures: rInfo.memory.textures,
+          activeGlbCount: glbTracker.getLoadedCount(),
           memory: {
             geometries: rInfo.memory.geometries,
             textures: rInfo.memory.textures,
@@ -3244,7 +3403,11 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
         debrisBurst.dispose();
         juiceBus.dispose();
         spatialAudio.dispose();
+        glbTracker.dispose();
         voxelTex.dispose();
+        woodTex.dispose();
+        runeTex.dispose();
+        warpStoneTex.dispose();
         glyphTexMine.dispose();
         glyphTexCraft.dispose();
         glyphTexTorch.dispose();

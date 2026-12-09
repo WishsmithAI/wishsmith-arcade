@@ -18,7 +18,7 @@ const COI_SECURITY_HEADERS = {
   'Permissions-Policy': 'microphone=(), camera=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Content-Security-Policy':
-    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://packs.wishsmith.ai; media-src 'self' blob: https://packs.wishsmith.ai; connect-src 'self' https://packs.wishsmith.ai; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'",
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://packs.wishsmith.ai; media-src 'self' blob: https://packs.wishsmith.ai; connect-src 'self' blob: https://packs.wishsmith.ai; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'",
 };
 
 const STEALTH_LOCK_HTML = `<!DOCTYPE html>

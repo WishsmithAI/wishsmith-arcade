@@ -42,6 +42,25 @@ export const FLAGSHIP_KERNELS_META = [
   },
 ];
 
+export const GENRE_16_BENCH_META = [
+  { slug: 'sunmeadow_cozy_village_3d', shortTitle: 'Sunmeadow Farm', category: 'G02 · Cozy Life-Sim' },
+  { slug: 'prism_arena_blaster_3d', shortTitle: 'Prism Blaster', category: 'G03 · Arena Blaster' },
+  { slug: 'tether_duo_foundry_3d', shortTitle: 'Tether Duo 3D', category: 'G04 · Co-Op Physics' },
+  { slug: 'starling_sanctuary_pets_3d', shortTitle: 'Starling Pets', category: 'G05 · Creature RPG' },
+  { slug: 'hearthside_kitchen_tycoon_3d', shortTitle: 'Hearthside Kitchen', category: 'G06 · Cooking Tycoon' },
+  { slug: 'ember_crypt_lockkey_3d', shortTitle: 'Ember Crypt', category: 'G08 · Action Roguelike' },
+  { slug: 'starfall_horde_survivor_3d', shortTitle: 'Starfall Survivor', category: 'G09 · Bullet Heaven' },
+  { slug: 'gearworks_factory_belt_3d', shortTitle: 'Gearworks Factory', category: 'G10 · Automation' },
+  { slug: 'bastion_lane_defense_3d', shortTitle: 'Bastion Defense', category: 'G11 · Tower Defense' },
+  { slug: 'sunset_circuit_kart_3d', shortTitle: 'Sunset Kart 3D', category: 'G12 · Spline Racer' },
+  { slug: 'turbo_mech_arena_sports_3d', shortTitle: 'Turbo Mech Sports', category: 'G13 · Arena Sports' },
+  { slug: 'solaris_colony_builder_3d', shortTitle: 'Solaris Colony', category: 'G14 · Colony Builder' },
+  { slug: 'runic_tabletop_deck_3d', shortTitle: 'Runic Deck Grid', category: 'G15 · Tactical Deck' },
+  { slug: 'spotlight_rhythm_stage_3d', shortTitle: 'Spotlight Rhythm', category: 'G16 · Party Rhythm' },
+  { slug: 'portal_vault_sokoban_3d', shortTitle: 'Portal Vault', category: 'G17 · Portal Sokoban' },
+  { slug: 'clocktower_stealth_mystery_3d', shortTitle: 'Clocktower Mystery', category: 'G18 · Stealth Mystery' },
+];
+
 export const LEGACY_BENCH_META = [
   { slug: 'lantern_fox_reading_town', shortTitle: 'Lantern Harbor 3D', category: 'Legacy Bench · Co-Op' },
   { slug: 'skybridge_ik_mech_3d', shortTitle: 'Skybridge Mech 3D', category: 'Legacy Bench · Flight' },
@@ -80,6 +99,13 @@ export function renderFoundryLabHtml(cfg, helpers) {
             <span class="play-pill-title">${escapeHtml(k.shortTitle)}</span>
           </button>`;
   }).join('\n');
+
+  const genre16Pills = GENRE_16_BENCH_META.map(
+    (w) => `          <button type="button" class="play-pill legacy-pill" data-game-slug="${escapeHtml(w.slug)}" aria-pressed="false">
+            <span class="play-pill-cat">${escapeHtml(w.category)}</span>
+            <span class="play-pill-title">${escapeHtml(w.shortTitle)}</span>
+          </button>`
+  ).join('\n');
 
   const legacyPills = LEGACY_BENCH_META.map(
     (w) => `          <button type="button" class="play-pill legacy-pill" data-game-slug="${escapeHtml(w.slug)}" aria-pressed="false">
@@ -388,6 +414,13 @@ ${aacTiles}
         </div>
       </div>
       <div class="play-remix-banner" id="play-remix-status" aria-live="polite"></div>
+
+      <details class="legacy-bench-drawer" id="genre-20-gallery-drawer">
+        <summary>20-Genre 3D Cartridge Switcher Gallery (G02..G18 · 6 Shared WebGL2 + Rapier3D Rigs · Zero Canvas2D)</summary>
+        <div class="legacy-bench-grid" role="group" aria-label="16 Unified 3D Genre Worlds">
+${genre16Pills}
+        </div>
+      </details>
 
       <details class="legacy-bench-drawer" id="legacy-rd-drawer">
         <summary>Secondary Legacy R&amp;D Bench (8 Earlier 3D Worlds — Internal Reference Only)</summary>

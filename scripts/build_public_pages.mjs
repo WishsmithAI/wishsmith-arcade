@@ -832,13 +832,39 @@ async function main() {
         }
         fs.writeFileSync(targetPath, src, 'utf8');
       };
-      for (const kf of ['voxel_survival_kernel.js', 'corridor_platformer_kernel.js', 'aero_flight_kernel.js', 'g20_calm_aac_hooks.js']) {
-        stampKernelImports(kf, ['campaign_cartridge_abi_v1.js', 'rapier3d_runtime.js', 'console_juice_bus.js', 'spatial_audio_bus.js'], ['showcase_3d_engine.js', 'console_memory_card.js', 'ps2_retro_pipeline.js']);
+      const allKernelDeps = [
+        'campaign_cartridge_abi_v1.js',
+        'rapier3d_runtime.js',
+        'console_juice_bus.js',
+        'spatial_audio_bus.js',
+        'ps2_asset_loader.js',
+        'shared_16genre_3d_rigs.js',
+        'genres_g02_g18_registry.js',
+        'g20_aac_lexicon_1200.js',
+        'g20_voice_bank_lufs18.js'
+      ];
+      const allParentDeps = ['showcase_3d_engine.js', 'console_memory_card.js', 'ps2_retro_pipeline.js'];
+      for (const kf of [
+        'ps2_asset_loader.js',
+        'shared_16genre_3d_rigs.js',
+        'genres_g02_g18_registry.js',
+        'voxel_survival_kernel.js',
+        'corridor_platformer_kernel.js',
+        'aero_flight_kernel.js',
+        'g20_calm_aac_hooks.js'
+      ]) {
+        stampKernelImports(kf, allKernelDeps, allParentDeps);
       }
       const arcadePath = path.join(playAssetsDir, 'arcade_worlds.js');
       if (fs.existsSync(arcadePath)) {
         let asrc = fs.readFileSync(arcadePath, 'utf8');
-        for (const kf of ['voxel_survival_kernel.js', 'corridor_platformer_kernel.js', 'aero_flight_kernel.js', 'g20_calm_aac_hooks.js']) {
+        for (const kf of [
+          'voxel_survival_kernel.js',
+          'corridor_platformer_kernel.js',
+          'aero_flight_kernel.js',
+          'g20_calm_aac_hooks.js',
+          'genres_g02_g18_registry.js'
+        ]) {
           const h = hashKernel(kf);
           if (!h) continue;
           const esc = kf.replace(/\./g, '\\.');

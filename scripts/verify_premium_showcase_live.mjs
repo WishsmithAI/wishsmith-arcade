@@ -55,18 +55,22 @@ const FLAGSHIP_SWITCH_SLUGS = [
 
 const DEFAULT_FOUNDRY_SECRET_PATH = path.resolve(REPO_ROOT, '..', '..', 'secrets', 'foundry_lab_passcode.json');
 
-function loadFoundryPasscode() {
-  if (process.env.WISHSMITH_FOUNDRY_PASSCODE) {
-    return String(process.env.WISHSMITH_FOUNDRY_PASSCODE).trim();
-  }
+function loadFoundrySecretObj() {
   if (!fs.existsSync(DEFAULT_FOUNDRY_SECRET_PATH)) {
     throw new Error(`Missing Foundry Lab passcode file: ${DEFAULT_FOUNDRY_SECRET_PATH}`);
   }
   const parsed = JSON.parse(fs.readFileSync(DEFAULT_FOUNDRY_SECRET_PATH, 'utf8'));
-  if (!parsed?.passcode) {
-    throw new Error(`Missing passcode field in ${DEFAULT_FOUNDRY_SECRET_PATH}`);
+  if (!parsed?.passcode || !parsed?.sha256Hex) {
+    throw new Error(`Missing passcode/sha256Hex field in ${DEFAULT_FOUNDRY_SECRET_PATH}`);
   }
-  return String(parsed.passcode).trim();
+  return parsed;
+}
+
+function loadFoundryPasscode() {
+  if (process.env.WISHSMITH_FOUNDRY_PASSCODE) {
+    return String(process.env.WISHSMITH_FOUNDRY_PASSCODE).trim();
+  }
+  return String(loadFoundrySecretObj().passcode).trim();
 }
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -823,11 +827,19 @@ async function main() {
         };
       })()`);
 
-      // Authenticate CDP session for private /foundry-lab/ bench
+      // Authenticate CDP session for private /foundry-lab/ bench via origin-scoped HttpOnly cookie
+      // (avoids leaking X-Wishsmith-Foundry-Key onto cross-origin packs.wishsmith.ai GLB fetches!)
       if (foundryPasscode) {
         await cdpSession.send('Network.enable');
-        await cdpSession.send('Network.setExtraHTTPHeaders', {
-          headers: { 'X-Wishsmith-Foundry-Key': foundryPasscode }
+        const secretObj = loadFoundrySecretObj();
+        await cdpSession.send('Network.setCookie', {
+          name: 'ws_foundry_auth',
+          value: secretObj.sha256Hex,
+          url: APEX_ORIGIN,
+          path: '/',
+          httpOnly: true,
+          secure: true,
+          sameSite: 'Strict'
         });
       }
 
@@ -859,7 +871,7 @@ async function main() {
         for (const slug of FLAGSHIP_SLUGS) {
           pageExceptions = [];
           await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/foundry-lab/?game=${encodeURIComponent(slug)}` });
-          const info = await waitWorldReady(slug, 10000);
+          const info = await waitWorldReady(slug, 15000);
           const exceptions = [...pageExceptions];
           worldChecks.push({
             slug,

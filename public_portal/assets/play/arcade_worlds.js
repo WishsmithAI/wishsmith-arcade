@@ -9,6 +9,7 @@ import { WORLD_VOXEL_FRONTIER_PS2 } from './kernels/voxel_survival_kernel.js';
 import { WORLD_BRAMBLE_WARP_HUB_PS1 } from './kernels/corridor_platformer_kernel.js';
 import { WORLD_SKYBRIDGE_ACE_WING_PS2 } from './kernels/aero_flight_kernel.js';
 import { WORLD_CALM_AAC_SANCTUARY_G20, mountCalmAacDock } from './kernels/g20_calm_aac_hooks.js';
+import { GENRES_G02_G18_WORLDS } from './kernels/genres_g02_g18_registry.js';
 import * as ConsoleMemoryCard from './console_memory_card.js';
 import * as Ps2RetroPipeline from './ps2_retro_pipeline.js';
 
@@ -23,6 +24,7 @@ const PREFERRED_ORDER = [
   'bramble_warp_hub_ps1',
   'skybridge_ace_wing_ps2',
   'calm_aac_discovery_island',
+  ...(Array.isArray(GENRES_G02_G18_WORLDS) ? GENRES_G02_G18_WORLDS.map((w) => w.slug) : []),
   'lantern_fox_reading_town',
   'skybridge_ik_mech_3d',
   'canyon_drift_kart',
@@ -33,13 +35,14 @@ const PREFERRED_ORDER = [
   'biology_food_web_lab'
 ];
 
-// Combine PS1/PS2 Flagship Kernels + Legacy R&D Packs A & B
+// Combine PS1/PS2 Flagship Kernels + 16 Unified 3D Genres (G02..G18) + Legacy R&D Packs A & B
 const rawCombined = [
   WORLD_VOXEL_FRONTIER_PS2,
   WORLD_BRAMBLE_WARP_HUB_PS1,
   WORLD_SKYBRIDGE_ACE_WING_PS2,
   WORLD_CALM_AAC_SANCTUARY_G20
 ]
+  .concat(Array.isArray(GENRES_G02_G18_WORLDS) ? GENRES_G02_G18_WORLDS : [])
   .concat(Array.isArray(WORLDS_PACK_A) ? WORLDS_PACK_A : [])
   .concat(Array.isArray(WORLDS_PACK_B) ? WORLDS_PACK_B : []);
 
@@ -1001,6 +1004,7 @@ function getActiveRendererInfo() {
     triangles: renderTris,
     geometries: memGeos,
     textures: memTex,
+    activeGlbCount: Number(tel?.activeGlbCount ?? 0),
     memory: { geometries: memGeos, textures: memTex },
     render: { calls: renderCalls, triangles: renderTris },
     targetScreenPos
