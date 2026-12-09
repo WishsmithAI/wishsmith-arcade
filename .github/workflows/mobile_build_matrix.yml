@@ -115,9 +115,7 @@ jobs:
 
       - name: Validate Android Manifest XML, Leanback TV, App Links & AD_ID Stripping
         run: |
-          xmllint --noout mobile_shell/android/app/src/main/AndroidManifest.xml
-          xmllint --noout mobile_shell/android/app/src/main/res/values/strings.xml
-          xmllint --noout packages/native-billing/android/src/main/AndroidManifest.xml
+          python3 -c "import xml.etree.ElementTree as ET; [ET.parse(p) for p in ['mobile_shell/android/app/src/main/AndroidManifest.xml', 'mobile_shell/android/app/src/main/res/values/strings.xml', 'packages/native-billing/android/src/main/AndroidManifest.xml']]"
           grep -q 'com.google.android.gms.permission.AD_ID' mobile_shell/android/app/src/main/AndroidManifest.xml
           grep -q 'tools:node="remove"' mobile_shell/android/app/src/main/AndroidManifest.xml
           grep -q 'android:pathPrefix="/games/"' mobile_shell/android/app/src/main/AndroidManifest.xml
