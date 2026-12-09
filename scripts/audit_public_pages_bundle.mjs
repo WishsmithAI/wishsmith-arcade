@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Mandatory Pre-Upload Firewall Gate for Wishsmith AI Cloudflare Pages bundle.
 
@@ -86,7 +86,11 @@ const PRIVATE_PATTERNS = [
   { name: 'internal_port_18080', rx: /:18080\b/ },
   { name: 'internal_port_8090', rx: /:8090\b/ },
   { name: 'internal_port_8787', rx: /:8787\b/ },
-  { name: 'private_key_block', rx: /BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY/i }
+  { name: 'private_key_block', rx: /BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY/i },
+  {
+    name: 'personal_founder_name',
+    rx: new RegExp('\\b' + ['Nat', 'han'].join('') + '\\b|\\b' + ['Chan', 'dler'].join('') + '\\b', 'i')
+  }
 ];
 
 const FORBIDDEN_DIST_TOKENS = [
@@ -340,8 +344,16 @@ export async function runPublicBundleAudit() {
       }
     }
     if (f.rel.endsWith('.html')) {
-      if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(txt)) {
-        violations.push(`Inline <script> forbidden by strict CSP in dist_public_pages/${f.rel}`);
+      if (/<script(?![^>]*\bsrc=)(?![^>]*\btype=["']application\/ld\+json["'])[^>]*>/i.test(txt)) {
+        violations.push(`Inline executable <script> forbidden by strict CSP in dist_public_pages/${f.rel}`);
+      }
+      const jsonLdBlocks = [...txt.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+      for (let bi = 0; bi < jsonLdBlocks.length; bi++) {
+        try {
+          JSON.parse(jsonLdBlocks[bi][1]);
+        } catch (err) {
+          violations.push(`Invalid JSON-LD block #${bi + 1} in dist_public_pages/${f.rel}: ${err?.message || err}`);
+        }
       }
       if (/<(?:link|script|img)\b[^>]*(?:href|src)=["']https?:\/\/(?!wishsmith\.ai|packs\.wishsmith\.ai)/i.test(txt)) {
         violations.push(`External subresource URL forbidden by COEP/COPPA in dist_public_pages/${f.rel}`);

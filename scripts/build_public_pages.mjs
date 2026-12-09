@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Deterministic static builder for Wishsmith AI Cloudflare Pages (wishsmith.ai).
 
@@ -82,12 +82,128 @@ function renderTopNav(cfg, activeRoute) {
     </div>`;
 }
 
+function renderSocialMetaTags(cfg, opts = {}) {
+  const brand = cfg.brandName || cfg.entityName;
+  const canonicalOrigin = String(cfg.canonicalOrigin || 'https://wishsmith.ai').replace(/\/+$/, '');
+  const packsOrigin = String(cfg.packsCdnOrigin || 'https://packs.wishsmith.ai').replace(/\/+$/, '');
+  const socialPath = String(cfg.socialPreviewImagePath || '/social/og_showcase_1200x630.png');
+  const ogImage = `${packsOrigin}${socialPath.startsWith('/') ? socialPath : '/' + socialPath}`;
+  const urlPath = opts.urlPath || '/';
+  const ogUrl = `${canonicalOrigin}${urlPath.startsWith('/') ? urlPath : '/' + urlPath}`;
+  const title = opts.title || `${brand} — Build, Play & Print Magical 3D Worlds Together`;
+  const description =
+    opts.description ||
+    `${brand} — Build, play, and print magical 3D worlds, K-8 STEM labs, and bilingual storybooks together — 100% free forever with zero ads and zero child data collected.`;
+  const imageAlt = opts.imageAlt || `${brand} — Flagship 3D WebGL2 & Co-Op Worlds Showcase`;
+
+  return [
+    `  <meta property="og:type" content="website" />`,
+    `  <meta property="og:site_name" content="${escapeHtml(brand)}" />`,
+    `  <meta property="og:title" content="${escapeHtml(title)}" />`,
+    `  <meta property="og:description" content="${escapeHtml(description)}" />`,
+    `  <meta property="og:url" content="${escapeHtml(ogUrl)}" />`,
+    `  <meta property="og:image" content="${escapeHtml(ogImage)}" />`,
+    `  <meta property="og:image:width" content="1200" />`,
+    `  <meta property="og:image:height" content="630" />`,
+    `  <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />`,
+    `  <meta name="twitter:card" content="summary_large_image" />`,
+    `  <meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `  <meta name="twitter:description" content="${escapeHtml(description)}" />`,
+    `  <meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
+  ].join('\n');
+}
+
+function renderKnowledgeGraphJsonLd(cfg, gamesList = []) {
+  const brand = cfg.brandName || cfg.entityName;
+  const canonicalOrigin = String(cfg.canonicalOrigin || 'https://wishsmith.ai').replace(/\/+$/, '');
+  const packsOrigin = String(cfg.packsCdnOrigin || 'https://packs.wishsmith.ai').replace(/\/+$/, '');
+  const logoPath = String(cfg.brandLogoPath || '/brand/wishsmith_mark_512.png');
+  const logoUrl = `${packsOrigin}${logoPath.startsWith('/') ? logoPath : '/' + logoPath}`;
+  const socialPath = String(cfg.socialPreviewImagePath || '/social/og_showcase_1200x630.png');
+  const socialUrl = `${packsOrigin}${socialPath.startsWith('/') ? socialPath : '/' + socialPath}`;
+
+  const socialObj = cfg.socialLinks || {};
+  const sameAs = [socialObj.githubUrl, socialObj.youtubeUrl, socialObj.xUrl, socialObj.steamUrl]
+    .map((u) => (typeof u === 'string' ? u.trim() : ''))
+    .filter((u) => /^https:\/\//i.test(u));
+
+  const orgNode = {
+    '@type': 'Organization',
+    '@id': `${canonicalOrigin}/#organization`,
+    name: brand,
+    legalName: cfg.entityName,
+    url: `${canonicalOrigin}/`,
+    logo: logoUrl,
+    image: socialUrl,
+    email: cfg.contacts?.support || 'support@wishsmith.ai'
+  };
+  if (sameAs.length > 0) {
+    orgNode.sameAs = sameAs;
+  }
+
+  const websiteNode = {
+    '@type': 'WebSite',
+    '@id': `${canonicalOrigin}/#website`,
+    url: `${canonicalOrigin}/`,
+    name: brand,
+    description: `${brand} — Build, play, and print magical 3D worlds, K-8 STEM labs, and bilingual storybooks together — 100% free forever with zero ads and zero child data collected.`,
+    publisher: { '@id': `${canonicalOrigin}/#organization` },
+    inLanguage: ['en', 'es']
+  };
+
+  const consoleNode = {
+    '@type': 'SoftwareApplication',
+    '@id': `${canonicalOrigin}/play/#console`,
+    name: `${brand} 3D WebGL2 & WASM Virtual Console`,
+    url: `${canonicalOrigin}/play/`,
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Web Browser (WebGL2)',
+    isAccessibleForFree: true,
+    typicalAgeRange: '6-99',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': `${canonicalOrigin}/#organization` }
+  };
+
+  const graph = [orgNode, websiteNode, consoleNode];
+
+  if (Array.isArray(gamesList) && gamesList.length > 0) {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalOrigin}/#flagship-games`,
+      name: `${brand} Flagship 3D Worlds`,
+      numberOfItems: gamesList.length,
+      itemListElement: gamesList.map((g, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'VideoGame',
+          name: g.title,
+          url: `${canonicalOrigin}/play/?game=${encodeURIComponent(g.slug)}`,
+          image: `${packsOrigin}/thumbs/${encodeURIComponent(g.slug)}.png`,
+          description: g.desc || g.summary || g.title,
+          genre: g.tag || g.category || '3D WebGL2 Game',
+          playMode: ['SinglePlayer', 'CoOp'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'Web Browser (WebGL2)',
+          isAccessibleForFree: true,
+          typicalAgeRange: '6-99',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          publisher: { '@id': `${canonicalOrigin}/#organization` }
+        }
+      }))
+    });
+  }
+
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('</', '<\\/');
+  return `  <script type="application/ld+json">${json}</script>`;
+}
+
 function renderFooter(cfg) {
   const e = escapeHtml(cfg.entityName);
   const c = cfg.contacts;
   return `  <footer>
     <div>
-      Copyright &copy; 2026 Nathan Chandler (${e}). Portal runtime &amp; scripts licensed <code>MIT OR Apache-2.0</code>; creator export templates <code>MIT / CC0-1.0</code>; <code>TR-01..TR-09</code> defensive disclosures <code>CC-BY-4.0</code>. Zero third-party cookies, zero trackers, zero external CDNs.
+      Copyright &copy; 2026 ${e}. Portal runtime &amp; scripts licensed <code>MIT OR Apache-2.0</code>; creator export templates <code>MIT / CC0-1.0</code>; <code>TR-01..TR-09</code> defensive disclosures <code>CC-BY-4.0</code>. Zero third-party cookies, zero trackers, zero external CDNs.
     </div>
     <div class="contact-strip">
       <span>Support: <a href="mailto:${escapeHtml(c.support)}">${escapeHtml(c.support)}</a></span>
@@ -102,7 +218,7 @@ function renderFooter(cfg) {
 function renderPlayHtmlFallback(cfg) {
   const e = escapeHtml(cfg.entityName);
   return `<!DOCTYPE html>
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${e} -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <html lang="en">
 <head>
@@ -112,6 +228,13 @@ function renderPlayHtmlFallback(cfg) {
   <meta name="description" content="${e} Cross-Origin Isolated WebGL2 / WASM / .wish Virtual Console." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/play/" />
   <title>Play Virtual Console — ${e}</title>
+${renderSocialMetaTags(cfg, {
+  title: `Play 3D Virtual Console — ${cfg.entityName}`,
+  description: `Play 8 hardware-accelerated Three.js WebGL2 3D worlds and the Godot 4.4.1 WASM Bramble Isles slice directly in your browser — 100% free, zero ads, zero tracking.`,
+  urlPath: '/play/',
+  imageAlt: `${cfg.entityName} — 3D WebGL2 & Godot 4.4.1 WASM Playable Console`
+})}
+${renderKnowledgeGraphJsonLd(cfg, [])}
   <link rel="stylesheet" href="/assets/home/styles.css" />
 </head>
 <body>
@@ -205,7 +328,7 @@ ${regRows}
   }
 
   return `<!DOCTYPE html>
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${e} -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <html lang="en">
 <head>
@@ -343,7 +466,7 @@ function renderDisclosuresHtml(cfg) {
     .join('\n');
 
   return `<!DOCTYPE html>
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${e} -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <html lang="en">
 <head>
@@ -367,7 +490,7 @@ ${renderTopNav(cfg, 'disclosures')}
     </div>
     <h1><code>TR-01..TR-09</code> Cross-Multimedia Enabling Disclosures</h1>
     <p class="subtitle">
-      Public technical disclosures authored by Nathan Chandler (${e}) establishing global defensive prior art across multi-LoRA deterministic runtime compilation, 4D kinematic verification, zero-float CRDT world sync, procedural audio/motion synthesis, and 300-DPI clean-room living literature.
+      Public technical disclosures published by ${e} establishing global defensive prior art across multi-LoRA deterministic runtime compilation, 4D kinematic verification, zero-float CRDT world sync, procedural audio/motion synthesis, and 300-DPI clean-room living literature.
     </p>
   </header>
 
@@ -479,7 +602,7 @@ function buildSignedProvenance(cfg, distDir) {
   }
 
   const claim = {
-    copyright_notice: `Copyright (c) 2026 Nathan Chandler (${cfg.entityName})`,
+    copyright_notice: `Copyright (c) 2026 ${cfg.entityName}`,
     entity_name: cfg.entityName,
     canonical_origin: cfg.canonicalOrigin,
     packs_cdn_origin: cfg.packsCdnOrigin,
@@ -538,7 +661,7 @@ function buildSignedProvenance(cfg, distDir) {
   return {
     schema: 'wishsmith.provenance/3-pqc-wsh1',
     spdx_license: 'MIT OR Apache-2.0',
-    copyright_holder: `Nathan Chandler (${cfg.entityName})`,
+    copyright_holder: cfg.entityName,
     prior_art_cmi_claim: claim,
     ed25519_attestation: {
       algorithm: 'Ed25519',
@@ -584,6 +707,8 @@ async function main() {
   const templateHelpers = {
     renderTopNav,
     renderFooter,
+    renderSocialMetaTags,
+    renderKnowledgeGraphJsonLd,
     escapeHtml,
     launchMarker: LAUNCH_MARKER
   };
@@ -611,6 +736,24 @@ async function main() {
     }
     fs.copyFileSync(srcEdge, path.join(DIST_DIR, edgeFile));
   }
+
+  // Stamp dynamic legal entity name (driven by site_config.json) into copied client JS/CSS & worker copyright lines.
+  const stampClientCopyright = (filePath) => {
+    if (!fs.existsSync(filePath)) return;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const updated = raw.replace(
+      /(SPDX-FileCopyrightText:\s*Copyright \(c\) 2026 )Wishsmith AI(?:\s+LLC)?/g,
+      `$1${cfg.entityName}`
+    );
+    if (updated !== raw) {
+      fs.writeFileSync(filePath, updated, 'utf8');
+    }
+  };
+  for (const rel of listFilesRelative(path.join(DIST_DIR, 'assets'))) {
+    if (rel.startsWith('vendor/') || !/\.(?:js|mjs|css)$/i.test(rel)) continue;
+    stampClientCopyright(path.join(DIST_DIR, 'assets', rel));
+  }
+  stampClientCopyright(path.join(DIST_DIR, '_worker.js'));
 
   // Stamp deterministic ?v=<sha8> on relative ES module imports in dist_public_pages/assets/play/*.js
   // so Cloudflare immutable edge caching always serves the latest 3D world modules.

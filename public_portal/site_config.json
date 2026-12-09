@@ -5,6 +5,14 @@
   "floridaSunbizActive": false,
   "canonicalOrigin": "https://wishsmith.ai",
   "packsCdnOrigin": "https://packs.wishsmith.ai",
+  "brandLogoPath": "/brand/wishsmith_mark_512.png",
+  "socialPreviewImagePath": "/social/og_showcase_1200x630.png",
+  "socialLinks": {
+    "githubUrl": "https://github.com/WishsmithAI",
+    "youtubeUrl": "",
+    "xUrl": "",
+    "steamUrl": ""
+  },
   "contacts": {
     "support": "support@wishsmith.ai",
     "legal": "legal@wishsmith.ai",

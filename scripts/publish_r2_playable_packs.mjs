@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Zero-egress R2 playable pack stager (clean-alpha sprites, Smart-GLBs, Godot 4.4.1 WASM/PCK),
 // WSH1 (Ed25519 + ML-DSA-65) signer, self-tester, and Wrangler OAuth uploader.
@@ -20,14 +20,18 @@ const PANTRY_ASSETS_DIR = path.resolve(REPO_ROOT, '..', 'wishsmith-pantry', 'ass
 const SITE_CONFIG_PATH = path.join(REPO_ROOT, 'public_portal', 'site_config.json');
 const STAGE_DIR = path.join(os.tmpdir(), 'wishsmith_r2_playable_packs');
 const GODOT_OUT_DIR = path.join(os.tmpdir(), 'wishsmith_godot4_harbor_out');
+const DEFAULT_THUMBS_DIR = path.join(os.tmpdir(), 'wishsmith_3d_thumbs');
+const DEFAULT_SOCIAL_DIR = path.join(os.tmpdir(), 'wishsmith_social_assets');
 const SPRITE_PROCESSOR_PY = path.join(__dirname, 'fix_r2_sprites_alpha.py');
 const GODOT_EXPORTER_MJS = path.join(__dirname, 'export_godot4_bramble_slice.mjs');
+const SOCIAL_RENDERER_MJS = path.join(__dirname, 'render_social_and_brand_assets.mjs');
 const DEFAULT_PYTHON_EXE = 'C:\\chatterbox-env\\Scripts\\python.exe';
 
 const R2_BUCKET = 'wishsmith-public-packs';
 const WSH1_HEADER_HEX = '5753483101010100';
 const WSH1_DOMAIN = 'wishsmith.provenance/wishsmith-public-packs';
 const MAX_SPRITE_BYTES = 80_000;
+const MAX_OG_IMAGE_BYTES = 280_000;
 
 // Verified fallback thumbnail sources for each of the 8 flagship playable worlds.
 const THUMB_SOURCES = {
@@ -323,7 +327,9 @@ function buildForbiddenTokenPatterns() {
     ['.on', 'nx'],
     ['.sql', 'ite'],
     ['C:\\', 'Users\\'],
-    ['Wishsmith AI ', 'LLC']
+    ['Wishsmith AI ', 'LLC'],
+    ['Nat', 'han'],
+    ['Chan', 'dler']
   ];
   return specs.map((parts) => parts.join(''));
 }
@@ -370,7 +376,7 @@ function signWsh1Catalog(cfg, catalogClaim) {
   return {
     schema: 'wishsmith.r2-packs-catalog/1-pqc-wsh1',
     spdx_license: 'MIT OR Apache-2.0',
-    copyright_holder: `Nathan Chandler (${cfg.entityName})`,
+    copyright_holder: cfg.entityName,
     catalog_claim: catalogClaim,
     ed25519_attestation: {
       algorithm: 'Ed25519',
@@ -467,8 +473,26 @@ function ensureGodotExportArtifacts() {
   return { wasmSrc, pckSrc };
 }
 
+function ensureSocialAndBrandAssets(socialDir) {
+  const dir = socialDir || DEFAULT_SOCIAL_DIR;
+  const ogPath = path.join(dir, 'social', 'og_showcase_1200x630.png');
+  const markPath = path.join(dir, 'brand', 'wishsmith_mark_512.png');
+  if (!fs.existsSync(ogPath) || !fs.existsSync(markPath)) {
+    const res = spawnSync(process.execPath, [SOCIAL_RENDERER_MJS, '--out-dir', dir], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      timeout: 180_000
+    });
+    if (res.status !== 0) {
+      throw new Error(`render_social_and_brand_assets.mjs failed (exit ${res.status}):\n${res.stdout || ''}\n${res.stderr || ''}`);
+    }
+  }
+  return { ogPath, markPath };
+}
+
 function stageAllPacks(cfg, options = {}) {
-  const { thumbsDir = null } = options;
+  const { thumbsDir = null, socialDir = null } = options;
+  const resolvedThumbsDir = thumbsDir || (fs.existsSync(DEFAULT_THUMBS_DIR) ? DEFAULT_THUMBS_DIR : null);
 
   fs.rmSync(STAGE_DIR, { recursive: true, force: true });
   fs.mkdirSync(path.join(STAGE_DIR, 'thumbs'), { recursive: true });
@@ -476,6 +500,8 @@ function stageAllPacks(cfg, options = {}) {
   fs.mkdirSync(path.join(STAGE_DIR, 'models'), { recursive: true });
   fs.mkdirSync(path.join(STAGE_DIR, 'godot4'), { recursive: true });
   fs.mkdirSync(path.join(STAGE_DIR, 'games'), { recursive: true });
+  fs.mkdirSync(path.join(STAGE_DIR, 'social'), { recursive: true });
+  fs.mkdirSync(path.join(STAGE_DIR, 'brand'), { recursive: true });
 
   const objects = [];
   const fileSha256 = {};
@@ -574,8 +600,8 @@ function stageAllPacks(cfg, options = {}) {
   for (const world of PLAYABLE_WORLDS_META) {
     const slug = world.slug;
     let thumbSrcAbs = null;
-    if (thumbsDir) {
-      const candidate = path.join(thumbsDir, `${slug}.png`);
+    if (resolvedThumbsDir) {
+      const candidate = path.join(resolvedThumbsDir, `${slug}.png`);
       if (fs.existsSync(candidate)) {
         thumbSrcAbs = candidate;
       }
@@ -634,7 +660,7 @@ function stageAllPacks(cfg, options = {}) {
       engine: world.engine,
       players: world.players,
       license: 'MIT OR CC0-1.0',
-      copyright: `Copyright (c) 2026 Nathan Chandler (${cfg.entityName})`,
+      copyright: `Copyright (c) 2026 ${cfg.entityName}`,
       summary: world.summary,
       controls: world.controlsHint,
       level_config: LEVEL_CONFIGS[slug] || {},
@@ -676,6 +702,34 @@ function stageAllPacks(cfg, options = {}) {
     });
   }
 
+  // 4b. Stage & verify 1200x630 Social Preview Card (< 280 KB) and 512x512 Brand Mark PNG.
+  const { ogPath, markPath } = ensureSocialAndBrandAssets(socialDir);
+  const ogBuf = assertValidPng(ogPath);
+  const ogW = ogBuf.readUInt32BE(16);
+  const ogH = ogBuf.readUInt32BE(20);
+  if (ogW !== 1200 || ogH !== 630 || ogBuf.length >= MAX_OG_IMAGE_BYTES) {
+    throw new Error(`social/og_showcase_1200x630.png failed check (${ogW}x${ogH}, ${ogBuf.length} B)`);
+  }
+  const ogKey = 'social/og_showcase_1200x630.png';
+  const ogDst = path.join(STAGE_DIR, ogKey);
+  fs.writeFileSync(ogDst, ogBuf);
+  const ogSha = sha256Buffer(ogBuf);
+  fileSha256[ogKey] = ogSha;
+  objects.push({ key: ogKey, filePath: ogDst, contentType: 'image/png', bytes: ogBuf.length });
+
+  const markBuf = assertValidPng(markPath);
+  const markW = markBuf.readUInt32BE(16);
+  const markH = markBuf.readUInt32BE(20);
+  if (markW !== 512 || markH !== 512) {
+    throw new Error(`brand/wishsmith_mark_512.png failed check (${markW}x${markH})`);
+  }
+  const markKey = 'brand/wishsmith_mark_512.png';
+  const markDst = path.join(STAGE_DIR, markKey);
+  fs.writeFileSync(markDst, markBuf);
+  const markSha = sha256Buffer(markBuf);
+  fileSha256[markKey] = markSha;
+  objects.push({ key: markKey, filePath: markDst, contentType: 'image/png', bytes: markBuf.length });
+
   // 5. Sign packs_catalog.json with WSH1 (Ed25519 + ML-DSA-65).
   const sortedFileSha = {};
   for (const k of Object.keys(fileSha256).sort()) {
@@ -692,6 +746,14 @@ function stageAllPacks(cfg, options = {}) {
     sprite_count: Object.keys(SPRITE_SOURCES).length,
     model_count: Object.keys(MODEL_SOURCES).length,
     godot4_asset_count: 2,
+    brand_assets: {
+      logo_url: `${cfg.packsCdnOrigin}/${markKey}`,
+      logo_sha256: markSha,
+      logo_bytes: markBuf.length,
+      og_image_url: `${cfg.packsCdnOrigin}/${ogKey}`,
+      og_image_sha256: ogSha,
+      og_image_bytes: ogBuf.length
+    },
     licensing: 'MIT OR CC0-1.0 (Creator Packs, Pantry Sprites & Smart-GLBs) · MIT OR Apache-2.0 (Catalog & Godot Slice)',
     godot4_slice: godot4Slice,
     models: catalogModels,
@@ -715,7 +777,7 @@ function stageAllPacks(cfg, options = {}) {
     bytes: Buffer.byteLength(catalogJson, 'utf8')
   });
 
-  return { objects, signedCatalog, godot4Slice };
+  return { objects, signedCatalog, godot4Slice, fileSha256: sortedFileSha };
 }
 
 function runWranglerOauth(args) {
@@ -750,27 +812,45 @@ function runWranglerOauth(args) {
 function parseCliArgs(argv) {
   const isSelfTest = argv.includes('--self-test');
   const isUpload = argv.includes('--upload');
+  const forceAll = argv.includes('--force-all');
   let thumbsDir = null;
+  let socialDir = null;
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--thumbs-dir' && argv[i + 1]) {
       thumbsDir = path.resolve(argv[i + 1]);
       i += 1;
+    } else if (argv[i] === '--social-dir' && argv[i + 1]) {
+      socialDir = path.resolve(argv[i + 1]);
+      i += 1;
     }
   }
-  return { isSelfTest, isUpload, thumbsDir };
+  return { isSelfTest, isUpload, forceAll, thumbsDir, socialDir };
 }
 
-function main() {
-  const { isSelfTest, isUpload, thumbsDir } = parseCliArgs(process.argv.slice(2));
+async function fetchLiveCatalogShaMap(packsOrigin) {
+  try {
+    const resp = await fetch(`${packsOrigin}/packs_catalog.json`, {
+      headers: { 'Cache-Control': 'no-cache' }
+    });
+    if (!resp.ok) return {};
+    const parsed = await resp.json();
+    return parsed?.catalog_claim?.file_sha256 || {};
+  } catch {
+    return {};
+  }
+}
+
+async function main() {
+  const { isSelfTest, isUpload, forceAll, thumbsDir, socialDir } = parseCliArgs(process.argv.slice(2));
 
   if (!isSelfTest && !isUpload) {
-    console.error('Usage: node scripts/publish_r2_playable_packs.mjs --self-test | --upload [--thumbs-dir <dir>]');
+    console.error('Usage: node scripts/publish_r2_playable_packs.mjs --self-test | --upload [--thumbs-dir <dir>] [--social-dir <dir>] [--force-all]');
     process.exit(2);
   }
 
   const cfg = readSiteConfig();
   try {
-    const { objects, signedCatalog, godot4Slice } = stageAllPacks(cfg, { thumbsDir });
+    const { objects, signedCatalog, godot4Slice, fileSha256 } = stageAllPacks(cfg, { thumbsDir, socialDir });
     const totalBytes = objects.reduce((acc, o) => acc + o.bytes, 0);
 
     if (isSelfTest) {
@@ -784,6 +864,7 @@ function main() {
         spriteAlphaCornerGate: '16/16_alpha0_verified_node_ihdr_idat',
         modelCount: Object.keys(MODEL_SOURCES).length,
         modelMagicGate: '12/12_gltf_676c5446_verified',
+        brandAssets: signedCatalog.catalog_claim.brand_assets,
         godot4WasmBytes: godot4Slice.wasm_bytes,
         godot4PckBytes: godot4Slice.pck_bytes,
         godot4MagicGate: 'wasm_0061736d_and_pck_47445043_verified',
@@ -801,8 +882,22 @@ function main() {
     }
 
     if (isUpload) {
+      const liveShaMap = forceAll ? {} : await fetchLiveCatalogShaMap(cfg.packsCdnOrigin);
       const results = [];
+      let uploadedCount = 0;
+      let skippedCount = 0;
       for (const obj of objects) {
+        if (
+          !forceAll &&
+          obj.key !== 'packs_catalog.json' &&
+          liveShaMap[obj.key] &&
+          fileSha256[obj.key] &&
+          liveShaMap[obj.key] === fileSha256[obj.key]
+        ) {
+          skippedCount += 1;
+          results.push({ key: obj.key, bytes: obj.bytes, contentType: obj.contentType, status: 'unchanged_on_r2' });
+          continue;
+        }
         const putRes = runWranglerOauth([
           'r2',
           'object',
@@ -819,6 +914,7 @@ function main() {
         if (putRes.status !== 0) {
           throw new Error(`R2 upload failed for ${obj.key} (exit ${putRes.status}): ${putRes.combined}`);
         }
+        uploadedCount += 1;
         results.push({ key: obj.key, bytes: obj.bytes, contentType: obj.contentType, status: 'uploaded' });
       }
       console.log(
@@ -827,7 +923,9 @@ function main() {
             mode: 'upload',
             status: 'UPLOADED',
             bucket: R2_BUCKET,
-            uploadedCount: results.length,
+            uploadedCount,
+            skippedUnchangedCount: skippedCount,
+            totalCatalogObjects: results.length,
             totalBytes,
             catalogClaimSha256: signedCatalog.ed25519_attestation.claim_sha256,
             objects: results
@@ -843,10 +941,8 @@ function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
-  try {
-    main();
-  } catch (err) {
+  main().catch((err) => {
     console.error(err && err.stack ? err.stack : String(err));
     process.exit(1);
-  }
+  });
 }

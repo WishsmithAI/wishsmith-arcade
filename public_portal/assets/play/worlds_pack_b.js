@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Worlds Pack B (Worlds 5-8): Full Three.js WebGL2 PBR 3D Playable Worlds
 // 5. Clockwork Domino & Marble Foundry 3D (clockwork_domino_foundry)

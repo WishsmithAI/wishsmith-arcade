@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Secular K-8 Curriculum & Itemized Fee Schedule route (/curriculum/) for wishsmith.ai.
 
@@ -8,7 +8,7 @@ export function renderCurriculumHtml(cfg, helpers) {
   const supportEmail = escapeHtml(cfg.contacts.support);
 
   return `<!DOCTYPE html>
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${e} -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <html lang="en">
 <head>

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// 18-Gate Live Verification Suite for wishsmith.ai & packs.wishsmith.ai
-// (12 Existing Infrastructure Gates + 6 Premium 3D Showcase Quality Gates).
+// 19-Gate Live Verification Suite for wishsmith.ai & packs.wishsmith.ai
+// (12 Existing Infrastructure Gates + 7 Premium 3D Showcase & Brand Knowledge Graph Quality Gates).
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -345,7 +345,10 @@ function collectUrlsByExtension(obj, ext, out = new Set(), keyHint = '') {
   if (typeof obj === 'string') {
     const clean = obj.split('?')[0].toLowerCase();
     if (clean.endsWith(ext)) {
-      if (ext === '.png' && (/(^|\/)thumbs\//i.test(clean) || /thumb/i.test(keyHint))) {
+      if (
+        ext === '.png' &&
+        (/(^|\/)(?:thumbs|social|brand)\//i.test(clean) || /thumb|social|brand|logo|og_image/i.test(keyHint))
+      ) {
         return out;
       }
       out.add(obj);
@@ -1156,12 +1159,235 @@ async function main() {
     }
   });
 
+  // =========================================================================
+  // Gate 19 (Showcase Gate 7): Brand Knowledge Graph JSON-LD, Social Card & Personal-Name Scrub Gate
+  // =========================================================================
+  const siteCfg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'public_portal', 'site_config.json'), 'utf8'));
+  const expectedEntityName = `${siteCfg.legalName}${siteCfg.floridaSunbizActive && siteCfg.entitySuffix ? ' ' + siteCfg.entitySuffix.trim() : ''}`.trim();
+  const expectedCopyright = `Copyright (c) 2026 ${expectedEntityName}`;
+  const personalNameRx = new RegExp('\\b' + ['Nat', 'han'].join('') + '\\b|\\b' + ['Chan', 'dler'].join('') + '\\b', 'i');
+
+  const extractMeta = (html, attr, key) => {
+    const rx = new RegExp(`<meta\\b[^>]*\\b${attr}=["']${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*\\bcontent=["']([^"']*)["'][^>]*>`, 'i');
+    const rxRev = new RegExp(`<meta\\b[^>]*\\bcontent=["']([^"']*)["'][^>]*\\b${attr}=["']${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*>`, 'i');
+    const m = html.match(rx) || html.match(rxRev);
+    return m ? m[1] : null;
+  };
+
+  const inspectJsonLdAndSocial = (label, html, expectedUrl) => {
+    const errors = [];
+    const blocks = [...html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    if (blocks.length === 0) errors.push(`${label}: missing <script type="application/ld+json">`);
+    let org = null;
+    let website = null;
+    let videoGames = [];
+    for (const b of blocks) {
+      try {
+        const parsed = JSON.parse(b[1]);
+        if (parsed['@context'] !== 'https://schema.org') {
+          errors.push(`${label}: unexpected @context ${parsed['@context']}`);
+        }
+        const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const node of graph) {
+          if (node['@type'] === 'Organization') org = node;
+          if (node['@type'] === 'WebSite') website = node;
+          if (node['@type'] === 'ItemList' && Array.isArray(node.itemListElement)) {
+            for (const li of node.itemListElement) {
+              if (li?.item?.['@type'] === 'VideoGame') videoGames.push(li.item);
+            }
+          }
+          if (node['@type'] === 'VideoGame') videoGames.push(node);
+        }
+      } catch (err) {
+        errors.push(`${label}: invalid JSON-LD (${err?.message || err})`);
+      }
+    }
+    if (!org) errors.push(`${label}: missing Organization JSON-LD node`);
+    else {
+      if (org.name !== (siteCfg.brandName || expectedEntityName)) errors.push(`${label}: Organization.name mismatch`);
+      if (org.legalName !== expectedEntityName) errors.push(`${label}: Organization.legalName mismatch`);
+      if (org.email !== siteCfg.contacts?.support) errors.push(`${label}: Organization.email mismatch`);
+      if (!org.logo || !org.logo.startsWith(`${PACKS_ORIGIN}/brand/`)) errors.push(`${label}: Organization.logo invalid (${org.logo})`);
+      if ('founder' in org || 'address' in org) errors.push(`${label}: Organization must not contain founder or address`);
+    }
+    if (!website) errors.push(`${label}: missing WebSite JSON-LD node`);
+    if (videoGames.length < 8) errors.push(`${label}: expected >= 8 VideoGame JSON-LD entries, found ${videoGames.length}`);
+    for (const vg of videoGames) {
+      if (vg.isAccessibleForFree !== true || String(vg.offers?.price) !== '0' || vg.offers?.priceCurrency !== 'USD') {
+        errors.push(`${label}: VideoGame ${vg.name} missing free USD Offer`);
+      }
+    }
+
+    const ogType = extractMeta(html, 'property', 'og:type');
+    const ogSiteName = extractMeta(html, 'property', 'og:site_name');
+    const ogTitle = extractMeta(html, 'property', 'og:title');
+    const ogDesc = extractMeta(html, 'property', 'og:description');
+    const ogUrl = extractMeta(html, 'property', 'og:url');
+    const ogImage = extractMeta(html, 'property', 'og:image');
+    const ogImgW = extractMeta(html, 'property', 'og:image:width');
+    const ogImgH = extractMeta(html, 'property', 'og:image:height');
+    const twitterCard = extractMeta(html, 'name', 'twitter:card');
+
+    if (ogType !== 'website') errors.push(`${label}: og:type !== website (${ogType})`);
+    if (!ogSiteName) errors.push(`${label}: missing og:site_name`);
+    if (!ogTitle) errors.push(`${label}: missing og:title`);
+    if (!ogDesc) errors.push(`${label}: missing og:description`);
+    if (ogUrl !== expectedUrl) errors.push(`${label}: og:url mismatch (${ogUrl} !== ${expectedUrl})`);
+    if (ogImage !== `${PACKS_ORIGIN}/social/og_showcase_1200x630.png`) errors.push(`${label}: og:image mismatch (${ogImage})`);
+    if (ogImgW !== '1200' || ogImgH !== '630') errors.push(`${label}: og:image dimensions meta mismatch (${ogImgW}x${ogImgH})`);
+    if (twitterCard !== 'summary_large_image') errors.push(`${label}: twitter:card !== summary_large_image (${twitterCard})`);
+
+    return {
+      ok: errors.length === 0,
+      orgLogo: org?.logo || null,
+      ogImage,
+      videoGameCount: videoGames.length,
+      errors
+    };
+  };
+
+  const homeKgCheck = inspectJsonLdAndSocial('home', homeHtmlRes.body || '', `${APEX_ORIGIN}/`);
+  const playKgCheck = inspectJsonLdAndSocial('play', playHtmlRes.body || '', `${APEX_ORIGIN}/play/`);
+
+  // Verify live 1200x630 og:image (< 280 KB) and 512x512 Organization logo on R2.
+  let ogImageCheck = { ok: false, url: homeKgCheck.ogImage };
+  if (homeKgCheck.ogImage) {
+    try {
+      const r = await httpsRequestBuffer(homeKgCheck.ogImage);
+      const ct = String(r.headers?.['content-type'] || '');
+      const dec = r.status === 200 ? decodePngRgba(r.buf) : null;
+      ogImageCheck = {
+        url: homeKgCheck.ogImage,
+        status: r.status,
+        contentType: ct,
+        bytes: r.bytes,
+        width: dec?.width || 0,
+        height: dec?.height || 0,
+        ok:
+          r.status === 200 &&
+          /image\/png/i.test(ct) &&
+          dec?.width === 1200 &&
+          dec?.height === 630 &&
+          r.bytes > 8_000 &&
+          r.bytes < 280_000
+      };
+    } catch (err) {
+      ogImageCheck = { ok: false, url: homeKgCheck.ogImage, error: String(err?.message || err) };
+    }
+  }
+
+  let brandLogoCheck = { ok: false, url: homeKgCheck.orgLogo };
+  if (homeKgCheck.orgLogo) {
+    try {
+      const r = await httpsRequestBuffer(homeKgCheck.orgLogo);
+      const ct = String(r.headers?.['content-type'] || '');
+      const dec = r.status === 200 ? decodePngRgba(r.buf) : null;
+      brandLogoCheck = {
+        url: homeKgCheck.orgLogo,
+        status: r.status,
+        contentType: ct,
+        bytes: r.bytes,
+        width: dec?.width || 0,
+        height: dec?.height || 0,
+        ok: r.status === 200 && /image\/png/i.test(ct) && dec?.width === 512 && dec?.height === 512
+      };
+    } catch (err) {
+      brandLogoCheck = { ok: false, url: homeKgCheck.orgLogo, error: String(err?.message || err) };
+    }
+  }
+
+  // Personal-name scrub check across live HTML, referenced client JS/CSS, PROVENANCE.json, and live R2 packs.
+  const personalNameLeaks = [];
+  const copyrightMismatches = [];
+  const scanLiveText = (label, text) => {
+    if (personalNameRx.test(text || '')) {
+      personalNameLeaks.push(label);
+    }
+  };
+  scanLiveText(`${APEX_ORIGIN}/`, homeHtmlRes.body || '');
+  scanLiveText(`${APEX_ORIGIN}/play/`, playHtmlRes.body || '');
+
+  const extraPublicPaths = ['/curriculum/', '/compliance/', '/disclosures/', '/disclosures/PROVENANCE.json'];
+  const assetPaths = new Set();
+  for (const htmlBody of [homeHtmlRes.body || '', playHtmlRes.body || '']) {
+    for (const m of htmlBody.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/gi)) {
+      assetPaths.add(m[1]);
+    }
+  }
+  // Include relative play ES modules imported by arcade_worlds.js
+  for (const relPlay of [
+    '/assets/play/showcase_3d_engine.js',
+    '/assets/play/worlds_pack_a.js',
+    '/assets/play/worlds_pack_b.js'
+  ]) {
+    assetPaths.add(relPlay);
+  }
+
+  let scannedResources = 2;
+  for (const p of [...extraPublicPaths, ...assetPaths]) {
+    const fullUrl = `${APEX_ORIGIN}${p}`;
+    try {
+      const r = await httpsRequestBuffer(fullUrl);
+      scannedResources += 1;
+      if (r.status === 200) scanLiveText(fullUrl, r.body);
+    } catch (err) {
+      personalNameLeaks.push(`fetch_error:${fullUrl}:${err?.message || err}`);
+    }
+  }
+
+  for (const r2JsonUrl of [
+    `${PACKS_ORIGIN}/packs_catalog.json`,
+    `${PACKS_ORIGIN}/packs_health.json`,
+    ...SHOWCASE_SLUGS.map((s) => `${PACKS_ORIGIN}/games/${encodeURIComponent(s)}/pack.json`)
+  ]) {
+    try {
+      const r = await httpsRequestBuffer(r2JsonUrl);
+      scannedResources += 1;
+      if (r.status !== 200) {
+        personalNameLeaks.push(`http_${r.status}:${r2JsonUrl}`);
+        continue;
+      }
+      scanLiveText(r2JsonUrl, r.body);
+      if (/\/pack\.json$/i.test(r2JsonUrl)) {
+        const parsed = JSON.parse(r.body);
+        if (parsed.copyright !== expectedCopyright) {
+          copyrightMismatches.push({ url: r2JsonUrl, actual: parsed.copyright, expected: expectedCopyright });
+        }
+      }
+    } catch (err) {
+      personalNameLeaks.push(`fetch_error:${r2JsonUrl}:${err?.message || err}`);
+    }
+  }
+
+  const gate19Pass =
+    homeKgCheck.ok &&
+    playKgCheck.ok &&
+    ogImageCheck.ok &&
+    brandLogoCheck.ok &&
+    personalNameLeaks.length === 0 &&
+    copyrightMismatches.length === 0;
+
+  gates.push({
+    gate: 19,
+    name: 'Showcase Gate 7: Brand Knowledge Graph JSON-LD, Social Card & Personal-Name Scrub Gate',
+    pass: gate19Pass,
+    details: {
+      home: homeKgCheck,
+      play: playKgCheck,
+      ogImage: ogImageCheck,
+      brandLogo: brandLogoCheck,
+      scannedResources,
+      personalNameLeaks,
+      copyrightMismatches
+    }
+  });
+
   const passedCount = gates.filter((g) => g.pass).length;
   const summary = {
     verifiedAt: new Date().toISOString(),
     passed: passedCount,
     total: gates.length,
-    allPassed: passedCount === gates.length && gates.length === 18,
+    allPassed: passedCount === gates.length && gates.length === 19,
     gates
   };
 

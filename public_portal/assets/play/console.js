@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Virgin-Canvas Play Console Controller: 8-world Three.js WebGL2 deck wiring, Godot 4.4.1 WASM Harbor slice loader,
 // dynamic material/action bars, Victory overlay, virtual thumbstick, Gamepad badge, and Gate 6 R2 HTTP 206 + WSH1 telemetry.

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Consumer-First Flagship Homepage template for wishsmith.ai (strict < 42 KB, zero inline scripts, COEP-safe).
 
@@ -81,9 +81,22 @@ const CARTRIDGES = [
 ];
 
 export function renderHomeHtml(cfg, helpers) {
-  const { renderTopNav, renderFooter, escapeHtml, launchMarker } = helpers;
+  const { renderTopNav, renderFooter, renderSocialMetaTags, renderKnowledgeGraphJsonLd, escapeHtml, launchMarker } = helpers;
   const e = escapeHtml(cfg.entityName);
   const packsOrigin = escapeHtml((cfg.packsCdnOrigin || 'https://packs.wishsmith.ai').replace(/\/+$/, ''));
+  const homeTitle = `${cfg.entityName} — Build, Play & Print Magical 3D Worlds Together`;
+  const homeDesc = `${cfg.entityName} — Build, play, and print magical 3D worlds, K-8 STEM labs, and bilingual storybooks together — 100% free forever with zero ads and zero child data collected.`;
+  const socialTags = typeof renderSocialMetaTags === 'function'
+    ? renderSocialMetaTags(cfg, {
+        title: homeTitle,
+        description: homeDesc,
+        urlPath: '/',
+        imageAlt: `${cfg.entityName} — Flagship 3D WebGL2 & Co-Op Worlds Showcase`
+      })
+    : '';
+  const jsonLdTag = typeof renderKnowledgeGraphJsonLd === 'function'
+    ? renderKnowledgeGraphJsonLd(cfg, SHOWCASE_GAMES)
+    : '';
 
   const gameCards = SHOWCASE_GAMES.map(
     (g) => `        <a class="game-card" href="/play/?game=${encodeURIComponent(g.slug)}">
@@ -107,7 +120,7 @@ export function renderHomeHtml(cfg, helpers) {
 
   return `<!DOCTYPE html>
 ${launchMarker}
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${e} -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <html lang="en">
 <head>
@@ -117,6 +130,8 @@ ${launchMarker}
   <meta name="description" content="${e} — Build, play, and print magical 3D worlds, K-8 STEM labs, and bilingual storybooks together — 100% free forever with zero ads and zero child data collected." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/" />
   <title>${e} — Build, Play &amp; Print Magical 3D Worlds Together</title>
+${socialTags}
+${jsonLdTag}
   <link rel="stylesheet" href="/assets/home/styles.css" />
 </head>
 <body>

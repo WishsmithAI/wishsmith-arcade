@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Wishsmith Console-Grade Three.js WebGL2 3D Engine: PBR studio scenes, stylized GLSL shaders, articulated 3D rigs, modal foley audio, and COEP-safe GLB pantry loader.
 

@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith Multimedia Commons) -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 
 # Wishsmith Public Portal — Modular Homepage Drop-In Contract (`HOMEPAGE_DROPIN_CONTRACT.md`)

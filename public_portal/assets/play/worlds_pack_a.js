@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Wishsmith Arcade Console-Grade 3D Worlds Pack A (Worlds 1-4):
 // 1. Bramble Isles: Lantern Harbor Co-Op 3D (lantern_fox_reading_town)

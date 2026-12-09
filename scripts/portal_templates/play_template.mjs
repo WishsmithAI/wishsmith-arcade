@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Upgraded 3D WebGL2 Virtual Console template & flagship 8-world metadata for https://wishsmith.ai/play/.
 
@@ -102,10 +102,23 @@ export const PLAYABLE_WORLDS_META = [
 ];
 
 export function renderPlayHtml(cfg, helpers) {
-  const { renderTopNav, renderFooter, escapeHtml } = helpers;
+  const { renderTopNav, renderFooter, renderSocialMetaTags, renderKnowledgeGraphJsonLd, escapeHtml } = helpers;
   const e = escapeHtml(cfg.entityName);
   const canonicalOrigin = escapeHtml(cfg.canonicalOrigin);
   const packsOrigin = escapeHtml(cfg.packsCdnOrigin);
+  const playTitle = `Play 3D Virtual Console — ${cfg.entityName}`;
+  const playDesc = `Play 8 hardware-accelerated Three.js WebGL2 3D worlds and the Godot 4.4.1 WASM Bramble Isles slice directly in your browser — 100% free, zero ads, zero tracking.`;
+  const socialTags = typeof renderSocialMetaTags === 'function'
+    ? renderSocialMetaTags(cfg, {
+        title: playTitle,
+        description: playDesc,
+        urlPath: '/play/',
+        imageAlt: `${cfg.entityName} — 3D WebGL2 & Godot 4.4.1 WASM Playable Console`
+      })
+    : '';
+  const jsonLdTag = typeof renderKnowledgeGraphJsonLd === 'function'
+    ? renderKnowledgeGraphJsonLd(cfg, PLAYABLE_WORLDS_META)
+    : '';
 
   const worldPills = PLAYABLE_WORLDS_META.map((w, idx) => {
     const activeCls = idx === 0 ? 'play-pill is-active' : 'play-pill';
@@ -119,7 +132,7 @@ export function renderPlayHtml(cfg, helpers) {
   const first = PLAYABLE_WORLDS_META[0];
 
   return `<!DOCTYPE html>
-<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (${e}) -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${e} -->
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <html lang="en">
 <head>
@@ -129,6 +142,8 @@ export function renderPlayHtml(cfg, helpers) {
   <meta name="description" content="${e} Cross-Origin Isolated Three.js WebGL2 3D &amp; Godot 4.4.1 WASM Playable Virtual Console powered by zero-egress R2 packs." />
   <link rel="canonical" href="${canonicalOrigin}/play/" />
   <title>Play 3D Virtual Console — ${e}</title>
+${socialTags}
+${jsonLdTag}
   <link rel="stylesheet" href="/assets/home/styles.css" />
   <style>
     .play-selector-strip {
