@@ -12,8 +12,18 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/play/
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/foundry-lab
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, no-transform
+/foundry-lab/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, no-transform
+/play
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, no-transform
+/play/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, no-transform
 /curriculum/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /compliance/

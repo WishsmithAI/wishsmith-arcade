@@ -75,7 +75,6 @@ function renderTopNav(cfg, activeRoute) {
   const logoUrl = `${packsOrigin}${escapeHtml(logoPath.startsWith('/') ? logoPath : '/' + logoPath)}`;
   const links = [
     { href: '/', label: 'Home', key: 'home' },
-    { href: '/play/', label: 'Play Console', key: 'play' },
     { href: '/curriculum/', label: 'K-8 Curriculum', key: 'curriculum' },
     { href: '/compliance/', label: 'Compliance', key: 'compliance' },
     { href: '/disclosures/', label: 'Prior Art (TR-01..09)', key: 'disclosures' }
@@ -593,7 +592,7 @@ function renderRobotsTxt(cfg) {
 
 function renderSitemapXml(cfg) {
   const base = cfg.canonicalOrigin.replace(/\/+$/, '');
-  const routes = ['/', '/play/', '/curriculum/', '/compliance/', '/disclosures/'];
+  const routes = ['/', '/curriculum/', '/compliance/', '/disclosures/'];
   const urls = routes
     .map(
       (r) => `  <url>\n    <loc>${base}${r}</loc>\n    <changefreq>weekly</changefreq>\n  </url>`
@@ -740,14 +739,14 @@ async function main() {
     launchMarker: LAUNCH_MARKER
   };
 
-  let renderPlayHtml = renderPlayHtmlFallback;
+  let renderFoundryLabHtml = renderPlayHtmlFallback;
   try {
-    const playMod = await import('./portal_templates/play_template.mjs');
-    if (typeof playMod.renderPlayHtml === 'function') {
-      renderPlayHtml = playMod.renderPlayHtml;
+    const labMod = await import('./portal_templates/foundry_lab_template.mjs');
+    if (typeof labMod.renderFoundryLabHtml === 'function') {
+      renderFoundryLabHtml = labMod.renderFoundryLabHtml;
     }
   } catch (_err) {
-    renderPlayHtml = renderPlayHtmlFallback;
+    renderFoundryLabHtml = renderPlayHtmlFallback;
   }
 
   // Fresh deterministic dist directory.
@@ -808,7 +807,47 @@ async function main() {
     };
     stampRelativeImports('worlds_pack_a.js', ['showcase_3d_engine.js']);
     stampRelativeImports('worlds_pack_b.js', ['showcase_3d_engine.js']);
-    stampRelativeImports('arcade_worlds.js', ['showcase_3d_engine.js', 'worlds_pack_a.js', 'worlds_pack_b.js']);
+    const kernelsDir = path.join(playAssetsDir, 'kernels');
+    if (fs.existsSync(kernelsDir)) {
+      const hashKernel = (fname) => {
+        const fpath = path.join(kernelsDir, fname);
+        if (!fs.existsSync(fpath)) return null;
+        return crypto.createHash('sha256').update(fs.readFileSync(fpath)).digest('hex').slice(0, 8);
+      };
+      const stampKernelImports = (targetFile, kernelDeps, parentDeps = []) => {
+        const targetPath = path.join(kernelsDir, targetFile);
+        if (!fs.existsSync(targetPath)) return;
+        let src = fs.readFileSync(targetPath, 'utf8');
+        for (const dep of kernelDeps) {
+          const h = hashKernel(dep);
+          if (!h) continue;
+          const esc = dep.replace(/\./g, '\\.');
+          src = src.replace(new RegExp(`(from\\s+['"]\\.\\/${esc})(?:\\?v=[0-9a-f]+)?(['"])`, 'g'), `$1?v=${h}$2`);
+        }
+        for (const dep of parentDeps) {
+          const h = hashFile(dep);
+          if (!h) continue;
+          const esc = dep.replace(/\./g, '\\.');
+          src = src.replace(new RegExp(`(from\\s+['"]\\.\\.\\/${esc})(?:\\?v=[0-9a-f]+)?(['"])`, 'g'), `$1?v=${h}$2`);
+        }
+        fs.writeFileSync(targetPath, src, 'utf8');
+      };
+      for (const kf of ['voxel_survival_kernel.js', 'corridor_platformer_kernel.js', 'aero_flight_kernel.js', 'g20_calm_aac_hooks.js']) {
+        stampKernelImports(kf, ['campaign_cartridge_abi_v1.js', 'rapier3d_runtime.js', 'console_juice_bus.js', 'spatial_audio_bus.js'], ['showcase_3d_engine.js', 'console_memory_card.js', 'ps2_retro_pipeline.js']);
+      }
+      const arcadePath = path.join(playAssetsDir, 'arcade_worlds.js');
+      if (fs.existsSync(arcadePath)) {
+        let asrc = fs.readFileSync(arcadePath, 'utf8');
+        for (const kf of ['voxel_survival_kernel.js', 'corridor_platformer_kernel.js', 'aero_flight_kernel.js', 'g20_calm_aac_hooks.js']) {
+          const h = hashKernel(kf);
+          if (!h) continue;
+          const esc = kf.replace(/\./g, '\\.');
+          asrc = asrc.replace(new RegExp(`(from\\s+['"]\\.\\/kernels\\/${esc})(?:\\?v=[0-9a-f]+)?(['"])`, 'g'), `$1?v=${h}$2`);
+        }
+        fs.writeFileSync(arcadePath, asrc, 'utf8');
+      }
+    }
+    stampRelativeImports('arcade_worlds.js', ['showcase_3d_engine.js', 'worlds_pack_a.js', 'worlds_pack_b.js', 'console_memory_card.js', 'ps2_retro_pipeline.js']);
   }
 
   // Deterministic content-hash cache-busting for immutable /assets/* CSS & JS URLs.
@@ -841,8 +880,10 @@ async function main() {
     writeBoth('index.html', stampAssetUrls(renderHomeHtml(cfg, templateHelpers)));
   }
 
-  // Render reserved statutory, curriculum, console, and edge discovery routes.
-  writeBoth('play/index.html', stampAssetUrls(renderPlayHtml(cfg, templateHelpers)));
+  // Render private gated Foundry Lab console + reserved statutory, curriculum, and edge discovery routes.
+  const labHtml = stampAssetUrls(renderFoundryLabHtml(cfg, templateHelpers));
+  writeBoth('foundry-lab/index.html', labHtml);
+  writeBoth('play/index.html', labHtml);
   writeBoth('curriculum/index.html', stampAssetUrls(renderCurriculumHtml(cfg, templateHelpers)));
   writeBoth('compliance/index.html', stampAssetUrls(renderComplianceHtml(cfg)));
   writeBoth('disclosures/index.html', stampAssetUrls(renderDisclosuresHtml(cfg)));

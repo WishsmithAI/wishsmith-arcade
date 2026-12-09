@@ -5,13 +5,24 @@
 import { THREE, Showcase3DCore } from './showcase_3d_engine.js';
 import { WORLDS_PACK_A } from './worlds_pack_a.js';
 import { WORLDS_PACK_B } from './worlds_pack_b.js';
+import { WORLD_VOXEL_FRONTIER_PS2 } from './kernels/voxel_survival_kernel.js';
+import { WORLD_BRAMBLE_WARP_HUB_PS1 } from './kernels/corridor_platformer_kernel.js';
+import { WORLD_SKYBRIDGE_ACE_WING_PS2 } from './kernels/aero_flight_kernel.js';
+import { WORLD_CALM_AAC_SANCTUARY_G20, mountCalmAacDock } from './kernels/g20_calm_aac_hooks.js';
+import * as ConsoleMemoryCard from './console_memory_card.js';
+import * as Ps2RetroPipeline from './ps2_retro_pipeline.js';
 
 const PACKS_ORIGIN = 'https://packs.wishsmith.ai';
 const STAGE_W = 960;
 const STAGE_H = 540;
-const DEFAULT_SLUG = 'lantern_fox_reading_town';
+const DEFAULT_SLUG = 'voxel_frontier_ps2';
+let activeMemorySlot = 'slot_1';
 
 const PREFERRED_ORDER = [
+  'voxel_frontier_ps2',
+  'bramble_warp_hub_ps1',
+  'skybridge_ace_wing_ps2',
+  'calm_aac_discovery_island',
   'lantern_fox_reading_town',
   'skybridge_ik_mech_3d',
   'canyon_drift_kart',
@@ -22,8 +33,13 @@ const PREFERRED_ORDER = [
   'biology_food_web_lab'
 ];
 
-// Combine Packs A & B in flagship order (Hero World #1 first)
-const rawCombined = []
+// Combine PS1/PS2 Flagship Kernels + Legacy R&D Packs A & B
+const rawCombined = [
+  WORLD_VOXEL_FRONTIER_PS2,
+  WORLD_BRAMBLE_WARP_HUB_PS1,
+  WORLD_SKYBRIDGE_ACE_WING_PS2,
+  WORLD_CALM_AAC_SANCTUARY_G20
+]
   .concat(Array.isArray(WORLDS_PACK_A) ? WORLDS_PACK_A : [])
   .concat(Array.isArray(WORLDS_PACK_B) ? WORLDS_PACK_B : []);
 
@@ -579,6 +595,25 @@ function buildWorldContext(canvas, worldDef) {
     engine: Showcase3DCore,
     remix: remixState,
     slug: worldDef.slug,
+    memoryCard: {
+      getActiveSlot: () => activeMemorySlot,
+      loadSlot: (s) => ConsoleMemoryCard.loadSlot(s || activeMemorySlot),
+      loadCampaignState: async (gameSlug) => {
+        const slot = await ConsoleMemoryCard.loadSlot(activeMemorySlot);
+        return (slot && slot.campaigns && slot.campaigns[gameSlug || worldDef.slug]) || null;
+      },
+      saveCampaignState: (a, b, c) => {
+        if (c !== undefined) return ConsoleMemoryCard.saveCampaignState(a, b, c);
+        if (typeof a === 'string' && b && typeof b === 'object') {
+          return ConsoleMemoryCard.saveCampaignState(activeMemorySlot, a, b);
+        }
+        return ConsoleMemoryCard.saveCampaignState(activeMemorySlot, worldDef.slug, a || {});
+      },
+      exportWshMemoryCard: (s) => ConsoleMemoryCard.exportWshMemoryCard(s || activeMemorySlot),
+      importWshMemoryCard: (txt) => ConsoleMemoryCard.importWshMemoryCard(txt)
+    },
+    ps2Pipeline: Ps2RetroPipeline,
+    mountCalmAacDock,
     getCoop: () => coop2P,
     isCoop: () => coop2P,
     getComfort: () => comfortMode,
@@ -944,6 +979,10 @@ function getActiveRendererInfo() {
   const scoreNum = tel && typeof tel.scoreNum === 'number' ? tel.scoreNum : hudTelemetry.scoreNum;
   const targetScreenPos = (tel && tel.targetScreenPos) || hudTelemetry.targetScreenPos || { x: 0.5, y: 0.5 };
   const isGl2 = tel && typeof tel.webgl2 === 'boolean' ? tel.webgl2 : webgl2Live;
+  const renderCalls = tel && typeof tel.calls === 'number' ? tel.calls : (tel?.render?.calls ?? 0);
+  const renderTris = tel && typeof tel.triangles === 'number' ? tel.triangles : (tel?.render?.triangles ?? 0);
+  const memGeos = tel && typeof tel.geometries === 'number' ? tel.geometries : (tel?.memory?.geometries ?? 0);
+  const memTex = tel && typeof tel.textures === 'number' ? tel.textures : (tel?.memory?.textures ?? 0);
 
   return {
     slug: activeWorldDef ? activeWorldDef.slug : DEFAULT_SLUG,
@@ -958,6 +997,12 @@ function getActiveRendererInfo() {
     stars,
     score: scoreNum,
     scoreNum,
+    calls: renderCalls,
+    triangles: renderTris,
+    geometries: memGeos,
+    textures: memTex,
+    memory: { geometries: memGeos, textures: memTex },
+    render: { calls: renderCalls, triangles: renderTris },
     targetScreenPos
   };
 }
@@ -1005,7 +1050,15 @@ export const WishsmithPlayableDeck = {
   getActiveRendererInfo,
   triggerCanvasClick,
   suspendForExternalEngine,
-  resumeFromExternalEngine
+  resumeFromExternalEngine,
+  memoryCard: ConsoleMemoryCard,
+  ps2Pipeline: Ps2RetroPipeline,
+  mountCalmAacDock,
+  getActiveMemorySlot: () => activeMemorySlot,
+  setActiveMemorySlot: (slotId) => {
+    if (ConsoleMemoryCard.MEMORY_CARD_SLOTS.includes(slotId)) activeMemorySlot = slotId;
+    return activeMemorySlot;
+  }
 };
 
 if (typeof window !== 'undefined') {

@@ -21,6 +21,7 @@ const MAX_INDEX_HTML_BYTES = 45_000;
 
 const REQUIRED_DIST_FILES = [
   'index.html',
+  'foundry-lab/index.html',
   'play/index.html',
   'curriculum/index.html',
   'compliance/index.html',
@@ -33,17 +34,28 @@ const REQUIRED_DIST_FILES = [
   'robots.txt',
   'sitemap.xml',
   'assets/shared/edge_guard.js',
+  'assets/shared/foundry_gate.js',
   'assets/home/styles.css',
   'assets/home/hero_webgl2.js',
   'assets/home/portal.js',
   'assets/play/console.js',
+  'assets/play/console_memory_card.js',
+  'assets/play/ps2_retro_pipeline.js',
   'assets/vendor/three.core.js',
   'assets/vendor/three.module.js',
   'assets/vendor/GLTFLoader.js',
   'assets/play/showcase_3d_engine.js',
   'assets/play/worlds_pack_a.js',
   'assets/play/worlds_pack_b.js',
-  'assets/play/arcade_worlds.js'
+  'assets/play/arcade_worlds.js',
+  'assets/play/kernels/campaign_cartridge_abi_v1.js',
+  'assets/play/kernels/rapier3d_runtime.js',
+  'assets/play/kernels/console_juice_bus.js',
+  'assets/play/kernels/spatial_audio_bus.js',
+  'assets/play/kernels/voxel_survival_kernel.js',
+  'assets/play/kernels/corridor_platformer_kernel.js',
+  'assets/play/kernels/aero_flight_kernel.js',
+  'assets/play/kernels/g20_calm_aac_hooks.js'
 ];
 
 const FORBIDDEN_EXTENSIONS = [
@@ -371,6 +383,25 @@ export async function runPublicBundleAudit() {
   }
   if (indexHtmlBytes >= MAX_INDEX_HTML_BYTES) {
     violations.push(`dist_public_pages/index.html size ${indexHtmlBytes} bytes exceeds 45,000-byte launch cap`);
+  }
+
+  // 2b. True Stealth Console Foundry Gate: zero /foundry-lab or legacy demo links in public index.html or sitemap.xml
+  const homeDistPath = path.join(DIST_DIR, 'index.html');
+  const sitemapDistPath = path.join(DIST_DIR, 'sitemap.xml');
+  if (fs.existsSync(homeDistPath)) {
+    const homeTxt = fs.readFileSync(homeDistPath, 'utf8');
+    if (/\/foundry-lab\b/i.test(homeTxt)) {
+      violations.push('Stealth leak: public index.html references /foundry-lab');
+    }
+    if (/\/play\/(?:\?game=)?/i.test(homeTxt)) {
+      violations.push('Stealth leak: public index.html references /play/');
+    }
+  }
+  if (fs.existsSync(sitemapDistPath)) {
+    const smTxt = fs.readFileSync(sitemapDistPath, 'utf8');
+    if (/\/(?:foundry-lab|play)\b/i.test(smTxt)) {
+      violations.push('Stealth leak: sitemap.xml exposes /play/ or /foundry-lab/');
+    }
   }
 
   // 3. Check public_portal/ source for private hostnames/ports too.

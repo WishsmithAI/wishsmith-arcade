@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="wishsmith-kid-safe" content="true" />
+  <meta name="description" content="Wishsmith AI Private Console Foundry Playtest Lab — PS1/PS2 Flagship 3D Kernels, 3-Slot Memory Card, Calm Sensory -18 LUFS &amp; Bilingual AAC." />
+  <title>Foundry Lab Console — Wishsmith AI</title>
+  <link rel="icon" type="image/png" href="https://packs.wishsmith.ai/brand/wishsmith_mark_512.png" crossorigin="anonymous" />
+  <link rel="apple-touch-icon" href="https://packs.wishsmith.ai/brand/wishsmith_mark_512.png" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/assets/home/styles.css?v=4204c718" />
+  <style>
+    .mc-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.65rem; padding: 0.72rem 0.9rem; margin-bottom: 0.85rem;
+      background: linear-gradient(145deg, #132042 0%, #0d162e 100%);
+      border: 1px solid #35508e; border-radius: 12px;
+    }
+    .mc-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.42rem; }
+    .mc-slot-btn {
+      padding: 0.36rem 0.72rem; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      border: 1px solid var(--border); background: #101933; color: var(--fg); cursor: pointer;
+    }
+    .mc-slot-btn.is-active {
+      border-color: var(--gold); color: var(--gold); background: rgba(246, 201, 93, 0.16);
+      box-shadow: 0 0 0 1px rgba(246, 201, 93, 0.35);
+    }
+    .mc-meta {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.76rem; color: var(--cyan);
+    }
+    .mc-npc-strip {
+      width: 100%; padding-top: 0.45rem; border-top: 1px solid rgba(53, 80, 142, 0.45);
+      font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 0.5rem; align-items: center;
+    }
+    .play-selector-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.55rem; margin-bottom: 0.85rem;
+    }
+    .play-pill {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
+      text-align: left; padding: 0.56rem 0.74rem; border-radius: 10px;
+      background: var(--panel-alt); border: 1px solid var(--border); color: var(--fg);
+      cursor: pointer; min-width: 0;
+    }
+    .play-pill.is-active {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #25345d 0%, #1a2647 100%);
+      box-shadow: 0 0 0 1px rgba(246, 201, 93, 0.38);
+    }
+    .play-pill-cat {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.68rem; color: var(--mint); text-transform: uppercase;
+    }
+    .play-pill-title { font-size: 0.86rem; font-weight: 700; color: var(--fg); }
+    .play-pill.is-active .play-pill-title { color: var(--gold); }
+    .play-hud-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.65rem; padding: 0.7rem 0.9rem; background: #0d152a;
+      border: 1px solid var(--border); border-radius: 11px 11px 0 0;
+    }
+    .play-hud-meta { display: flex; flex-direction: column; gap: 0.2rem; flex: 1 1 260px; }
+    .play-hud-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .play-hud-title { margin: 0; font-size: 1rem; color: var(--gold); font-weight: 700; }
+    .play-hud-stats {
+      display: flex; flex-wrap: wrap; gap: 0.55rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.78rem;
+    }
+    #play-hud-score { color: var(--mint); font-weight: 700; }
+    #play-hud-sub { color: var(--muted); }
+    .play-hud-actions { display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; }
+    .play-hud-actions button { padding: 0.35rem 0.65rem; font-size: 0.77rem; }
+    .play-hud-actions button.is-on { border-color: var(--mint); color: var(--mint); background: #143642; }
+    .play-toolbar-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.5rem; padding: 0.5rem 0.85rem; background: #111b36;
+      border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    }
+    .play-toolbar-row[hidden], .play-chip-group[hidden], .aac-dock[hidden] { display: none !important; }
+    .play-chip-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .play-viewport-wrap {
+      position: relative; width: 100%; background: #070c18;
+      border: 1px solid var(--border); border-radius: 0 0 11px 11px; overflow: hidden;
+    }
+    #play-stage-container { position: relative; width: 100%; }
+    #play-stage-container canvas.console-viewport {
+      display: block; width: 100%; aspect-ratio: 16 / 9; border: none; touch-action: none;
+    }
+    .play-victory-overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 1rem; background: rgba(7, 12, 24, 0.78); z-index: 12;
+    }
+    .play-victory-overlay[hidden], .play-godot-bar[hidden] { display: none !important; }
+    .play-victory-card {
+      width: min(440px, 100%); background: linear-gradient(155deg, #1b2a52, #0f172e);
+      border: 1px solid var(--gold); border-radius: 14px; padding: 1.2rem; text-align: center;
+    }
+    .aac-dock {
+      margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 11px;
+      background: #101b36; border: 1px solid #3c5999;
+    }
+    .aac-dock-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.5rem; margin-bottom: 0.6rem;
+    }
+    .aac-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 0.45rem;
+    }
+    .aac-tile {
+      display: flex; flex-direction: column; align-items: center; gap: 0.14rem;
+      padding: 0.55rem 0.45rem; border-radius: 10px; border: 1px solid #35508e;
+      background: #17264a; color: var(--fg); cursor: pointer;
+    }
+    .aac-icon { font-size: 1.1rem; color: var(--gold); }
+    .aac-en { font-size: 0.82rem; font-weight: 700; }
+    .aac-es { font-size: 0.72rem; color: var(--cyan); }
+    .play-pad-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.65rem; margin-top: 0.7rem; padding: 0.62rem 0.85rem;
+      background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .play-stick-wrap { display: flex; align-items: center; gap: 0.6rem; }
+    #virtual-stick-zone {
+      position: relative; width: 68px; height: 68px; border-radius: 50%;
+      background: radial-gradient(circle, #1e315c 0%, #0f1a36 78%);
+      border: 1px solid var(--border); touch-action: none; flex: 0 0 68px;
+    }
+    #virtual-stick-knob {
+      position: absolute; top: 50%; left: 50%; width: 28px; height: 28px;
+      margin: -14px 0 0 -14px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), #38bdf8); pointer-events: none;
+    }
+    .play-pad-group { display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; }
+    .play-pad-btn { padding: 0.38rem 0.7rem; font-weight: 700; font-size: 0.8rem; }
+    .play-controls-hint {
+      font-size: 0.78rem; color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      flex: 1 1 200px; text-align: center;
+    }
+    .legacy-bench-drawer {
+      margin-top: 1rem; padding: 0.75rem 0.9rem; border-radius: 11px;
+      background: #0d152a; border: 1px solid var(--border);
+    }
+    .legacy-bench-drawer summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+    .legacy-bench-grid {
+      margin-top: 0.75rem; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.45rem;
+    }
+    body.is-calm-mode * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  </style>
+</head>
+<body>
+<!--email_off-->
+  <header>
+    <div class="top-bar">
+      <a class="brand-mark" href="/"><img class="brand-logo" src="https://packs.wishsmith.ai/brand/wishsmith_mark_512.png" width="26" height="26" alt="" crossorigin="anonymous" /><span>Wishsmith AI · Foundry Lab</span></a>
+      <nav class="site-nav" aria-label="Foundry Navigation">
+        <a href="/">Public Overview</a>
+        <a href="/curriculum/">K-8 Curriculum</a>
+        <a href="/compliance/">Compliance</a>
+        <a href="/disclosures/">Prior Art</a>
+      </nav>
+    </div>
+    <div class="badge-row">
+      <span class="badge gold">Private Console Foundry · Authenticated Session</span>
+      <span class="badge mint" data-coi-badge>COI: Verifying SharedArrayBuffer...</span>
+      <span class="badge" id="calm-audio-badge">Audio: Standard (-18 LUFS Ready)</span>
+      <span class="badge" id="play-gamepad-pill">Gamepad: Ready (Xbox / DualShock / Switch)</span>
+    </div>
+    <h1>PS1 / PS2 3D Flagship Kernel Playtest Bench</h1>
+  </header>
+
+  <main>
+    <section class="wing" id="foundry-memory-card" aria-label="3-Slot PS2 Memory Card Manager">
+      <div class="mc-bar">
+        <div class="mc-group" role="group" aria-label="Select PS2 Memory Card Slot">
+          <span class="badge gold">PS2 Memory Card</span>
+          <button type="button" class="mc-slot-btn is-active" id="btn-mc-slot-1" data-mc-slot="slot_1" aria-pressed="true">Slot 1</button>
+          <button type="button" class="mc-slot-btn" id="btn-mc-slot-2" data-mc-slot="slot_2" aria-pressed="false">Slot 2</button>
+          <button type="button" class="mc-slot-btn" id="btn-mc-slot-3" data-mc-slot="slot_3" aria-pressed="false">Slot 3</button>
+          <span class="mc-meta" id="mc-slot-summary">Slot 1 · 00:00:00 · 0 Bosses · 0 Relics</span>
+        </div>
+        <div class="mc-group">
+          <button type="button" id="btn-mc-save">Save Slot</button>
+          <button type="button" id="btn-mc-export">Export .wsh</button>
+          <button type="button" id="btn-mc-import">Import .wsh</button>
+          <input type="file" id="input-mc-import" accept=".wsh,text/plain" hidden />
+          <button type="button" id="btn-hardcore-relic" aria-pressed="false">Hardcore Relic: OFF</button>
+          <button type="button" id="btn-mc-clear">Clear Slot</button>
+        </div>
+        <div class="mc-npc-strip">
+          <span id="mc-npc-dialogue">Hub Keeper: Welcome to Memory Card Slot 1. Select any flagship 3D portal to begin.</span>
+          <span class="mc-meta" id="mc-mercy-badge">Mercy Assist: Standby</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wing" id="playable-deck" aria-label="Primary PS1/PS2 Flagship Kernels">
+      <div class="wing-header">
+        <h2>Primary Flagship 3D Kernels (<code>CampaignCartridgeABI v1</code>)</h2>
+        <span class="wing-tag">G01 Voxel · G07 Platformer · G19 Flight · G20 Calm AAC</span>
+      </div>
+
+      <div class="play-selector-strip" role="group" aria-label="Select Primary Flagship Kernel">
+          <button type="button" class="play-pill flagship-pill is-active" data-game-slug="voxel_frontier_ps2" aria-pressed="true">
+            <span class="play-pill-cat">G01 · PS2 Voxel Survival</span>
+            <span class="play-pill-title">Voxel Frontier PS2</span>
+          </button>
+          <button type="button" class="play-pill flagship-pill" data-game-slug="bramble_warp_hub_ps1" aria-pressed="false">
+            <span class="play-pill-cat">G07 · PS1 Corridor Platformer</span>
+            <span class="play-pill-title">Bramble Warp Hub PS1</span>
+          </button>
+          <button type="button" class="play-pill flagship-pill" data-game-slug="skybridge_ace_wing_ps2" aria-pressed="false">
+            <span class="play-pill-cat">G19 · 120Hz 4-Force Flight</span>
+            <span class="play-pill-title">Skybridge Ace Wing PS2</span>
+          </button>
+          <button type="button" class="play-pill flagship-pill" data-game-slug="calm_aac_discovery_island" aria-pressed="false">
+            <span class="play-pill-cat">G20 · -18 LUFS · EN/ES AAC</span>
+            <span class="play-pill-title">Calm AAC Island</span>
+          </button>
+      </div>
+
+      <div class="play-hud-bar">
+        <div class="play-hud-meta">
+          <div class="play-hud-title-row">
+            <h3 class="play-hud-title" id="play-hud-title">Voxel Frontier PS2 — 3D Survival Kernel</h3>
+            <span class="badge" id="play-stage-badge">Stage 1</span>
+            <span class="badge gold" id="play-medal-badge">&#9734;&#9734;&#9734;</span>
+          </div>
+          <div class="play-hud-stats">
+            <span id="play-hud-score">Ready — Click 3D stage or connect gamepad</span>
+            <span id="play-hud-sub">WebGL2 + Rapier3D · Binary Greedy Worker</span>
+          </div>
+        </div>
+        <div class="play-hud-actions">
+          <button type="button" id="btn-play-audio" aria-pressed="false">&#9835; Sound</button>
+          <button type="button" id="btn-play-comfort" aria-pressed="false">Calm Sensory (-18 LUFS)</button>
+          <button type="button" id="btn-aac-dock" aria-pressed="false">Bilingual AAC Dock</button>
+          <button type="button" id="btn-play-coop" aria-pressed="false">1P / 2P</button>
+          <button type="button" id="btn-play-reset">Reset</button>
+          <button type="button" id="btn-play-remix">Share #r=</button>
+        </div>
+      </div>
+
+      <div class="play-toolbar-row" id="play-toolbar-row">
+        <div class="play-chip-group" id="play-materials-bar" role="group" aria-label="World Materials" hidden></div>
+        <div class="play-chip-group" id="play-actions-bar" role="group" aria-label="World Actions"></div>
+      </div>
+
+      <div class="play-viewport-wrap">
+        <div id="play-stage-container">
+          <canvas id="play-webgl2-canvas" class="console-viewport" width="960" height="540" aria-label="Three.js WebGL2 3D Flagship Viewport"></canvas>
+          <div class="play-victory-overlay" id="play-victory-overlay" role="dialog" aria-modal="false" aria-labelledby="victory-title" hidden>
+            <div class="play-victory-card">
+              <div class="victory-stars" id="victory-stars">&#9733;&#9733;&#9733;</div>
+              <h4 id="victory-title">Stage Complete!</h4>
+              <p id="victory-summary">Saved automatically to active PS2 Memory Card slot.</p>
+              <div class="play-victory-btns">
+                <button type="button" class="btn-primary" id="btn-victory-next">Next Stage &rarr;</button>
+                <button type="button" id="btn-victory-replay">Replay</button>
+              </div>
+            </div>
+          </div>
+          <div class="play-godot-bar" id="play-godot-bar" hidden>
+            <div class="godot-progress-wrap">
+              <span id="godot-progress-label">Streaming Godot 4.4.1 WASM...</span>
+              <div class="godot-progress-track"><div id="godot-progress-fill"></div></div>
+            </div>
+            <button type="button" id="btn-return-threejs">Return to Three.js 3D</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="aac-dock" id="aac-core-dock" aria-label="Bilingual Core-Word AAC Dock" hidden>
+        <div class="aac-dock-header">
+          <strong>Bilingual Core-Word AAC Dock (EN / ES tú · Clean-Room MIT)</strong>
+          <span class="mc-meta" id="aac-last-spoken">Tap any core word to trigger pentatonic chime &amp; prompt</span>
+        </div>
+        <div class="aac-grid">
+          <button type="button" class="aac-tile" data-aac-word="more" data-aac-en="More" data-aac-es="Más"><span class="aac-icon" aria-hidden="true">+</span><span class="aac-en">More</span><span class="aac-es">Más</span></button>
+          <button type="button" class="aac-tile" data-aac-word="go" data-aac-en="Go" data-aac-es="Ir"><span class="aac-icon" aria-hidden="true">▶</span><span class="aac-en">Go</span><span class="aac-es">Ir</span></button>
+          <button type="button" class="aac-tile" data-aac-word="stop" data-aac-en="Stop" data-aac-es="Parar"><span class="aac-icon" aria-hidden="true">■</span><span class="aac-en">Stop</span><span class="aac-es">Parar</span></button>
+          <button type="button" class="aac-tile" data-aac-word="help" data-aac-en="Help" data-aac-es="Ayuda"><span class="aac-icon" aria-hidden="true">★</span><span class="aac-en">Help</span><span class="aac-es">Ayuda</span></button>
+          <button type="button" class="aac-tile" data-aac-word="build" data-aac-en="Build" data-aac-es="Construir"><span class="aac-icon" aria-hidden="true">▲</span><span class="aac-en">Build</span><span class="aac-es">Construir</span></button>
+          <button type="button" class="aac-tile" data-aac-word="jump" data-aac-en="Jump" data-aac-es="Saltar"><span class="aac-icon" aria-hidden="true">↑</span><span class="aac-en">Jump</span><span class="aac-es">Saltar</span></button>
+          <button type="button" class="aac-tile" data-aac-word="fly" data-aac-en="Fly" data-aac-es="Volar"><span class="aac-icon" aria-hidden="true">✈</span><span class="aac-en">Fly</span><span class="aac-es">Volar</span></button>
+          <button type="button" class="aac-tile" data-aac-word="calm" data-aac-en="Calm" data-aac-es="Calma"><span class="aac-icon" aria-hidden="true">◌</span><span class="aac-en">Calm</span><span class="aac-es">Calma</span></button>
+        </div>
+      </div>
+
+      <div class="play-pad-bar" aria-label="Touch Thumbstick and Console Controls">
+        <div class="play-stick-wrap">
+          <div id="virtual-stick-zone" role="slider" aria-label="Virtual Thumbstick" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" tabindex="0">
+            <div id="virtual-stick-knob"></div>
+          </div>
+          <div class="play-pad-group">
+            <button type="button" class="play-pad-btn" data-pad-key="ArrowLeft" aria-label="Left">&larr;</button>
+            <button type="button" class="play-pad-btn" data-pad-key="ArrowUp" aria-label="Up">&uarr;</button>
+            <button type="button" class="play-pad-btn" data-pad-key="ArrowDown" aria-label="Down">&darr;</button>
+            <button type="button" class="play-pad-btn" data-pad-key="ArrowRight" aria-label="Right">&rarr;</button>
+          </div>
+        </div>
+        <div class="play-controls-hint" id="play-controls-hint">WASD Move · Space Jump · Click Mine/Place · 1-4 Tier · E Craft · M Save Slot</div>
+        <div class="play-pad-group">
+          <button type="button" class="play-pad-btn primary" data-pad-key="Space">Jump / Action</button>
+          <button type="button" class="play-pad-btn" data-pad-key="KeyQ">Swap / Alt</button>
+        </div>
+      </div>
+      <div class="play-remix-banner" id="play-remix-status" aria-live="polite"></div>
+
+      <details class="legacy-bench-drawer" id="legacy-rd-drawer">
+        <summary>Secondary Legacy R&amp;D Bench (8 Earlier 3D Worlds — Internal Reference Only)</summary>
+        <div class="legacy-bench-grid" role="group" aria-label="Legacy R&amp;D Bench Worlds">
+          <button type="button" class="play-pill legacy-pill" data-game-slug="lantern_fox_reading_town" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · Co-Op</span>
+            <span class="play-pill-title">Lantern Harbor 3D</span>
+          </button>
+          <button type="button" class="play-pill legacy-pill" data-game-slug="skybridge_ik_mech_3d" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · Flight</span>
+            <span class="play-pill-title">Skybridge Mech 3D</span>
+          </button>
+          <button type="button" class="play-pill legacy-pill" data-game-slug="canyon_drift_kart" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · Racing</span>
+            <span class="play-pill-title">Canyon Drift 3D</span>
+          </button>
+          <button type="button" class="play-pill legacy-pill" data-game-slug="castle_fortress_voxel" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · Voxel</span>
+            <span class="play-pill-title">Voxel Fortress 3D</span>
+          </button>
+          <button type="button" class="play-pill legacy-pill" data-game-slug="clockwork_domino_foundry" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · Physics</span>
+            <span class="play-pill-title">Clockwork Domino 3D</span>
+          </button>
+          <button type="button" class="play-pill legacy-pill" data-game-slug="starlight_coop_joust" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · Arena</span>
+            <span class="play-pill-title">Starlight Tether 3D</span>
+          </button>
+          <button type="button" class="play-pill legacy-pill" data-game-slug="math_quarry_fractions" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · STEM</span>
+            <span class="play-pill-title">Math Quarry 3D</span>
+          </button>
+          <button type="button" class="play-pill legacy-pill" data-game-slug="biology_food_web_lab" aria-pressed="false">
+            <span class="play-pill-cat">Legacy Bench · Ecology</span>
+            <span class="play-pill-title">Reef &amp; Meadow 3D</span>
+          </button>
+        </div>
+      </details>
+    </section>
+
+    <section class="wing" id="runtime-telemetry">
+      <div class="wing-header">
+        <h2>Runtime, COI &amp; WebGL2 Performance Telemetry</h2>
+        <span class="wing-tag">Draw Calls &lt;= 150 · Triangles &lt;= 250k · 0 Geometry/Texture Leaks</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Live Isolation &amp; Renderer Status</h3>
+          <table>
+            <tbody>
+              <tr><th>Cross-Origin Isolated</th><td id="status-coi">Checking...</td></tr>
+              <tr><th>SharedArrayBuffer</th><td id="status-sab">Checking...</td></tr>
+              <tr><th>WebAssembly Engine</th><td id="status-wasm">Checking...</td></tr>
+              <tr><th>WebGL2 Pipeline</th><td id="status-webgl2">Checking...</td></tr>
+              <tr><th>R2 Pack CDN (HTTP 206)</th><td id="status-r2">Checking...</td></tr>
+              <tr><th>R2 WSH1 Pack Catalog</th><td id="status-r2-catalog">Checking...</td></tr>
+              <tr><th>COPPA Hardware Lock</th><td class="status-ok">microphone=(), camera=(), geolocation=()</td></tr>
+            </tbody>
+          </table>
+          <div class="controls">
+            <button type="button" id="btn-probe-packs">Re-Probe R2 HTTP 206 Range</button>
+            <a class="btn-link" href="/disclosures/PROVENANCE.json">Inspect WSH1 Provenance</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Live R2 Byte-Range &amp; Pack Telemetry Log</h3>
+          <p>Streams signed packs from <code>https://packs.wishsmith.ai</code> under strict <code>COOP: same-origin</code> + <code>COEP: require-corp</code> isolation.</p>
+          <pre class="readout" id="packs-probe-log">Waiting for R2 HTTP 206 byte-range probe...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      Copyright &copy; 2026 Wishsmith AI. Portal runtime &amp; scripts licensed <code>MIT OR Apache-2.0</code>; creator export templates <code>MIT / CC0-1.0</code>; <code>TR-01..TR-09</code> defensive disclosures <code>CC-BY-4.0</code>. Zero third-party cookies, zero trackers, zero external CDNs.
+    </div>
+    <div class="contact-strip">
+      <span>Support: <a href="mailto:support@wishsmith.ai">support@wishsmith.ai</a></span>
+      <span>Legal: <a href="mailto:legal@wishsmith.ai">legal@wishsmith.ai</a></span>
+      <span>DMCA Agent: <a href="mailto:dmca@wishsmith.ai">dmca@wishsmith.ai</a></span>
+      <span>Security: <a href="/.well-known/security.txt">/.well-known/security.txt</a></span>
+      <span>Provenance: <a href="/disclosures/PROVENANCE.json">WSH1 PQC JSON</a></span>
+    </div>
+  </footer>
+  <script src="/assets/shared/edge_guard.js?v=fe5b7b9d" defer></script>
+  <script type="module" src="/assets/play/arcade_worlds.js?v=6a78784d"></script>
+  <script src="/assets/play/console.js?v=f1f8f598" defer></script>
+<!--/email_off-->
+</body>
+</html>

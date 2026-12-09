@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// 19-Gate Live Verification Suite for wishsmith.ai & packs.wishsmith.ai
-// (12 Existing Infrastructure Gates + 7 Premium 3D Showcase & Brand Knowledge Graph Quality Gates).
+// 20-Gate Live Verification Suite for wishsmith.ai & packs.wishsmith.ai
+// (12 Infrastructure Gates + 7 Premium 3D Showcase & Brand KG Gates + Gate 20 True Stealth Foundry Lock).
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -40,11 +40,34 @@ const SHOWCASE_SLUGS = [
   'biology_food_web_lab'
 ];
 
-const SWITCH_TEST_SLUGS = [
-  'skybridge_ik_mech_3d',
-  'castle_fortress_voxel',
-  'canyon_drift_kart'
+const FLAGSHIP_SLUGS = [
+  'voxel_frontier_ps2',
+  'bramble_warp_hub_ps1',
+  'skybridge_ace_wing_ps2',
+  'calm_aac_discovery_island'
 ];
+
+const FLAGSHIP_SWITCH_SLUGS = [
+  'bramble_warp_hub_ps1',
+  'skybridge_ace_wing_ps2',
+  'voxel_frontier_ps2'
+];
+
+const DEFAULT_FOUNDRY_SECRET_PATH = path.resolve(REPO_ROOT, '..', '..', 'secrets', 'foundry_lab_passcode.json');
+
+function loadFoundryPasscode() {
+  if (process.env.WISHSMITH_FOUNDRY_PASSCODE) {
+    return String(process.env.WISHSMITH_FOUNDRY_PASSCODE).trim();
+  }
+  if (!fs.existsSync(DEFAULT_FOUNDRY_SECRET_PATH)) {
+    throw new Error(`Missing Foundry Lab passcode file: ${DEFAULT_FOUNDRY_SECRET_PATH}`);
+  }
+  const parsed = JSON.parse(fs.readFileSync(DEFAULT_FOUNDRY_SECRET_PATH, 'utf8'));
+  if (!parsed?.passcode) {
+    throw new Error(`Missing passcode field in ${DEFAULT_FOUNDRY_SECRET_PATH}`);
+  }
+  return String(parsed.passcode).trim();
+}
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const dnsCache = new Map();
@@ -757,41 +780,59 @@ async function main() {
     browserLaunchError = String(err?.message || err);
   }
 
-  // Gate 16a + Gate 14 CSP check on homepage
-  let heroSyncRes = { ok: false, error: browserLaunchError || 'not_run' };
+  // Gate 16a + Gate 14 CSP check on Stealth homepage, then authenticated /foundry-lab/ checks
+  let stealthHomeRes = { ok: false, error: browserLaunchError || 'not_run' };
   let overflowRes = { ok: false, error: browserLaunchError || 'not_run', violations: [] };
-  let foxClickRes = { ok: false, error: browserLaunchError || 'not_run' };
+  let memoryCardRes = { ok: false, error: browserLaunchError || 'not_run' };
   const worldChecks = [];
   const switchChecks = [];
 
+  let foundryPasscode = null;
+  let foundrySecretError = null;
+  try {
+    foundryPasscode = loadFoundryPasscode();
+  } catch (err) {
+    foundrySecretError = String(err?.message || err);
+  }
+
   if (cdpSession) {
     try {
-      // 16a: Homepage Hero Pill Immediate Sync (0 ms) + CSP check
+      // 16a: Stealth Homepage Integrity + COI + CSP check (UNAUTHENTICATED)
       await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/` });
       for (let i = 0; i < 30; i++) {
         await new Promise((r) => setTimeout(r, 150));
         const ready = await cdpSession.evalVal(
-          'document.readyState === "complete" && Boolean(document.querySelector(\'[data-hero-biome="oak"]\')) && Boolean(document.getElementById("hero-fps-pill"))'
+          'document.readyState === "complete" && Boolean(document.getElementById("flagship-kernels"))'
         );
         if (ready) break;
       }
-      heroSyncRes = await cdpSession.evalVal(`(() => {
-        const btn = document.querySelector('[data-hero-biome="oak"]');
-        const pill = document.getElementById('hero-fps-pill');
-        const link = document.getElementById('hero-fullscreen-link');
-        if (!btn || !pill) return { ok: false, error: 'missing_hero_elements' };
-        btn.click();
-        const immediateText = String(pill.textContent || '');
-        const href = link ? String(link.getAttribute('href') || '') : '';
+      stealthHomeRes = await cdpSession.evalVal(`(() => {
+        const html = document.documentElement ? document.documentElement.outerHTML : '';
+        const cards = Array.from(document.querySelectorAll('#flagship-kernels article.card'));
+        const ids = cards.map((c) => c.id);
+        const playLinks = Array.from(document.querySelectorAll('a[href*="/play"]')).length;
+        const foundryMentions = /foundry-lab/i.test(html);
+        const coi = Boolean(window.crossOriginIsolated);
         return {
-          ok: immediateText.includes('Golden Oak Sanctuary'),
-          immediateText,
-          fullscreenHref: href
+          ok: cards.length >= 3 && playLinks === 0 && !foundryMentions && coi,
+          flagshipCardCount: cards.length,
+          flagshipIds: ids,
+          playLinks,
+          foundryMentions,
+          crossOriginIsolated: coi
         };
       })()`);
 
-      // Gate 15: Visit all 8 live worlds + verify WebGL2 active, meshCount > 0, framesRendered >= 3, 0 exceptions
-      const waitWorldReady = async (expectedSlug, timeoutMs = 8000) => {
+      // Authenticate CDP session for private /foundry-lab/ bench
+      if (foundryPasscode) {
+        await cdpSession.send('Network.enable');
+        await cdpSession.send('Network.setExtraHTTPHeaders', {
+          headers: { 'X-Wishsmith-Foundry-Key': foundryPasscode }
+        });
+      }
+
+      // Gate 15: Visit all 4 Flagship PS1/PS2 worlds on authenticated /foundry-lab/
+      const waitWorldReady = async (expectedSlug, timeoutMs = 10000) => {
         const deadline = Date.now() + timeoutMs;
         let lastInfo = null;
         while (Date.now() < deadline) {
@@ -814,183 +855,121 @@ async function main() {
         return lastInfo;
       };
 
-      for (const slug of SHOWCASE_SLUGS) {
-        pageExceptions = [];
-        await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/play/?game=${encodeURIComponent(slug)}` });
-        const info = await waitWorldReady(slug, 8000);
-        const exceptions = [...pageExceptions];
-        worldChecks.push({
-          slug,
-          webgl2: Boolean(info?.webgl2),
-          meshCount: Number(info?.meshCount || 0),
-          framesRendered: Number(info?.framesRendered || 0),
-          exceptions,
-          pass:
-            info?.webgl2 === true &&
-            Number(info?.meshCount || 0) > 0 &&
-            Number(info?.framesRendered || 0) >= 3 &&
-            exceptions.length === 0
-        });
-      }
+      if (foundryPasscode) {
+        for (const slug of FLAGSHIP_SLUGS) {
+          pageExceptions = [];
+          await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/foundry-lab/?game=${encodeURIComponent(slug)}` });
+          const info = await waitWorldReady(slug, 10000);
+          const exceptions = [...pageExceptions];
+          worldChecks.push({
+            slug,
+            webgl2: Boolean(info?.webgl2),
+            meshCount: Number(info?.meshCount || 0),
+            framesRendered: Number(info?.framesRendered || 0),
+            exceptions,
+            pass:
+              info?.webgl2 === true &&
+              Number(info?.meshCount || 0) > 0 &&
+              Number(info?.framesRendered || 0) >= 3 &&
+              exceptions.length === 0
+          });
+        }
 
-      // Gate 15 (part 2): Virgin Canvas Sequential Switching across 3 worlds on same page via deck.loadWorld
-      for (const slug of SWITCH_TEST_SLUGS) {
-        pageExceptions = [];
-        const loadRes = await cdpSession.evalVal(
-          `(async () => {
-            if (!window.WishsmithPlayableDeck || typeof window.WishsmithPlayableDeck.loadWorld !== 'function') {
-              return { ok: false, error: 'missing_loadWorld' };
+        // Gate 15 (part 2): Virgin Canvas Sequential Switching across 3 Flagships on same page
+        for (const slug of FLAGSHIP_SWITCH_SLUGS) {
+          pageExceptions = [];
+          const loadRes = await cdpSession.evalVal(
+            `(async () => {
+              if (!window.WishsmithPlayableDeck || typeof window.WishsmithPlayableDeck.loadWorld !== 'function') {
+                return { ok: false, error: 'missing_loadWorld' };
+              }
+              await window.WishsmithPlayableDeck.loadWorld(${JSON.stringify(slug)});
+              return { ok: true };
+            })()`,
+            true
+          );
+          const info = await waitWorldReady(slug, 8000);
+          const exceptions = [...pageExceptions];
+          switchChecks.push({
+            slug,
+            invoked: Boolean(loadRes?.ok),
+            webgl2: Boolean(info?.webgl2),
+            meshCount: Number(info?.meshCount || 0),
+            framesRendered: Number(info?.framesRendered || 0),
+            exceptions,
+            pass:
+              Boolean(loadRes?.ok) &&
+              info?.webgl2 === true &&
+              Number(info?.meshCount || 0) > 0 &&
+              Number(info?.framesRendered || 0) >= 3 &&
+              exceptions.length === 0
+          });
+        }
+
+        // Gate 16b: Zero Button Overflow on authenticated voxel_frontier_ps2
+        overflowRes = await cdpSession.evalVal(`(() => {
+          const root = document.getElementById('playable-deck') || document.body;
+          const buttons = Array.from(root.querySelectorAll('button'));
+          const checked = [];
+          const violations = [];
+          for (const btn of buttons) {
+            const rect = btn.getBoundingClientRect();
+            const style = window.getComputedStyle(btn);
+            if (style.display === 'none' || style.visibility === 'hidden' || rect.width <= 0 || rect.height <= 0) {
+              continue;
             }
-            await window.WishsmithPlayableDeck.loadWorld(${JSON.stringify(slug)});
-            return { ok: true };
+            const sw = Math.ceil(btn.scrollWidth);
+            const cw = Math.ceil(btn.clientWidth);
+            const rec = {
+              id: btn.id || null,
+              className: btn.className || null,
+              text: (btn.textContent || '').trim().slice(0, 48),
+              scrollWidth: sw,
+              clientWidth: cw
+            };
+            checked.push(rec);
+            if (sw > cw + 1) {
+              violations.push(rec);
+            }
+          }
+          return { ok: checked.length > 0 && violations.length === 0, checkedCount: checked.length, violations };
+        })()`);
+
+        // Gate 16c: PS2 Memory Card IndexedDB Save + .wsh Export/Import Roundtrip
+        memoryCardRes = await cdpSession.evalVal(
+          `(async () => {
+            const mc = window.WishsmithPlayableDeck?.memoryCard;
+            if (!mc) return { ok: false, error: 'missing_memoryCard' };
+            await mc.saveCampaignState('slot_3', 'voxel_frontier_ps2', {
+              stage: 2,
+              bossesDefeated: 1,
+              relicsEarned: 2,
+              verifiedByGate16: true
+            });
+            const loaded = await mc.loadSlot('slot_3');
+            const exp = await mc.exportWshMemoryCard('slot_3');
+            const imp = await mc.importWshMemoryCard(exp.text);
+            const npc = typeof mc.evaluateHubNpcDialogue === 'function'
+              ? mc.evaluateHubNpcDialogue(loaded, 'warp_keeper', 'en')
+              : null;
+            await mc.clearSlot('slot_3');
+            return {
+              ok:
+                Boolean(loaded?.campaigns?.voxel_frontier_ps2?.verifiedByGate16) &&
+                Boolean(exp?.text && exp.text.length > 40) &&
+                Boolean(exp?.sha256 && exp.sha256.length === 64) &&
+                Boolean(imp) &&
+                Boolean(npc?.line),
+              sha256Prefix: String(exp?.sha256 || '').slice(0, 12),
+              exportBytes: exp?.text ? exp.text.length : 0,
+              npcLinePreview: npc?.line ? String(npc.line).slice(0, 64) : null
+            };
           })()`,
           true
         );
-        const info = await waitWorldReady(slug, 6000);
-        const exceptions = [...pageExceptions];
-        switchChecks.push({
-          slug,
-          invoked: Boolean(loadRes?.ok),
-          webgl2: Boolean(info?.webgl2),
-          meshCount: Number(info?.meshCount || 0),
-          framesRendered: Number(info?.framesRendered || 0),
-          exceptions,
-          pass:
-            Boolean(loadRes?.ok) &&
-            info?.webgl2 === true &&
-            Number(info?.meshCount || 0) > 0 &&
-            Number(info?.framesRendered || 0) >= 3 &&
-            exceptions.length === 0
-        });
-      }
-
-      // Gate 16b: Zero Button Overflow on castle_fortress_voxel
-      await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/play/?game=castle_fortress_voxel` });
-      await waitWorldReady('castle_fortress_voxel', 7000);
-      overflowRes = await cdpSession.evalVal(`(() => {
-        const root = document.getElementById('playable-deck') || document.body;
-        const buttons = Array.from(root.querySelectorAll('button'));
-        const checked = [];
-        const violations = [];
-        for (const btn of buttons) {
-          const rect = btn.getBoundingClientRect();
-          const style = window.getComputedStyle(btn);
-          if (style.display === 'none' || style.visibility === 'hidden' || rect.width <= 0 || rect.height <= 0) {
-            continue;
-          }
-          const sw = Math.ceil(btn.scrollWidth);
-          const cw = Math.ceil(btn.clientWidth);
-          const rec = {
-            id: btn.id || null,
-            className: btn.className || null,
-            text: (btn.textContent || '').trim().slice(0, 48),
-            scrollWidth: sw,
-            clientWidth: cw
-          };
-          checked.push(rec);
-          if (sw > cw + 1) {
-            violations.push(rec);
-          }
-        }
-        return { ok: checked.length > 0 && violations.length === 0, checkedCount: checked.length, violations };
-      })()`);
-
-      // Gate 16c: Lantern Fox Click Hitbox Gate (real CDP mouse click at targetScreenPos without keyboard input)
-      await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/play/?game=lantern_fox_reading_town` });
-      await waitWorldReady('lantern_fox_reading_town', 8000);
-      await cdpSession.evalVal(`(() => {
-        const c = document.getElementById('play-webgl2-canvas');
-        if (c) c.scrollIntoView({ block: 'center', inline: 'center' });
-      })()`);
-      await new Promise((r) => setTimeout(r, 250));
-
-      const beforeClick = await cdpSession.evalVal(`(() => {
-        const info = window.WishsmithPlayableDeck?.getActiveRendererInfo?.() || {};
-        const c = document.getElementById('play-webgl2-canvas');
-        const rect = c ? c.getBoundingClientRect() : null;
-        const hudText = document.getElementById('play-hud-score')?.textContent || '';
-        return {
-          info,
-          hudText,
-          canvasWidth: c ? c.width : 0,
-          canvasHeight: c ? c.height : 0,
-          rect: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height } : null
-        };
-      })()`);
-
-      const pos = beforeClick?.info?.targetScreenPos;
-      const rect = beforeClick?.rect;
-      if (pos && rect && typeof pos.x === 'number' && typeof pos.y === 'number') {
-        let clickX;
-        let clickY;
-        if (typeof pos.clientX === 'number' && typeof pos.clientY === 'number') {
-          clickX = pos.clientX;
-          clickY = pos.clientY;
-        } else if (pos.x >= 0 && pos.x <= 1 && pos.y >= 0 && pos.y <= 1) {
-          clickX = rect.left + pos.x * rect.width;
-          clickY = rect.top + pos.y * rect.height;
-        } else if (pos.x <= rect.width + 2 && pos.y <= rect.height + 2) {
-          clickX = rect.left + pos.x;
-          clickY = rect.top + pos.y;
-        } else {
-          const sx = beforeClick.canvasWidth > 0 ? rect.width / beforeClick.canvasWidth : 1;
-          const sy = beforeClick.canvasHeight > 0 ? rect.height / beforeClick.canvasHeight : 1;
-          clickX = rect.left + pos.x * sx;
-          clickY = rect.top + pos.y * sy;
-        }
-
-        const initialScore = Number(beforeClick.info?.scoreNum ?? beforeClick.info?.score ?? 0);
-        await cdpSession.send('Input.dispatchMouseEvent', {
-          type: 'mouseMoved',
-          x: clickX,
-          y: clickY,
-          button: 'none'
-        });
-        await cdpSession.send('Input.dispatchMouseEvent', {
-          type: 'mousePressed',
-          x: clickX,
-          y: clickY,
-          button: 'left',
-          clickCount: 1
-        });
-        await cdpSession.send('Input.dispatchMouseEvent', {
-          type: 'mouseReleased',
-          x: clickX,
-          y: clickY,
-          button: 'left',
-          clickCount: 1
-        });
-
-        let afterScore = initialScore;
-        let afterHud = beforeClick.hudText;
-        const clickDeadline = Date.now() + 1800;
-        while (Date.now() < clickDeadline) {
-          await new Promise((r) => setTimeout(r, 150));
-          const cur = await cdpSession.evalVal(`(() => {
-            const info = window.WishsmithPlayableDeck?.getActiveRendererInfo?.() || {};
-            const hudText = document.getElementById('play-hud-score')?.textContent || '';
-            return { score: Number(info.scoreNum ?? info.score ?? 0), hudText };
-          })()`);
-          afterScore = cur.score;
-          afterHud = cur.hudText;
-          if (afterScore > initialScore) break;
-        }
-
-        foxClickRes = {
-          ok: afterScore > initialScore,
-          targetScreenPos: pos,
-          dispatchedClick: { x: Math.round(clickX), y: Math.round(clickY) },
-          initialScore,
-          afterScore,
-          beforeHud: beforeClick.hudText,
-          afterHud
-        };
       } else {
-        foxClickRes = {
-          ok: false,
-          error: 'missing_targetScreenPos_or_canvas_rect',
-          info: beforeClick?.info || null
-        };
+        overflowRes = { ok: false, error: foundrySecretError || 'missing_passcode', violations: [] };
+        memoryCardRes = { ok: false, error: foundrySecretError || 'missing_passcode' };
       }
     } finally {
       await cdpSession.close();
@@ -1000,7 +979,7 @@ async function main() {
   // Push Gate 14
   const gate14Pass =
     homeHtmlCheck.status === 200 &&
-    playHtmlCheck.status === 200 &&
+    playHtmlCheck.status === 401 &&
     homeHtmlCheck.hasNoTransform &&
     playHtmlCheck.hasNoTransform &&
     homeHtmlCheck.beaconHits === 0 &&
@@ -1024,45 +1003,47 @@ async function main() {
   // Push Gate 15
   const gate15Pass =
     !browserLaunchError &&
-    worldChecks.length === SHOWCASE_SLUGS.length &&
+    !foundrySecretError &&
+    worldChecks.length === FLAGSHIP_SLUGS.length &&
     worldChecks.every((w) => w.pass) &&
-    switchChecks.length === SWITCH_TEST_SLUGS.length &&
+    switchChecks.length === FLAGSHIP_SWITCH_SLUGS.length &&
     switchChecks.every((s) => s.pass);
   gates.push({
     gate: 15,
-    name: 'True 3D WebGL2 Active & Virgin Canvas Switch Gate',
+    name: 'True 3D WebGL2 Active & Virgin Canvas Switch Gate (4 Flagship Kernels)',
     pass: gate15Pass,
     details: {
       browserLaunchError,
+      foundrySecretError,
       worldsPassed: worldChecks.filter((w) => w.pass).length,
-      worldsTotal: SHOWCASE_SLUGS.length,
+      worldsTotal: FLAGSHIP_SLUGS.length,
       worldChecks,
       switchChecks
     }
   });
 
   // Push Gate 16
-  const gate16Pass = Boolean(heroSyncRes?.ok) && Boolean(overflowRes?.ok) && Boolean(foxClickRes?.ok);
+  const gate16Pass = Boolean(stealthHomeRes?.ok) && Boolean(overflowRes?.ok) && Boolean(memoryCardRes?.ok);
   gates.push({
     gate: 16,
-    name: 'Hero Pill Sync, Zero Button Overflow & Lantern Fox Click Hitbox Gate',
+    name: 'Stealth Home Integrity, Zero Button Overflow & PS2 Memory Card Gate',
     pass: gate16Pass,
     details: {
-      heroSync: heroSyncRes,
+      stealthHome: stealthHomeRes,
       buttonOverflow: overflowRes,
-      lanternFoxClick: foxClickRes
+      memoryCard: memoryCardRes
     }
   });
 
   // =========================================================================
-  // Gate 17: Bundle, 117-Rule SPDX & HTTP-206 3D Asset Streaming Gate
+  // Gate 17: Bundle, 126-Rule SPDX & HTTP-206 3D Asset + Rapier3D WASM Streaming Gate
   // =========================================================================
   const audit = await runPublicBundleAudit();
   const auditPass =
     audit.ok &&
     audit.totalBytes < 5_000_000 &&
     audit.spdx?.ok === true &&
-    Number(audit.spdx?.rulesEnforced || 0) >= 117 &&
+    Number(audit.spdx?.rulesEnforced || 0) >= 126 &&
     (audit.violations || []).length === 0;
 
   const probeRange206 = async (url) => {
@@ -1091,11 +1072,12 @@ async function main() {
     ? await probeRange206(firstGlbUrl)
     : { url: null, pass: false, error: 'No .glb URL found in packs_catalog.json or games/*/pack.json' };
   const pckProbe = await probeRange206(`${PACKS_ORIGIN}/godot4/bramble_isles_harbor.pck`);
+  const rapierWasmProbe = await probeRange206(`${PACKS_ORIGIN}/vendor/rapier3d_bg.wasm`);
 
   gates.push({
     gate: 17,
-    name: 'Bundle, 117-Rule SPDX & HTTP-206 3D Asset Streaming Gate',
-    pass: auditPass && glbProbe.pass && pckProbe.pass,
+    name: 'Bundle, 126-Rule SPDX & HTTP-206 3D Asset + Rapier3D WASM Streaming Gate',
+    pass: auditPass && glbProbe.pass && pckProbe.pass && rapierWasmProbe.pass,
     details: {
       bundleOk: auditPass,
       totalBytes: audit.totalBytes,
@@ -1104,7 +1086,8 @@ async function main() {
       spdxOk: audit.spdx?.ok,
       violations: audit.violations,
       glbRange206: glbProbe,
-      godotPckRange206: pckProbe
+      godotPckRange206: pckProbe,
+      rapierWasmRange206: rapierWasmProbe
     }
   });
 
@@ -1211,7 +1194,7 @@ async function main() {
       if ('founder' in org || 'address' in org) errors.push(`${label}: Organization must not contain founder or address`);
     }
     if (!website) errors.push(`${label}: missing WebSite JSON-LD node`);
-    if (videoGames.length < 8) errors.push(`${label}: expected >= 8 VideoGame JSON-LD entries, found ${videoGames.length}`);
+    if (videoGames.length < 3) errors.push(`${label}: expected >= 3 VideoGame JSON-LD entries, found ${videoGames.length}`);
     for (const vg of videoGames) {
       if (vg.isAccessibleForFree !== true || String(vg.offers?.price) !== '0' || vg.offers?.priceCurrency !== 'USD') {
         errors.push(`${label}: VideoGame ${vg.name} missing free USD Offer`);
@@ -1247,7 +1230,6 @@ async function main() {
   };
 
   const homeKgCheck = inspectJsonLdAndSocial('home', homeHtmlRes.body || '', `${APEX_ORIGIN}/`);
-  const playKgCheck = inspectJsonLdAndSocial('play', playHtmlRes.body || '', `${APEX_ORIGIN}/play/`);
 
   // Verify live 1200x630 og:image (< 280 KB) and 512x512 Organization logo on R2.
   let ogImageCheck = { ok: false, url: homeKgCheck.ogImage };
@@ -1361,7 +1343,6 @@ async function main() {
 
   const gate19Pass =
     homeKgCheck.ok &&
-    playKgCheck.ok &&
     ogImageCheck.ok &&
     brandLogoCheck.ok &&
     personalNameLeaks.length === 0 &&
@@ -1373,7 +1354,6 @@ async function main() {
     pass: gate19Pass,
     details: {
       home: homeKgCheck,
-      play: playKgCheck,
       ogImage: ogImageCheck,
       brandLogo: brandLogoCheck,
       scannedResources,
@@ -1382,12 +1362,85 @@ async function main() {
     }
   });
 
+  // =========================================================================
+  // Gate 20: True Stealth Passcode Gate & Zero-Leak Foundry Lock Gate
+  // =========================================================================
+  let foundryUnauthRes = { status: 0, headers: {}, body: '' };
+  let foundryAuthRes = { status: 0, headers: {}, body: '' };
+  let sitemapRes = { status: 0, headers: {}, body: '' };
+  try {
+    foundryUnauthRes = await httpsRequestBuffer(`${APEX_ORIGIN}/foundry-lab/`, chromeHeaders);
+  } catch (err) {
+    foundryUnauthRes.error = String(err?.message || err);
+  }
+  try {
+    sitemapRes = await httpsRequestBuffer(`${APEX_ORIGIN}/sitemap.xml`, chromeHeaders);
+  } catch (err) {
+    sitemapRes.error = String(err?.message || err);
+  }
+  if (foundryPasscode) {
+    try {
+      foundryAuthRes = await httpsRequestBuffer(`${APEX_ORIGIN}/foundry-lab/`, {
+        ...chromeHeaders,
+        'X-Wishsmith-Foundry-Key': foundryPasscode
+      });
+    } catch (err) {
+      foundryAuthRes.error = String(err?.message || err);
+    }
+  }
+
+  const leakedJsRx = /arcade_worlds\.js|voxel_survival_kernel\.js|corridor_platformer_kernel\.js|aero_flight_kernel\.js|\/assets\/play\/console\.js/i;
+  const checkRobots = (hdrs) => {
+    const v = String(hdrs?.['x-robots-tag'] || '').toLowerCase();
+    return v.includes('noindex') && v.includes('nofollow') && v.includes('noarchive');
+  };
+  const foundryUnauthOk =
+    foundryUnauthRes.status === 401 &&
+    checkRobots(foundryUnauthRes.headers) &&
+    /no-store/i.test(String(foundryUnauthRes.headers?.['cache-control'] || '')) &&
+    /no-transform/i.test(String(foundryUnauthRes.headers?.['cache-control'] || '')) &&
+    !leakedJsRx.test(foundryUnauthRes.body || '');
+  const playUnauthOk =
+    playHtmlRes.status === 401 &&
+    checkRobots(playHtmlRes.headers) &&
+    !leakedJsRx.test(playHtmlRes.body || '');
+  const homeZeroLeaks =
+    !/foundry-lab/i.test(homeHtmlRes.body || '') &&
+    !/\/play\/\?game=/i.test(homeHtmlRes.body || '');
+  const sitemapZeroLeaks =
+    sitemapRes.status === 200 &&
+    !/foundry-lab/i.test(sitemapRes.body || '') &&
+    !/\/play\//i.test(sitemapRes.body || '');
+  const foundryAuthOk =
+    Boolean(foundryPasscode) &&
+    foundryAuthRes.status === 200 &&
+    checkRobots(foundryAuthRes.headers) &&
+    /playable-deck/i.test(foundryAuthRes.body || '') &&
+    /arcade_worlds\.js/i.test(foundryAuthRes.body || '');
+
+  gates.push({
+    gate: 20,
+    name: 'True Stealth Passcode Gate & Zero-Leak Foundry Lock Gate',
+    pass: foundryUnauthOk && playUnauthOk && homeZeroLeaks && sitemapZeroLeaks && foundryAuthOk,
+    details: {
+      foundryUnauthStatus: foundryUnauthRes.status,
+      foundryUnauthOk,
+      playUnauthStatus: playHtmlRes.status,
+      playUnauthOk,
+      homeZeroLeaks,
+      sitemapStatus: sitemapRes.status,
+      sitemapZeroLeaks,
+      foundryAuthStatus: foundryAuthRes.status,
+      foundryAuthOk
+    }
+  });
+
   const passedCount = gates.filter((g) => g.pass).length;
   const summary = {
     verifiedAt: new Date().toISOString(),
     passed: passedCount,
     total: gates.length,
-    allPassed: passedCount === gates.length && gates.length === 19,
+    allPassed: passedCount === gates.length && gates.length === 20,
     gates
   };
 

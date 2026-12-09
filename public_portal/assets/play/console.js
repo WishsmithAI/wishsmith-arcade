@@ -11,7 +11,10 @@
   var GODOT_ENGINE_SCRIPT = '/assets/vendor/godot4_harbor.js';
   var GODOT_EXEC_BASE = 'https://packs.wishsmith.ai/godot4/bramble_isles_harbor';
   var GODOT_MAIN_PACK = 'https://packs.wishsmith.ai/godot4/bramble_isles_harbor.pck';
-  var DEFAULT_WORLD_SLUG = 'lantern_fox_reading_town';
+  var DEFAULT_WORLD_SLUG =
+    window.location && window.location.pathname && window.location.pathname.indexOf('/foundry-lab') === 0
+      ? 'voxel_frontier_ps2'
+      : 'voxel_frontier_ps2';
 
   var deckMounted = false;
   var activeDeck = null;
@@ -555,9 +558,13 @@
         document.body.classList.toggle('is-calm-mode', calm);
         btnComfort.classList.toggle('is-on', calm);
         btnComfort.setAttribute('aria-pressed', calm ? 'true' : 'false');
-        btnComfort.textContent = calm ? 'Calm: On' : 'Calm Mode';
+        btnComfort.textContent = calm ? 'Calm Sensory (-18 LUFS): ON' : 'Calm Sensory (-18 LUFS)';
+        setText('calm-audio-badge', calm ? 'Audio: Calm Sensory (-18 LUFS · Haptics Muted)' : 'Audio: Standard (-18 LUFS Ready)');
       });
     }
+
+    // Wire 3-Slot PS2 Memory Card UI Bar + Bilingual Core-Word AAC Dock
+    wireMemoryCardAndAacBar(deck);
 
     var btnReset = document.getElementById('btn-play-reset');
     if (btnReset) {
@@ -621,6 +628,152 @@
 
     wireVirtualThumbstick(deck);
     wireOnScreenPad(deck);
+  }
+
+  function wireMemoryCardAndAacBar(deck) {
+    var mc = deck && deck.memoryCard;
+    var activeSlot = (deck && deck.getActiveMemorySlot && deck.getActiveMemorySlot()) || 'slot_1';
+    function refreshSlotUi() {
+      if (!mc || typeof mc.loadSlot !== 'function') return;
+      mc.loadSlot(activeSlot).then(function (slot) {
+        if (!slot) return;
+        var slotBtns = document.querySelectorAll('button[data-mc-slot]');
+        for (var i = 0; i < slotBtns.length; i++) {
+          var match = slotBtns[i].getAttribute('data-mc-slot') === activeSlot;
+          slotBtns[i].classList.toggle('is-active', match);
+          slotBtns[i].setAttribute('aria-pressed', match ? 'true' : 'false');
+        }
+        var label = activeSlot.replace('slot_', 'Slot ');
+        setText(
+          'mc-slot-summary',
+          label + ' · ' + (slot.bossesDefeated || 0) + ' Bosses · ' + (slot.relicsEarned || 0) + ' Relics · ' + (slot.sortiesCleared || 0) + ' Sorties'
+        );
+        if (typeof mc.evaluateHubNpcDialogue === 'function') {
+          var npc = mc.evaluateHubNpcDialogue(slot, 'warp_keeper', 'en');
+          if (npc && npc.line) setText('mc-npc-dialogue', npc.line);
+        }
+        var btnHc = document.getElementById('btn-hardcore-relic');
+        if (btnHc) {
+          var hc = Boolean(slot.hardcoreRelicMode);
+          btnHc.setAttribute('aria-pressed', hc ? 'true' : 'false');
+          btnHc.classList.toggle('is-on', hc);
+          btnHc.textContent = hc ? 'Hardcore Relic: ON' : 'Hardcore Relic: OFF';
+        }
+        if (typeof mc.evaluateMercyAssist === 'function') {
+          var mercy = mc.evaluateMercyAssist(slot, 'current');
+          setText('mc-mercy-badge', mercy && mercy.active ? 'Mercy Assist: ACTIVE' : (slot.hardcoreRelicMode ? 'Mercy Assist: Disabled (Hardcore)' : 'Mercy Assist: Standby'));
+        }
+      }).catch(function () {});
+    }
+
+    var slotBtns = document.querySelectorAll('button[data-mc-slot]');
+    for (var s = 0; s < slotBtns.length; s++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var sid = btn.getAttribute('data-mc-slot');
+          if (!sid) return;
+          activeSlot = deck.setActiveMemorySlot ? deck.setActiveMemorySlot(sid) : sid;
+          refreshSlotUi();
+          setText('play-remix-status', 'Switched PS2 Memory Card to ' + activeSlot.replace('slot_', 'Slot ') + '.');
+        });
+      })(slotBtns[s]);
+    }
+
+    var btnSave = document.getElementById('btn-mc-save');
+    if (btnSave && mc) {
+      btnSave.addEventListener('click', function () {
+        var info = deck.getActiveRendererInfo ? deck.getActiveRendererInfo() : {};
+        mc.saveCampaignState(activeSlot, info.slug || DEFAULT_WORLD_SLUG, {
+          lastSavedAt: new Date().toISOString(),
+          stage: info.stage || 1,
+          stars: info.stars || 0,
+          scoreNum: info.scoreNum || 0
+        }).then(function () {
+          refreshSlotUi();
+          setText('play-remix-status', 'Saved progress to PS2 Memory Card (' + activeSlot + ').');
+        }).catch(function () {});
+      });
+    }
+
+    var btnExport = document.getElementById('btn-mc-export');
+    if (btnExport && mc && typeof mc.exportWshMemoryCard === 'function') {
+      btnExport.addEventListener('click', function () {
+        mc.exportWshMemoryCard(activeSlot).then(function (exp) {
+          var blob = new Blob([exp.text], { type: 'text/plain;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = exp.filename || ('wishsmith_' + activeSlot + '.wsh');
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          setText('play-remix-status', 'Exported ' + a.download + ' (SHA-256: ' + String(exp.sha256 || '').slice(0, 12) + ')');
+        }).catch(function () {});
+      });
+    }
+
+    var btnImport = document.getElementById('btn-mc-import');
+    var inputImport = document.getElementById('input-mc-import');
+    if (btnImport && inputImport && mc && typeof mc.importWshMemoryCard === 'function') {
+      btnImport.addEventListener('click', function () { inputImport.click(); });
+      inputImport.addEventListener('change', function () {
+        var f = inputImport.files && inputImport.files[0];
+        if (!f) return;
+        f.text().then(function (txt) { return mc.importWshMemoryCard(txt); }).then(function () {
+          refreshSlotUi();
+          setText('play-remix-status', 'Imported .wsh Memory Card capsule successfully.');
+        }).catch(function (err) {
+          setText('play-remix-status', 'Memory Card import error: ' + String(err && err.message ? err.message : err));
+        });
+      });
+    }
+
+    var btnHc = document.getElementById('btn-hardcore-relic');
+    if (btnHc && mc) {
+      btnHc.addEventListener('click', function () {
+        mc.loadSlot(activeSlot).then(function (slot) {
+          var next = !(slot && slot.hardcoreRelicMode);
+          return mc.saveCampaignState(activeSlot, 'global_meta', { hardcoreRelicMode: next });
+        }).then(refreshSlotUi).catch(function () {});
+      });
+    }
+
+    var btnClear = document.getElementById('btn-mc-clear');
+    if (btnClear && mc && typeof mc.clearSlot === 'function') {
+      btnClear.addEventListener('click', function () {
+        mc.clearSlot(activeSlot).then(function () {
+          refreshSlotUi();
+          setText('play-remix-status', 'Cleared Memory Card ' + activeSlot + '.');
+        }).catch(function () {});
+      });
+    }
+
+    // Bilingual Core-Word AAC Dock Toggle
+    var btnAac = document.getElementById('btn-aac-dock');
+    var aacDock = document.getElementById('aac-core-dock');
+    var aacMounted = false;
+    if (btnAac && aacDock) {
+      btnAac.addEventListener('click', function () {
+        var show = aacDock.hidden;
+        aacDock.hidden = !show;
+        btnAac.classList.toggle('is-on', show);
+        btnAac.setAttribute('aria-pressed', show ? 'true' : 'false');
+        if (show && !aacMounted && deck && typeof deck.mountCalmAacDock === 'function') {
+          aacMounted = true;
+          deck.mountCalmAacDock(aacDock, {
+            onSpeak: function (word) {
+              setText('aac-last-spoken', 'Spoken: ' + word.en + ' / ' + word.es);
+              if (deck && typeof deck.triggerAction === 'function') {
+                deck.triggerAction('aac:' + word.id);
+              }
+            }
+          });
+        }
+      });
+    }
+
+    refreshSlotUi();
   }
 
   function initPlayConsole() {

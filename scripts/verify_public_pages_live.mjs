@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // 12-Gate Live End-to-End Verification Suite for wishsmith.ai & packs.wishsmith.ai.
 
@@ -370,14 +370,18 @@ async function main() {
     }
   });
 
-  // Gate 6: Cross-Origin Isolation (SharedArrayBuffer) Gate
+  // Gate 6: Cross-Origin Isolation (SharedArrayBuffer) & Stealth Lock Gate
   const apexCoop = String(apexRes.headers?.['cross-origin-opener-policy'] || '');
   const apexCoep = String(apexRes.headers?.['cross-origin-embedder-policy'] || '');
   const playCoop = String(playRes.headers?.['cross-origin-opener-policy'] || '');
   const playCoep = String(playRes.headers?.['cross-origin-embedder-policy'] || '');
+  const playRobots = String(playRes.headers?.['x-robots-tag'] || '').toLowerCase();
+  const playRobotsOk =
+    playRobots.includes('noindex') && playRobots.includes('nofollow') && playRobots.includes('noarchive');
   const headersCoiOk =
     apexRes.status === 200 &&
-    playRes.status === 200 &&
+    playRes.status === 401 &&
+    playRobotsOk &&
     apexCoop === 'same-origin' &&
     apexCoep === 'require-corp' &&
     playCoop === 'same-origin' &&
@@ -386,8 +390,8 @@ async function main() {
   let cdpCoi = { ran: false, reason: 'skipped_headers_not_ready' };
   if (headersCoiOk) {
     cdpCoi = await checkHeadlessBrowserCoi(
-      `${APEX_ORIGIN}/play/`,
-      playRes.resolver === 'system_dns' ? null : playRes.resolvedIp
+      `${APEX_ORIGIN}/`,
+      apexRes.resolver === 'system_dns' ? null : apexRes.resolvedIp
     );
   }
   const cdpOk = !cdpCoi.ran || (cdpCoi.crossOriginIsolated === true && cdpCoi.sharedArrayBuffer === true);
@@ -396,8 +400,8 @@ async function main() {
     name: 'Cross-Origin Isolation (SharedArrayBuffer) Gate',
     pass: headersCoiOk && cdpOk,
     details: {
-      apex: { coop: apexCoop, coep: apexCoep },
-      play: { status: playRes.status, coop: playCoop, coep: playCoep },
+      apex: { status: apexRes.status, coop: apexCoop, coep: apexCoep },
+      play: { status: playRes.status, coop: playCoop, coep: playCoep, xRobotsTag: playRobots },
       headlessCdp: cdpCoi
     }
   });
@@ -409,7 +413,7 @@ async function main() {
   gates.push({
     gate: 7,
     name: 'Amended COPPA Browser Hardware-Lock Gate',
-    pass: apexRes.status === 200 && playRes.status === 200 && permOk(apexPerm) && permOk(playPerm),
+    pass: apexRes.status === 200 && playRes.status === 401 && permOk(apexPerm) && permOk(playPerm),
     details: {
       apexPermissionsPolicy: apexPerm,
       playPermissionsPolicy: playPerm
