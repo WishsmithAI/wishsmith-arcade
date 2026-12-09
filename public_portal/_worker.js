@@ -14,9 +14,17 @@ export default {
       });
     }
     const resp = await env.ASSETS.fetch(request);
-    if (host.endsWith('.pages.dev')) {
+    const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+    const isHtml = contentType.includes('text/html');
+    const isPagesDev = host.endsWith('.pages.dev');
+    if (isHtml || isPagesDev) {
       const headers = new Headers(resp.headers);
-      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      if (isHtml) {
+        headers.set('Cache-Control', 'public, max-age=0, must-revalidate, no-transform');
+      }
+      if (isPagesDev) {
+        headers.set('X-Robots-Tag', 'noindex, nofollow');
+      }
       return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
     }
     return resp;

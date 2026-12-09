@@ -1,55 +1,63 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Flagship Homepage template for wishsmith.ai (strict < 42 KB, zero inline scripts, COEP-safe).
+// Consumer-First Flagship Homepage template for wishsmith.ai (strict < 42 KB, zero inline scripts, COEP-safe).
 
 const SHOWCASE_GAMES = [
   {
-    slug: 'skybridge_ik_mech_3d',
-    title: 'Skybridge IK Mech Arena',
-    tag: '3D WebGL2 · Shader Flight',
-    desc: 'Closed-chain FABRIK mech flight across sunlit skybridges with live shader telemetry.'
+    slug: 'lantern_fox_reading_town',
+    title: 'Bramble Isles: Lantern Harbor Co-Op 3D',
+    tag: '3D Cozy Co-Op · EN/ES (tú)',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Explore a moonlit 3D harbor with the Lantern Fox, lighting bilingual Dolch sight-word lanterns together in CVD-safe OKLCH color.'
   },
   {
-    slug: 'castle_fortress_voxel',
-    title: 'Castle Fortress Voxel',
-    tag: '3D Voxel · Creative Builder',
-    desc: 'Dirty-sector voxel keep builder with deterministic CSG snapping and #room= sharing.'
+    slug: 'skybridge_ik_mech_3d',
+    title: 'Skybridge IK Mech Arena 3D',
+    tag: '3D WebGL2 · Shader Flight',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Pilot an articulated FABRIK sky-mech across sunlit coral skybridges, banking through luminous rings at 60 FPS.'
   },
   {
     slug: 'canyon_drift_kart',
-    title: 'Canyon Drift Kart',
-    tag: 'Arcade Racing · Drift Physics',
-    desc: '60Hz deterministic drift physics through red-rock canyon hairpins and boost gates.'
+    title: 'Canyon Drift Turbo Kart 3D',
+    tag: '3D Arcade Racing · Drift Physics',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Carve red-rock canyon hairpins, charge turbo boosts, and race rival karts across a sunlit 3-lap desert circuit.'
   },
   {
-    slug: 'starlight_coop_joust',
-    title: 'Starlight Co-Op Joust',
-    tag: 'Couch Co-Op · 1P/2P Tether',
-    desc: 'Shared-screen cooperative starlight arena with elastic tether assists and modal foley.'
+    slug: 'castle_fortress_voxel',
+    title: 'Castle Fortress Voxel Architect',
+    tag: '3D Voxel · Creative Builder',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Sculpt multi-story 3D keeps with Timber, Stone, Emerald, and Lantern Gold blocks and share builds via zero-login #room= links.'
   },
   {
     slug: 'clockwork_domino_foundry',
-    title: 'Clockwork Domino Foundry',
-    tag: 'Physics Sandbox · Contraptions',
-    desc: 'Chain-reaction levers, gears, and domino cascades backed by zero-float Q16.16 physics.'
+    title: 'Clockwork Domino Foundry 3D',
+    tag: '3D Physics Sandbox · Contraptions',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Design brass domino cascades, chime springs, and chain-reaction marble runs that ring the Golden Foundry Bell.'
+  },
+  {
+    slug: 'starlight_coop_joust',
+    title: 'Starlight Co-Op Joust Arena',
+    tag: '3D Couch Co-Op · Elastic Tether',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Team up with a friend or Buddy AI in a floating starlight arena, sweeping crystals with magnetic tether pulses.'
   },
   {
     slug: 'math_quarry_fractions',
-    title: 'Math Quarry Fractions',
-    tag: 'K-8 STEM · Grades 2–6 Math',
-    desc: 'Hands-on visual fraction quarries aligned to Florida B.E.S.T. equivalence benchmarks.'
+    title: 'Math Quarry Fractions 3D Lab',
+    tag: '3D K-8 STEM · Grades 2–6 Math',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Bridge sunlit quarry chasms using proportional 3D stone fraction slabs aligned to Florida B.E.S.T. math benchmarks.'
   },
   {
     slug: 'biology_food_web_lab',
-    title: 'Biology Food Web Lab',
-    tag: 'K-8 STEM · Grades 3–8 Ecology',
-    desc: 'Interactive producer-consumer ecosystem simulation measuring trophic energy flow.'
-  },
-  {
-    slug: 'lantern_fox_reading_town',
-    title: 'Lantern Fox Reading Town',
-    tag: 'Bilingual EN/ES · Grades K–3',
-    desc: 'Dolch fluency town in English and LatAm Spanish (tú) with OKLCH CVD-safe contrast.'
+    title: 'Coral Reef Food-Web 3D Lab',
+    tag: '3D K-8 STEM · Grades 3–8 Ecology',
+    badge: '1P / 2P Couch Co-Op · Gamepad Ready',
+    desc: 'Balance sunlight, kelp, reef grazers, and apex swimmers in a living 3D marine ecosystem equilibrium simulation.'
   }
 ];
 
@@ -80,13 +88,14 @@ export function renderHomeHtml(cfg, helpers) {
   const gameCards = SHOWCASE_GAMES.map(
     (g) => `        <a class="game-card" href="/play/?game=${encodeURIComponent(g.slug)}">
           <div class="game-card-media">
-            <img src="${packsOrigin}/thumbs/${encodeURIComponent(g.slug)}.png" crossorigin="anonymous" loading="lazy" alt="${escapeHtml(g.title)} — ${escapeHtml(g.tag)}" class="game-card-thumb" width="640" height="360" />
+            <img src="${packsOrigin}/thumbs/${encodeURIComponent(g.slug)}.png?v=3d20261208" crossorigin="anonymous" loading="lazy" alt="${escapeHtml(g.title)} — ${escapeHtml(g.tag)}" class="game-card-thumb" width="640" height="360" />
           </div>
           <div class="game-card-body">
             <span class="game-card-cat">${escapeHtml(g.tag)}</span>
+            <span class="game-card-badge">${escapeHtml(g.badge)}</span>
             <h3 class="game-card-title">${escapeHtml(g.title)}</h3>
             <p class="game-card-desc">${escapeHtml(g.desc)}</p>
-            <span class="game-card-cta">Play Instantly &rarr;</span>
+            <span class="game-card-cta">&#9654; Play 3D Now &rarr;</span>
           </div>
         </a>`
   ).join('\n');
@@ -105,9 +114,9 @@ ${launchMarker}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="wishsmith-kid-safe" content="true" />
-  <meta name="description" content="${e} — Clean-room open multimedia foundry, instant-play WebGL2 3D worlds, secular K-8 STEM and bilingual reading curriculum, and post-quantum signed prior art." />
+  <meta name="description" content="${e} — Build, play, and print magical 3D worlds, K-8 STEM labs, and bilingual storybooks together — 100% free forever with zero ads and zero child data collected." />
   <link rel="canonical" href="${escapeHtml(cfg.canonicalOrigin)}/" />
-  <title>${e} — Open Multimedia &amp; Creative Commons Foundry</title>
+  <title>${e} — Build, Play &amp; Print Magical 3D Worlds Together</title>
   <link rel="stylesheet" href="/assets/home/styles.css" />
 </head>
 <body>
@@ -116,35 +125,33 @@ ${launchMarker}
 ${renderTopNav(cfg, 'home')}
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="badge-row">
-          <span class="badge gold">${e} · Clean-Room Open Multimedia Foundry</span>
-          <span class="badge mint" data-coi-badge>COI: Verifying SharedArrayBuffer...</span>
-          <span class="badge mint">SPDX Gate #19: 117 Rules · 0 Violations</span>
-          <span class="badge">Gate #18: 225/225 Mutant Kill</span>
-          <span class="badge">0% Creator Royalty Forever</span>
-          <span class="badge">Zero Cookies · Zero Trackers</span>
-        </div>
-        <h1>Interactive 3D Worlds, K-8 STEM Labs &amp; Clean-Room Multimedia Foundry</h1>
+        <h1>Build, Play &amp; Print Magical 3D Worlds Together — 100% Free Forever</h1>
         <p class="subtitle">
-          Built for <strong>families &amp; homeschoolers</strong>, <strong>indie game creators</strong>, and <strong>AI researchers</strong>:
-          launch zero-login WebGL2 worlds with hardware-enforced child privacy, explore Florida B.E.S.T. &amp; NGSSS secular K-8 STEM and bilingual <code>EN/ES (tú)</code> labs, and export <code>0%</code>-royalty books, shaders, audio, and 3D scenes backed by post-quantum <code>WSH1</code> provenance.
+          Jump straight into cozy 3D co-op adventures, hands-on K-8 STEM &amp; bilingual reading labs, and 300-DPI printable storybooks right in your browser. Made for families, homeschoolers, and indie creators — no login, no downloads, and 0% creator royalty forever.
         </p>
         <div class="cta-row">
-          <a class="btn-link btn-primary" href="/play/">Play 8 Live Worlds Now &rarr;</a>
-          <a class="btn-link" href="/curriculum/">K-8 STEM &amp; Reading Curriculum</a>
-          <a class="btn-link" href="/disclosures/">TR-01..09 Prior Art &amp; Compliance</a>
+          <a class="btn-link btn-primary" href="/play/">&#9654; Play Flagship 3D Worlds</a>
+          <a class="btn-link" href="/curriculum/">Explore K-8 STEM &amp; Story Kits</a>
+        </div>
+        <div class="trust-pills" aria-label="Family Privacy and Open Core Guarantees">
+          <span class="badge gold">Zero Ads or Microtransactions</span>
+          <span class="badge mint">Zero Child Data Collected</span>
+          <span class="badge">100% Clean-Room Open Core</span>
         </div>
       </div>
 
       <div class="hero-stage">
-        <canvas id="hero-webgl2-canvas" class="hero-viewport" width="720" height="420" aria-label="Interactive WebGL2 3D Foundry Diorama"></canvas>
+        <canvas id="hero-webgl2-canvas" class="hero-viewport" width="720" height="420" aria-label="Interactive WebGL2 3D Foundry Diorama — drag to orbit"></canvas>
         <div class="hero-stage-bar">
           <div class="controls" role="group" aria-label="3D Diorama Biome Presets">
             <button type="button" class="is-active" data-hero-biome="starlight" aria-pressed="true">Starlight Foundry</button>
-            <button type="button" data-hero-biome="coral" aria-pressed="false">Coral Reef</button>
-            <button type="button" data-hero-biome="oak" aria-pressed="false">Golden Oak</button>
+            <button type="button" data-hero-biome="coral" aria-pressed="false">Coral Glider Reef</button>
+            <button type="button" data-hero-biome="oak" aria-pressed="false">Golden Oak Sanctuary</button>
           </div>
-          <span class="badge mint" id="hero-fps-pill">60 FPS · WebGL2 #version 300 es</span>
+        </div>
+        <div class="hero-fullscreen-row">
+          <span class="badge mint" id="hero-fps-pill">60 FPS · WebGL2 · Starlight Foundry</span>
+          <a class="btn-link hero-fullscreen-link" id="hero-fullscreen-link" href="/play/?game=lantern_fox_reading_town">Launch Fullscreen &rarr;</a>
         </div>
       </div>
     </div>
@@ -153,8 +160,8 @@ ${renderTopNav(cfg, 'home')}
   <main>
     <section class="wing" id="arcade-showcase">
       <div class="wing-header">
-        <h2>Play Live in Your Browser — 8 Instant-Play Flagship Worlds</h2>
-        <span class="wing-tag">\$0.00 Egress R2 CDN · Zero-Login · Cross-Origin Isolated</span>
+        <h2>Flagship 3D Worlds — Instant Browser Play</h2>
+        <span class="wing-tag">8 Live 3D Worlds · 60 FPS WebGL2 · Zero Login · Gamepad &amp; Touch Ready</span>
       </div>
       <div class="arcade-grid">
 ${gameCards}
@@ -163,43 +170,38 @@ ${gameCards}
 
     <section class="wing" id="studio-workbench">
       <div class="wing-header">
-        <h2>Interactive 6-Vertical Studio Workbench</h2>
-        <span class="wing-tag">TR-09 300-DPI Print · Modal Foley · Zero-PII #room= Loro CRDT</span>
+        <h2>Interactive 3-Card Studio Workbench</h2>
+        <span class="wing-tag">300-DPI Bilingual Storybooks · Zero-Network Foley · #room= Co-Build</span>
       </div>
 
-      <div class="grid-2 workbench-top">
-        <div>
+      <div class="workbench-grid-3">
+        <div class="card workbench-story-card">
+          <h3>1. Living Storybook &amp; 300-DPI Print Proof</h3>
           <canvas id="storybook-canvas" class="studio-plate" width="360" height="360" aria-label="12-Int OKLCH Procedural Storybook Spread Preview"></canvas>
-        </div>
-        <div class="card">
-          <h3>Living Literature &amp; 300-DPI Lulu Casewrap Proofs (<code>TR-09</code>)</h3>
-          <p>Zero raster blobs: 12-integer procedural spreads pass Machado deuteranopia contrast (<code>OKLCH delta &gt;= 21.0</code>), foe-only <code>#5B357E</code> reservation, and <code>0</code> child-seat color collisions. Pure-Node PDF-1.4 <code>/DeviceCMYK</code> provers verify <code>24p/32p</code> interiors (<code>2625x2625 px</code>, <code>0.125 in</code> bleed, <code>TAC &lt;= 280%</code>) and casewrap covers.</p>
           <div class="controls">
             <select id="sel-palette" aria-label="Select OKLCH Palette">
-              <option value="0">Palette 0 · Starlight Indigo &amp; Lantern Gold</option>
-              <option value="1">Palette 1 · Cream Parchment &amp; Deep Slate</option>
-              <option value="2">Palette 2 · Pine Canopy &amp; Sunlit Birch</option>
+              <option value="0">Starlight Indigo &amp; Gold</option>
+              <option value="1">Cream Parchment &amp; Slate</option>
+              <option value="2">Pine Canopy &amp; Birch</option>
             </select>
-            <button type="button" id="btn-toggle-cvd">Toggle Deuteranopia CVD</button>
-            <button type="button" id="btn-toggle-bleed">Toggle 300-DPI Lulu Bleed</button>
-            <button type="button" id="btn-toggle-lang">Switch EN / ES (tú)</button>
+            <button type="button" id="btn-toggle-cvd">CVD Check</button>
+            <button type="button" id="btn-toggle-bleed">300-DPI Bleed</button>
+            <button type="button" id="btn-toggle-lang">EN / ES (tú)</button>
           </div>
           <div class="controls">
-            <button type="button" id="btn-story-prev">&larr; Prev Spread</button>
+            <button type="button" id="btn-story-prev">&larr; Prev</button>
             <span class="badge" id="story-page-pill">Spread 1 / 4 · The Lantern Fox &amp; The Oak</span>
-            <button type="button" id="btn-story-next">Next Spread &rarr;</button>
+            <button type="button" id="btn-story-next">Next &rarr;</button>
           </div>
           <p id="story-prose" class="story-prose">
             "Look at the red fox by the old oak tree. Can you help him find the warm lantern?"
           </p>
           <pre class="readout" id="storybook-telemetry">spread=1/4 | recipe12=[1,0,620,500,480,1000,1,45,35,60,3,1] | OKLCH_delta=67.63 (&gt;=21.0 PASS) | 300-DPI=2625x2625px | child_sockets=0</pre>
         </div>
-      </div>
 
-      <div class="grid-2 workbench-bottom">
         <div class="card">
-          <h3>Zero-GPL Procedural Audio (<code>ModalCollisionFoley</code>) &amp; Virtual Cinema</h3>
-          <p><code>2,273 B</code> WebAudio modal resonator synthesizes crystal, wood, and ceramic impacts with <strong>0 network requests</strong>, paired with offline <code>Kokoro-82M + misaki</code> (<code>Apache-2.0</code>), 15-viseme lip-sync (<code>-16.0 LUFS</code>), <code>24/24 @wishsmith/motion-packs</code> (<code>22.2 KB</code>), and deterministic <code>12fps</code> brickfilm / <em>Metastream</em> replay cinema.</p>
+          <h3>2. Physical-Modeling WebAudio Foley (<code>ModalCollisionFoley</code>)</h3>
+          <p>Tap any instrument pad to synthesize crystal, oak marimba, and terracotta bell impacts live in your browser using a <code>2,273 B</code> modal resonator with <strong>0 network requests</strong> and zero audio file downloads.</p>
           <div class="controls">
             <button type="button" id="btn-foley-crystal">Strike Crystal Chime</button>
             <button type="button" id="btn-foley-marimba">Strike Oak Marimba</button>
@@ -209,8 +211,8 @@ ${gameCards}
         </div>
 
         <div class="card">
-          <h3>Zero-PII <code>#room=</code> <code>Loro</code> Movable-Tree CRDT Co-Build Simulator</h3>
-          <p>Serverless URL-fragment scene surgery using cycle-free <code>61 B</code> Zstd-Dict <code>Loro</code> movable-tree ops + <code>33.7 KB</code> zero-float <code>Augur</code> <code>Q16.16</code> coordinates and forced-TURN child-safe relay. Launch the full Cross-Origin Isolated runtime at <a href="/play/"><code>/play/</code></a>.</p>
+          <h3>3. Zero-PII <code>#room=</code> <code>Loro</code> CRDT Co-Build Simulator</h3>
+          <p>Co-build worlds safely with family using serverless URL-fragment <code>#room=</code> scene ops (<code>61 B</code> cycle-free movable-tree CRDT + <code>Q16.16</code> deterministic coordinates). No accounts, no tracking, and hardware-locked sensors.</p>
           <div class="controls">
             <button type="button" id="btn-crdt-lantern">Add Lantern Node</button>
             <button type="button" id="btn-crdt-bridge">Reparent Bridge Sector</button>
@@ -229,11 +231,11 @@ ${gameCards}
       <div class="grid-3">
         <div class="card">
           <h3>Florida K-8 Secular STEM &amp; Reading</h3>
-          <p>100% secular, evidence-based math, science, coding, and bilingual <code>EN/ES (tú)</code> labs aligned to Florida B.E.S.T. &amp; NGSSS standards with published non-discriminatory pricing for Step Up For Students (<code>FES-UA</code>, <code>PEP</code>, <code>FTC</code>, <code>EMA</code>) review. <a href="/curriculum/">Inspect Curriculum &amp; Fee Schedule &rarr;</a></p>
+          <p>100% secular, evidence-based math, science, coding, and bilingual <code>EN/ES (tú)</code> labs aligned to Florida B.E.S.T. &amp; NGSSS standards for Step Up For Students (<code>FES-UA</code>, <code>PEP</code>, <code>FTC</code>, <code>EMA</code>) review. <a href="/curriculum/">Inspect Curriculum &amp; Fee Schedule &rarr;</a></p>
         </div>
         <div class="card">
-          <h3>Creator-First 0% Royalty (Optional 90% / 10%)</h3>
-          <p>Tier 1 runtime &amp; verifiers ship <code>MIT OR Apache-2.0</code> (Sec. 3 patent shield). Tier 2 creator exports ship <code>MIT / CC0-1.0</code> with <strong>0% off-platform royalty forever</strong>. Optional hosted Commons distribution returns <strong>90%</strong> to creators and <strong>10%</strong> to clean-room stewardship.</p>
+          <h3>Creator-First 0% Royalty Forever</h3>
+          <p>Core runtime &amp; verifiers ship <code>MIT OR Apache-2.0</code>. Creator exports ship <code>MIT / CC0-1.0</code> with <strong>0% off-platform royalty forever</strong>. Optional hosted Commons distribution returns <strong>90%</strong> to creators.</p>
         </div>
         <div class="card">
           <h3>Statutory Compliance &amp; Official Contacts</h3>
@@ -243,25 +245,47 @@ ${gameCards}
       </div>
     </section>
 
-    <section class="wing" id="cartridge-provenance">
-      <div class="wing-header">
-        <h2>Unified 16-Slot <code>r=8</code> Cartridge Provenance Fleet</h2>
-        <span class="wing-tag">Bench Lock: 441f2c4eb10290b7... · WSH1 Ed25519 + ML-DSA-65</span>
-      </div>
-      <p class="section-note">
-        Anchored to immutable <code>v1.4-Gold</code> (<code>7276e041...</code>), <code>CLEANROOM_DATA_MANIFEST</code> (<code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code>, <code>3,868</code> shards), and <code>SHA256SUMS_BENCH_LOCK</code> (<code>441f2c4eb10290b7f05f12265401d63de8cc4a06d6515ee06f0adfb385589628</code>). View full monographs at <a href="/disclosures/"><code>/disclosures/</code></a>.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Slot</th><th>Core r=8 LoRA Cartridge</th><th>Provenance Wave</th><th><code>H_tok</code></th><th>SHA-256</th></tr>
-          </thead>
-          <tbody>
+    <details class="engineering-drawer" id="engineering-drawer">
+      <summary>
+        <span class="drawer-title">Under the Hood: Clean-Room 2B Multi-LoRA Engine, 117-Rule SPDX Firewall &amp; Post-Quantum Provenance (WSH1)</span>
+        <span class="badge mint" data-coi-badge>COI: Verifying SharedArrayBuffer...</span>
+      </summary>
+      <div class="engineering-drawer-body">
+        <div class="vault-anchors">
+          <div class="card">
+            <h3><code>TR-01..TR-09</code> Cryptographic Vault Anchors</h3>
+            <p>
+              <strong>v1.4-Gold Anchor:</strong> <code>7276e041e44fbb8696a5f0335eb0aaa24ddc63ffcfece8050a884f32a268a1c2</code><br />
+              <strong>CLEANROOM_DATA_MANIFEST (3,868 shards):</strong> <code>da24b71fbf1fcb8d29a0320157e021f3795fad77a60f0924e3722f9cefa96dcb</code><br />
+              <strong>SHA256SUMS_BENCH_LOCK:</strong> <code>441f2c4eb10290b7f05f12265401d63de8cc4a06d6515ee06f0adfb385589628</code>
+            </p>
+            <div class="controls">
+              <a class="btn-link" href="/disclosures/">Read TR-01..TR-09 Disclosures &rarr;</a>
+              <a class="btn-link" href="/compliance/">Statutory Compliance &amp; AB 2013 &rarr;</a>
+              <a class="btn-link" href="/disclosures/PROVENANCE.json">WSH1 Ed25519 + ML-DSA-65 JSON</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Automated Clean-Room Verification Gates</h3>
+            <p>
+              Every release passes <strong>117-Rule SPDX Gate #19</strong> (<code>0</code> violations, zero copyleft/NC contamination), <strong>Gate #18</strong> (<code>225/225</code> mutant kill), strict <code>COOP: same-origin</code> + <code>COEP: require-corp</code> isolation, and post-quantum <code>WSH1</code> signing.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="drawer-subhead">Unified 16-Slot <code>r=8</code> LoRA SHA-256 Provenance Fleet</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Slot</th><th>Core r=8 LoRA Cartridge</th><th>Provenance Wave</th><th><code>H_tok</code></th><th>SHA-256</th></tr>
+            </thead>
+            <tbody>
 ${cartridgeRows}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </section>
+    </details>
   </main>
 
 ${renderFooter(cfg)}

@@ -17,7 +17,7 @@ const DIST_DIR = path.join(REPO_ROOT, 'dist_public_pages');
 const CONFIG_PATH = path.join(SRC_DIR, 'site_config.json');
 
 const MAX_DIST_BYTES = 5_000_000;
-const MAX_INDEX_HTML_BYTES = 50_000;
+const MAX_INDEX_HTML_BYTES = 45_000;
 
 const REQUIRED_DIST_FILES = [
   'index.html',
@@ -36,7 +36,14 @@ const REQUIRED_DIST_FILES = [
   'assets/home/styles.css',
   'assets/home/hero_webgl2.js',
   'assets/home/portal.js',
-  'assets/play/console.js'
+  'assets/play/console.js',
+  'assets/vendor/three.core.js',
+  'assets/vendor/three.module.js',
+  'assets/vendor/GLTFLoader.js',
+  'assets/play/showcase_3d_engine.js',
+  'assets/play/worlds_pack_a.js',
+  'assets/play/worlds_pack_b.js',
+  'assets/play/arcade_worlds.js'
 ];
 
 const FORBIDDEN_EXTENSIONS = [
@@ -351,7 +358,7 @@ export async function runPublicBundleAudit() {
     violations.push(`dist_public_pages/ size ${totalBytes} bytes exceeds 5,000,000-byte cap`);
   }
   if (indexHtmlBytes >= MAX_INDEX_HTML_BYTES) {
-    violations.push(`dist_public_pages/index.html size ${indexHtmlBytes} bytes exceeds 50,000-byte launch cap`);
+    violations.push(`dist_public_pages/index.html size ${indexHtmlBytes} bytes exceeds 45,000-byte launch cap`);
   }
 
   // 3. Check public_portal/ source for private hostnames/ports too.

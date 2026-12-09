@@ -1,0 +1,1179 @@
+#!/usr/bin/env node
+// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// 18-Gate Live Verification Suite for wishsmith.ai & packs.wishsmith.ai
+// (12 Existing Infrastructure Gates + 6 Premium 3D Showcase Quality Gates).
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import https from 'node:https';
+import zlib from 'node:zlib';
+import dns from 'node:dns/promises';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+import { runPublicBundleAudit } from './audit_public_pages_bundle.mjs';
+import { resolveCloudflareAuth, fetchAllDnsRecords, normalizeEmailDnsRecords } from './cloudflare_deploy_and_bind.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..');
+const LOGS_DIR = path.join(REPO_ROOT, 'logs');
+const PRE_SNAPSHOT_PATH = path.join(LOGS_DIR, 'cloudflare_email_dns_pre_snapshot.json');
+const POST_SNAPSHOT_PATH = path.join(LOGS_DIR, 'cloudflare_email_dns_post_snapshot.json');
+
+const APEX_ORIGIN = 'https://wishsmith.ai';
+const PACKS_ORIGIN = 'https://packs.wishsmith.ai';
+const CHROME_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+const SHOWCASE_SLUGS = [
+  'lantern_fox_reading_town',
+  'skybridge_ik_mech_3d',
+  'canyon_drift_kart',
+  'castle_fortress_voxel',
+  'clockwork_domino_foundry',
+  'starlight_coop_joust',
+  'math_quarry_fractions',
+  'biology_food_web_lab'
+];
+
+const SWITCH_TEST_SLUGS = [
+  'skybridge_ik_mech_3d',
+  'castle_fortress_voxel',
+  'canyon_drift_kart'
+];
+
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const dnsCache = new Map();
+
+async function resolveWithDoHFallback(hostname) {
+  if (dnsCache.has(hostname)) return dnsCache.get(hostname);
+  try {
+    const addrs = await dns.resolve4(hostname);
+    if (addrs && addrs.length > 0) {
+      const res = { ip: addrs[0], resolver: 'system_dns' };
+      dnsCache.set(hostname, res);
+      return res;
+    }
+  } catch {
+    // Fall back to Cloudflare 1.1.1.1 DoH if local resolver lags.
+  }
+  try {
+    const dohResp = await fetch(`https://1.1.1.1/dns-query?name=${encodeURIComponent(hostname)}&type=A`, {
+      headers: { Accept: 'application/dns-json' }
+    });
+    if (dohResp.ok) {
+      const data = await dohResp.json();
+      const aRec = (data.Answer || []).find((a) => a.type === 1 && a.data);
+      if (aRec) {
+        const res = { ip: aRec.data, resolver: 'cloudflare_1.1.1.1_doh' };
+        dnsCache.set(hostname, res);
+        return res;
+      }
+    }
+  } catch {
+    // ignore DoH fallback error
+  }
+  return { ip: null, resolver: 'unresolved' };
+}
+
+async function httpsRequestBuffer(urlStr, reqHeaders = {}) {
+  const u = new URL(urlStr);
+  const resolved = await resolveWithDoHFallback(u.hostname);
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      {
+        host: resolved.ip || u.hostname,
+        port: u.port || 443,
+        servername: u.hostname,
+        path: `${u.pathname}${u.search}`,
+        method: 'GET',
+        headers: {
+          Host: u.hostname,
+          'User-Agent': 'Wishsmith-18Gate-Verifier/1.0',
+          ...reqHeaders
+        },
+        timeout: 20_000
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => {
+          const buf = Buffer.concat(chunks);
+          resolve({
+            status: res.statusCode,
+            headers: res.headers,
+            buf,
+            body: buf.toString('utf8'),
+            bytes: buf.length,
+            resolver: resolved.resolver,
+            resolvedIp: resolved.ip
+          });
+        });
+      }
+    );
+    req.on('timeout', () => req.destroy(new Error(`HTTPS timeout for ${urlStr}`)));
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+function httpGetLocal(urlStr) {
+  return new Promise((resolve) => {
+    const req = http.get(urlStr, { timeout: 4000 }, (res) => {
+      let body = '';
+      res.on('data', (c) => (body += c));
+      res.on('end', () => resolve({ ok: res.statusCode === 200, status: res.statusCode, body: body.slice(0, 120) }));
+    });
+    req.on('timeout', () => {
+      req.destroy();
+      resolve({ ok: false, status: 0, error: 'timeout' });
+    });
+    req.on('error', (err) => resolve({ ok: false, status: 0, error: err.message }));
+  });
+}
+
+function findForemanDaemons() {
+  if (process.platform !== 'win32') return [];
+  try {
+    const out = execFileSync(
+      'powershell.exe',
+      [
+        '-NoProfile',
+        '-Command',
+        "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'foreman_24h_bg_daemon' } | Select-Object ProcessId,Name | ConvertTo-Json -Compress"
+      ],
+      { encoding: 'utf8', timeout: 8000 }
+    ).trim();
+    if (!out) return [];
+    const parsed = JSON.parse(out);
+    return Array.isArray(parsed) ? parsed : [parsed];
+  } catch {
+    return [];
+  }
+}
+
+function paethPredictor(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  if (pb <= pc) return b;
+  return c;
+}
+
+/**
+ * Pure-Node PNG RGBA decoder supporting filter types 0..4,
+ * colorType=6 (8/16-bit RGBA), colorType=3 (1/2/4/8-bit indexed + PLTE + tRNS),
+ * colorType=2 (RGB + optional tRNS), colorType=4 (Grayscale+Alpha), and colorType=0 (Grayscale).
+ */
+export function decodePngRgba(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 33 || !buf.subarray(0, 8).equals(PNG_MAGIC)) {
+    throw new Error('Invalid PNG signature');
+  }
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = -1;
+  let interlace = 0;
+  let plte = null;
+  let trns = null;
+  const idats = [];
+
+  while (offset + 12 <= buf.length) {
+    const len = buf.readUInt32BE(offset);
+    const type = buf.subarray(offset + 4, offset + 8).toString('ascii');
+    const dataStart = offset + 8;
+    const dataEnd = dataStart + len;
+    if (dataEnd + 4 > buf.length) throw new Error(`Truncated PNG chunk ${type}`);
+    const data = buf.subarray(dataStart, dataEnd);
+    offset = dataEnd + 4;
+
+    if (type === 'IHDR') {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+      interlace = data[12];
+      if (interlace !== 0) {
+        throw new Error(`Interlaced PNG (interlace=${interlace}) not supported`);
+      }
+    } else if (type === 'PLTE') {
+      plte = data;
+    } else if (type === 'tRNS') {
+      trns = data;
+    } else if (type === 'IDAT') {
+      idats.push(data);
+    } else if (type === 'IEND') {
+      break;
+    }
+  }
+
+  if (!width || !height || idats.length === 0) {
+    throw new Error('Missing IHDR or IDAT chunks');
+  }
+
+  const samplesPerPixelMap = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 };
+  const samplesPerPixel = samplesPerPixelMap[colorType];
+  if (!samplesPerPixel) {
+    throw new Error(`Unsupported PNG colorType=${colorType}`);
+  }
+
+  const inflated = zlib.inflateSync(Buffer.concat(idats));
+  const rowBytes = Math.ceil((width * samplesPerPixel * bitDepth) / 8);
+  const bpp = Math.max(1, Math.ceil((samplesPerPixel * bitDepth) / 8));
+  const stride = rowBytes + 1;
+  if (inflated.length < stride * height) {
+    throw new Error(`Inflated PNG buffer too short (${inflated.length} < ${stride * height})`);
+  }
+
+  const rawRows = new Uint8Array(width > 0 ? rowBytes * height : 0);
+  for (let y = 0; y < height; y++) {
+    const filterType = inflated[y * stride];
+    const srcOff = y * stride + 1;
+    const dstOff = y * rowBytes;
+    const prevOff = (y - 1) * rowBytes;
+
+    for (let x = 0; x < rowBytes; x++) {
+      const raw = inflated[srcOff + x];
+      const left = x >= bpp ? rawRows[dstOff + x - bpp] : 0;
+      const up = y > 0 ? rawRows[prevOff + x] : 0;
+      const upLeft = y > 0 && x >= bpp ? rawRows[prevOff + x - bpp] : 0;
+      let val = raw;
+      if (filterType === 0) {
+        val = raw;
+      } else if (filterType === 1) {
+        val = (raw + left) & 0xff;
+      } else if (filterType === 2) {
+        val = (raw + up) & 0xff;
+      } else if (filterType === 3) {
+        val = (raw + ((left + up) >> 1)) & 0xff;
+      } else if (filterType === 4) {
+        val = (raw + paethPredictor(left, up, upLeft)) & 0xff;
+      } else {
+        throw new Error(`Unsupported PNG scanline filter type=${filterType}`);
+      }
+      rawRows[dstOff + x] = val;
+    }
+  }
+
+  const rgba = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    const rOff = y * rowBytes;
+    for (let x = 0; x < width; x++) {
+      const pOff = (y * width + x) * 4;
+      if (colorType === 6) {
+        const s = bitDepth === 16 ? rOff + x * 8 : rOff + x * 4;
+        const step = bitDepth === 16 ? 2 : 1;
+        rgba[pOff] = rawRows[s];
+        rgba[pOff + 1] = rawRows[s + step];
+        rgba[pOff + 2] = rawRows[s + step * 2];
+        rgba[pOff + 3] = rawRows[s + step * 3];
+      } else if (colorType === 3) {
+        let idx = 0;
+        if (bitDepth === 8) {
+          idx = rawRows[rOff + x];
+        } else {
+          const perByte = 8 / bitDepth;
+          const byteVal = rawRows[rOff + Math.floor(x / perByte)];
+          const shift = 8 - bitDepth * ((x % perByte) + 1);
+          idx = (byteVal >> shift) & ((1 << bitDepth) - 1);
+        }
+        rgba[pOff] = plte && idx * 3 + 2 < plte.length ? plte[idx * 3] : 0;
+        rgba[pOff + 1] = plte && idx * 3 + 2 < plte.length ? plte[idx * 3 + 1] : 0;
+        rgba[pOff + 2] = plte && idx * 3 + 2 < plte.length ? plte[idx * 3 + 2] : 0;
+        rgba[pOff + 3] = trns && idx < trns.length ? trns[idx] : 255;
+      } else if (colorType === 2) {
+        const step = bitDepth === 16 ? 2 : 1;
+        const s = rOff + x * 3 * step;
+        const r = rawRows[s];
+        const g = rawRows[s + step];
+        const b = rawRows[s + step * 2];
+        let a = 255;
+        if (trns && trns.length >= 6) {
+          const tr = trns.readUInt16BE(0);
+          const tg = trns.readUInt16BE(2);
+          const tb = trns.readUInt16BE(4);
+          if (bitDepth === 8 && r === (tr & 0xff) && g === (tg & 0xff) && b === (tb & 0xff)) a = 0;
+        }
+        rgba[pOff] = r;
+        rgba[pOff + 1] = g;
+        rgba[pOff + 2] = b;
+        rgba[pOff + 3] = a;
+      } else if (colorType === 4) {
+        const step = bitDepth === 16 ? 2 : 1;
+        const s = rOff + x * 2 * step;
+        const g = rawRows[s];
+        rgba[pOff] = g;
+        rgba[pOff + 1] = g;
+        rgba[pOff + 2] = g;
+        rgba[pOff + 3] = rawRows[s + step];
+      } else if (colorType === 0) {
+        const step = bitDepth === 16 ? 2 : 1;
+        const g = bitDepth >= 8 ? rawRows[rOff + x * step] : rawRows[rOff];
+        let a = 255;
+        if (trns && trns.length >= 2 && bitDepth === 8 && g === (trns.readUInt16BE(0) & 0xff)) a = 0;
+        rgba[pOff] = g;
+        rgba[pOff + 1] = g;
+        rgba[pOff + 2] = g;
+        rgba[pOff + 3] = a;
+      }
+    }
+  }
+
+  return { width, height, bitDepth, colorType, rgba };
+}
+
+function getCornerAlphas(decoded) {
+  const { width: w, height: h, rgba } = decoded;
+  const alphaAt = (x, y) => rgba[(y * w + x) * 4 + 3];
+  return {
+    tl: alphaAt(0, 0),
+    tr: alphaAt(w - 1, 0),
+    bl: alphaAt(0, h - 1),
+    br: alphaAt(w - 1, h - 1)
+  };
+}
+
+function collectUrlsByExtension(obj, ext, out = new Set(), keyHint = '') {
+  if (!obj) return out;
+  if (typeof obj === 'string') {
+    const clean = obj.split('?')[0].toLowerCase();
+    if (clean.endsWith(ext)) {
+      if (ext === '.png' && (/(^|\/)thumbs\//i.test(clean) || /thumb/i.test(keyHint))) {
+        return out;
+      }
+      out.add(obj);
+    }
+    return out;
+  }
+  if (Array.isArray(obj)) {
+    for (const item of obj) collectUrlsByExtension(item, ext, out, keyHint);
+    return out;
+  }
+  if (typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) {
+      collectUrlsByExtension(v, ext, out, k);
+    }
+  }
+  return out;
+}
+
+function resolvePackAssetUrl(rawUrl, baseDirUrl) {
+  if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+  if (rawUrl.startsWith('/')) return `${PACKS_ORIGIN}${rawUrl}`;
+  if (/^(?:sprites|games|models|glb|godot4|thumbs)\//i.test(rawUrl)) {
+    return `${PACKS_ORIGIN}/${rawUrl}`;
+  }
+  return new URL(rawUrl, baseDirUrl).href;
+}
+
+function findChromeExecutable() {
+  const candidates = [
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || null;
+}
+
+async function launchCdpSession(hostResolverRules = []) {
+  const chromeExe = findChromeExecutable();
+  if (!chromeExe) throw new Error('Headless Chrome/Edge executable not found');
+
+  const cdpPort = 19600 + Math.floor(Math.random() * 350);
+  const tmpProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'wishsmith_18gate_chrome_'));
+  const args = [
+    '--headless=new',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-webgl',
+    '--ignore-gpu-blocklist',
+    '--no-sandbox',
+    '--window-size=1280,800',
+    `--user-data-dir=${tmpProfile}`,
+    `--remote-debugging-port=${cdpPort}`
+  ];
+  if (hostResolverRules.length > 0) {
+    args.push(`--host-resolver-rules=${hostResolverRules.join(', ')}`);
+  }
+  args.push('about:blank');
+
+  const child = spawn(chromeExe, args, { stdio: 'ignore' });
+  let ws = null;
+  let wsUrl = null;
+
+  try {
+    const deadline = Date.now() + 15_000;
+    while (Date.now() < deadline) {
+      try {
+        const resp = await fetch(`http://127.0.0.1:${cdpPort}/json/list`);
+        if (resp.ok) {
+          const pages = await resp.json();
+          const page = pages.find((p) => p.type === 'page' && p.webSocketDebuggerUrl);
+          if (page) {
+            wsUrl = page.webSocketDebuggerUrl;
+            break;
+          }
+        }
+      } catch {
+        // retry
+      }
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    if (!wsUrl) throw new Error(`CDP WebSocket unavailable on port ${cdpPort}`);
+
+    ws = new WebSocket(wsUrl);
+    await new Promise((resolve, reject) => {
+      ws.addEventListener('open', resolve, { once: true });
+      ws.addEventListener('error', reject, { once: true });
+    });
+
+    let msgId = 1;
+    const pending = new Map();
+    const listeners = new Map();
+
+    ws.addEventListener('message', (ev) => {
+      const msg = JSON.parse(String(ev.data));
+      if (msg.id && pending.has(msg.id)) {
+        const entry = pending.get(msg.id);
+        pending.delete(msg.id);
+        if (msg.error) entry.rej(new Error(msg.error.message || JSON.stringify(msg.error)));
+        else entry.res(msg.result);
+      } else if (msg.method && listeners.has(msg.method)) {
+        for (const fn of listeners.get(msg.method)) {
+          try {
+            fn(msg.params);
+          } catch {
+            // ignore listener error
+          }
+        }
+      }
+    });
+
+    const session = {
+      browser: path.basename(chromeExe),
+      send(method, params = {}, timeoutMs = 15_000) {
+        return new Promise((res, rej) => {
+          const id = msgId++;
+          const timer = setTimeout(() => {
+            pending.delete(id);
+            rej(new Error(`CDP timeout on ${method}`));
+          }, timeoutMs);
+          pending.set(id, {
+            res: (v) => {
+              clearTimeout(timer);
+              res(v);
+            },
+            rej: (e) => {
+              clearTimeout(timer);
+              rej(e);
+            }
+          });
+          ws.send(JSON.stringify({ id, method, params }));
+        });
+      },
+      on(method, fn) {
+        if (!listeners.has(method)) listeners.set(method, new Set());
+        listeners.get(method).add(fn);
+      },
+      async evalVal(expression, awaitPromise = false) {
+        const res = await this.send('Runtime.evaluate', {
+          expression,
+          returnByValue: true,
+          awaitPromise
+        });
+        if (res?.exceptionDetails) {
+          throw new Error(res.exceptionDetails.text || JSON.stringify(res.exceptionDetails));
+        }
+        return res?.result?.value;
+      },
+      async close() {
+        try {
+          ws.close();
+        } catch {
+          // ignore
+        }
+        try {
+          child.kill();
+        } catch {
+          // ignore
+        }
+        await new Promise((r) => setTimeout(r, 250));
+        try {
+          fs.rmSync(tmpProfile, { recursive: true, force: true });
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    await session.send('Page.enable');
+    await session.send('Runtime.enable');
+    await session.send('Log.enable');
+    return session;
+  } catch (err) {
+    try {
+      if (ws) ws.close();
+    } catch {
+      // ignore
+    }
+    try {
+      child.kill();
+    } catch {
+      // ignore
+    }
+    try {
+      fs.rmSync(tmpProfile, { recursive: true, force: true });
+    } catch {
+      // ignore
+    }
+    throw err;
+  }
+}
+
+function runBaseline12Gates() {
+  const child = spawnSync(process.execPath, [path.join(__dirname, 'verify_public_pages_live.mjs')], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    timeout: 120_000
+  });
+  const raw = (child.stdout || '').trim();
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.gates) && parsed.gates.length === 12) {
+        return parsed.gates;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  const fallback = [];
+  for (let i = 1; i <= 12; i++) {
+    fallback.push({
+      gate: i,
+      name: `Baseline Gate ${i}`,
+      pass: false,
+      details: { error: child.stderr || child.stdout || `exit=${child.status}` }
+    });
+  }
+  return fallback;
+}
+
+async function main() {
+  const gates = [...runBaseline12Gates()];
+
+  // Resolve origins for DoH-safe Chromium host mapping when needed.
+  const apexDns = await resolveWithDoHFallback('wishsmith.ai');
+  const packsDns = await resolveWithDoHFallback('packs.wishsmith.ai');
+  const resolverRules = [];
+  if (apexDns.resolver !== 'system_dns' && apexDns.ip) {
+    resolverRules.push(`MAP wishsmith.ai ${apexDns.ip}`);
+  }
+  if (packsDns.resolver !== 'system_dns' && packsDns.ip) {
+    resolverRules.push(`MAP packs.wishsmith.ai ${packsDns.ip}`);
+  }
+
+  // =========================================================================
+  // Gate 13: Zero White-Box Sprite Gate
+  // =========================================================================
+  let catalogObj = null;
+  const discoveredGlbUrls = new Set();
+  const spriteUrls = new Set();
+  const packLoadErrors = [];
+
+  try {
+    const catRes = await httpsRequestBuffer(`${PACKS_ORIGIN}/packs_catalog.json`);
+    if (catRes.status !== 200) {
+      packLoadErrors.push(`packs_catalog.json returned HTTP ${catRes.status}`);
+    } else {
+      catalogObj = JSON.parse(catRes.body);
+      for (const s of collectUrlsByExtension(catalogObj, '.png')) {
+        spriteUrls.add(resolvePackAssetUrl(s, `${PACKS_ORIGIN}/`));
+      }
+      for (const [relKey, shaVal] of Object.entries(catalogObj?.catalog_claim?.file_sha256 || {})) {
+        if (/^sprites\/.+\.png$/i.test(relKey)) {
+          const ver = typeof shaVal === 'string' && shaVal.length >= 8 ? `?v=${shaVal.slice(0, 8)}` : '';
+          spriteUrls.add(`${PACKS_ORIGIN}/${relKey}${ver}`);
+        }
+      }
+      for (const g of collectUrlsByExtension(catalogObj, '.glb')) {
+        discoveredGlbUrls.add(resolvePackAssetUrl(g, `${PACKS_ORIGIN}/`));
+      }
+    }
+  } catch (err) {
+    packLoadErrors.push(`packs_catalog.json error: ${err?.message || err}`);
+  }
+
+  for (const slug of SHOWCASE_SLUGS) {
+    const packUrl = `${PACKS_ORIGIN}/games/${encodeURIComponent(slug)}/pack.json`;
+    try {
+      const pRes = await httpsRequestBuffer(packUrl);
+      if (pRes.status !== 200) {
+        packLoadErrors.push(`${packUrl} returned HTTP ${pRes.status}`);
+        continue;
+      }
+      const pObj = JSON.parse(pRes.body);
+      const baseDir = `${PACKS_ORIGIN}/games/${encodeURIComponent(slug)}/`;
+      for (const s of collectUrlsByExtension(pObj, '.png')) {
+        spriteUrls.add(resolvePackAssetUrl(s, baseDir));
+      }
+      for (const g of collectUrlsByExtension(pObj, '.glb')) {
+        discoveredGlbUrls.add(resolvePackAssetUrl(g, baseDir));
+      }
+    } catch (err) {
+      packLoadErrors.push(`${packUrl} error: ${err?.message || err}`);
+    }
+  }
+
+  const spriteFailures = [];
+  const spriteResults = [];
+  for (const url of [...spriteUrls].sort()) {
+    try {
+      const res = await httpsRequestBuffer(url);
+      if (res.status !== 200) {
+        spriteFailures.push({ url, reason: `HTTP ${res.status}` });
+        continue;
+      }
+      const decoded = decodePngRgba(res.buf);
+      const corners = getCornerAlphas(decoded);
+      const cornersTransparent =
+        corners.tl === 0 && corners.tr === 0 && corners.bl === 0 && corners.br === 0;
+      const sizeOk = res.bytes <= 120_000;
+      spriteResults.push({
+        url,
+        bytes: res.bytes,
+        width: decoded.width,
+        height: decoded.height,
+        colorType: decoded.colorType,
+        corners,
+        pass: cornersTransparent && sizeOk
+      });
+      if (!cornersTransparent) {
+        spriteFailures.push({ url, reason: `Non-transparent corners ${JSON.stringify(corners)}` });
+      }
+      if (!sizeOk) {
+        spriteFailures.push({ url, reason: `Sprite size ${res.bytes} > 120000 bytes` });
+      }
+    } catch (err) {
+      spriteFailures.push({ url, reason: String(err?.message || err) });
+    }
+  }
+
+  gates.push({
+    gate: 13,
+    name: 'Zero White-Box Sprite Gate',
+    pass: packLoadErrors.length === 0 && spriteResults.length > 0 && spriteFailures.length === 0,
+    details: {
+      spritesChecked: spriteResults.length,
+      failures: spriteFailures,
+      packLoadErrors
+    }
+  });
+
+  // =========================================================================
+  // Gate 14 (HTTP part): Zero Cloudflare Beacon / Third-Party Script Check
+  // =========================================================================
+  const chromeHeaders = {
+    'User-Agent': CHROME_UA,
+    Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+  };
+  let homeHtmlRes = { status: 0, headers: {}, body: '' };
+  let playHtmlRes = { status: 0, headers: {}, body: '' };
+  try {
+    homeHtmlRes = await httpsRequestBuffer(`${APEX_ORIGIN}/`, chromeHeaders);
+  } catch (err) {
+    homeHtmlRes.error = String(err?.message || err);
+  }
+  try {
+    playHtmlRes = await httpsRequestBuffer(`${APEX_ORIGIN}/play/`, chromeHeaders);
+  } catch (err) {
+    playHtmlRes.error = String(err?.message || err);
+  }
+
+  const checkHtmlClean = (res) => {
+    const body = res.body || '';
+    const beaconMatches = body.match(/cloudflareinsights\.com|beacon\.min\.js/gi) || [];
+    const extScripts =
+      body.match(/<script\b[^>]*\bsrc=["']https?:\/\/(?!wishsmith\.ai|packs\.wishsmith\.ai)[^"']+["']/gi) || [];
+    const cc = String(res.headers?.['cache-control'] || '');
+    return {
+      status: res.status,
+      hasNoTransform: /no-transform/i.test(cc),
+      cacheControl: cc,
+      beaconHits: beaconMatches.length,
+      thirdPartyScripts: extScripts
+    };
+  };
+  const homeHtmlCheck = checkHtmlClean(homeHtmlRes);
+  const playHtmlCheck = checkHtmlClean(playHtmlRes);
+
+  // =========================================================================
+  // Shared Headless Chromium Session for Gate 14 (CSP), Gate 15 & Gate 16
+  // =========================================================================
+  const cspErrors = [];
+  let pageExceptions = [];
+  let cdpSession = null;
+  let browserLaunchError = null;
+
+  try {
+    cdpSession = await launchCdpSession(resolverRules);
+    cdpSession.on('Log.entryAdded', (params) => {
+      const entry = params?.entry || {};
+      const text = String(entry.text || '');
+      if (
+        entry.source === 'security' ||
+        /content security policy|refused to load|refused to execute|cloudflareinsights/i.test(text)
+      ) {
+        cspErrors.push({ source: entry.source, level: entry.level, text });
+      }
+    });
+    cdpSession.on('Runtime.consoleAPICalled', (params) => {
+      if (params?.type === 'error') {
+        const txt = (params.args || []).map((a) => a.value ?? a.description ?? '').join(' ');
+        if (/content security policy|refused to load|refused to execute|cloudflareinsights/i.test(txt)) {
+          cspErrors.push({ source: 'console.error', text: txt });
+        }
+      }
+    });
+    cdpSession.on('Runtime.exceptionThrown', (params) => {
+      const desc =
+        params?.exceptionDetails?.exception?.description ||
+        params?.exceptionDetails?.text ||
+        'uncaught_exception';
+      pageExceptions.push(String(desc));
+    });
+  } catch (err) {
+    browserLaunchError = String(err?.message || err);
+  }
+
+  // Gate 16a + Gate 14 CSP check on homepage
+  let heroSyncRes = { ok: false, error: browserLaunchError || 'not_run' };
+  let overflowRes = { ok: false, error: browserLaunchError || 'not_run', violations: [] };
+  let foxClickRes = { ok: false, error: browserLaunchError || 'not_run' };
+  const worldChecks = [];
+  const switchChecks = [];
+
+  if (cdpSession) {
+    try {
+      // 16a: Homepage Hero Pill Immediate Sync (0 ms) + CSP check
+      await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/` });
+      for (let i = 0; i < 30; i++) {
+        await new Promise((r) => setTimeout(r, 150));
+        const ready = await cdpSession.evalVal(
+          'document.readyState === "complete" && Boolean(document.querySelector(\'[data-hero-biome="oak"]\')) && Boolean(document.getElementById("hero-fps-pill"))'
+        );
+        if (ready) break;
+      }
+      heroSyncRes = await cdpSession.evalVal(`(() => {
+        const btn = document.querySelector('[data-hero-biome="oak"]');
+        const pill = document.getElementById('hero-fps-pill');
+        const link = document.getElementById('hero-fullscreen-link');
+        if (!btn || !pill) return { ok: false, error: 'missing_hero_elements' };
+        btn.click();
+        const immediateText = String(pill.textContent || '');
+        const href = link ? String(link.getAttribute('href') || '') : '';
+        return {
+          ok: immediateText.includes('Golden Oak Sanctuary'),
+          immediateText,
+          fullscreenHref: href
+        };
+      })()`);
+
+      // Gate 15: Visit all 8 live worlds + verify WebGL2 active, meshCount > 0, framesRendered >= 3, 0 exceptions
+      const waitWorldReady = async (expectedSlug, timeoutMs = 8000) => {
+        const deadline = Date.now() + timeoutMs;
+        let lastInfo = null;
+        while (Date.now() < deadline) {
+          await new Promise((r) => setTimeout(r, 150));
+          try {
+            const info = await cdpSession.evalVal(
+              '(() => { try { return window.WishsmithPlayableDeck?.getActiveRendererInfo?.() || null; } catch { return null; } })()'
+            );
+            if (info) {
+              lastInfo = info;
+              const slugMatch = !expectedSlug || !info.slug || info.slug === expectedSlug;
+              if (slugMatch && info.webgl2 === true && info.meshCount > 0 && info.framesRendered >= 3) {
+                return info;
+              }
+            }
+          } catch {
+            // navigating
+          }
+        }
+        return lastInfo;
+      };
+
+      for (const slug of SHOWCASE_SLUGS) {
+        pageExceptions = [];
+        await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/play/?game=${encodeURIComponent(slug)}` });
+        const info = await waitWorldReady(slug, 8000);
+        const exceptions = [...pageExceptions];
+        worldChecks.push({
+          slug,
+          webgl2: Boolean(info?.webgl2),
+          meshCount: Number(info?.meshCount || 0),
+          framesRendered: Number(info?.framesRendered || 0),
+          exceptions,
+          pass:
+            info?.webgl2 === true &&
+            Number(info?.meshCount || 0) > 0 &&
+            Number(info?.framesRendered || 0) >= 3 &&
+            exceptions.length === 0
+        });
+      }
+
+      // Gate 15 (part 2): Virgin Canvas Sequential Switching across 3 worlds on same page via deck.loadWorld
+      for (const slug of SWITCH_TEST_SLUGS) {
+        pageExceptions = [];
+        const loadRes = await cdpSession.evalVal(
+          `(async () => {
+            if (!window.WishsmithPlayableDeck || typeof window.WishsmithPlayableDeck.loadWorld !== 'function') {
+              return { ok: false, error: 'missing_loadWorld' };
+            }
+            await window.WishsmithPlayableDeck.loadWorld(${JSON.stringify(slug)});
+            return { ok: true };
+          })()`,
+          true
+        );
+        const info = await waitWorldReady(slug, 6000);
+        const exceptions = [...pageExceptions];
+        switchChecks.push({
+          slug,
+          invoked: Boolean(loadRes?.ok),
+          webgl2: Boolean(info?.webgl2),
+          meshCount: Number(info?.meshCount || 0),
+          framesRendered: Number(info?.framesRendered || 0),
+          exceptions,
+          pass:
+            Boolean(loadRes?.ok) &&
+            info?.webgl2 === true &&
+            Number(info?.meshCount || 0) > 0 &&
+            Number(info?.framesRendered || 0) >= 3 &&
+            exceptions.length === 0
+        });
+      }
+
+      // Gate 16b: Zero Button Overflow on castle_fortress_voxel
+      await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/play/?game=castle_fortress_voxel` });
+      await waitWorldReady('castle_fortress_voxel', 7000);
+      overflowRes = await cdpSession.evalVal(`(() => {
+        const root = document.getElementById('playable-deck') || document.body;
+        const buttons = Array.from(root.querySelectorAll('button'));
+        const checked = [];
+        const violations = [];
+        for (const btn of buttons) {
+          const rect = btn.getBoundingClientRect();
+          const style = window.getComputedStyle(btn);
+          if (style.display === 'none' || style.visibility === 'hidden' || rect.width <= 0 || rect.height <= 0) {
+            continue;
+          }
+          const sw = Math.ceil(btn.scrollWidth);
+          const cw = Math.ceil(btn.clientWidth);
+          const rec = {
+            id: btn.id || null,
+            className: btn.className || null,
+            text: (btn.textContent || '').trim().slice(0, 48),
+            scrollWidth: sw,
+            clientWidth: cw
+          };
+          checked.push(rec);
+          if (sw > cw + 1) {
+            violations.push(rec);
+          }
+        }
+        return { ok: checked.length > 0 && violations.length === 0, checkedCount: checked.length, violations };
+      })()`);
+
+      // Gate 16c: Lantern Fox Click Hitbox Gate (real CDP mouse click at targetScreenPos without keyboard input)
+      await cdpSession.send('Page.navigate', { url: `${APEX_ORIGIN}/play/?game=lantern_fox_reading_town` });
+      await waitWorldReady('lantern_fox_reading_town', 8000);
+      await cdpSession.evalVal(`(() => {
+        const c = document.getElementById('play-webgl2-canvas');
+        if (c) c.scrollIntoView({ block: 'center', inline: 'center' });
+      })()`);
+      await new Promise((r) => setTimeout(r, 250));
+
+      const beforeClick = await cdpSession.evalVal(`(() => {
+        const info = window.WishsmithPlayableDeck?.getActiveRendererInfo?.() || {};
+        const c = document.getElementById('play-webgl2-canvas');
+        const rect = c ? c.getBoundingClientRect() : null;
+        const hudText = document.getElementById('play-hud-score')?.textContent || '';
+        return {
+          info,
+          hudText,
+          canvasWidth: c ? c.width : 0,
+          canvasHeight: c ? c.height : 0,
+          rect: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height } : null
+        };
+      })()`);
+
+      const pos = beforeClick?.info?.targetScreenPos;
+      const rect = beforeClick?.rect;
+      if (pos && rect && typeof pos.x === 'number' && typeof pos.y === 'number') {
+        let clickX;
+        let clickY;
+        if (typeof pos.clientX === 'number' && typeof pos.clientY === 'number') {
+          clickX = pos.clientX;
+          clickY = pos.clientY;
+        } else if (pos.x >= 0 && pos.x <= 1 && pos.y >= 0 && pos.y <= 1) {
+          clickX = rect.left + pos.x * rect.width;
+          clickY = rect.top + pos.y * rect.height;
+        } else if (pos.x <= rect.width + 2 && pos.y <= rect.height + 2) {
+          clickX = rect.left + pos.x;
+          clickY = rect.top + pos.y;
+        } else {
+          const sx = beforeClick.canvasWidth > 0 ? rect.width / beforeClick.canvasWidth : 1;
+          const sy = beforeClick.canvasHeight > 0 ? rect.height / beforeClick.canvasHeight : 1;
+          clickX = rect.left + pos.x * sx;
+          clickY = rect.top + pos.y * sy;
+        }
+
+        const initialScore = Number(beforeClick.info?.scoreNum ?? beforeClick.info?.score ?? 0);
+        await cdpSession.send('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          x: clickX,
+          y: clickY,
+          button: 'none'
+        });
+        await cdpSession.send('Input.dispatchMouseEvent', {
+          type: 'mousePressed',
+          x: clickX,
+          y: clickY,
+          button: 'left',
+          clickCount: 1
+        });
+        await cdpSession.send('Input.dispatchMouseEvent', {
+          type: 'mouseReleased',
+          x: clickX,
+          y: clickY,
+          button: 'left',
+          clickCount: 1
+        });
+
+        let afterScore = initialScore;
+        let afterHud = beforeClick.hudText;
+        const clickDeadline = Date.now() + 1800;
+        while (Date.now() < clickDeadline) {
+          await new Promise((r) => setTimeout(r, 150));
+          const cur = await cdpSession.evalVal(`(() => {
+            const info = window.WishsmithPlayableDeck?.getActiveRendererInfo?.() || {};
+            const hudText = document.getElementById('play-hud-score')?.textContent || '';
+            return { score: Number(info.scoreNum ?? info.score ?? 0), hudText };
+          })()`);
+          afterScore = cur.score;
+          afterHud = cur.hudText;
+          if (afterScore > initialScore) break;
+        }
+
+        foxClickRes = {
+          ok: afterScore > initialScore,
+          targetScreenPos: pos,
+          dispatchedClick: { x: Math.round(clickX), y: Math.round(clickY) },
+          initialScore,
+          afterScore,
+          beforeHud: beforeClick.hudText,
+          afterHud
+        };
+      } else {
+        foxClickRes = {
+          ok: false,
+          error: 'missing_targetScreenPos_or_canvas_rect',
+          info: beforeClick?.info || null
+        };
+      }
+    } finally {
+      await cdpSession.close();
+    }
+  }
+
+  // Push Gate 14
+  const gate14Pass =
+    homeHtmlCheck.status === 200 &&
+    playHtmlCheck.status === 200 &&
+    homeHtmlCheck.hasNoTransform &&
+    playHtmlCheck.hasNoTransform &&
+    homeHtmlCheck.beaconHits === 0 &&
+    playHtmlCheck.beaconHits === 0 &&
+    homeHtmlCheck.thirdPartyScripts.length === 0 &&
+    playHtmlCheck.thirdPartyScripts.length === 0 &&
+    !browserLaunchError &&
+    cspErrors.length === 0;
+  gates.push({
+    gate: 14,
+    name: 'Zero Cloudflare Beacon / Zero CSP Error Gate',
+    pass: gate14Pass,
+    details: {
+      home: homeHtmlCheck,
+      play: playHtmlCheck,
+      browserLaunchError,
+      cspErrors
+    }
+  });
+
+  // Push Gate 15
+  const gate15Pass =
+    !browserLaunchError &&
+    worldChecks.length === SHOWCASE_SLUGS.length &&
+    worldChecks.every((w) => w.pass) &&
+    switchChecks.length === SWITCH_TEST_SLUGS.length &&
+    switchChecks.every((s) => s.pass);
+  gates.push({
+    gate: 15,
+    name: 'True 3D WebGL2 Active & Virgin Canvas Switch Gate',
+    pass: gate15Pass,
+    details: {
+      browserLaunchError,
+      worldsPassed: worldChecks.filter((w) => w.pass).length,
+      worldsTotal: SHOWCASE_SLUGS.length,
+      worldChecks,
+      switchChecks
+    }
+  });
+
+  // Push Gate 16
+  const gate16Pass = Boolean(heroSyncRes?.ok) && Boolean(overflowRes?.ok) && Boolean(foxClickRes?.ok);
+  gates.push({
+    gate: 16,
+    name: 'Hero Pill Sync, Zero Button Overflow & Lantern Fox Click Hitbox Gate',
+    pass: gate16Pass,
+    details: {
+      heroSync: heroSyncRes,
+      buttonOverflow: overflowRes,
+      lanternFoxClick: foxClickRes
+    }
+  });
+
+  // =========================================================================
+  // Gate 17: Bundle, 117-Rule SPDX & HTTP-206 3D Asset Streaming Gate
+  // =========================================================================
+  const audit = await runPublicBundleAudit();
+  const auditPass =
+    audit.ok &&
+    audit.totalBytes < 5_000_000 &&
+    audit.spdx?.ok === true &&
+    Number(audit.spdx?.rulesEnforced || 0) >= 117 &&
+    (audit.violations || []).length === 0;
+
+  const probeRange206 = async (url) => {
+    try {
+      const res = await httpsRequestBuffer(url, {
+        Origin: APEX_ORIGIN,
+        Range: 'bytes=0-63'
+      });
+      const acao = String(res.headers?.['access-control-allow-origin'] || '');
+      const cr = String(res.headers?.['content-range'] || '');
+      return {
+        url,
+        status: res.status,
+        acao,
+        contentRange: cr,
+        bytes: res.bytes,
+        pass: res.status === 206 && acao === APEX_ORIGIN && /^bytes 0-63\/\d+$/i.test(cr)
+      };
+    } catch (err) {
+      return { url, status: 0, pass: false, error: String(err?.message || err) };
+    }
+  };
+
+  const firstGlbUrl = [...discoveredGlbUrls].sort()[0] || null;
+  const glbProbe = firstGlbUrl
+    ? await probeRange206(firstGlbUrl)
+    : { url: null, pass: false, error: 'No .glb URL found in packs_catalog.json or games/*/pack.json' };
+  const pckProbe = await probeRange206(`${PACKS_ORIGIN}/godot4/bramble_isles_harbor.pck`);
+
+  gates.push({
+    gate: 17,
+    name: 'Bundle, 117-Rule SPDX & HTTP-206 3D Asset Streaming Gate',
+    pass: auditPass && glbProbe.pass && pckProbe.pass,
+    details: {
+      bundleOk: auditPass,
+      totalBytes: audit.totalBytes,
+      indexHtmlBytes: audit.indexHtmlBytes,
+      spdxRules: audit.spdx?.rulesEnforced,
+      spdxOk: audit.spdx?.ok,
+      violations: audit.violations,
+      glbRange206: glbProbe,
+      godotPckRange206: pckProbe
+    }
+  });
+
+  // =========================================================================
+  // Gate 18: Daemon & Email DNS Continuity Gate
+  // =========================================================================
+  const foremanProcs = findForemanDaemons();
+  const h18080 = await httpGetLocal('http://127.0.0.1:18080/health');
+  const h8090 = await httpGetLocal('http://127.0.0.1:8090/health');
+  let dnsOk = false;
+  let dnsDetails = {};
+  if (fs.existsSync(PRE_SNAPSHOT_PATH)) {
+    const pre = JSON.parse(fs.readFileSync(PRE_SNAPSHOT_PATH, 'utf8'));
+    let postRecords = null;
+    let liveQueried = false;
+    const auth = resolveCloudflareAuth();
+    if (auth && pre.zoneId) {
+      try {
+        const liveAll = await fetchAllDnsRecords(auth.token, pre.zoneId);
+        postRecords = normalizeEmailDnsRecords(liveAll);
+        liveQueried = true;
+      } catch (err) {
+        dnsDetails.liveError = String(err?.message || err);
+      }
+    }
+    if (!postRecords && fs.existsSync(POST_SNAPSHOT_PATH)) {
+      postRecords = JSON.parse(fs.readFileSync(POST_SNAPSHOT_PATH, 'utf8')).records;
+    }
+    const byteIdentical = postRecords !== null && JSON.stringify(pre.records) === JSON.stringify(postRecords);
+    const hasFive = pre.records.length === 5 && postRecords?.length === 5;
+    dnsOk = byteIdentical && hasFive;
+    dnsDetails = {
+      ...dnsDetails,
+      liveQueried,
+      byteIdentical,
+      preCount: pre.records.length,
+      postCount: postRecords ? postRecords.length : 0
+    };
+  } else {
+    dnsDetails = { error: 'Missing logs/cloudflare_email_dns_pre_snapshot.json' };
+  }
+
+  gates.push({
+    gate: 18,
+    name: 'Daemon & Email DNS Continuity Gate',
+    pass: foremanProcs.length > 0 && h18080.ok && h8090.ok && dnsOk,
+    details: {
+      foremanPids: foremanProcs.map((p) => p.ProcessId),
+      llama18080: h18080.status,
+      router8090: h8090.status,
+      emailDns: dnsDetails
+    }
+  });
+
+  const passedCount = gates.filter((g) => g.pass).length;
+  const summary = {
+    verifiedAt: new Date().toISOString(),
+    passed: passedCount,
+    total: gates.length,
+    allPassed: passedCount === gates.length && gates.length === 18,
+    gates
+  };
+
+  console.log(JSON.stringify(summary, null, 2));
+  if (!summary.allPassed) {
+    process.exit(1);
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
+  main().catch((err) => {
+    console.error(err && err.stack ? err.stack : String(err));
+    process.exit(1);
+  });
+}

@@ -7,6 +7,7 @@
     starlight: {
       id: 0,
       label: 'Starlight Foundry',
+      playUrl: '/play/?game=skybridge_ik_mech_3d',
       skyTop: [0.03, 0.05, 0.14],
       skyBot: [0.11, 0.19, 0.36],
       water: [0.04, 0.11, 0.24],
@@ -17,6 +18,7 @@
     coral: {
       id: 1,
       label: 'Coral Glider Reef',
+      playUrl: '/play/?game=biology_food_web_lab',
       skyTop: [0.04, 0.15, 0.24],
       skyBot: [0.14, 0.42, 0.48],
       water: [0.05, 0.28, 0.36],
@@ -27,6 +29,7 @@
     oak: {
       id: 2,
       label: 'Golden Oak Sanctuary',
+      playUrl: '/play/?game=lantern_fox_reading_town',
       skyTop: [0.08, 0.12, 0.16],
       skyBot: [0.34, 0.26, 0.16],
       water: [0.09, 0.17, 0.16],
@@ -327,6 +330,7 @@
     var canvas = document.getElementById('hero-webgl2-canvas');
     if (!canvas) return;
     var fpsPill = document.getElementById('hero-fps-pill');
+    var fullscreenLink = document.getElementById('hero-fullscreen-link');
     var biomeButtons = document.querySelectorAll('[data-hero-biome]');
 
     var targetBiome = BIOMES.starlight;
@@ -340,73 +344,6 @@
       biomeId: targetBiome.id
     };
 
-    var orbitTarget = { x: 0, y: 0 };
-    var orbitCur = { x: 0, y: 0 };
-    var dragging = false;
-    var dragOrigin = { x: 0, y: 0, ox: 0, oy: 0 };
-
-    function setBiome(key) {
-      if (!BIOMES[key]) return;
-      targetBiome = BIOMES[key];
-      for (var i = 0; i < biomeButtons.length; i++) {
-        var btn = biomeButtons[i];
-        var active = btn.getAttribute('data-hero-biome') === key;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        if (active) {
-          btn.classList.add('is-active');
-        } else {
-          btn.classList.remove('is-active');
-        }
-      }
-    }
-
-    for (var b = 0; b < biomeButtons.length; b++) {
-      (function (btn) {
-        btn.addEventListener('click', function () {
-          setBiome(btn.getAttribute('data-hero-biome'));
-        });
-      })(biomeButtons[b]);
-    }
-
-    function updatePointer(clientX, clientY) {
-      var rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      var nx = ((clientX - rect.left) / rect.width) * 2 - 1;
-      var ny = ((clientY - rect.top) / rect.height) * 2 - 1;
-      orbitTarget.x = nx * 0.75;
-      orbitTarget.y = -ny * 0.45;
-    }
-
-    canvas.addEventListener('pointerdown', function (ev) {
-      dragging = true;
-      dragOrigin.x = ev.clientX;
-      dragOrigin.y = ev.clientY;
-      dragOrigin.ox = orbitTarget.x;
-      dragOrigin.oy = orbitTarget.y;
-    });
-
-    window.addEventListener('pointerup', function () {
-      dragging = false;
-    });
-
-    canvas.addEventListener('pointermove', function (ev) {
-      if (dragging) {
-        var rect = canvas.getBoundingClientRect();
-        var dx = (ev.clientX - dragOrigin.x) / Math.max(rect.width, 1);
-        var dy = (ev.clientY - dragOrigin.y) / Math.max(rect.height, 1);
-        orbitTarget.x = dragOrigin.ox + dx * 2.4;
-        orbitTarget.y = Math.max(-0.55, Math.min(0.65, dragOrigin.oy - dy * 1.4));
-      } else {
-        updatePointer(ev.clientX, ev.clientY);
-      }
-    });
-
-    canvas.addEventListener('touchmove', function (ev) {
-      if (ev.touches && ev.touches.length > 0) {
-        updatePointer(ev.touches[0].clientX, ev.touches[0].clientY);
-      }
-    }, { passive: true });
-
     var gl = null;
     try {
       gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
@@ -415,7 +352,7 @@
     }
 
     var prog = gl ? createProgram(gl, VERT_SRC, FRAG_SRC) : null;
-    var modeLabel = prog ? 'WebGL2 #version 300 es' : 'Canvas2D Fallback';
+    var modeLabel = prog ? 'WebGL2' : 'Canvas2D';
     var vao = null;
     var loc = null;
     var ctx2d = null;
@@ -439,6 +376,109 @@
     } else {
       ctx2d = canvas.getContext('2d');
     }
+
+    var currentFps = 60;
+
+    function updateFpsPill() {
+      if (fpsPill) {
+        fpsPill.textContent = currentFps + ' FPS · ' + modeLabel + ' · ' + targetBiome.label;
+      }
+    }
+
+    var orbitOffset = { x: 0, y: 0 };
+    var hoverParallax = { x: 0, y: 0 };
+    var orbitVel = { x: 0, y: 0 };
+    var orbitCur = { x: 0, y: 0 };
+    var dragging = false;
+    var lastPtr = { x: 0, y: 0 };
+
+    function setBiome(key) {
+      if (!BIOMES[key]) return;
+      targetBiome = BIOMES[key];
+      for (var i = 0; i < biomeButtons.length; i++) {
+        var btn = biomeButtons[i];
+        var active = btn.getAttribute('data-hero-biome') === key;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      }
+      if (fullscreenLink && targetBiome.playUrl) {
+        fullscreenLink.setAttribute('href', targetBiome.playUrl);
+      }
+      updateFpsPill();
+    }
+
+    for (var b = 0; b < biomeButtons.length; b++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          setBiome(btn.getAttribute('data-hero-biome'));
+        });
+      })(biomeButtons[b]);
+    }
+
+    function updateHoverParallax(clientX, clientY) {
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      var ny = ((clientY - rect.top) / rect.height) * 2 - 1;
+      hoverParallax.x = nx * 0.35;
+      hoverParallax.y = -ny * 0.22;
+    }
+
+    canvas.addEventListener('pointerdown', function (ev) {
+      dragging = true;
+      orbitVel.x = 0;
+      orbitVel.y = 0;
+      lastPtr.x = ev.clientX;
+      lastPtr.y = ev.clientY;
+      if (typeof canvas.setPointerCapture === 'function') {
+        try {
+          canvas.setPointerCapture(ev.pointerId);
+        } catch (_e) {
+          // ignore
+        }
+      }
+    });
+
+    function endDrag(ev) {
+      if (!dragging) return;
+      dragging = false;
+      if (ev && typeof canvas.releasePointerCapture === 'function') {
+        try {
+          canvas.releasePointerCapture(ev.pointerId);
+        } catch (_e) {
+          // ignore
+        }
+      }
+    }
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    canvas.addEventListener('pointermove', function (ev) {
+      if (dragging) {
+        var rect = canvas.getBoundingClientRect();
+        var dx = (ev.clientX - lastPtr.x) / Math.max(rect.width, 1);
+        var dy = (ev.clientY - lastPtr.y) / Math.max(rect.height, 1);
+        lastPtr.x = ev.clientX;
+        lastPtr.y = ev.clientY;
+        orbitOffset.x += dx * 2.6;
+        orbitOffset.y = Math.max(-0.55, Math.min(0.65, orbitOffset.y - dy * 1.55));
+        orbitVel.x = lerp(orbitVel.x, dx * 2.0, 0.55);
+        orbitVel.y = lerp(orbitVel.y, -dy * 1.15, 0.55);
+      } else {
+        updateHoverParallax(ev.clientX, ev.clientY);
+      }
+    });
+
+    canvas.addEventListener('touchmove', function (ev) {
+      if (!dragging && ev.touches && ev.touches.length > 0) {
+        updateHoverParallax(ev.touches[0].clientX, ev.touches[0].clientY);
+      }
+    }, { passive: true });
 
     function syncSize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -524,13 +564,22 @@
     var startMs = performance.now();
     var fpsFrames = 0;
     var fpsLastMs = startMs;
-    var currentFps = 60;
 
     function tick(nowMs) {
       syncSize();
       var t = (nowMs - startMs) * 0.001;
-      orbitCur.x = lerp(orbitCur.x, orbitTarget.x, 0.08);
-      orbitCur.y = lerp(orbitCur.y, orbitTarget.y, 0.08);
+      if (!dragging) {
+        orbitOffset.x += orbitVel.x;
+        orbitOffset.y = Math.max(-0.55, Math.min(0.65, orbitOffset.y + orbitVel.y));
+        orbitVel.x *= 0.92;
+        orbitVel.y *= 0.92;
+        if (Math.abs(orbitVel.x) < 0.0002) orbitVel.x = 0;
+        if (Math.abs(orbitVel.y) < 0.0002) orbitVel.y = 0;
+      }
+      var targetX = orbitOffset.x + hoverParallax.x;
+      var targetY = Math.max(-0.55, Math.min(0.65, orbitOffset.y + hoverParallax.y));
+      orbitCur.x = lerp(orbitCur.x, targetX, dragging ? 0.24 : 0.10);
+      orbitCur.y = lerp(orbitCur.y, targetY, dragging ? 0.24 : 0.10);
 
       lerpVec3(cur.skyTop, cur.skyTop, targetBiome.skyTop, 0.06);
       lerpVec3(cur.skyBot, cur.skyBot, targetBiome.skyBot, 0.06);
@@ -560,19 +609,15 @@
 
       fpsFrames += 1;
       if (nowMs - fpsLastMs >= 600) {
-        currentFps = Math.round((fpsFrames * 1000) / (nowMs - fpsLastMs));
+        currentFps = Math.max(1, Math.round((fpsFrames * 1000) / (nowMs - fpsLastMs)));
         fpsFrames = 0;
         fpsLastMs = nowMs;
-        if (fpsPill) {
-          fpsPill.textContent = currentFps + ' FPS · ' + modeLabel + ' · ' + targetBiome.label;
-        }
+        updateFpsPill();
       }
       window.requestAnimationFrame(tick);
     }
 
-    if (fpsPill) {
-      fpsPill.textContent = '60 FPS · ' + modeLabel + ' · ' + targetBiome.label;
-    }
+    updateFpsPill();
     window.requestAnimationFrame(tick);
   }
 

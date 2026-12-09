@@ -612,6 +612,35 @@ async function main() {
     fs.copyFileSync(srcEdge, path.join(DIST_DIR, edgeFile));
   }
 
+  // Stamp deterministic ?v=<sha8> on relative ES module imports in dist_public_pages/assets/play/*.js
+  // so Cloudflare immutable edge caching always serves the latest 3D world modules.
+  const playAssetsDir = path.join(DIST_DIR, 'assets', 'play');
+  if (fs.existsSync(playAssetsDir)) {
+    const hashFile = (fname) => {
+      const fpath = path.join(playAssetsDir, fname);
+      if (!fs.existsSync(fpath)) return null;
+      return crypto.createHash('sha256').update(fs.readFileSync(fpath)).digest('hex').slice(0, 8);
+    };
+    const stampRelativeImports = (targetFile, depNames) => {
+      const targetPath = path.join(playAssetsDir, targetFile);
+      if (!fs.existsSync(targetPath)) return;
+      let src = fs.readFileSync(targetPath, 'utf8');
+      for (const dep of depNames) {
+        const h = hashFile(dep);
+        if (!h) continue;
+        const escaped = dep.replace(/\./g, '\\.');
+        src = src.replace(
+          new RegExp(`(from\\s+['"]\\.\\/${escaped})(?:\\?v=[0-9a-f]+)?(['"])`, 'g'),
+          `$1?v=${h}$2`
+        );
+      }
+      fs.writeFileSync(targetPath, src, 'utf8');
+    };
+    stampRelativeImports('worlds_pack_a.js', ['showcase_3d_engine.js']);
+    stampRelativeImports('worlds_pack_b.js', ['showcase_3d_engine.js']);
+    stampRelativeImports('arcade_worlds.js', ['showcase_3d_engine.js', 'worlds_pack_a.js', 'worlds_pack_b.js']);
+  }
+
   // Deterministic content-hash cache-busting for immutable /assets/* CSS & JS URLs.
   const assetVersionMap = new Map();
   for (const rel of listFilesRelative(path.join(DIST_DIR, 'assets'))) {
@@ -620,10 +649,13 @@ async function main() {
     assetVersionMap.set(`/assets/${rel}`, `/assets/${rel}?v=${shortHash}`);
   }
   const stampAssetUrls = (html) =>
-    String(html).replace(/((?:href|src)=["'])(\/assets\/[^"'?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(["'])/g, (m, p1, assetPath, p3) => {
-      const stamped = assetVersionMap.get(assetPath);
-      return stamped ? `${p1}${stamped}${p3}` : m;
-    });
+    String(html).replace(
+      /(<(?:script|link)\b[^>]*?\b(?:href|src)\s*=\s*["'])(\/assets\/[^"'?]+\.(?:css|m?js))(?:\?v=[0-9a-f]+)?(["'])/gi,
+      (m, p1, assetPath, p3) => {
+        const stamped = assetVersionMap.get(assetPath);
+        return stamped ? `${p1}${stamped}${p3}` : m;
+      }
+    );
 
   // Homepage drop-in contract: preserve custom homepage if marker is absent.
   const srcIndexPath = path.join(SRC_DIR, 'index.html');

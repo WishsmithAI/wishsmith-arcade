@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Zero-egress R2 playable pack stager, WSH1 (Ed25519 + ML-DSA-65) signer, self-tester, and Wrangler OAuth uploader.
+// Zero-egress R2 playable pack stager (clean-alpha sprites, Smart-GLBs, Godot 4.4.1 WASM/PCK),
+// WSH1 (Ed25519 + ML-DSA-65) signer, self-tester, and Wrangler OAuth uploader.
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PLAYABLE_WORLDS_META } from './portal_templates/play_template.mjs';
@@ -14,14 +16,20 @@ import { PLAYABLE_WORLDS_META } from './portal_templates/play_template.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
+const PANTRY_ASSETS_DIR = path.resolve(REPO_ROOT, '..', 'wishsmith-pantry', 'assets');
 const SITE_CONFIG_PATH = path.join(REPO_ROOT, 'public_portal', 'site_config.json');
 const STAGE_DIR = path.join(os.tmpdir(), 'wishsmith_r2_playable_packs');
+const GODOT_OUT_DIR = path.join(os.tmpdir(), 'wishsmith_godot4_harbor_out');
+const SPRITE_PROCESSOR_PY = path.join(__dirname, 'fix_r2_sprites_alpha.py');
+const GODOT_EXPORTER_MJS = path.join(__dirname, 'export_godot4_bramble_slice.mjs');
+const DEFAULT_PYTHON_EXE = 'C:\\chatterbox-env\\Scripts\\python.exe';
 
 const R2_BUCKET = 'wishsmith-public-packs';
 const WSH1_HEADER_HEX = '5753483101010100';
 const WSH1_DOMAIN = 'wishsmith.provenance/wishsmith-public-packs';
+const MAX_SPRITE_BYTES = 80_000;
 
-// Verified thumbnail sources for each of the 8 flagship playable worlds.
+// Verified fallback thumbnail sources for each of the 8 flagship playable worlds.
 const THUMB_SOURCES = {
   skybridge_ik_mech_3d: 'site/frontier_showcase/screenshots/skybridge_ik_mech_arena.png',
   castle_fortress_voxel: 'site/thumbs/castle_fortress_voxel.png',
@@ -33,7 +41,7 @@ const THUMB_SOURCES = {
   lantern_fox_reading_town: 'site/thumbs/reading_town_portal.png'
 };
 
-// Curated 16 transparent Pantry PNG sprites verified on disk under builds/web/*/sprites/.
+// Curated 16 Pantry PNG sprites processed into clean-alpha 256x256 RGBA via fix_r2_sprites_alpha.py.
 const SPRITE_SOURCES = {
   vehicle_airship_cozy: 'builds/web/airship_sky_glider/sprites/vehicle_airship_cozy.png',
   prop_flag_beacon: 'builds/web/ember_ruins_dash/sprites/prop_flag_beacon.png',
@@ -51,6 +59,34 @@ const SPRITE_SOURCES = {
   animal_clownfish: 'builds/web/coral_garden_ecosystem/sprites/animal_clownfish.png',
   animal_turtle: 'builds/web/axolotl_lagoon_sanctuary/sprites/animal_turtle.png',
   animal_fox: 'builds/web/firefly_lantern_maze/sprites/animal_fox.png'
+};
+
+// Curated 12 CC0-1.0 Smart-GLB 3D models verified on disk under ../wishsmith-pantry/assets/.
+const MODEL_SOURCES = {
+  animal_pug: { rel: 'animals/animal_pug.glb', category: 'animals', license: 'CC0-1.0' },
+  animal_sheep: { rel: 'animals/animal_sheep.glb', category: 'animals', license: 'CC0-1.0' },
+  arch_cottage_a: { rel: 'architecture/arch_cottage_a.glb', category: 'architecture', license: 'CC0-1.0' },
+  medieval_castle_blue: { rel: 'architecture/medieval_castle_blue.glb', category: 'architecture', license: 'CC0-1.0' },
+  vehicle_kart_purple: { rel: 'vehicles/vehicle_kart_purple.glb', category: 'vehicles', license: 'CC0-1.0' },
+  vehicle_kart_green: { rel: 'vehicles/vehicle_kart_green.glb', category: 'vehicles', license: 'CC0-1.0' },
+  space_spaceship_bee: { rel: 'vehicles/space_spaceship_barbarathebee.glb', category: 'vehicles', license: 'CC0-1.0' },
+  prop_coin_gold: { rel: 'props/prop_coin_gold.glb', category: 'props', license: 'CC0-1.0' },
+  prop_flag_beacon: { rel: 'props/prop_flag_beacon.glb', category: 'props', license: 'CC0-1.0' },
+  env_tree_grove: { rel: 'nature/env_tree_grove.glb', category: 'nature', license: 'CC0-1.0' },
+  voxel_coin_block: { rel: 'platformer/voxel_coin_block.glb', category: 'platformer', license: 'CC0-1.0' },
+  platform_grass_round: { rel: 'platformer/platform_grass_round.glb', category: 'platformer', license: 'CC0-1.0' }
+};
+
+// Per-world Smart-GLB model attachments for games/<slug>/pack.json.
+const WORLD_MODELS = {
+  skybridge_ik_mech_3d: ['space_spaceship_bee', 'prop_flag_beacon', 'env_tree_grove'],
+  castle_fortress_voxel: ['medieval_castle_blue', 'arch_cottage_a', 'voxel_coin_block'],
+  canyon_drift_kart: ['vehicle_kart_purple', 'vehicle_kart_green'],
+  starlight_coop_joust: ['prop_coin_gold', 'medieval_castle_blue'],
+  clockwork_domino_foundry: ['prop_flag_beacon', 'voxel_coin_block'],
+  math_quarry_fractions: ['platform_grass_round', 'voxel_coin_block'],
+  biology_food_web_lab: ['animal_sheep', 'env_tree_grove'],
+  lantern_fox_reading_town: ['animal_pug', 'arch_cottage_a', 'env_tree_grove']
 };
 
 // Clean-room per-world gameplay parameters stored in games/<slug>/pack.json.
@@ -116,15 +152,160 @@ function sha256Buffer(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
+function versionedUrl(origin, r2Key, sha256) {
+  return `${origin}/${r2Key}?v=${sha256.slice(0, 8)}`;
+}
+
 function assertValidPng(filePath) {
   if (!fs.existsSync(filePath)) {
     throw new Error(`Missing required PNG asset: ${filePath}`);
   }
   const buf = fs.readFileSync(filePath);
-  if (buf.length < 24 || buf[0] !== 0x89 || buf[1] !== 0x50 || buf[2] !== 0x4e || buf[3] !== 0x47) {
+  if (
+    buf.length < 24 ||
+    buf[0] !== 0x89 ||
+    buf[1] !== 0x50 ||
+    buf[2] !== 0x4e ||
+    buf[3] !== 0x47 ||
+    buf[4] !== 0x0d ||
+    buf[5] !== 0x0a ||
+    buf[6] !== 0x1a ||
+    buf[7] !== 0x0a
+  ) {
     throw new Error(`Invalid PNG header in asset: ${filePath}`);
   }
   return buf;
+}
+
+function assertMagicHeader(filePath, expectedHex, label) {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Missing required ${label} asset: ${filePath}`);
+  }
+  const buf = fs.readFileSync(filePath);
+  const actualHex = buf.subarray(0, expectedHex.length / 2).toString('hex');
+  if (actualHex !== expectedHex) {
+    throw new Error(`Invalid ${label} magic bytes in ${filePath}: expected ${expectedHex}, got ${actualHex}`);
+  }
+  return buf;
+}
+
+function paethPredictor(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  if (pb <= pc) return b;
+  return c;
+}
+
+// Pure-Node PNG IHDR/IDAT/tRNS decoder verifying 256x256 dimensions and alpha===0 at all 4 corners.
+function verifyCleanAlphaSpritePng(assetId, filePath) {
+  const buf = assertValidPng(filePath);
+  if (buf.length > MAX_SPRITE_BYTES) {
+    throw new Error(`Sprite ${assetId} exceeds ${MAX_SPRITE_BYTES} bytes: ${buf.length} B`);
+  }
+
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = -1;
+  let interlace = 0;
+  let trnsChunk = null;
+  const idatChunks = [];
+
+  while (offset + 8 <= buf.length) {
+    const length = buf.readUInt32BE(offset);
+    const type = buf.subarray(offset + 4, offset + 8).toString('ascii');
+    const dataStart = offset + 8;
+    const dataEnd = dataStart + length;
+    if (dataEnd + 4 > buf.length) {
+      throw new Error(`Truncated PNG chunk ${type} in ${assetId}`);
+    }
+    const chunkData = buf.subarray(dataStart, dataEnd);
+    if (type === 'IHDR') {
+      width = chunkData.readUInt32BE(0);
+      height = chunkData.readUInt32BE(4);
+      bitDepth = chunkData[8];
+      colorType = chunkData[9];
+      interlace = chunkData[12];
+    } else if (type === 'tRNS') {
+      trnsChunk = chunkData;
+    } else if (type === 'IDAT') {
+      idatChunks.push(chunkData);
+    } else if (type === 'IEND') {
+      break;
+    }
+    offset = dataEnd + 4;
+  }
+
+  if (width !== 256 || height !== 256) {
+    throw new Error(`Sprite ${assetId} expected 256x256, got ${width}x${height}`);
+  }
+  if (bitDepth !== 8 || interlace !== 0) {
+    throw new Error(`Sprite ${assetId} unsupported PNG depth/interlace (${bitDepth}/${interlace})`);
+  }
+
+  let bpp = 0;
+  if (colorType === 6) bpp = 4; // RGBA
+  else if (colorType === 3) bpp = 1; // Indexed palette (+ tRNS)
+  else if (colorType === 4) bpp = 2; // Grayscale + Alpha
+  else {
+    throw new Error(`Sprite ${assetId} PNG colorType=${colorType} has no alpha channel`);
+  }
+
+  const raw = zlib.inflateSync(Buffer.concat(idatChunks));
+  const rowBytes = width * bpp;
+  const stride = rowBytes + 1;
+  if (raw.length < stride * height) {
+    throw new Error(`Sprite ${assetId} inflated IDAT shorter than expected (${raw.length} < ${stride * height})`);
+  }
+
+  let prevRow = Buffer.alloc(rowBytes);
+  let firstRow = null;
+  let lastRow = null;
+
+  for (let y = 0; y < height; y += 1) {
+    const rowStart = y * stride;
+    const filter = raw[rowStart];
+    const recon = Buffer.alloc(rowBytes);
+    for (let x = 0; x < rowBytes; x += 1) {
+      const val = raw[rowStart + 1 + x];
+      const a = x >= bpp ? recon[x - bpp] : 0;
+      const b = prevRow[x];
+      const c = x >= bpp ? prevRow[x - bpp] : 0;
+      if (filter === 0) recon[x] = val;
+      else if (filter === 1) recon[x] = (val + a) & 0xff;
+      else if (filter === 2) recon[x] = (val + b) & 0xff;
+      else if (filter === 3) recon[x] = (val + ((a + b) >> 1)) & 0xff;
+      else if (filter === 4) recon[x] = (val + paethPredictor(a, b, c)) & 0xff;
+      else throw new Error(`Sprite ${assetId} unknown PNG scanline filter ${filter}`);
+    }
+    if (y === 0) firstRow = recon;
+    if (y === height - 1) lastRow = recon;
+    prevRow = recon;
+  }
+
+  const readAlpha = (row, px) => {
+    if (colorType === 6) return row[px * 4 + 3];
+    if (colorType === 4) return row[px * 2 + 1];
+    const paletteIdx = row[px];
+    if (!trnsChunk || paletteIdx >= trnsChunk.length) return 255;
+    return trnsChunk[paletteIdx];
+  };
+
+  const corners = [
+    readAlpha(firstRow, 0),
+    readAlpha(firstRow, width - 1),
+    readAlpha(lastRow, 0),
+    readAlpha(lastRow, width - 1)
+  ];
+  if (corners.some((a) => a !== 0)) {
+    throw new Error(`Sprite ${assetId} failed Node IHDR/IDAT alpha===0 corner check: [${corners.join(', ')}]`);
+  }
+
+  return { buf, width, height, colorType, corners };
 }
 
 function buildForbiddenTokenPatterns() {
@@ -241,42 +422,178 @@ function verifySignedCatalogObject(catalogObj) {
   return { edOk, mldsaOk };
 }
 
-function stageAllPacks(cfg) {
+function runSpriteAlphaProcessor(spritesOutDir) {
+  const pyExe = process.env.WISHSMITH_PYTHON_EXE || DEFAULT_PYTHON_EXE;
+  if (!fs.existsSync(pyExe)) {
+    throw new Error(`Python executable not found at: ${pyExe}`);
+  }
+  const mappingPath = path.join(STAGE_DIR, '_sprite_sources_map.json');
+  const mapping = {};
+  for (const [assetId, relSrc] of Object.entries(SPRITE_SOURCES)) {
+    const absSrc = path.join(REPO_ROOT, relSrc);
+    if (!fs.existsSync(absSrc)) {
+      throw new Error(`Missing source sprite for ${assetId}: ${absSrc}`);
+    }
+    mapping[assetId] = absSrc;
+  }
+  fs.writeFileSync(mappingPath, JSON.stringify(mapping, null, 2), 'utf8');
+  try {
+    const res = spawnSync(pyExe, [SPRITE_PROCESSOR_PY, '--in-json', mappingPath, '--out-dir', spritesOutDir], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      timeout: 180_000
+    });
+    if (res.status !== 0) {
+      throw new Error(`fix_r2_sprites_alpha.py failed (exit ${res.status}):\n${res.stdout || ''}\n${res.stderr || ''}`);
+    }
+  } finally {
+    fs.rmSync(mappingPath, { force: true });
+  }
+}
+
+function ensureGodotExportArtifacts() {
+  const wasmSrc = path.join(GODOT_OUT_DIR, 'bramble_isles_harbor.wasm');
+  const pckSrc = path.join(GODOT_OUT_DIR, 'bramble_isles_harbor.pck');
+  if (!fs.existsSync(wasmSrc) || !fs.existsSync(pckSrc)) {
+    const res = spawnSync(process.execPath, [GODOT_EXPORTER_MJS, '--out-dir', GODOT_OUT_DIR], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      timeout: 180_000
+    });
+    if (res.status !== 0) {
+      throw new Error(`export_godot4_bramble_slice.mjs failed (exit ${res.status}):\n${res.stdout || ''}\n${res.stderr || ''}`);
+    }
+  }
+  return { wasmSrc, pckSrc };
+}
+
+function stageAllPacks(cfg, options = {}) {
+  const { thumbsDir = null } = options;
+
   fs.rmSync(STAGE_DIR, { recursive: true, force: true });
   fs.mkdirSync(path.join(STAGE_DIR, 'thumbs'), { recursive: true });
   fs.mkdirSync(path.join(STAGE_DIR, 'sprites'), { recursive: true });
+  fs.mkdirSync(path.join(STAGE_DIR, 'models'), { recursive: true });
+  fs.mkdirSync(path.join(STAGE_DIR, 'godot4'), { recursive: true });
   fs.mkdirSync(path.join(STAGE_DIR, 'games'), { recursive: true });
 
   const objects = [];
   const fileSha256 = {};
 
-  // 1. Stage 16 curated Pantry PNG sprites.
+  // 1. Stage & verify 16 clean-alpha 256x256 RGBA sprites via fix_r2_sprites_alpha.py.
+  const spritesOutDir = path.join(STAGE_DIR, 'sprites');
+  runSpriteAlphaProcessor(spritesOutDir);
+
   const spriteInfo = {};
-  for (const [assetId, relSrc] of Object.entries(SPRITE_SOURCES)) {
-    const absSrc = path.join(REPO_ROOT, relSrc);
-    const buf = assertValidPng(absSrc);
+  for (const assetId of Object.keys(SPRITE_SOURCES)) {
     const r2Key = `sprites/${assetId}.png`;
     const dstPath = path.join(STAGE_DIR, r2Key);
-    fs.writeFileSync(dstPath, buf);
-    const digest = sha256Buffer(buf);
+    const verified = verifyCleanAlphaSpritePng(assetId, dstPath);
+    const digest = sha256Buffer(verified.buf);
     fileSha256[r2Key] = digest;
-    spriteInfo[assetId] = { key: r2Key, bytes: buf.length, sha256: digest };
-    objects.push({ key: r2Key, filePath: dstPath, contentType: 'image/png', bytes: buf.length });
+    spriteInfo[assetId] = {
+      key: r2Key,
+      url: versionedUrl(cfg.packsCdnOrigin, r2Key, digest),
+      bytes: verified.buf.length,
+      sha256: digest,
+      width: verified.width,
+      height: verified.height
+    };
+    objects.push({ key: r2Key, filePath: dstPath, contentType: 'image/png', bytes: verified.buf.length });
   }
 
-  // 2. Stage 8 flagship thumbnails & 8 games/<slug>/pack.json manifests.
+  // 2. Stage & verify 12 curated CC0-1.0 Smart-GLB 3D models from ../wishsmith-pantry/assets/.
+  const modelInfo = {};
+  const catalogModels = [];
+  for (const [modelId, meta] of Object.entries(MODEL_SOURCES)) {
+    const absSrc = path.join(PANTRY_ASSETS_DIR, meta.rel);
+    const glbBuf = assertMagicHeader(absSrc, '676c5446', `Smart-GLB (${modelId})`);
+    const r2Key = `models/${modelId}.glb`;
+    const dstPath = path.join(STAGE_DIR, r2Key);
+    fs.writeFileSync(dstPath, glbBuf);
+    const digest = sha256Buffer(glbBuf);
+    const url = versionedUrl(cfg.packsCdnOrigin, r2Key, digest);
+    fileSha256[r2Key] = digest;
+    modelInfo[modelId] = {
+      id: modelId,
+      key: r2Key,
+      path: `/${r2Key}`,
+      url,
+      category: meta.category,
+      license: meta.license,
+      bytes: glbBuf.length,
+      sha256: digest
+    };
+    catalogModels.push({
+      id: modelId,
+      category: meta.category,
+      license: meta.license,
+      url,
+      sha256: digest,
+      bytes: glbBuf.length
+    });
+    objects.push({ key: r2Key, filePath: dstPath, contentType: 'model/gltf-binary', bytes: glbBuf.length });
+  }
+
+  // 3. Stage & verify Godot 4.4.1 WASM + PCK flagship slice.
+  const { wasmSrc, pckSrc } = ensureGodotExportArtifacts();
+  const wasmBuf = assertMagicHeader(wasmSrc, '0061736d', 'Godot 4.4.1 WASM');
+  const pckBuf = assertMagicHeader(pckSrc, '47445043', 'Godot 4.4.1 PCK');
+
+  const wasmKey = 'godot4/bramble_isles_harbor.wasm';
+  const pckKey = 'godot4/bramble_isles_harbor.pck';
+  const wasmDst = path.join(STAGE_DIR, wasmKey);
+  const pckDst = path.join(STAGE_DIR, pckKey);
+  fs.writeFileSync(wasmDst, wasmBuf);
+  fs.writeFileSync(pckDst, pckBuf);
+
+  const wasmSha = sha256Buffer(wasmBuf);
+  const pckSha = sha256Buffer(pckBuf);
+  fileSha256[wasmKey] = wasmSha;
+  fileSha256[pckKey] = pckSha;
+
+  objects.push({ key: wasmKey, filePath: wasmDst, contentType: 'application/wasm', bytes: wasmBuf.length });
+  objects.push({ key: pckKey, filePath: pckDst, contentType: 'application/octet-stream', bytes: pckBuf.length });
+
+  const godot4Slice = {
+    id: 'bramble_isles_harbor',
+    title: 'Bramble Isles: Lantern Harbor 3D',
+    engine: 'Godot 4.4.1-stable (HTML5 WASM no-threads)',
+    license: 'MIT OR Apache-2.0',
+    loader_path: '/assets/vendor/godot4_harbor.js',
+    wasm_url: versionedUrl(cfg.packsCdnOrigin, wasmKey, wasmSha),
+    wasm_sha256: wasmSha,
+    wasm_bytes: wasmBuf.length,
+    pck_url: versionedUrl(cfg.packsCdnOrigin, pckKey, pckSha),
+    pck_sha256: pckSha,
+    pck_bytes: pckBuf.length
+  };
+
+  // 4. Stage 8 flagship thumbnails (supporting optional --thumbs-dir) & 8 games/<slug>/pack.json manifests.
   const catalogPacks = [];
   for (const world of PLAYABLE_WORLDS_META) {
     const slug = world.slug;
-    const thumbRel = THUMB_SOURCES[slug];
-    if (!thumbRel) {
-      throw new Error(`Missing THUMB_SOURCES mapping for slug: ${slug}`);
+    let thumbSrcAbs = null;
+    if (thumbsDir) {
+      const candidate = path.join(thumbsDir, `${slug}.png`);
+      if (fs.existsSync(candidate)) {
+        thumbSrcAbs = candidate;
+      }
     }
-    const thumbBuf = assertValidPng(path.join(REPO_ROOT, thumbRel));
+    if (!thumbSrcAbs) {
+      const thumbRel = THUMB_SOURCES[slug];
+      if (!thumbRel) {
+        throw new Error(`Missing THUMB_SOURCES mapping for slug: ${slug}`);
+      }
+      thumbSrcAbs = path.join(REPO_ROOT, thumbRel);
+    }
+
+    const thumbBuf = assertValidPng(thumbSrcAbs);
     const thumbKey = `thumbs/${slug}.png`;
     const thumbDst = path.join(STAGE_DIR, thumbKey);
     fs.writeFileSync(thumbDst, thumbBuf);
     const thumbSha = sha256Buffer(thumbBuf);
+    const thumbUrl = versionedUrl(cfg.packsCdnOrigin, thumbKey, thumbSha);
     fileSha256[thumbKey] = thumbSha;
     objects.push({ key: thumbKey, filePath: thumbDst, contentType: 'image/png', bytes: thumbBuf.length });
 
@@ -287,9 +604,24 @@ function stageAllPacks(cfg) {
       return {
         id,
         path: `/${spriteInfo[id].key}`,
-        url: `${cfg.packsCdnOrigin}/${spriteInfo[id].key}`,
+        url: spriteInfo[id].url,
         sha256: spriteInfo[id].sha256,
         bytes: spriteInfo[id].bytes
+      };
+    });
+
+    const modelRefs = (WORLD_MODELS[slug] || []).map((id) => {
+      if (!modelInfo[id]) {
+        throw new Error(`World ${slug} references unstaged model: ${id}`);
+      }
+      return {
+        id,
+        path: modelInfo[id].path,
+        url: modelInfo[id].url,
+        category: modelInfo[id].category,
+        license: modelInfo[id].license,
+        sha256: modelInfo[id].sha256,
+        bytes: modelInfo[id].bytes
       };
     });
 
@@ -308,11 +640,12 @@ function stageAllPacks(cfg) {
       level_config: LEVEL_CONFIGS[slug] || {},
       thumbnail: {
         path: `/${thumbKey}`,
-        url: `${cfg.packsCdnOrigin}/${thumbKey}`,
+        url: thumbUrl,
         sha256: thumbSha,
         bytes: thumbBuf.length
       },
-      sprites: spriteRefs
+      sprites: spriteRefs,
+      models: modelRefs
     };
 
     const packSha = sha256Buffer(Buffer.from(JSON.stringify(packCore), 'utf8'));
@@ -334,15 +667,16 @@ function stageAllPacks(cfg) {
       category: world.category,
       engine: world.engine,
       license: 'MIT OR CC0-1.0',
-      pack_url: `${cfg.packsCdnOrigin}/${packKey}`,
+      pack_url: versionedUrl(cfg.packsCdnOrigin, packKey, packFileSha),
       pack_sha256: packFileSha,
-      thumb_url: `${cfg.packsCdnOrigin}/${thumbKey}`,
+      thumb_url: thumbUrl,
       thumb_sha256: thumbSha,
-      sprite_count: spriteRefs.length
+      sprite_count: spriteRefs.length,
+      model_count: modelRefs.length
     });
   }
 
-  // 3. Sign packs_catalog.json with WSH1 (Ed25519 + ML-DSA-65).
+  // 5. Sign packs_catalog.json with WSH1 (Ed25519 + ML-DSA-65).
   const sortedFileSha = {};
   for (const k of Object.keys(fileSha256).sort()) {
     sortedFileSha[k] = fileSha256[k];
@@ -356,7 +690,11 @@ function stageAllPacks(cfg) {
     pack_count: catalogPacks.length,
     thumb_count: PLAYABLE_WORLDS_META.length,
     sprite_count: Object.keys(SPRITE_SOURCES).length,
-    licensing: 'MIT OR CC0-1.0 (Creator Packs & Pantry Sprites) · MIT OR Apache-2.0 (Catalog Runtime)',
+    model_count: Object.keys(MODEL_SOURCES).length,
+    godot4_asset_count: 2,
+    licensing: 'MIT OR CC0-1.0 (Creator Packs, Pantry Sprites & Smart-GLBs) · MIT OR Apache-2.0 (Catalog & Godot Slice)',
+    godot4_slice: godot4Slice,
+    models: catalogModels,
     packs: catalogPacks,
     file_sha256: sortedFileSha
   };
@@ -377,7 +715,7 @@ function stageAllPacks(cfg) {
     bytes: Buffer.byteLength(catalogJson, 'utf8')
   });
 
-  return { objects, signedCatalog };
+  return { objects, signedCatalog, godot4Slice };
 }
 
 function runWranglerOauth(args) {
@@ -392,13 +730,13 @@ function runWranglerOauth(args) {
           cwd: REPO_ROOT,
           encoding: 'utf8',
           env: childEnv,
-          timeout: 120_000
+          timeout: 180_000
         })
       : spawnSync('npx', ['wrangler', ...args], {
           cwd: REPO_ROOT,
           encoding: 'utf8',
           env: childEnv,
-          timeout: 120_000
+          timeout: 180_000
         });
 
   return {
@@ -409,19 +747,30 @@ function runWranglerOauth(args) {
   };
 }
 
+function parseCliArgs(argv) {
+  const isSelfTest = argv.includes('--self-test');
+  const isUpload = argv.includes('--upload');
+  let thumbsDir = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--thumbs-dir' && argv[i + 1]) {
+      thumbsDir = path.resolve(argv[i + 1]);
+      i += 1;
+    }
+  }
+  return { isSelfTest, isUpload, thumbsDir };
+}
+
 function main() {
-  const args = process.argv.slice(2);
-  const isSelfTest = args.includes('--self-test');
-  const isUpload = args.includes('--upload');
+  const { isSelfTest, isUpload, thumbsDir } = parseCliArgs(process.argv.slice(2));
 
   if (!isSelfTest && !isUpload) {
-    console.error('Usage: node scripts/publish_r2_playable_packs.mjs --self-test | --upload');
+    console.error('Usage: node scripts/publish_r2_playable_packs.mjs --self-test | --upload [--thumbs-dir <dir>]');
     process.exit(2);
   }
 
   const cfg = readSiteConfig();
   try {
-    const { objects, signedCatalog } = stageAllPacks(cfg);
+    const { objects, signedCatalog, godot4Slice } = stageAllPacks(cfg, { thumbsDir });
     const totalBytes = objects.reduce((acc, o) => acc + o.bytes, 0);
 
     if (isSelfTest) {
@@ -432,6 +781,12 @@ function main() {
         packCount: PLAYABLE_WORLDS_META.length,
         thumbCount: Object.keys(THUMB_SOURCES).length,
         spriteCount: Object.keys(SPRITE_SOURCES).length,
+        spriteAlphaCornerGate: '16/16_alpha0_verified_node_ihdr_idat',
+        modelCount: Object.keys(MODEL_SOURCES).length,
+        modelMagicGate: '12/12_gltf_676c5446_verified',
+        godot4WasmBytes: godot4Slice.wasm_bytes,
+        godot4PckBytes: godot4Slice.pck_bytes,
+        godot4MagicGate: 'wasm_0061736d_and_pck_47445043_verified',
         totalStagedObjects: objects.length,
         totalStagedBytes: totalBytes,
         wsh1Envelope: signedCatalog.pqc_hybrid_wsh1_attestation.envelope,
