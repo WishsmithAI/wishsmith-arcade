@@ -34,6 +34,8 @@ import {
   ACCESS_TIERS,
   ACCESS_BADGES
 } from './era_pipeline_router.js';
+import { createChronoFeelController, attachChronoFeelStageVisuals } from './chrono_feel_v1.js';
+import { getChronoFeelSpec } from './feel/index.js';
 
 const SLUG = 'bramble_warp_hub_ps1';
 const STORAGE_KEY = 'wishsmith_mc_' + SLUG;
@@ -2764,6 +2766,10 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       calmMode: comfortMode,
       heroMeshes: [hero]
     });
+    const chronoFeelSpec = getChronoFeelSpec('G07');
+    const chronoFeel = createChronoFeelController({ genreId: 'G07', vector: chronoFeelSpec?.vector, calmMode: comfortMode });
+    chronoFeel.initBreadcrumbs({ x: 0, y: 0.9, z: 0 }, { x: 0, z: -1 });
+    const chronoFeelVisuals = attachChronoFeelStageVisuals(THREE, scene, chronoFeel, { accentHex: 0xfbbf24, sparkHex: 0x38bdf8 });
 
     // ========================================================================
     // 14. Public World Instance Interface
@@ -3044,6 +3050,7 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
       },
 
       dispose() {
+        chronoFeelVisuals.dispose();
         eraPipeline.dispose();
         debrisPool.dispose();
         ribbonTrail.dispose();

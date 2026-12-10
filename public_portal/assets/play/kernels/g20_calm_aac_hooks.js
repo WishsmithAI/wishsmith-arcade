@@ -45,6 +45,8 @@ import {
   ACCESS_TIERS,
   ACCESS_BADGES
 } from './era_pipeline_router.js';
+import { createChronoFeelController, attachChronoFeelStageVisuals } from './chrono_feel_v1.js';
+import { getChronoFeelSpec } from './feel/index.js';
 
 export {
   AAC_LEXICON_COUNT,
@@ -1411,6 +1413,10 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
       THREE,
       calmMode: sensoryProfile === 'calm'
     });
+    const chronoFeelSpec = getChronoFeelSpec('G20');
+    const chronoFeel = createChronoFeelController({ genreId: 'G20', vector: chronoFeelSpec?.vector, calmMode: true });
+    chronoFeel.initBreadcrumbs({ x: 0, y: 0.75, z: -1.5 }, { x: 0, z: -1 });
+    const chronoFeelVisuals = attachChronoFeelStageVisuals(THREE, scene, chronoFeel, { accentHex: 0x5eead4, sparkHex: 0xfde047 });
 
     // Sunlit shallow tidepool water with crisp PS2 NearestFilter caustic ripples (gentle 0.45x drift)
     const waterGeo = new THREE.PlaneGeometry(36, 36, 20, 20);
@@ -2126,6 +2132,7 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
 
       dispose() {
         disposed = true;
+        chronoFeelVisuals.dispose();
         eraPipeline.dispose();
         dockHandle?.unmount();
         if (autoCreatedDockWrap && autoCreatedDockWrap.parentNode) {

@@ -36,6 +36,8 @@ import {
   ACCESS_TIERS,
   ACCESS_BADGES
 } from './era_pipeline_router.js';
+import { createChronoFeelController, attachChronoFeelStageVisuals } from './chrono_feel_v1.js';
+import { getChronoFeelSpec } from './feel/index.js';
 
 const MAX_WAYPOINT_RINGS = 12;
 const MAX_THERMALS = 8;
@@ -1294,6 +1296,10 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
       calmMode: comfortMode,
       heroMeshes: [aircraftRig]
     });
+    const chronoFeelSpec = getChronoFeelSpec('G19');
+    const chronoFeel = createChronoFeelController({ genreId: 'G19', vector: chronoFeelSpec?.vector, calmMode: comfortMode });
+    chronoFeel.initBreadcrumbs({ x: 0, y: 76, z: -8 }, { x: 0, z: -1 });
+    const chronoFeelVisuals = attachChronoFeelStageVisuals(THREE, scene, chronoFeel, { accentHex: 0x6ee7f9, sparkHex: 0xfbbf24 });
 
     // 5. Flight State & Atmosphere Interpolation State
     const flightState = {
@@ -2047,6 +2053,7 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
       },
 
       dispose() {
+        chronoFeelVisuals.dispose();
         eraPipeline.dispose();
         flightHud.dispose();
         debrisBurst.dispose();

@@ -915,6 +915,7 @@ async function main() {
       };
       const allKernelDeps = [
         'campaign_cartridge_abi_v1.js',
+        'chrono_feel_v1.js',
         'era_pipeline_router.js',
         'rapier3d_runtime.js',
         'console_juice_bus.js',
@@ -925,6 +926,36 @@ async function main() {
         'g20_aac_lexicon_1200.js',
         'g20_voice_bank_lufs18.js'
       ];
+      const feelDir = path.join(kernelsDir, 'feel');
+      if (fs.existsSync(feelDir)) {
+        const hashFeel = (fname) => {
+          const fpath = path.join(feelDir, fname);
+          if (!fs.existsSync(fpath)) return null;
+          return crypto.createHash('sha256').update(fs.readFileSync(fpath)).digest('hex').slice(0, 8);
+        };
+        const feelIdxPath = path.join(feelDir, 'index.js');
+        if (fs.existsSync(feelIdxPath)) {
+          let fsrc = fs.readFileSync(feelIdxPath, 'utf8');
+          for (const f of fs.readdirSync(feelDir)) {
+            if (!f.endsWith('_feel.js')) continue;
+            const fh = hashFeel(f);
+            if (!fh) continue;
+            const esc = f.replace(/\./g, '\\.');
+            fsrc = fsrc.replace(new RegExp(`(from\\s+['"]\\.\\/${esc})(?:\\?v=[0-9a-f]+)?(['"])`, 'g'), `$1?v=${fh}$2`);
+          }
+          fs.writeFileSync(feelIdxPath, fsrc, 'utf8');
+        }
+        const idxHash = hashFeel('index.js');
+        if (idxHash) {
+          for (const kf of ['shared_16genre_3d_rigs.js', 'voxel_survival_kernel.js', 'corridor_platformer_kernel.js', 'aero_flight_kernel.js', 'g20_calm_aac_hooks.js']) {
+            const tp = path.join(kernelsDir, kf);
+            if (!fs.existsSync(tp)) continue;
+            let s = fs.readFileSync(tp, 'utf8');
+            s = s.replace(/(from\s+['"]\.\/feel\/index\.js)(?:\?v=[0-9a-f]+)?(['"])/g, `$1?v=${idxHash}$2`);
+            fs.writeFileSync(tp, s, 'utf8');
+          }
+        }
+      }
       const allParentDeps = ['showcase_3d_engine.js', 'console_memory_card.js', 'ps2_retro_pipeline.js'];
       for (const kf of [
         'ps2_asset_loader.js',

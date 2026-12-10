@@ -65,7 +65,7 @@ jobs:
 
   ios-26-xcode-validation:
     name: iOS 26.0 SDK (Metal WebGPU WKWebView Jetsam Recovery + StoreKit 2 Swift Check)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     needs: offline-bundle-and-compliance
     steps:
       - uses: actions/checkout@v4

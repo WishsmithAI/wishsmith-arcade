@@ -41,6 +41,8 @@ import {
   ACCESS_TIERS,
   ACCESS_BADGES
 } from './era_pipeline_router.js';
+import { createChronoFeelController, attachChronoFeelStageVisuals } from './chrono_feel_v1.js';
+import { getChronoFeelSpec } from './feel/index.js';
 
 const CX = VOXEL_ABI.CHUNK_X; // 16
 const CY = VOXEL_ABI.CHUNK_Y; // 64
@@ -1670,6 +1672,10 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       calmMode: comfortMode,
       heroMeshes: [playerRig]
     });
+    const chronoFeelSpec = getChronoFeelSpec('G01');
+    const chronoFeel = createChronoFeelController({ genreId: 'G01', vector: chronoFeelSpec?.vector, calmMode: comfortMode });
+    chronoFeel.initBreadcrumbs({ x: 0, y: 24, z: 0 }, { x: 0, z: -1 });
+    const chronoFeelVisuals = attachChronoFeelStageVisuals(THREE, scene, chronoFeel, { accentHex: 0xf59e0b, sparkHex: 0x38bdf8 });
     const elderX = -4.5;
     const elderZ = -5.5;
     const elderY = Math.max(VOXEL_ABI.SEA_LEVEL + 3, 22) + 1;
@@ -3428,6 +3434,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       },
 
       dispose() {
+        chronoFeelVisuals.dispose();
         eraPipeline.dispose();
         meshWorker.dispose();
         clearAllChunks();

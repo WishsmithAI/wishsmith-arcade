@@ -18,6 +18,10 @@ import {
 import {
   applyEraPipeline, notifyPassGateStage1Complete, getChronoEntry, ERA_IDS
 } from './era_pipeline_router.js';
+import {
+  createChronoFeelController, attachChronoFeelStageVisuals, registerHeadlessStepHook
+} from './chrono_feel_v1.js';
+import { getChronoFeelSpec } from './feel/index.js';
 
 const GENRE_HERO60_CAST = Object.freeze({
   G02: { landmark: HERO60_URLS.glasshouse_tree, hero: HERO60_URLS.capybara, companion: HERO60_URLS.red_panda },
@@ -141,6 +145,12 @@ function createRuntime(ctx, cfg) {
 
   const juice = createConsoleJuiceBus({ baseFov: cfg.baseFov || 50, maxBoostFovKick: cfg.maxBoostFovKick || 8, maxShakeRad: cfg.maxShakeRad || 0.045, calmMode: calm });
   const spatial = createSpatialAudioBus({ calmMode: calm });
+  const feelSpec = getChronoFeelSpec(cfg.genreId || 'G02');
+  const feel = createChronoFeelController({ genreId: cfg.genreId || 'G02', vector: feelSpec?.vector, calmMode: calm });
+  feel.initBreadcrumbs({ x: 0, y: 0.7, z: 0 }, { x: 0, z: -1 });
+  const feelVisuals = studio.isWebGL2
+    ? attachChronoFeelStageVisuals(T, studio.scene, feel, { accentHex: pal.accent || 0xfbbf24, sparkHex: pal.partner || 0x38bdf8 })
+    : { sync: () => {}, dispose: () => {} };
   const debris = studio.isWebGL2 ? juice.createPooledDebrisBurst(T, studio.scene, 64) : { spawn: () => {}, update: () => {}, dispose: () => {} };
 
   const tex = (k, c1, c2, rx = 1, ry = 1) => { const x = makePixelTex(k, c1, c2, rx, ry); texs.add(x); return x; };
@@ -280,18 +290,19 @@ function createRuntime(ctx, cfg) {
       geometries: mem.geometries || 0, textures: mem.textures || 0,
       activeGlbCount: glbTracker.getLoadedCount(),
       memory: { geometries: mem.geometries || 0, textures: mem.textures || 0 }, render: { calls, triangles: tris },
+      chronoFeel: { genreId: feel.genreId, coopMode: feel.coopModeType, twist: feelSpec?.signatureTwist || '', stars: feel.getCrestStars() },
       targetScreenPos: { x: 0.5, y: 0.5 }, ...extra
     };
   }
 
-  function setCalm(v) { calm = Boolean(v); juice.setCalmMode(calm); spatial.setCalmMode(calm); eraPipeline?.setCalmMode?.(calm); }
+  function setCalm(v) { calm = Boolean(v); juice.setCalmMode(calm); spatial.setCalmMode(calm); feel.setCalmMode(calm); eraPipeline?.setCalmMode?.(calm); }
   function setCoop(v) { coop = Boolean(v); }
   function flipLang() { lang = lang === 'en' ? 'es' : 'en'; talkNpc(); sfx('marimbaNote', lang === 'es' ? 6 : 3); }
   function dispose() {
     if (dead) return; dead = true;
     for (const fn of cleanups) { try { fn(); } catch (_e) {} }
     if (eraPipeline) { try { eraPipeline.dispose(); } catch (_e) {} eraPipeline = null; }
-    debris.dispose(); juice.dispose(); spatial.dispose();
+    feelVisuals.dispose(); debris.dispose(); juice.dispose(); spatial.dispose();
     if (studio.isWebGL2) studio.dispose();
     for (const s of [texs, mats, geos]) { for (const x of s) { try { x.dispose(); } catch (_e) {} } s.clear(); }
   }
@@ -301,7 +312,7 @@ function createRuntime(ctx, cfg) {
   }
 
   return {
-    studio, juice, spatial, debris, tex, mat, geo, mesh, inst, onClean, glbSlot, setAtmo, talkNpc, initEra, sfx, hud, win, render, info, setCalm, setCoop, flipLang, dispose, stub,
+    studio, juice, spatial, feel, feelSpec, feelVisuals, debris, tex, mat, geo, mesh, inst, onClean, glbSlot, setAtmo, talkNpc, initEra, sfx, hud, win, render, info, setCalm, setCoop, flipLang, dispose, stub,
     get eraPipeline() { return eraPipeline; },
     get gl() { return Boolean(studio.isWebGL2); }, get calm() { return calm; }, get coop() { return coop; },
     get stage() { return stage; }, set stage(v) { stage = clamp(v, 1, maxStage); }, get maxStage() { return maxStage; },
@@ -310,9 +321,16 @@ function createRuntime(ctx, cfg) {
 }
 
 function wrapRig(rt, h) {
+  let feelTimeSec = 0;
   const step = (dt, inp) => {
     const raw = clamp(Number(dt) || 0.016, 0.001, 0.05), fr = rt.juice.consumeFrameDt(raw);
+    feelTimeSec += fr.simDt;
     h.step(fr.simDt, inp || {}, raw, fr.frozen);
+    const p1Pos = { x: 0, y: 0.8, z: 0 };
+    rt.feel.stepCouchSeats(null, p1Pos, fr.simDt);
+    const bHits = rt.feel.stepBreadcrumbs(p1Pos, fr.simDt, feelTimeSec);
+    if (bHits > 0) { rt.score += bHits * 25; rt.sfx('marimbaNote', rt.feel.triggerComboEvent(feelTimeSec).combo % 8); }
+    rt.feelVisuals.sync();
     rt.debris.update(fr.simDt);
     rt.eraPipeline?.update(fr.simDt);
     if (rt.gl) {
@@ -321,6 +339,10 @@ function wrapRig(rt, h) {
       rt.spatial.updateListener([rt.studio.camera.position.x, rt.studio.camera.position.y, rt.studio.camera.position.z], [VF.x, VF.y, VF.z]);
     }
   };
+  registerHeadlessStepHook((dt = 1 / 60, mask = 0) => {
+    step(dt, { up: Boolean(mask & 1), down: Boolean(mask & 2), left: Boolean(mask & 4), right: Boolean(mask & 8), action: Boolean(mask & 16) });
+    return rt.info();
+  });
   const act = (id) => {
     if (id === 'lang-toggle') rt.flipLang();
     else if (id === 'calm-toggle') { rt.setCalm(!rt.calm); rt.sfx('marimbaNote', rt.calm ? 2 : 5); }
