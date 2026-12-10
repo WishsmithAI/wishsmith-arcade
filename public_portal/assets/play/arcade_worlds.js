@@ -294,50 +294,77 @@ function fetchWorldPack(slug, onLoaded) {
 }
 
 // ============================================================================
-// Gamepad Poller (Showcase3DCore.pollGamepad or native fallback)
+// Gamepad Poller (WishsmithInputBus 4-seat primary, Showcase3DCore fallback)
 // ============================================================================
+const GP_EDGE_BUTTONS = [
+  'south', 'east', 'west', 'north', 'lb', 'rb', 'ltPressed', 'rtPressed',
+  'l3', 'r3', 'select', 'start', 'dpadUp', 'dpadDown', 'dpadLeft', 'dpadRight'
+];
+
+function emptyGamepadState() {
+  return {
+    connected: false, id: '', lx: 0, ly: 0, rx: 0, ry: 0, lt: 0, rt: 0,
+    ltPressed: false, rtPressed: false,
+    a: false, b: false, x: false, y: false,
+    south: false, east: false, west: false, north: false,
+    lb: false, rb: false, l3: false, r3: false, select: false, start: false,
+    dpadUp: false, dpadDown: false, dpadLeft: false, dpadRight: false,
+    seats: []
+  };
+}
+
 function readGamepadState() {
-  if (Showcase3DCore && typeof Showcase3DCore.pollGamepad === 'function') {
+  if (typeof window !== 'undefined' && window.WishsmithInputBus && typeof window.WishsmithInputBus.getSeats === 'function') {
     try {
-      const gp = Showcase3DCore.pollGamepad();
-      if (gp && typeof gp === 'object') {
+      const seats = window.WishsmithInputBus.getSeats() || [];
+      const s = seats.find((x) => x && x.connected) || seats[0];
+      if (s) {
         return {
-          connected: Boolean(gp.connected),
-          id: gp.id || 'Gamepad',
-          lx: Number(gp.lx || gp.ax || 0),
-          ly: Number(gp.ly || gp.ay || 0),
-          rx: Number(gp.rx || 0),
-          ry: Number(gp.ry || 0),
-          a: Boolean(gp.a || gp.action),
-          b: Boolean(gp.b || gp.secondary),
-          start: Boolean(gp.start)
+          connected: Boolean(s.connected),
+          id: s.id || 'Gamepad',
+          lx: Number(s.lx || 0),
+          ly: Number(s.ly || 0),
+          rx: Number(s.rx || 0),
+          ry: Number(s.ry || 0),
+          lt: Number(s.lt || 0),
+          rt: Number(s.rt || 0),
+          ltPressed: Boolean(s.ltPressed),
+          rtPressed: Boolean(s.rtPressed),
+          a: Boolean(s.a),
+          b: Boolean(s.b),
+          x: Boolean(s.x),
+          y: Boolean(s.y),
+          south: Boolean(s.south),
+          east: Boolean(s.east),
+          west: Boolean(s.west),
+          north: Boolean(s.north),
+          lb: Boolean(s.lb),
+          rb: Boolean(s.rb),
+          l3: Boolean(s.l3),
+          r3: Boolean(s.r3),
+          select: Boolean(s.select),
+          start: Boolean(s.start),
+          dpadUp: Boolean(s.dpadUp),
+          dpadDown: Boolean(s.dpadDown),
+          dpadLeft: Boolean(s.dpadLeft),
+          dpadRight: Boolean(s.dpadRight),
+          seats
         };
       }
     } catch (_e) {}
   }
-  if (typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function') {
-    return { connected: false, id: '', lx: 0, ly: 0, rx: 0, ry: 0, a: false, b: false, start: false };
+  if (Showcase3DCore && typeof Showcase3DCore.pollGamepad === 'function') {
+    try {
+      const gp = Showcase3DCore.pollGamepad();
+      if (gp && typeof gp === 'object') {
+        const merged = Object.assign(emptyGamepadState(), gp);
+        merged.id = gp.id || gp.name || 'Gamepad';
+        merged.seats = [merged];
+        return merged;
+      }
+    } catch (_e) {}
   }
-  try {
-    const pads = navigator.getGamepads() || [];
-    for (let i = 0; i < pads.length; i++) {
-      const p = pads[i];
-      if (!p || !p.connected) continue;
-      const dead = (v) => (Math.abs(v) < 0.14 ? 0 : v);
-      return {
-        connected: true,
-        id: p.id || 'Gamepad',
-        lx: dead(p.axes[0] || 0),
-        ly: dead(p.axes[1] || 0),
-        rx: dead(p.axes[2] || 0),
-        ry: dead(p.axes[3] || 0),
-        a: Boolean(p.buttons[0] && p.buttons[0].pressed),
-        b: Boolean(p.buttons[1] && p.buttons[1].pressed),
-        start: Boolean(p.buttons[9] && p.buttons[9].pressed)
-      };
-    }
-  } catch (_e) {}
-  return { connected: false, id: '', lx: 0, ly: 0, rx: 0, ry: 0, a: false, b: false, start: false };
+  return emptyGamepadState();
 }
 
 // ============================================================================
@@ -389,8 +416,7 @@ let pointerNdcX = 0;
 let pointerNdcY = 0;
 let pointerNormX = 0.5;
 let pointerNormY = 0.5;
-let prevGpA = false;
-let prevGpB = false;
+let prevGpBtns = Object.create(null);
 let lastGpConnected = null;
 let remixState = { theme: 0, speed: 1.0, title: '', pieces: null, stage: 1 };
 
@@ -638,6 +664,7 @@ function buildWorldContext(canvas, worldDef) {
         if (typeof meta.maxStage === 'number') hudTelemetry.maxStage = meta.maxStage;
         if (typeof meta.stars === 'number') hudTelemetry.stars = meta.stars;
         if (typeof meta.scoreNum === 'number') hudTelemetry.scoreNum = meta.scoreNum;
+        if (typeof meta.activeSlot === 'number') hudTelemetry.activeSlot = meta.activeSlot;
         if (meta.targetScreenPos) hudTelemetry.targetScreenPos = meta.targetScreenPos;
       }
       if (typeof callbacks.onHudUpdate === 'function') {
@@ -674,8 +701,11 @@ function buildWorldContext(canvas, worldDef) {
 }
 
 function buildFrameInput(gp) {
+  const discreteDpad = Boolean(activeWorldDef && activeWorldDef.usesDiscreteDpad);
   const kx = (keyState.ArrowRight || keyState.KeyD ? 1 : 0) - (keyState.ArrowLeft || keyState.KeyA ? 1 : 0);
   const ky = (keyState.ArrowUp || keyState.KeyW ? 1 : 0) - (keyState.ArrowDown || keyState.KeyS ? 1 : 0);
+  const dpx = !discreteDpad && gp.connected ? ((gp.dpadRight ? 1 : 0) - (gp.dpadLeft ? 1 : 0)) : 0;
+  const dpy = !discreteDpad && gp.connected ? ((gp.dpadUp ? 1 : 0) - (gp.dpadDown ? 1 : 0)) : 0;
   let ax = kx;
   let ay = ky;
   if (Math.abs(stickX) > 0.05 || Math.abs(stickY) > 0.05) {
@@ -684,11 +714,19 @@ function buildFrameInput(gp) {
   } else if (gp.connected && (Math.abs(gp.lx) > 0.14 || Math.abs(gp.ly) > 0.14)) {
     ax = gp.lx;
     ay = -gp.ly;
+  } else if (dpx !== 0 || dpy !== 0) {
+    ax = dpx;
+    ay = dpy;
   }
-  const p1Left = Boolean(keyState.KeyA || (!coop2P && keyState.ArrowLeft) || stickX < -0.2);
-  const p1Right = Boolean(keyState.KeyD || (!coop2P && keyState.ArrowRight) || stickX > 0.2);
-  const p1Up = Boolean(keyState.KeyW || (!coop2P && keyState.ArrowUp) || stickY > 0.2);
-  const p1Down = Boolean(keyState.KeyS || (!coop2P && keyState.ArrowDown) || stickY < -0.2);
+  const gpLeft = Boolean(gp.connected && (gp.lx < -0.2 || (!discreteDpad && gp.dpadLeft)));
+  const gpRight = Boolean(gp.connected && (gp.lx > 0.2 || (!discreteDpad && gp.dpadRight)));
+  const gpUp = Boolean(gp.connected && (gp.ly < -0.2 || (!discreteDpad && gp.dpadUp)));
+  const gpDown = Boolean(gp.connected && (gp.ly > 0.2 || (!discreteDpad && gp.dpadDown)));
+  const p1Left = Boolean(keyState.KeyA || (!coop2P && keyState.ArrowLeft) || stickX < -0.2 || gpLeft);
+  const p1Right = Boolean(keyState.KeyD || (!coop2P && keyState.ArrowRight) || stickX > 0.2 || gpRight);
+  const p1Up = Boolean(keyState.KeyW || (!coop2P && keyState.ArrowUp) || stickY > 0.2 || gpUp);
+  const p1Down = Boolean(keyState.KeyS || (!coop2P && keyState.ArrowDown) || stickY < -0.2 || gpDown);
+  const s2 = gp.seats && gp.seats[1] && gp.seats[1].connected ? gp.seats[1] : null;
   const keysView = Object.assign(Object.create(null), keyState);
   keysView.has = (k) => Boolean(keyState[k]);
   const base = {
@@ -699,17 +737,23 @@ function buildFrameInput(gp) {
     right: p1Right,
     up: p1Up,
     down: p1Down,
+    jump: Boolean(keyState.Space || gp.a),
     action: Boolean(keyState.Space || gp.a),
-    secondary: Boolean(keyState.KeyQ || gp.b),
+    attack: Boolean(gp.rtPressed || gp.x),
+    secondary: Boolean(keyState.KeyQ || gp.b || gp.ltPressed),
+    interact: Boolean(keyState.KeyE || gp.x),
+    craft: Boolean(keyState.KeyC || gp.y),
+    sprint: Boolean(keyState.ShiftLeft || keyState.ShiftRight || gp.l3),
     undo: Boolean(keyState.KeyZ),
     hint: Boolean(keyState.KeyH),
-    enter: Boolean(keyState.Enter),
-    orbitLeft: Boolean(keyState.KeyQ),
-    orbitRight: Boolean(keyState.KeyE),
-    p2Left: Boolean(keyState.ArrowLeft),
-    p2Right: Boolean(keyState.ArrowRight),
-    p2Up: Boolean(keyState.ArrowUp),
-    p2Down: Boolean(keyState.ArrowDown),
+    enter: Boolean(keyState.Enter || gp.start),
+    orbitLeft: Boolean(keyState.KeyQ || (gp.connected && gp.rx < -0.25)),
+    orbitRight: Boolean(keyState.KeyE || (gp.connected && gp.rx > 0.25)),
+    p2Left: Boolean(keyState.ArrowLeft || (s2 && (s2.lx < -0.2 || s2.dpadLeft))),
+    p2Right: Boolean(keyState.ArrowRight || (s2 && (s2.lx > 0.2 || s2.dpadRight))),
+    p2Up: Boolean(keyState.ArrowUp || (s2 && (s2.ly < -0.2 || s2.dpadUp))),
+    p2Down: Boolean(keyState.ArrowDown || (s2 && (s2.ly > 0.2 || s2.dpadDown))),
+    p2Action: Boolean(s2 && (s2.a || s2.x || s2.rtPressed)),
     ax: Math.max(-1, Math.min(1, ax)),
     ay: Math.max(-1, Math.min(1, ay)),
     coop: coop2P,
@@ -727,6 +771,46 @@ function buildFrameInput(gp) {
     base[k] = keyState[k];
   }
   return base;
+}
+
+function handleOverlayGamepadButton(btnName) {
+  if (typeof document === 'undefined') return false;
+  const ov = document.getElementById('play-victory-overlay');
+  if (ov && !ov.hidden) {
+    if (btnName === 'south' || btnName === 'start') {
+      const nextBtn = document.getElementById('btn-victory-next');
+      if (nextBtn) nextBtn.click();
+      return true;
+    }
+    if (btnName === 'east') {
+      const repBtn = document.getElementById('btn-victory-replay');
+      if (repBtn) repBtn.click();
+      return true;
+    }
+    return true;
+  }
+  const campfire = document.querySelector('.ws-campfire-overlay');
+  if (campfire && (btnName === 'south' || btnName === 'start')) {
+    const primary = campfire.querySelector('button.btn-primary, button');
+    if (primary) primary.click();
+    return true;
+  }
+  return false;
+}
+
+function dispatchGamepadButtonEdge(btnName, gp) {
+  audio.unlock();
+  if (handleOverlayGamepadButton(btnName)) return;
+  if (!activeInstance) return;
+  if (typeof activeInstance.onGamepadButton === 'function') {
+    activeInstance.onGamepadButton(btnName, gp);
+    return;
+  }
+  if (btnName === 'south') dispatchKeyAction('Space');
+  else if (btnName === 'east') dispatchKeyAction('KeyQ');
+  else if (btnName === 'west') dispatchKeyAction('KeyE');
+  else if (btnName === 'north') dispatchKeyAction('KeyC');
+  else if (btnName === 'start') dispatchKeyAction('Enter');
 }
 
 function startFrameLoop() {
@@ -755,10 +839,16 @@ function startFrameLoop() {
         callbacks.onGamepadStatus(gp.connected, gp.id);
       }
     }
-    if (gp.a && !prevGpA) dispatchKeyAction('Space');
-    if (gp.b && !prevGpB) dispatchKeyAction('KeyQ');
-    prevGpA = gp.a;
-    prevGpB = gp.b;
+    if (gp.connected) {
+      for (let bi = 0; bi < GP_EDGE_BUTTONS.length; bi++) {
+        const bName = GP_EDGE_BUTTONS[bi];
+        const cur = Boolean(gp[bName]);
+        if (cur && !prevGpBtns[bName]) dispatchGamepadButtonEdge(bName, gp);
+        prevGpBtns[bName] = cur;
+      }
+    } else {
+      for (let bi = 0; bi < GP_EDGE_BUTTONS.length; bi++) prevGpBtns[GP_EDGE_BUTTONS[bi]] = false;
+    }
 
     const input = buildFrameInput(gp);
     try {

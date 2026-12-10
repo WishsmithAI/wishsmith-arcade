@@ -2020,6 +2020,18 @@ export const WORLD_CALM_AAC_SANCTUARY_G20 = {
         }
       },
 
+      onGamepadButton(btn) {
+        voiceBank.noteUserGesture();
+        ensureCalmSoundStarted();
+        if (btn === 'south') this.onAction('go');
+        else if (btn === 'east') this.onAction('jump');
+        else if (btn === 'west') this.onAction('aac-build');
+        else if (btn === 'north') this.onAction('aac-together');
+        else if (btn === 'rb') this.onAction('aac-fly');
+        else if (btn === 'lb') this.onAction('aac-celebrate');
+        else if (btn === 'select' || btn === 'dpadUp') this.onAction('lang-toggle');
+      },
+
       onKeyDown(code) {
         if (code === 'Space') {
           const w = getAacEntryById('look') || CALM_AAC_CONFIG_V1.coreWords[0];

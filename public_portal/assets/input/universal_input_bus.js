@@ -55,22 +55,31 @@
     const hatX = !std && axes.length >= 8 ? (axes[6] || 0) : 0;
     const hatY = !std && axes.length >= 8 ? (axes[7] || 0) : 0;
 
+    const south = btnVal(btns, 0) > 0.5, east = btnVal(btns, 1) > 0.5;
+    const west = btnVal(btns, 2) > 0.5, north = btnVal(btns, 3) > 0.5;
+    const lb = btnVal(btns, 4) > 0.5, rb = btnVal(btns, 5) > 0.5;
+    const select = btnVal(btns, 8) > 0.5, start = btnVal(btns, 9) > 0.5;
+    const l3 = btnVal(btns, 10) > 0.5, r3 = btnVal(btns, 11) > 0.5;
+    const dpadUp = btnVal(btns, 12) > 0.5 || hatY < -0.5;
+    const dpadDown = btnVal(btns, 13) > 0.5 || hatY > 0.5;
+    const dpadLeft = btnVal(btns, 14) > 0.5 || hatX < -0.5;
+    const dpadRight = btnVal(btns, 15) > 0.5 || hatX > 0.5;
+    const ltClamped = Math.round(Math.max(0, Math.min(1, lt)) * 1000) / 1000;
+    const rtClamped = Math.round(Math.max(0, Math.min(1, rt)) * 1000) / 1000;
+    const ltPressed = ltClamped > 0.35, rtPressed = rtClamped > 0.35;
+
     return {
       connected: Boolean(gp && gp.connected !== false),
       seat, index: gp ? gp.index : -1, id: (gp && gp.id) || '',
       mapping: std ? 'standard' : (hid ? 'hid-normalized' : 'generic'),
       lx: left.x, ly: left.y, rx: right.x, ry: right.y,
-      lt: Math.round(Math.max(0, Math.min(1, lt)) * 1000) / 1000,
-      rt: Math.round(Math.max(0, Math.min(1, rt)) * 1000) / 1000,
+      lt: ltClamped, rt: rtClamped,
+      a: south, b: east, x: west, y: north,
+      south, east, west, north, lb, rb, ltPressed, rtPressed, l3, r3,
+      select, start, dpadUp, dpadDown, dpadLeft, dpadRight,
       buttons: {
-        south: btnVal(btns, 0) > 0.5, east: btnVal(btns, 1) > 0.5,
-        west: btnVal(btns, 2) > 0.5, north: btnVal(btns, 3) > 0.5,
-        lb: btnVal(btns, 4) > 0.5, rb: btnVal(btns, 5) > 0.5,
-        select: btnVal(btns, 8) > 0.5, start: btnVal(btns, 9) > 0.5,
-        dpadUp: btnVal(btns, 12) > 0.5 || hatY < -0.5,
-        dpadDown: btnVal(btns, 13) > 0.5 || hatY > 0.5,
-        dpadLeft: btnVal(btns, 14) > 0.5 || hatX < -0.5,
-        dpadRight: btnVal(btns, 15) > 0.5 || hatX > 0.5
+        south, east, west, north, lb, rb, ltPressed, rtPressed, l3, r3,
+        select, start, dpadUp, dpadDown, dpadLeft, dpadRight
       }
     };
   }
@@ -256,10 +265,17 @@
     };
   }
 
+  let defaultBus = null;
+  function getDefaultBus() {
+    if (!defaultBus) defaultBus = createInputBus();
+    return defaultBus;
+  }
+
   return Object.freeze({
     DEFAULT_INNER_DZ, DEFAULT_OUTER_DZ, MAX_SEATS,
     FACE_BUTTON_SVGS, TOUCH_GESTURE_SVGS,
     applyRadialDeadzone, normalizeGamepadState, computeZeroRollShake,
-    createVirtualDualThumbsticks, createInputBus
+    createVirtualDualThumbsticks, createInputBus, getDefaultBus,
+    getSeats: () => getDefaultBus().poll()
   });
 });

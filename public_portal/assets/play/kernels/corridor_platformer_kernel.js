@@ -2794,9 +2794,9 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
         const ay = Number(input?.ay || 0) || ((input?.up ? 1 : 0) - (input?.down ? 1 : 0));
 
         const jumpDown = Boolean(input?.action || keys.Space || gp.a);
-        const spinDown = Boolean(keys.KeyX || keys.KeyJ || keys.ShiftLeft || keys.ShiftRight || gp.x || gp.b);
-        const slideDown = Boolean(keys.KeyC || keys.ControlLeft || keys.ControlRight);
-        const enterDown = Boolean(input?.enter || keys.Enter || gp.start);
+        const spinDown = Boolean(keys.KeyX || keys.KeyJ || keys.ShiftLeft || keys.ShiftRight || gp.x || gp.rtPressed);
+        const slideDown = Boolean(keys.KeyC || keys.ControlLeft || keys.ControlRight || gp.b || gp.ltPressed);
+        const enterDown = Boolean(input?.enter || keys.Enter || gp.start || (mode === 'hub' && nearbyPortalIdx >= 0 && (gp.a || gp.y)));
 
         const ctrl = {
           ax: clamp(ax, -1, 1),
@@ -2906,6 +2906,22 @@ export const WORLD_BRAMBLE_WARP_HUB_PS1 = {
           if (spinWindow.trigger()) {
             ctx.audio?.play('turboWhoosh', 0.65);
           }
+        }
+      },
+
+      onGamepadButton(btn) {
+        if (mode === 'hub' && (btn === 'lb' || btn === 'rb')) {
+          activeWorld = ((activeWorld - 1 + (btn === 'rb' ? 1 : 4)) % 5) + 1;
+          saveState.activeWorld = activeWorld;
+          setTargetAtmosphere(activeWorld - 1);
+          refreshHubVisuals();
+          ctx.audio?.play('marimbaNote', activeWorld);
+          showBanner(`World ${activeWorld}: ${PLATFORMER_ABI.WORLDS[activeWorld - 1].name}`, 2.0);
+        } else if (btn === 'select' || (btn === 'north' && mode === 'level')) {
+          enterHub(true);
+          ctx.audio?.play('chime');
+        } else if (btn === 'r3') {
+          this.onAction('psx-shader');
         }
       },
 

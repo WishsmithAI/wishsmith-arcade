@@ -1565,24 +1565,30 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
         const gp = input.gamepad || {};
         let pitchIn = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
         let rollIn = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
-        const yawIn = (keys.KeyE ? -1 : 0) + (keys.KeyQ ? 1 : 0);
+        let yawIn = (keys.KeyE ? -1 : 0) + (keys.KeyQ ? 1 : 0);
 
         if (gp.connected) {
           if (Math.abs(gp.ly || 0) > 0.14) pitchIn = clamp(gp.ly, -1, 1);
           if (Math.abs(gp.lx || 0) > 0.14) rollIn = clamp(gp.lx, -1, 1);
+          const gpYaw = (gp.lb ? 1 : 0) - (gp.rb ? 1 : 0) - (Math.abs(gp.rx || 0) > 0.16 ? gp.rx : 0);
+          if (Math.abs(gpYaw) > 0.05) yawIn = clamp(gpYaw, -1, 1);
         } else if (mouseActive && Math.abs(pitchIn) < 0.05 && Math.abs(rollIn) < 0.05) {
           rollIn = clamp(mouseSteerX * 1.1, -1, 1);
           pitchIn = clamp(-mouseSteerY * 0.9, -1, 1);
         }
 
-        // Throttle adjustment (Shift/KeyR up, KeyF/Control down)
+        // Throttle adjustment (Shift/KeyR/RT up, KeyF/Control/LT down)
         let throttle = flightState.throttle;
         if (keys.ShiftLeft || keys.ShiftRight || keys.KeyR) throttle = clamp(throttle + clampedRawDt * 0.45, 0.18, 1.0);
         if (keys.ControlLeft || keys.KeyF) throttle = clamp(throttle - clampedRawDt * 0.45, 0.18, 1.0);
+        if (gp.connected) {
+          if ((gp.rt || 0) > 0.12) throttle = clamp(throttle + gp.rt * clampedRawDt * 0.65, 0.18, 1.0);
+          if ((gp.lt || 0) > 0.12) throttle = clamp(throttle - gp.lt * clampedRawDt * 0.65, 0.18, 1.0);
+        }
 
         if (boostHeldTimer > 0) boostHeldTimer = Math.max(0, boostHeldTimer - clampedRawDt);
-        const boost = Boolean(keys.Space || input.action || boostHeldTimer > 0);
-        const airbrake = Boolean(keys.KeyB);
+        const boost = Boolean(keys.Space || input.action || boostHeldTimer > 0 || (gp.connected && (gp.a || (gp.rt || 0) > 0.88)));
+        const airbrake = Boolean(keys.KeyB || (gp.connected && (gp.b || (gp.lt || 0) > 0.65)));
 
         const activeAircraft = AERO_AIRCRAFT_ROSTER[activeAircraftIdx];
         const controls = { pitchIn, rollIn, yawIn, throttle, boost, airbrake };
@@ -1935,6 +1941,21 @@ export const WORLD_SKYBRIDGE_ACE_WING_PS2 = {
           victory: clearedSet.size >= campaign.totalSorties,
           extraHud: `${mercyAssistActive ? '✦ Assist · ' : ''}${hardcoreMode ? 'Hardcore · ' : ''}${clearedSet.size}/20 Cleared`
         });
+      },
+
+      onGamepadButton(btn) {
+        if (btn === 'north' || btn === 'r3') {
+          this.onAction('cam-toggle');
+        } else if (btn === 'west') {
+          this.onAction('cycle-aircraft');
+        } else if (btn === 'select') {
+          this.onAction('lang-toggle');
+        } else if (btn === 'dpadRight') {
+          this.onAction('next-sortie');
+        } else if (btn === 'dpadLeft') {
+          loadSortie((sortieIdx + campaign.totalSorties - 1) % campaign.totalSorties);
+          ctx.audio?.play('marimbaNote', 2);
+        }
       },
 
       onKeyDown(code) {

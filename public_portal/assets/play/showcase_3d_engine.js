@@ -1235,18 +1235,75 @@ export function loadPantryGlb(url) {
 }
 
 export function pollGamepad() {
+  if (typeof window !== 'undefined' && window.WishsmithInputBus && typeof window.WishsmithInputBus.getSeats === 'function') {
+    try {
+      const seats = window.WishsmithInputBus.getSeats() || [];
+      const s = seats.find((x) => x && x.connected) || seats[0];
+      if (s) {
+        return {
+          connected: Boolean(s.connected),
+          name: s.id || '',
+          id: s.id || '',
+          lx: Number(s.lx || 0),
+          ly: Number(s.ly || 0),
+          rx: Number(s.rx || 0),
+          ry: Number(s.ry || 0),
+          lt: Number(s.lt || 0),
+          rt: Number(s.rt || 0),
+          ltPressed: Boolean(s.ltPressed),
+          rtPressed: Boolean(s.rtPressed),
+          a: Boolean(s.a),
+          b: Boolean(s.b),
+          x: Boolean(s.x),
+          y: Boolean(s.y),
+          south: Boolean(s.south),
+          east: Boolean(s.east),
+          west: Boolean(s.west),
+          north: Boolean(s.north),
+          lb: Boolean(s.lb),
+          rb: Boolean(s.rb),
+          l3: Boolean(s.l3),
+          r3: Boolean(s.r3),
+          select: Boolean(s.select),
+          start: Boolean(s.start),
+          dpadUp: Boolean(s.dpadUp),
+          dpadDown: Boolean(s.dpadDown),
+          dpadLeft: Boolean(s.dpadLeft),
+          dpadRight: Boolean(s.dpadRight)
+        };
+      }
+    } catch (_) {}
+  }
   const state = {
     connected: false,
     name: '',
+    id: '',
     lx: 0,
     ly: 0,
     rx: 0,
     ry: 0,
+    lt: 0,
+    rt: 0,
+    ltPressed: false,
+    rtPressed: false,
     a: false,
     b: false,
     x: false,
     y: false,
-    start: false
+    south: false,
+    east: false,
+    west: false,
+    north: false,
+    lb: false,
+    rb: false,
+    l3: false,
+    r3: false,
+    select: false,
+    start: false,
+    dpadUp: false,
+    dpadDown: false,
+    dpadLeft: false,
+    dpadRight: false
   };
   if (typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function') {
     return state;
@@ -1263,20 +1320,36 @@ export function pollGamepad() {
     if (!gp || !gp.connected) continue;
     state.connected = true;
     state.name = gp.id || 'Gamepad';
+    state.id = state.name;
     const ax = gp.axes || [];
     const btn = gp.buttons || [];
-    const pressed = (idx) => Boolean(btn[idx] && (btn[idx].pressed || btn[idx].value > 0.5));
-    const dpadX = (pressed(15) ? 1 : 0) - (pressed(14) ? 1 : 0);
-    const dpadY = (pressed(13) ? 1 : 0) - (pressed(12) ? 1 : 0);
-    state.lx = Math.max(-1, Math.min(1, dz(ax[0]) + dpadX));
-    state.ly = Math.max(-1, Math.min(1, dz(ax[1]) + dpadY));
+    const val = (idx) => {
+      const b = btn[idx];
+      return !b ? 0 : (typeof b === 'number' ? b : (b.pressed ? Math.max(1, b.value || 1) : (b.value || 0)));
+    };
+    const pressed = (idx) => val(idx) > 0.5;
+    state.lx = Math.max(-1, Math.min(1, dz(ax[0])));
+    state.ly = Math.max(-1, Math.min(1, dz(ax[1])));
     state.rx = dz(ax[2]);
     state.ry = dz(ax[3]);
-    state.a = pressed(0);
-    state.b = pressed(1);
-    state.x = pressed(2);
-    state.y = pressed(3);
+    state.lt = Math.max(0, Math.min(1, val(6)));
+    state.rt = Math.max(0, Math.min(1, val(7)));
+    state.ltPressed = state.lt > 0.35;
+    state.rtPressed = state.rt > 0.35;
+    state.a = state.south = pressed(0);
+    state.b = state.east = pressed(1);
+    state.x = state.west = pressed(2);
+    state.y = state.north = pressed(3);
+    state.lb = pressed(4);
+    state.rb = pressed(5);
+    state.select = pressed(8);
     state.start = pressed(9);
+    state.l3 = pressed(10);
+    state.r3 = pressed(11);
+    state.dpadUp = pressed(12);
+    state.dpadDown = pressed(13);
+    state.dpadLeft = pressed(14);
+    state.dpadRight = pressed(15);
     break;
   }
   return state;

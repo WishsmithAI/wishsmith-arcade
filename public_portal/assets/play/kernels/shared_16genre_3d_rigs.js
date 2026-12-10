@@ -352,7 +352,9 @@ function wrapRig(rt, h) {
   const gi = () => rt.info(h.info ? h.info() : {});
   return {
     step, update: step, render: () => rt.render(), resize: (w, ht) => rt.studio.resize(w, ht),
-    triggerAction: act, onAction: act, onKeyDown: (c) => h.key?.(c), onPointerDown: (x, y) => h.ptr?.(x, y), onPointerMove: () => {},
+    triggerAction: act, onAction: act, onKeyDown: (c) => h.key?.(c),
+    onGamepadButton: (btn, gp) => { if (btn === 'select') rt.flipLang(); else h.pad?.(btn, gp); },
+    onPointerDown: (x, y) => h.ptr?.(x, y), onPointerMove: () => {},
     setComfort: (v) => rt.setCalm(v), setCoop: (v) => rt.setCoop(v), reset: () => h.reset?.(), nextStage: () => h.next?.(),
     getInfo: gi, getStats: gi, dispose: () => rt.dispose()
   };
@@ -440,11 +442,14 @@ export function createSplineRacerRig(ctx, cfg) {
   return wrapRig(rt, {
     step(dt, inp) {
       t += dt; water.update(t); if (!rt.calm) lapT += dt;
-      const { mx, mz } = axes(inp), acc = mz < -0.1 ? 1 : mz > 0.2 ? -0.6 : 0.45;
-      if ((inp.secondary || Math.abs(mx) > 0.65) && spd > 0.03) drift = clamp(drift + dt * 0.85, 0, 1.5);
+      const gp = inp.gamepad || {};
+      const { mx, mz } = axes(inp);
+      const gpThrottle = gp.connected ? ((gp.rt > 0.15 ? gp.rt : 0) - (gp.lt > 0.15 ? gp.lt * 0.75 : 0)) : 0;
+      const acc = gpThrottle !== 0 ? gpThrottle : (mz < -0.1 ? 1 : mz > 0.2 ? -0.6 : 0.45);
+      if ((inp.secondary || gp.b || gp.rb || Math.abs(mx) > 0.65) && spd > 0.03) drift = clamp(drift + dt * 0.85, 0, 1.5);
       else if (drift > 0.45) { boost = Math.max(boost, 0.95); drift = 0; rt.sfx('turboWhoosh', 1, kart.position, 'metal'); rt.juice.addTrauma(0.28); rt.juice.triggerGamepadRumble({ durationMs: 110, weakMagnitude: 0.4, strongMagnitude: 0.6 }); }
       else drift = Math.max(0, drift - dt * 0.6);
-      if (inp.action && boost <= 0.1) { boost = 0.85; rt.sfx('turboWhoosh', 1, kart.position, 'metal'); rt.juice.triggerGamepadRumble({ durationMs: 90, weakMagnitude: 0.35, strongMagnitude: 0.5 }); }
+      if ((inp.action || gp.x) && boost <= 0.1) { boost = 0.85; rt.sfx('turboWhoosh', 1, kart.position, 'metal'); rt.juice.triggerGamepadRumble({ durationMs: 90, weakMagnitude: 0.35, strongMagnitude: 0.5 }); }
 
       boost = Math.max(0, boost - dt);
       spd = clamp(spd + acc * dt * 0.048, 0.012, (rt.calm ? 0.044 : 0.056) * (boost > 0 ? 1.42 : 1));
@@ -476,7 +481,9 @@ export function createSplineRacerRig(ctx, cfg) {
       if (id === 'boost') { boost = 1.1; rt.sfx('turboWhoosh', 1, kart.position, 'metal'); rt.juice.addTrauma(0.25); rt.juice.triggerGamepadRumble({ durationMs: 100, weakMagnitude: 0.4, strongMagnitude: 0.65 }); }
       else if (id === 'cam-toggle') { bumpCam = !bumpCam; rt.sfx('marimbaNote', bumpCam ? 6 : 3); }
     },
-    key(c) { if (c === 'KeyC') bumpCam = !bumpCam; }, reset, next() { rt.stage = (rt.stage % rt.maxStage) + 1; reset(); },
+    key(c) { if (c === 'KeyC') bumpCam = !bumpCam; },
+    pad(btn) { if (btn === 'north' || btn === 'r3') { bumpCam = !bumpCam; rt.sfx('marimbaNote', bumpCam ? 6 : 3); } },
+    reset, next() { rt.stage = (rt.stage % rt.maxStage) + 1; reset(); },
     info: () => ({ lap, totalLaps: 3, speedKmh: Math.round(spd * 2600) })
   });
 }
@@ -641,6 +648,12 @@ export function createIsometricTacticalRig(ctx, cfg) {
       }
     },
     key(c) { if (c === 'Space' || c === 'Enter') place(pads[cIdx]); else if (c === 'Digit1') sel = 0; else if (c === 'Digit2') sel = 1; else if (c === 'Digit3') sel = 2; },
+    pad(btn) {
+      if (btn === 'south' || btn === 'rtPressed') place(pads[cIdx]);
+      else if (btn === 'lb') { sel = (sel + 2) % 3; rt.sfx('marimbaNote', sel + 2); }
+      else if (btn === 'rb' || btn === 'west') { sel = (sel + 1) % 3; rt.sfx('marimbaNote', sel + 2); }
+      else if (btn === 'north') { spawnU(); spawnU(); spawnU(); rt.sfx('chime', 1); }
+    },
     act(id) { if (id === 'build-pad') place(pads[cIdx]); else if (id === 'cycle-module') { sel = (sel + 1) % 3; rt.sfx('marimbaNote', sel + 2); } else if (id === 'wave-surge') { spawnU(); spawnU(); spawnU(); rt.sfx('chime', 1); } },
     reset: () => rebuild(rt.stage), next() { rt.stage = (rt.stage % rt.maxStage) + 1; rebuild(rt.stage); },
     info: () => ({ builtCount: built.size, resources: res, progress: done, goalTarget: goal })
@@ -731,7 +744,7 @@ export function createActionHubRig(ctx, cfg) {
       hero.position.set(body.x, 0, body.z); hero.rotation.y = face; hero.animate?.(t, len > 0.05 ? 1 : 0);
       sh.position.set(body.x, 0.04, body.z); lm.rotation.y += dt * 0.7; npc.rotation.y = Math.atan2(body.x - npc.position.x, body.z - npc.position.z);
 
-      if (inp.action) actNow();
+      if (inp.action || inp.attack) actNow();
       const st = aw.step(dt);
       ring.position.set(body.x, 0.15, body.z); ring.material.opacity = st === 'active' ? 0.65 : st === 'startup' ? 0.25 : 0; ring.scale.setScalar(st === 'active' ? 1.15 : 0.7);
       if (cone) {
@@ -768,6 +781,10 @@ export function createActionHubRig(ctx, cfg) {
       rt.hud(`${lb} ${got}/${goal} · ${rt.score} pts`, banner, npc.position);
     },
     key(c) { if (c === 'Space' || c === 'KeyE') actNow(); else if (c === 'KeyT') { banner = rt.talkNpc(cfg.npcId || 'lantern_keeper'); rt.sfx('chime', 1, npc.position, 'crystal'); } },
+    pad(btn) {
+      if (btn === 'south' || btn === 'west' || btn === 'rtPressed') actNow();
+      else if (btn === 'north' || btn === 'east') { banner = rt.talkNpc(cfg.npcId || 'lantern_keeper'); rt.sfx('chime', 1, npc.position, 'crystal'); }
+    },
     ptr: actNow, act(id) { if (id === 'primary-act') actNow(); else if (id === 'talk-npc') { banner = rt.talkNpc(cfg.npcId || 'lantern_keeper'); rt.sfx('chime', 1, npc.position, 'crystal'); } },
     reset: init, next() { rt.stage = (rt.stage % rt.maxStage) + 1; init(); },
     info: () => ({ collected: got, goalCount: goal, actionState: aw.getState(), npcBanner: banner })
@@ -856,6 +873,7 @@ export function createSidePlaneRig(ctx, cfg) {
 
       hero.position.set(body.x, body.y, 0); hero.rotation.y = dir > 0 ? Math.PI * 0.5 : -Math.PI * 0.5; hero.animate?.(t, Math.abs(body.vx) > 0.3 ? 1 : 0);
       sh.position.set(body.x, Math.max(-0.02, body.groundY + 0.04), 0);
+      if (inp.attack && (aw.getState() === 'idle' || aw.canCancel())) attack();
       const st = aw.step(dt); keyM.rotation.y += dt * 2.4;
       if (!hasKey && Math.hypot(body.x - keyM.position.x, body.y + 0.7 - keyM.position.y) < 1.8) {
         hasKey = true; keyM.visible = false; rt.score += 300; rt.debris.spawn(keyM.position, 0xfacc15, 18, 6); rt.sfx('crystalChime', 1, keyM.position, 'crystal');
@@ -882,6 +900,10 @@ export function createSidePlaneRig(ctx, cfg) {
       rt.hud(`${hasKey ? 'Key Held' : 'Find Key'} · Foes ${foes.filter((f) => f.on).length} · ${rt.score} pts`, `Corridor ${rt.stage}/${rt.maxStage} · Jump [Space] · ${blaster ? 'Fire' : 'Cleave'} [E/Click]`, hasKey ? gate.position : keyM.position);
     },
     key(c) { if (c === 'Space' || c === 'KeyW' || c === 'ArrowUp') jBuf = 125; else if (c === 'KeyE' || c === 'KeyF' || c === 'KeyQ') attack(); },
+    pad(btn) {
+      if (btn === 'south') jBuf = 125;
+      else if (btn === 'west' || btn === 'east' || btn === 'rtPressed') attack();
+    },
     ptr: attack, act(id) { if (id === 'jump') jBuf = 125; else if (id === 'attack') attack(); },
     reset, next() { rt.stage = (rt.stage % rt.maxStage) + 1; reset(); }, info: () => ({ hasKey, coyoteMs: Math.round(coy) })
   });
@@ -1002,6 +1024,12 @@ export function createTactileDioramaRig(ctx, cfg) {
     },
     ptr(x, y) { raycaster.setFromCamera(new T.Vector2(x, y), camera); const h = raycaster.intersectObjects(tks.map((k) => k.m), false); if (h.length) sel = h[0].object.userData.idx || 0; push(); },
     key(c) { if (c === 'Space') push(); else if (c === 'Tab' || c === 'KeyE') { sel = (sel + 1) % Math.max(1, tks.length); rt.sfx('marimbaNote', sel + 2); } else if (c === 'KeyZ') undo(); },
+    pad(btn) {
+      if (btn === 'south' || btn === 'rtPressed') push();
+      else if (btn === 'lb') { sel = (sel + Math.max(1, tks.length) - 1) % Math.max(1, tks.length); rt.sfx('marimbaNote', sel + 2); }
+      else if (btn === 'rb' || btn === 'west') { sel = (sel + 1) % Math.max(1, tks.length); rt.sfx('marimbaNote', sel + 2); }
+      else if (btn === 'east' || btn === 'north') undo();
+    },
     act(id) { if (id === 'impulse-play') push(); else if (id === 'cycle-piece') { sel = (sel + 1) % Math.max(1, tks.length); rt.sfx('marimbaNote', sel + 3); } else if (id === 'undo-move') undo(); },
     reset: () => build(rt.stage), next() { rt.stage = (rt.stage % rt.maxStage) + 1; build(rt.stage); },
     info: () => ({ moves, solvedCount: solved, totalGoals: goals.length })
@@ -1075,7 +1103,8 @@ export function createCoopPhysicsArenaRig(ctx, cfg) {
       p1.vx = lerp(p1.vx, clamp(ix1, -1, 1) * 9, Math.min(1, dt * 8)); p1.vz = lerp(p1.vz, clamp(iz1, -1, 1) * 9, Math.min(1, dt * 8)); p1.x += p1.vx * dt; p1.z += p1.vz * dt;
 
       const tp = plates[(pair * 2 + 1) % plates.length];
-      if (rt.coop) {
+      const seat2Connected = Boolean(inp.gamepad && inp.gamepad.seats && inp.gamepad.seats[1] && inp.gamepad.seats[1].connected);
+      if (rt.coop || seat2Connected) {
         p2.vx = lerp(p2.vx, ((inp.p2Right ? 1 : 0) - (inp.p2Left ? 1 : 0)) * 9, Math.min(1, dt * 8));
         p2.vz = lerp(p2.vz, ((inp.p2Down ? 1 : 0) - (inp.p2Up ? 1 : 0)) * 9, Math.min(1, dt * 8));
       } else {
@@ -1116,6 +1145,11 @@ export function createCoopPhysicsArenaRig(ctx, cfg) {
       rt.hud(`Sync ${hits}/${goal} · ${rt.score} pts`, `${rt.coop ? '2P Co-Op' : '1P + Buddy AI'} · Atmo Ch.${atmo + 1} · Space Dash`, pA.m.position);
     },
     key(c) { if (c === 'Space') pulse(); else if (c === 'KeyV') { atmo = (atmo + 1) % 5; rt.setAtmo('platformer', atmo); rt.sfx('marimbaNote', atmo + 2); } },
+    pad(btn) {
+      if (btn === 'south' || btn === 'west' || btn === 'rtPressed') pulse();
+      else if (btn === 'north') { atmo = (atmo + 1) % 5; rt.setAtmo('platformer', atmo); rt.sfx('marimbaNote', atmo + 2); }
+      else if (btn === 'east') { rt.setCoop(!rt.coop); rt.sfx('chime', 1); }
+    },
     ptr: pulse,
     act(id) {
       if (id === 'coop-pulse') pulse();

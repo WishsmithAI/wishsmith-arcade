@@ -1392,7 +1392,8 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
   category: '3D Voxel Survival',
   engine: 'three-webgl2',
   players: '1P · First/3rd-Person · WebWorker Greedy Voxels',
-  controlsHint: 'WASD move · Space jump · Click mine / Right-click place · Q/E turn · 1-6 hotbar · C craft · V camera',
+  usesDiscreteDpad: true,
+  controlsHint: 'Gamepad: L-Stick Move · R-Stick Look · A Jump · RT/X Mine & Attack · LT/B Place · LB/RB Hotbar · D-Pad L/R Recipes · Y Craft · D-Pad Up Interact/Shrine · L3 Sprint · R3 1P/3P | KB/M: WASD · Space · Click · 1-6 · C · V',
   materials: HOTBAR_SLOTS.map((s) => ({ id: s.id, label: s.label, color: s.color })),
   actions: [
     { id: 'craft-next', label: '⚒ Craft Next [C]' },
@@ -2075,6 +2076,9 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
 
     let thirdPerson = false;
     let activeSlot = 0; // 0..5 hotbar
+    let selectedRecipeIdx = 0;
+    let gamepadSprintToggle = false;
+    let placeRepeatCd = 0;
     let dayTimeS = 72; // start in bright morning
     let currentBiomeIdx = 0;
     let smoothBiomeF = 0;
@@ -2366,18 +2370,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       return RECIPES[RECIPES.length - 1];
     }
 
-    function craftNextUnlocked() {
-      const r = findNextCraftableRecipe();
-      if (!r) {
-        const goal = findNextGoalRecipe();
-        const reqs = Object.entries(goal.inputs)
-          .map(([k, v]) => `${k} ${inventory[k] || 0}/${v}`)
-          .join(', ');
-        showBanner(`Need for ${goal.id.replace('rcp_', '')}: ${reqs}`);
-        ctx.audio?.play('bump', 0.6);
-        return false;
-      }
-
+    function executeCraftRecipe(r) {
       for (const [k, need] of Object.entries(r.inputs)) {
         inventory[k] = (inventory[k] || 0) - need;
       }
@@ -2405,6 +2398,82 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
       const outLabel = Object.entries(r.outputs).map(([k, v]) => `${v}x ${k}`).join(', ');
       showBanner(`Crafted [Tier ${r.tier}]: ${outLabel}!`);
       saveMemoryCard(true);
+      return true;
+    }
+
+    function craftNextUnlocked() {
+      const r = findNextCraftableRecipe();
+      if (!r) {
+        const goal = findNextGoalRecipe();
+        const reqs = Object.entries(goal.inputs)
+          .map(([k, v]) => `${k} ${inventory[k] || 0}/${v}`)
+          .join(', ');
+        showBanner(`Need for ${goal.id.replace('rcp_', '')}: ${reqs}`);
+        ctx.audio?.play('bump', 0.6);
+        return false;
+      }
+      return executeCraftRecipe(r);
+    }
+
+    function cycleRecipeSelection(delta) {
+      if (!RECIPES.length) return;
+      selectedRecipeIdx = (selectedRecipeIdx + delta + RECIPES.length) % RECIPES.length;
+      const r = RECIPES[selectedRecipeIdx];
+      const reqs = Object.entries(r.inputs)
+        .map(([k, v]) => `${k} ${inventory[k] || 0}/${v}`)
+        .join(', ');
+      const ready = canCraftRecipe(r);
+      const stNote = unlockedStations.has(r.station) ? '' : ` · Needs ${r.station}`;
+      showBanner(
+        `Recipe ${selectedRecipeIdx + 1}/${RECIPES.length} [T${r.tier}] ${r.id.replace('rcp_', '')}: ${reqs}${stNote} ${ready ? '[READY: Press Y]' : ''}`,
+        4.2
+      );
+      ctx.audio?.play('marimbaNote', selectedRecipeIdx);
+    }
+
+    function craftSelectedOrNext() {
+      const sel = RECIPES[selectedRecipeIdx];
+      if (sel && canCraftRecipe(sel)) {
+        return executeCraftRecipe(sel);
+      }
+      if (craftNextUnlocked()) return true;
+      if (sel) {
+        const reqs = Object.entries(sel.inputs)
+          .map(([k, v]) => `${k} ${inventory[k] || 0}/${v}`)
+          .join(', ');
+        showBanner(`Need for ${sel.id.replace('rcp_', '')}: ${reqs}`, 3.8);
+      }
+      return false;
+    }
+
+    function interactContext() {
+      const dElder = Math.hypot(player.x - elderX, player.z - elderZ);
+      if (dElder < 5.2) {
+        const dLine = evaluateHubNpcDialogue(
+          'voxel_village_elder',
+          { bossesDefeated: defeatedBosses.size, craftingTier, closeCalls, lastEvent: lastDeedEvent },
+          lang
+        );
+        showBanner(dLine.text, 4.4);
+        ctx.audio?.play('chime');
+        return true;
+      }
+      if (hitTarget.hit && getBlockWorld(...hitTarget.block) === 15) {
+        return awakenNearestShrineBoss();
+      }
+      for (let i = 0; i < SHRINE_LOCATIONS.length; i++) {
+        const sh = SHRINE_LOCATIONS[i];
+        if (!defeatedBosses.has(sh.boss.id) && Math.hypot(player.x - sh.wx, player.z - sh.wz) < 8.5) {
+          return awakenNearestShrineBoss();
+        }
+      }
+      const dBench = Math.hypot(player.x - (-2.5), player.z - (-5.5));
+      if (dBench < 4.8) {
+        return craftSelectedOrNext();
+      }
+      const bag = `Bag: timber ${inventory.timber || 0} · fiber ${inventory.fiber || 0} · stone ${inventory.stone || 0} · torch ${inventory.torch || 0} · shard ${inventory.amber_shard || 0}`;
+      showBanner(`${bag} · D-Pad L/R Recipes · Y Craft`, 4.0);
+      ctx.audio?.play('marimbaNote', 3);
       return true;
     }
 
@@ -3101,12 +3170,13 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
           player.pitch = clamp(player.pitch - gp.ry * 1.6 * simDt, -1.25, 1.25);
         }
 
-        // Movement vector in camera horizontal basis
-        const moveF = (input?.up ? 1 : 0) - (input?.down ? 1 : 0);
-        const moveS = (input?.right ? 1 : 0) - (input?.left ? 1 : 0);
-        const sprinting = Boolean(keys?.has?.('ShiftLeft') || keys?.has?.('ShiftRight'));
-        const inWater = getBlockWorld(Math.floor(player.x), Math.floor(player.y + 0.4), Math.floor(player.z)) === 13;
-        const moveSpeed = inWater ? 3.8 : sprinting ? 8.2 : 5.6;
+        // Movement vector in camera horizontal basis (proportional Left-Stick analog + Keyboard)
+        const kbF = (keys?.has?.('KeyW') || (!coopMode && keys?.has?.('ArrowUp')) ? 1 : 0) - (keys?.has?.('KeyS') || (!coopMode && keys?.has?.('ArrowDown')) ? 1 : 0);
+        const kbS = (keys?.has?.('KeyD') || (!coopMode && keys?.has?.('ArrowRight')) ? 1 : 0) - (keys?.has?.('KeyA') || (!coopMode && keys?.has?.('ArrowLeft')) ? 1 : 0);
+        const anaF = Number.isFinite(input?.ay) && Math.abs(input.ay) > 0.05 ? input.ay : ((input?.up ? 1 : 0) - (input?.down ? 1 : 0));
+        const anaS = Number.isFinite(input?.ax) && Math.abs(input.ax) > 0.05 ? input.ax : ((input?.right ? 1 : 0) - (input?.left ? 1 : 0));
+        const moveF = Math.abs(anaF) > Math.abs(kbF) ? anaF : kbF;
+        const moveS = Math.abs(anaS) > Math.abs(kbS) ? anaS : kbS;
 
         const fwdX = -Math.sin(player.yaw);
         const fwdZ = -Math.cos(player.yaw);
@@ -3115,29 +3185,49 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
         let dirX = fwdX * moveF + rightX * moveS;
         let dirZ = fwdZ * moveF + rightZ * moveS;
         const len = Math.hypot(dirX, dirZ);
-        if (len > 0.01) {
+        if (len > 1.0) {
           dirX /= len;
           dirZ /= len;
         }
+        if (len < 0.08) gamepadSprintToggle = false;
+        const sprinting = Boolean(keys?.has?.('ShiftLeft') || keys?.has?.('ShiftRight') || input?.sprint || gamepadSprintToggle);
+        const inWater = getBlockWorld(Math.floor(player.x), Math.floor(player.y + 0.4), Math.floor(player.z)) === 13;
+        const moveSpeed = inWater ? 3.8 : sprinting ? 8.2 : 5.6;
 
         player.vx = dirX * moveSpeed;
         player.vz = dirZ * moveSpeed;
 
-        // Gravity, swimming buoyancy & coyote jump
+        // Gravity, swimming buoyancy & coyote jump (Space or Gamepad A)
+        const jumpInput = Boolean(keys?.has?.('Space') || input?.jump || input?.action || gp?.a);
         if (inWater) {
           player.vy = clamp(player.vy - 6.5 * simDt, -3.5, 4.8);
-          if (keys?.has?.('Space') || input?.jump) player.vy = 4.6;
+          if (jumpInput) player.vy = 4.6;
         } else {
           player.vy -= 22.0 * simDt;
           if (player.grounded) player.coyoteT = 0.12;
           else player.coyoteT = Math.max(0, player.coyoteT - simDt);
 
-          if ((keys?.has?.('Space') || input?.jump) && player.coyoteT > 0) {
+          if (jumpInput && player.coyoteT > 0) {
             player.vy = 8.4;
             player.grounded = false;
             player.coyoteT = 0;
             ctx.audio?.play('jump');
           }
+        }
+
+        // Continuous gamepad hold-to-mine (RT or held X) & hold-to-place cooldown (LT)
+        if (placeRepeatCd > 0) placeRepeatCd = Math.max(0, placeRepeatCd - simDt);
+        if (gp.connected && (gp.rtPressed || (gp.x && hitTarget.hit))) {
+          if (swingWindow.getState() === 'idle' || swingWindow.canCancel()) {
+            swingWindow.trigger();
+            tryDamageEnemiesInArc();
+          }
+          if (hitTarget.hit) {
+            mineTargetBlock(simDt * 2.4);
+          }
+        }
+        if (gp.connected && gp.ltPressed && placeRepeatCd <= 0) {
+          if (placeFromHotbar()) placeRepeatCd = 0.24;
         }
 
         // Deterministic Swept-Capsule Voxel Collision
@@ -3284,6 +3374,7 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
           maxStage,
           stars,
           scoreNum,
+          activeSlot,
           medal: stars >= 3 ? 'Gold' : stars === 2 ? 'Silver' : 'Bronze',
           victory,
           extraHud: `${slotMeta.label}${slotCount} · Tier ${craftingTier} · ${thirdPerson ? '3P' : '1P'} · ${daylight > 0.42 ? '☀' : '☾'}`
@@ -3334,6 +3425,52 @@ export const WORLD_VOXEL_FRONTIER_PS2 = {
         isPointerDragging = false;
         prevPointerX = null;
         prevPointerY = null;
+      },
+
+      onGamepadButton(btn) {
+        if (btn === 'lb') {
+          activeSlot = (activeSlot + HOTBAR_SLOTS.length - 1) % HOTBAR_SLOTS.length;
+          ctx.audio?.play('marimbaNote', activeSlot);
+          const sm = HOTBAR_SLOTS[activeSlot];
+          showBanner(`Hotbar: ${sm.label}${sm.itemKey ? ` (${inventory[sm.itemKey] || 0})` : ''}`, 1.8);
+        } else if (btn === 'rb') {
+          activeSlot = (activeSlot + 1) % HOTBAR_SLOTS.length;
+          ctx.audio?.play('marimbaNote', activeSlot);
+          const sm = HOTBAR_SLOTS[activeSlot];
+          showBanner(`Hotbar: ${sm.label}${sm.itemKey ? ` (${inventory[sm.itemKey] || 0})` : ''}`, 1.8);
+        } else if (btn === 'rtPressed') {
+          triggerPrimarySwing();
+        } else if (btn === 'ltPressed' || btn === 'east') {
+          placeFromHotbar();
+          placeRepeatCd = 0.26;
+        } else if (btn === 'west') {
+          const nearNpcOrBench =
+            Math.hypot(player.x - elderX, player.z - elderZ) < 4.8 ||
+            Math.hypot(player.x - (-2.5), player.z - (-5.5)) < 4.2;
+          if (nearNpcOrBench && !activeBoss.active) {
+            interactContext();
+          } else {
+            triggerPrimarySwing();
+          }
+        } else if (btn === 'north') {
+          craftSelectedOrNext();
+        } else if (btn === 'dpadLeft') {
+          cycleRecipeSelection(-1);
+        } else if (btn === 'dpadRight') {
+          cycleRecipeSelection(1);
+        } else if (btn === 'dpadUp') {
+          interactContext();
+        } else if (btn === 'dpadDown') {
+          awakenNearestShrineBoss();
+        } else if (btn === 'l3') {
+          gamepadSprintToggle = !gamepadSprintToggle;
+          showBanner(gamepadSprintToggle ? 'Sprint: ON' : 'Sprint: OFF', 1.4);
+        } else if (btn === 'r3' || btn === 'select') {
+          thirdPerson = !thirdPerson;
+          showBanner(thirdPerson ? 'Camera: 3rd-Person' : 'Camera: First-Person', 1.8);
+        } else if (btn === 'start') {
+          saveMemoryCard(false);
+        }
       },
 
       onKeyDown(code) {

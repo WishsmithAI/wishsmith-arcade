@@ -527,6 +527,15 @@
           lastHudSub = subText;
           setText('play-hud-sub', subText);
         }
+        if (tel && typeof tel.activeSlot === 'number') {
+          var matBar = document.getElementById('play-materials-bar');
+          if (matBar && !matBar.hidden) {
+            var swatches = matBar.querySelectorAll('.play-swatch-btn');
+            for (var si = 0; si < swatches.length; si++) {
+              swatches[si].classList.toggle('is-selected', si === tel.activeSlot);
+            }
+          }
+        }
         updateStageAndMedal(tel);
       },
       onWorldChanged: function (meta, packRes) {
