@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-FileCopyrightText: Copyright (c) 2026 Nathan Chandler (Wishsmith AI)
+// SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Zero-disruption Cloudflare Pages + R2 deployer with Email Routing DNS preservation lock.
 
@@ -435,13 +435,74 @@ async function main() {
       report.r2.corsSetExit = corsSet.status;
       report.r2.corsVerified = corsList.status === 0 && corsList.stdout.includes('https://wishsmith.ai');
 
-      // Upload signed PROVENANCE.json as packs_health.json canary.
+      // Upload signed PROVENANCE.json as packs_health.json canary + packs.wishsmith.ai root index.html / index.json + troupe/wishpacks.
       const provFile = path.join(DIST_DIR, 'disclosures', 'PROVENANCE.json');
       const putObj = runWrangler(
         ['r2', 'object', 'put', `${R2_BUCKET}/packs_health.json`, '--file', provFile, '--content-type', 'application/json', '--remote'],
         wranglerOpts(accountId)
       );
       report.r2.objectPutExit = putObj.status;
+
+      // Publish 200 OK root catalog index at https://packs.wishsmith.ai/ (index.html + index.json).
+      const packsIndexJsonPath = path.join(LOGS_DIR, 'packs_root_index.json');
+      const packsIndexHtmlPath = path.join(LOGS_DIR, 'packs_root_index.html');
+      const troupeCacheDir = path.resolve(REPO_ROOT, '..', 'wishsmith-forge', 'cache', 'troupe_v1_glb');
+      const wishpacksCacheDir = path.resolve(REPO_ROOT, '..', 'wishsmith-forge', 'cache', 'wishpacks_v1');
+      const troupeFiles = fs.existsSync(troupeCacheDir) ? fs.readdirSync(troupeCacheDir).filter((f) => f.endsWith('.glb')).sort() : [];
+      const wishpackFiles = fs.existsSync(wishpacksCacheDir) ? fs.readdirSync(wishpacksCacheDir).filter((f) => f.endsWith('.wishpack.json')).sort() : [];
+      const packsCatalog = {
+        schema: 'wishsmith.packs.catalog.v1',
+        origin: `https://${PACKS_DOMAIN}`,
+        updatedAt: new Date().toISOString(),
+        health: '/packs_health.json',
+        troupe_v1: troupeFiles.map((f) => `/troupe/v1/${f}`),
+        wishpacks_v1: wishpackFiles.map((f) => `/wishpacks/v1/${f}`)
+      };
+      fs.writeFileSync(packsIndexJsonPath, JSON.stringify(packsCatalog, null, 2) + '\n', 'utf8');
+      fs.writeFileSync(
+        packsIndexHtmlPath,
+        `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wishsmith Packs CDN</title></head><body style="font-family:system-ui;background:#0b1020;color:#f4f6fb;padding:2rem"><h1>Wishsmith Signed Packs CDN</h1><p>Zero-egress clean-room asset mirror for <a style="color:#6ee7f9" href="https://wishsmith.ai/">wishsmith.ai</a>.</p><ul><li><a style="color:#f6c95d" href="/index.json">index.json</a></li><li><a style="color:#f6c95d" href="/packs_health.json">packs_health.json (WSH1 PQC)</a></li></ul><p>Troupe Rigs: ${troupeFiles.length} &middot; Wishpacks: ${wishpackFiles.length}</p></body></html>\n`,
+        'utf8'
+      );
+      runWrangler(['r2', 'object', 'put', `${R2_BUCKET}/index.html`, '--file', packsIndexHtmlPath, '--content-type', 'text/html; charset=utf-8', '--remote'], wranglerOpts(accountId));
+      runWrangler(['r2', 'object', 'put', `${R2_BUCKET}/index.json`, '--file', packsIndexJsonPath, '--content-type', 'application/json', '--remote'], wranglerOpts(accountId));
+
+      let troupeUploaded = 0;
+      for (const f of troupeFiles) {
+        const up = runWrangler(['r2', 'object', 'put', `${R2_BUCKET}/troupe/v1/${f}`, '--file', path.join(troupeCacheDir, f), '--content-type', 'model/gltf-binary', '--remote'], wranglerOpts(accountId));
+        if (up.status === 0) troupeUploaded++;
+      }
+      let wishpacksUploaded = 0;
+      for (const f of wishpackFiles) {
+        const up = runWrangler(['r2', 'object', 'put', `${R2_BUCKET}/wishpacks/v1/${f}`, '--file', path.join(wishpacksCacheDir, f), '--content-type', 'application/json', '--remote'], wranglerOpts(accountId));
+        if (up.status === 0) wishpacksUploaded++;
+      }
+      report.r2.troupeUploaded = troupeUploaded;
+      report.r2.wishpacksUploaded = wishpacksUploaded;
+
+      // Upsert Cloudflare Zone URL Rewrite Rule so GET https://packs.wishsmith.ai/ -> /index.html (200 OK).
+      try {
+        const rwRes = await cfApi(tokens.accountToken || tokens.dnsToken, `/zones/${zoneId}/rulesets/phases/http_request_transform/entrypoint`, {
+          method: 'PUT',
+          body: {
+            description: 'Wishsmith Packs CDN root index rewrite',
+            rules: [
+              {
+                action: 'rewrite',
+                action_parameters: { uri: { path: { value: '/index.html' } } },
+                expression: '(http.host eq "packs.wishsmith.ai" and http.request.uri.path eq "/")',
+                description: 'Serve packs.wishsmith.ai root / as /index.html (200 OK)',
+                enabled: true
+              }
+            ]
+          }
+        });
+        report.r2.rootRewriteRuleOk = rwRes.ok;
+      } catch (e) {
+        report.r2.rootRewriteRuleOk = false;
+        report.r2.rootRewriteNote = String(e?.message || e).slice(0, 200);
+      }
+
       report.r2.status = corsSet.status === 0 && putObj.status === 0 ? 'provisioned' : 'partial';
       if (putObj.status !== 0) report.r2.objectPutNote = putObj.combined.slice(0, 400);
     }

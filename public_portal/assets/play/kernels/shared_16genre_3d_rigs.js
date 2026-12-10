@@ -61,7 +61,7 @@ function makePixelTex(kind, c1Hex = 0x5aa864, c2Hex = 0x2e4b3c, rx = 1, ry = 1) 
     return tex;
   }
   const sz = 256, data = new Uint8Array(sz * sz * 4), c1 = new T.Color(c1Hex), c2 = new T.Color(c2Hex);
-  // Ensure lively PS1/PS2 contrast even when a genre supplies moody dark palettes
+  // Ensure lively 4-Era 3D contrast even when a genre supplies moody dark palettes
   const lum1 = c1.r * 0.299 + c1.g * 0.587 + c1.b * 0.114;
   const lum2 = c2.r * 0.299 + c2.g * 0.587 + c2.b * 0.114;
   if (lum1 < 0.28) c1.lerp(new T.Color(0x93c5fd), 0.34);
@@ -70,7 +70,7 @@ function makePixelTex(kind, c1Hex = 0x5aa864, c2Hex = 0x2e4b3c, rx = 1, ry = 1) 
   const rng = rng32((c1Hex ^ (c2Hex << 3) ^ kind.length * 997) >>> 0);
   for (let y = 0; y < sz; y++) {
     for (let x = 0; x < sz; x++) {
-      const px = x >> 2, py = y >> 2; // Crisp 4x4 texel PS1/PS2 pixel blocks at native 256x256 resolution
+      const px = x >> 2, py = y >> 2; // Crisp 4x4 texel 4-Era 3D pixel blocks at native 256x256 resolution
       let m = 0, sh = (rng() - 0.5) * 0.13;
       if (kind === 'check' || kind === 'tile') {
         m = (((px >> 3) ^ (py >> 3)) & 1) ? 0.88 : 0.10;

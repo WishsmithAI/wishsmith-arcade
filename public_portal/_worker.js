@@ -337,8 +337,16 @@ export default {
       });
     }
 
-    // Public static assets & pages.
+    // Public static assets & pages with real HTTP 404 enforcement on unknown paths.
     const resp = await env.ASSETS.fetch(request);
+    if (resp.status === 404) {
+      const notFoundResp = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString(), { method: 'GET' }));
+      const headers = new Headers(notFoundResp.headers);
+      headers.set('Content-Type', 'text/html; charset=utf-8');
+      headers.set('Cache-Control', 'public, max-age=0, must-revalidate, no-transform');
+      for (const [k, v] of Object.entries(COI_SECURITY_HEADERS)) headers.set(k, v);
+      return new Response(notFoundResp.status === 200 ? notFoundResp.body : 'Not Found', { status: 404, headers });
+    }
     const contentType = (resp.headers.get('content-type') || '').toLowerCase();
     const isHtml = contentType.includes('text/html');
     const isPagesDev = host.endsWith('.pages.dev');

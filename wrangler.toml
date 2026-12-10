@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Cloudflare Pages configuration (standalone Worker observability.logs.invocation_logs=false lives in wrangler.workers.toml).
+
+name = "wishsmith-public-portal"
+pages_build_output_dir = "dist_public_pages"
+compatibility_date = "2026-12-01"

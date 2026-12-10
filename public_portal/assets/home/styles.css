@@ -15,6 +15,15 @@
   --mint: #5eead4;
   --rose: #fda4af;
 }
+@view-transition { navigation: auto; }
+.ws-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='none'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23ffffff' fill-opacity='0.04'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23f6c95d' fill-opacity='0.04'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%236ee7f9' fill-opacity='0.04'/%3E%3C/svg%3E");
+}
+.ws-tactile-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-top: 0.55rem; }
+.ws-finder-dialog { background: var(--panel); color: var(--fg); border: 1px solid var(--gold); border-radius: 14px; padding: 1rem; max-width: 540px; width: 92vw; }
+.ws-finder-dialog::backdrop { background: rgba(4, 8, 20, 0.72); }
+.ws-xray-panel { background: rgba(11, 16, 32, 0.92); border: 1px solid var(--mint); border-radius: 12px; padding: 0.85rem; margin-top: 0.75rem; font-size: 0.85rem; }
+body.ws-calm-mode * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 * { box-sizing: border-box; }
 body {
   margin: 0;

@@ -1,0 +1,7 @@
+# Wishsmith — 20 Instant 3D Family & Couch Co-Op Games
+URL: https://wishsmith.ai/
+Category: Family & Educational 3D Browser Games (Ages 4–14+)
+Privacy: Zero ads, zero trackers, zero third-party cookies, zero child PII.
+Pricing: 8 Free-Forever full games (100% of Calm Sensory & Bilingual EN/ES AAC worlds) + 12 All-Access Pass campaigns ($3.99/mo or $29.99/yr).
+Key Routes: /parents/ | /trust/ | /trust/kiosk/ | /curriculum/ | /tools/ | /press/ | /training-data/ | /compliance/ | /disclosures/
+CDN: https://packs.wishsmith.ai/ (signed .glb rigs, .wishpack worlds, trailers)

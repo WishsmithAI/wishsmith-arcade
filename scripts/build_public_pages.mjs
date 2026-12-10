@@ -915,6 +915,7 @@ async function main() {
       };
       const allKernelDeps = [
         'campaign_cartridge_abi_v1.js',
+        'character_troupe_rig_v1.mjs',
         'chrono_feel_v1.js',
         'era_pipeline_router.js',
         'rapier3d_runtime.js',
@@ -1042,6 +1043,69 @@ async function main() {
   writeBoth('.well-known/security.txt', renderSecurityTxt(cfg));
   writeBoth('robots.txt', renderRobotsTxt(cfg));
   writeBoth('sitemap.xml', renderSitemapXml(cfg, manifest));
+
+  // Website v3.0: /llms.txt, real HTTP 404.html + offline.html (Spark Hopper), /tools/, /press/, /trust/kiosk/.
+  const llmsTxt = [
+    '# Wishsmith — 20 Instant 3D Family & Couch Co-Op Games',
+    'URL: https://wishsmith.ai/',
+    'Category: Family & Educational 3D Browser Games (Ages 4–14+)',
+    'Privacy: Zero ads, zero trackers, zero third-party cookies, zero child PII.',
+    'Pricing: 8 Free-Forever full games (100% of Calm Sensory & Bilingual EN/ES AAC worlds) + 12 All-Access Pass campaigns ($3.99/mo or $29.99/yr).',
+    'Key Routes: /parents/ | /trust/ | /trust/kiosk/ | /curriculum/ | /tools/ | /press/ | /training-data/ | /compliance/ | /disclosures/',
+    'CDN: https://packs.wishsmith.ai/ (signed .glb rigs, .wishpack worlds, trailers)'
+  ].join('\n') + '\n';
+  writeBoth('llms.txt', llmsTxt);
+
+  const renderHopperPage = (mode) => {
+    const isOffline = mode === 'offline';
+    const title = isOffline ? 'Offline Arcade — Wishsmith' : '404 Not Found — Wishsmith';
+    const heading = isOffline ? 'You Are Offline — Play Star-Anvil Spark Hopper' : '404 — That Cartridge Slot Is Empty';
+    const sub = isOffline
+      ? 'No Wi-Fi needed! Tap or press Space to hop sparks while your connection returns.'
+      : 'That route does not exist on wishsmith.ai. Play a quick round of Star-Anvil Spark Hopper or jump back home.';
+    return `<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${escapeHtml(cfg.entityName)} -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" /><title>${title}</title>
+<link rel="stylesheet" href="/assets/home/styles.css" /></head>
+<body class="ws-paper-grain"><header>${renderTopNav(cfg, '')}<h1>${heading}</h1><p class="subtitle">${sub}</p></header>
+<main><section class="wing"><canvas id="spark-hopper-canvas" width="640" height="220" class="hero-viewport" aria-label="Star-Anvil Spark Hopper mini-game"></canvas>
+<div class="ws-tactile-bar"><span class="badge gold">Score: <strong id="hopper-score">0</strong></span>
+<button type="button" id="hopper-calm-btn" class="btn-link">Calm Pace: OFF</button>
+<a class="btn-link btn-primary" href="/">Return to Wishsmith Home</a></div></section></main>
+${renderFooter(cfg)}<script src="/assets/home/spark_hopper.js" defer></script></body></html>\n`;
+  };
+  writeBoth('404.html', stampAssetUrls(renderHopperPage('404')));
+  writeBoth('offline.html', stampAssetUrls(renderHopperPage('offline')));
+
+  const renderCompactInfoPage = (routeKey, title, heading, bodyHtml) => `<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 ${escapeHtml(cfg.entityName)} -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="wishsmith-kid-safe" content="true" /><title>${escapeHtml(title)}</title>
+<link rel="stylesheet" href="/assets/home/styles.css" /></head>
+<body class="ws-paper-grain"><header>${renderTopNav(cfg, routeKey)}<h1>${escapeHtml(heading)}</h1></header>
+<main><section class="wing">${bodyHtml}</section></main>${renderFooter(cfg)}</body></html>\n`;
+
+  writeBoth('tools/index.html', stampAssetUrls(renderCompactInfoPage(
+    'tools',
+    'Family & Classroom Tools — Wishsmith',
+    'Family, School & Offline Arcade Tools',
+    '<p>Zero-tracking utilities for parents and educators: offline 3-slot <code>.wshmc</code> Memory Card export, 1-click Calm Sensory mode (&le; -23 LUFS, zero flash &gt; 2 Hz), and Bilingual EN/ES (<em>t&uacute;</em>) Core-Word AAC boards.</p><p><a class="btn-link btn-primary" href="/parents/">Open Parents &amp; Calm Portal</a> <a class="btn-link" href="/trust/kiosk/">Live Privacy Kiosk</a></p>'
+  )));
+  writeBoth('press/index.html', stampAssetUrls(renderCompactInfoPage(
+    'press',
+    'Press Kit & Brand Facts — Wishsmith',
+    'Wishsmith Press Kit & Verified Media Facts',
+    '<p><strong>Games that don&rsquo;t watch back.</strong> 20 instant 3D browser games spanning four classic-to-modern visual eras, 1&ndash;4 player couch co-op, 8 Free-Forever titles, and zero child data collection.</p><p>High-resolution 1200x630 art cards, WSH1 post-quantum provenance JSON, and clean-room disclosures: <a href="/disclosures/PROVENANCE.json">PROVENANCE.json</a> &middot; <a href="/trust/">Trust Center</a> &middot; <a href="mailto:support@wishsmith.ai">support@wishsmith.ai</a>.</p>'
+  )));
+  writeBoth('trust/kiosk/index.html', stampAssetUrls(renderCompactInfoPage(
+    'trust',
+    'Honest Network X-Ray Kiosk — Wishsmith',
+    'Zero-Creep Live Network X-Ray Kiosk',
+    '<p>Every request made by <code>wishsmith.ai</code> stays strictly first-party (<code>wishsmith.ai</code> and <code>packs.wishsmith.ai</code>). Zero analytics beacons, zero ad SDKs, zero third-party fonts, and zero Cloudflare invocation logs.</p><div id="ws-xray-panel" class="ws-xray-panel"><strong>Live Browser Audit:</strong> Open DevTools Network tab or return to <a href="/">Home</a> and click <em>Network X-Ray</em> to inspect <code>performance.getEntriesByType(&quot;resource&quot;)</code> in real time.</div>'
+  )));
 
   // Sign entire dist_public_pages/ manifest with WSH1 (Ed25519 + ML-DSA-65).
   const provenance = buildSignedProvenance(cfg, DIST_DIR);

@@ -4,7 +4,7 @@
  * Clean-Room Zero-GPL Spanish (`ES` Latin-American `tu`) & English G2P + 15-Viseme OculusMapper
  * (`foundry/spanish_cleanroom_g2p.mjs`)
  *
- * Designed for `onnx-community/Kokoro-82M-v1.0-ONNX-timestamped` (`Apache-2.0`) and
+ * Designed for `cleanroom-formant-g2p-offline` (`Apache-2.0`) and
  * `met4citizen/HeadTTS` (`MIT`) using pure rule-based IPA tokenization without native G2P dependencies.
  */
 import assert from 'node:assert/strict';

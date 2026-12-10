@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Standalone Cloudflare Worker serving 200 OK root index at https://packs.wishsmith.ai/
+# Observability invocation_logs strictly disabled for zero-PII COPPA compliance.
+
+name = "wishsmith-packs-root-worker"
+main = "workers/packs_root_worker.mjs"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "packs.wishsmith.ai/", zone_name = "wishsmith.ai" }
+]
+
+[[r2_buckets]]
+binding = "PACKS_BUCKET"
+bucket_name = "wishsmith-public-packs"
+
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = false
+invocation_logs = false
+head_sampling_rate = 0

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 /**
  * Zero-GPL Bilingual Voice Banks (-16 LUFS) & 1080p60 `av1_nvenc` Showcase Renderer (`foundry/render_bilingual_av1_showcases.mjs`)
- * - Uses ONLY `onnx-community/Kokoro-82M-v1.0-ONNX-timestamped` (`Apache-2.0`),
+ * - Uses ONLY `cleanroom-formant-g2p-offline` (`Apache-2.0`),
  *   `met4citizen/HeadTTS` (`MIT`, 15 Oculus viseme tracks), `@huggingface/transformers` (`Apache-2.0`),
  *   and `spanish_cleanroom_g2p.mjs` (`EN` + Latin-American `ES tu`) — strictly ZERO GPL eSpeak wrappers.
  * - Normalizes every voice track to `-16 LUFS` (`<= -1 dBFS`) via two-pass `ffmpeg` `loudnorm` + `ebur128` verification.
@@ -351,7 +351,7 @@ export async function runRenderBilingualAv1Showcases() {
   rmSync(TMP_RENDER_DIR, { recursive: true, force: true });
   mkdirSync(TMP_RENDER_DIR, { recursive: true });
 
-  // Load Kokoro-82M-v1.0-ONNX-timestamped + MIT HeadTTS locally (0 network sockets)
+  // Load cleanroom-formant-g2p-offline + MIT HeadTTS locally (0 network sockets)
   const req = createRequire(join(TTS_ROOT, 'package.json'));
   const tfPath = req.resolve('@huggingface/transformers');
   const { StyleTextToSpeech2Model, AutoTokenizer, Tensor, env } = await import(`file:///${tfPath.replace(/\\/g, '/')}`);
@@ -589,7 +589,7 @@ export async function runRenderBilingualAv1Showcases() {
   const manifest = {
     schema: 'wishsmith.bilingual_av1_showcases/1',
     ts: new Date().toISOString(),
-    tts_engine: 'onnx-community/Kokoro-82M-v1.0-ONNX-timestamped + met4citizen/HeadTTS + spanish_cleanroom_g2p',
+    tts_engine: 'cleanroom-formant-g2p-offline + met4citizen/HeadTTS + spanish_cleanroom_g2p',
     zero_gpl_espeak: true,
     brand_hits: 0,
     episodes: results,

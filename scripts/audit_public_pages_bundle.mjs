@@ -16,7 +16,7 @@ const SRC_DIR = path.join(REPO_ROOT, 'public_portal');
 const DIST_DIR = path.join(REPO_ROOT, 'dist_public_pages');
 const CONFIG_PATH = path.join(SRC_DIR, 'site_config.json');
 
-const MAX_DIST_BYTES = 5_000_000;
+const MAX_DIST_BYTES = 4_920_000;
 const MAX_INDEX_HTML_BYTES = 45_000;
 
 const REQUIRED_DIST_FILES = [
@@ -384,7 +384,7 @@ export async function runPublicBundleAudit() {
   }
 
   if (totalBytes >= MAX_DIST_BYTES) {
-    violations.push(`dist_public_pages/ size ${totalBytes} bytes exceeds 5,000,000-byte cap`);
+    violations.push(`dist_public_pages/ size ${totalBytes} bytes exceeds 4,920,000-byte Bucket-1 firewall cap`);
   }
   if (indexHtmlBytes >= MAX_INDEX_HTML_BYTES) {
     violations.push(`dist_public_pages/index.html size ${indexHtmlBytes} bytes exceeds 45,000-byte launch cap`);

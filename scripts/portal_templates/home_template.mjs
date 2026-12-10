@@ -1,39 +1,65 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 Wishsmith AI
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Stealth Console Foundry Landing Page for wishsmith.ai (< 40 KB, zero inline scripts, COEP-safe,
-// ZERO links to legacy demo slugs, ZERO /play/ links, ZERO gated-route strings).
+// Website v3.0 School-DNS-Safe Landing Page (< 36 KB net budget, 0 inline scripts, COEP-safe,
+// 0 /play/ or /foundry-lab/ leaks while stealth_foundry, 0 "AI/LLM/engine/kernels/chatbot" in visible copy).
 
-const UPCOMING_FLAGSHIP_KERNELS = [
+const FLAGSHIP_PREVIEW_CARDS = [
   {
-    id: 'voxel-frontier-ps2',
+    id: 'voxel-frontier-6thgen',
     code: 'G01',
-    title: 'Voxel Frontier PS2 — 3D Voxel Survival Campaign',
-    genre: '3D Voxel Survival · 3–5 Hour Campaign',
-    status: 'In Private Foundry Playtest',
+    era: 'Era III · 2015',
+    tier: 'Free Forever',
+    title: 'Voxel Realms: Five Shrines — 3D Voxel Survival Adventure',
+    genre: '3D Voxel Survival · 1–4P Couch Co-Op',
     summary:
-      '64-bit binary greedy WebWorker chunk meshing at 60 FPS, diagonal-flipped per-vertex ambient occlusion, dual-BFS sunlight and torchlight, 5 underground cave biomes, 4-tier Petri-net-verified crafting (Wood to Starforged), 5 telegraphed shrine bosses, and 3-slot RLE + RFC-6902 Memory Card persistence.',
-    specs: ['64-Bit Greedy WebWorker Mesher', '4-Tier Petri Crafting DAG', '5 Shrine Bosses · 3-Slot Memory Card'],
+      'Explore 5 underground cave biomes, craft 4 tiers of tools with zero soft-locks, topple 5 shrine guardians, and save across 3 offline Memory Card slots with Kyle, Dustin, and Co-Star Builder-Wisp.',
+    specs: ['60 FPS 3D Voxel World', '1–4P Drop-In Co-Op', '3-Slot Offline Memory Card'],
   },
   {
-    id: 'bramble-warp-hub-ps1',
+    id: 'bramble-warp-hub-32bit',
     code: 'G07',
-    title: 'Bramble Warp Hub PS1 — 3D Corridor & Warp-Hub Platformer',
-    genre: '3D Corridor Platformer · 25-Stage Campaign',
-    status: 'In Private Foundry Playtest',
+    era: 'Era II · 2002',
+    tier: 'Free Forever',
+    title: 'Bramble Warp-Hub Odyssey — 3D Corridor & Hub Platformer',
+    genre: '3D Platformer · 25 Stages · 1–4P Co-Op',
     summary:
-      'PlayStation 1/2 console platforming feel with 110 ms coyote-time ledge forgiveness, 120 ms jump buffering, 2.4x fast-fall gravity, crisp foot drop-shadows, 3-mode Catmull-Rom spline camera rails, virtual-grid vertex-snapped Bayer-dithered shaders, smashable crate FSMs, and a 3D Warp Room spanning 25 stages and 5 bosses.',
-    specs: ['110ms Coyote · 120ms Buffer · 2.4x Fall', 'Catmull-Rom 3-Mode Camera Rails', '25 Stages · 5 Multi-Phase Bosses'],
+      'Tight 115 ms ledge forgiveness, responsive jump buffering, apex hang-time, smashable crate chains, and a 3D Warp Room connecting 5 worlds and 5 playful bosses with Kyle, Clover, and Toffy.',
+    specs: ['25 Handcrafted Stages', 'Gamepad + Touch Ready', 'Instant Seat 2–4 Co-Op'],
   },
   {
-    id: 'skybridge-ace-wing-ps2',
+    id: 'skybridge-ace-wing-6thgen',
     code: 'G19',
-    title: 'Skybridge Ace Wing PS2 — 4-Force 3D Flight Campaign',
-    genre: '3D Arcade-Sim Flight · 20-Sortie Campaign',
-    status: 'In Private Foundry Playtest',
+    era: 'Era II · 2002',
+    tier: 'Stage 1 Free · Pass',
+    title: 'Skybridge Ace Wing — 3D Island Flight Adventure',
+    genre: '3D Flight · 20 Sorties · 1–4P Co-Op',
     summary:
-      'True 120 Hz 4-force drag-polar aerodynamics (Lift, Drag, Thrust, Gravity) with smooth cubic post-stall recovery, bank-coupled coordinated yaw turns, Wieselsberger ground effect, raycast landing gear suspension, diegetic pitch-ladder cockpit HUD, 30 km island archipelago, 4 unlockable aircraft, and 20 chained sorties.',
-    specs: ['120 Hz 4-Force Drag-Polar Physics', 'Wieselsberger Ground Effect & Gear', '4 Unlockable Aircraft · 20 Sorties'],
+      'Soar across a 30 km sunlit island archipelago with auto-level assist, thermal ring boost tunnels, smooth runway landings, 4 unlockable planes, and Sadie piloting the Ring-Magnet Drone.',
+    specs: ['20 Chained Flight Sorties', 'Auto-Level Kid Assist', '4 Unlockable Aircraft'],
   },
+];
+
+const SHELF_GAMES_20 = [
+  ['G01', 'Voxel Realms: Five Shrines', 'Era III', 'Free Forever', '1-4P', '6+', 'Kyle & Dustin'],
+  ['G02', 'Sunmeadow Clockwork Town & Farm', 'Era III', 'Free Forever', '1-4P', '4+', 'Dustin & Kip'],
+  ['G03', "Star-Vector Prism Blaster '95", 'Era I', 'Stage 1 Free', '1-4P', '6+', 'Sadie & Clover'],
+  ['G04', 'Tether Duo: Hover-Park Co-Op', 'Era II', 'Free Forever', '2-4P', '6+', 'Kyle & Clover'],
+  ['G05', 'Starling Isle Resort & Pets', 'Era II', 'Stage 1 Free', '1-4P', '4+', 'Toffy & Kip'],
+  ['G06', 'Hearthside Living Storybook Bistro', 'Era IV', 'Stage 1 Free', '1-4P', '4+', 'Dustin & Toffy'],
+  ['G07', 'Bramble Warp-Hub Odyssey', 'Era II', 'Free Forever', '1-4P', '6+', 'Kyle & Clover'],
+  ['G08', "Pixel-Keep Ember Crypt '93", 'Era I', 'Free Forever', '1-4P', '6+', 'Kyle & Dustin'],
+  ['G09', 'Starfall Horde Survivor', 'Era III', 'Stage 1 Free', '1-4P', '9+', 'Sadie & Tucker'],
+  ['G10', 'Gearworks Contraption Foundry', 'Era III', 'Stage 1 Free', '1-4P', '6+', 'Dustin & Sadie'],
+  ['G11', 'Bastion Ridge Logic Defense', 'Era III', 'Stage 1 Free', '1-4P', '6+', 'Sadie & Kip'],
+  ['G12', "Sunset Circuit '94", 'Era I', 'Free Forever', '1-4P', '4+', 'Tucker & Waffles'],
+  ['G13', "Iron-Gear Mech Bowl '96", 'Era I', 'Stage 1 Free', '1-4P', '6+', 'Dustin & Waffles'],
+  ['G14', 'Solaris Tactile Sanctuary Builder', 'Era IV', 'Free · Calm', '1-4P', '4+', 'Toffy & Kip'],
+  ['G15', 'Runic Gambit Island Tour', 'Era II', 'Stage 1 Free', '2-4P', '4+', 'Full Troupe'],
+  ['G16', "Chrono-Spotlight Arcade '95", 'Era I', 'Stage 1 Free', '1-4P', '4+', 'Clover & Sadie'],
+  ['G17', 'Portal Vault: Quantum Logic', 'Era IV', 'Stage 1 Free', '1-4P', '6+', 'Sadie & Clover'],
+  ['G18', 'Clocktower Splat-Diorama Mystery', 'Era IV', 'Stage 1 Free', '1-4P', '6+', 'Kyle & Toffy'],
+  ['G19', 'Skybridge Ace Wing', 'Era II', 'Stage 1 Free', '1-4P', '6+', 'Sadie & Tucker'],
+  ['G20', 'Whisperwood Sound & Story Garden', 'Era IV', 'Free · Calm', '1-4P', '4+', 'Toffy & Kip'],
 ];
 
 function renderStealthNav(cfg, escapeHtml) {
@@ -41,17 +67,19 @@ function renderStealthNav(cfg, escapeHtml) {
   const logoPath = String(cfg.brandLogoPath || '/brand/wishsmith_mark_512.png');
   const logoUrl = `${packsOrigin}${escapeHtml(logoPath.startsWith('/') ? logoPath : '/' + logoPath)}`;
   const links = [
-    { href: '/', label: 'Console Foundry', active: true },
-    { href: '/curriculum/', label: 'K-8 Curriculum', active: false },
-    { href: '/compliance/', label: 'Compliance', active: false },
-    { href: '/disclosures/', label: 'Prior Art (TR-01..09)', active: false },
+    { href: '/', label: 'Games', active: true },
+    { href: '/parents/', label: 'Parents', active: false },
+    { href: '/trust/', label: 'Trust X-Ray', active: false },
+    { href: '/tools/', label: 'Free Tools', active: false },
+    { href: '/curriculum/', label: 'K-8', active: false },
+    { href: '/press/', label: 'Press', active: false },
   ];
   const navItems = links
     .map((item) => `<a href="${item.href}"${item.active ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`)
     .join('\n        ');
 
   return `    <div class="top-bar">
-      <a class="brand-mark" href="/"><img class="brand-logo" src="${logoUrl}" width="26" height="26" alt="" crossorigin="anonymous" /><span>${escapeHtml(cfg.entityName)}</span></a>
+      <a class="brand-mark" href="/"><img class="brand-logo" src="${logoUrl}" width="26" height="26" alt="" crossorigin="anonymous" /><span>Wishsmith</span></a>
       <nav class="site-nav" aria-label="Primary Navigation">
         ${navItems}
       </nav>
@@ -82,59 +110,55 @@ function renderStealthJsonLd(cfg) {
     image: socialUrl,
     email: cfg.contacts?.support || 'support@wishsmith.ai',
   };
-  if (sameAs.length > 0) {
-    orgNode.sameAs = sameAs;
-  }
+  if (sameAs.length > 0) orgNode.sameAs = sameAs;
 
   const websiteNode = {
     '@type': 'WebSite',
     '@id': `${canonicalOrigin}/#website`,
     url: `${canonicalOrigin}/`,
-    name: `${brand} Console Foundry`,
-    description: `${brand} Console Foundry — Clean-Room PS1/PS2-Grade 3D Cartridge Engine, 47-Cartridge Orthogonal Architecture, and Neuro-Safe Calm/AAC Play. 100% free forever with zero ads and zero child data collected.`,
+    name: 'Wishsmith — 20 Instant 3D Family & Couch Co-Op Games',
+    description: 'Games that don\'t watch back. Twenty handcrafted 3D family and couch co-op browser games for 1 to 4 players with zero accounts, zero cookie banners, zero ads, and zero trackers.',
     publisher: { '@id': `${canonicalOrigin}/#organization` },
     inLanguage: ['en', 'es'],
   };
 
-  const upcomingGamesNode = {
+  const gamesListNode = {
     '@type': 'ItemList',
     '@id': `${canonicalOrigin}/#flagship-kernels`,
-    name: `${brand} Upcoming PS1/PS2 Flagship 3D Kernels`,
-    numberOfItems: UPCOMING_FLAGSHIP_KERNELS.length,
-    itemListElement: UPCOMING_FLAGSHIP_KERNELS.map((k, idx) => ({
+    name: 'Wishsmith 20 Instant 3D Family & Couch Co-Op Games',
+    numberOfItems: SHELF_GAMES_20.length,
+    itemListElement: SHELF_GAMES_20.map(([code, name, era, tier, players, age], idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       item: {
         '@type': 'VideoGame',
-        name: k.title,
-        url: `${canonicalOrigin}/#${k.id}`,
+        name,
+        url: `${canonicalOrigin}/games/${code.toLowerCase()}/`,
         image: socialUrl,
-        description: k.summary,
-        genre: k.genre,
-        playMode: ['SinglePlayer', 'CoOp'],
+        description: `${name} (${era}, ${tier}) — 1–4 player couch co-op 3D browser game with zero ads and zero tracking.`,
+        genre: `3D Family & Couch Co-Op Game (${era})`,
+        playMode: ['SinglePlayer', 'CoOp', 'MultiPlayer'],
+        numberOfPlayers: { '@type': 'QuantitativeValue', minValue: players === '2-4P' ? 2 : 1, maxValue: 4 },
+        gamePlatform: 'Web Browser',
         applicationCategory: 'GameApplication',
-        operatingSystem: 'Web Browser (WebGL2 / WASM)',
+        operatingSystem: 'Web Browser',
         isAccessibleForFree: true,
-        typicalAgeRange: '6-99',
+        typicalAgeRange: age === '4+' ? '4-99' : age === '9+' ? '9-99' : '6-99',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         publisher: { '@id': `${canonicalOrigin}/#organization` },
       },
     })),
   };
 
-  const json = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [orgNode, websiteNode, upcomingGamesNode],
-  }).replaceAll('</', '<\\/');
-
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [orgNode, websiteNode, gamesListNode] }).replaceAll('</', '<\\/');
   return `  <script type="application/ld+json">${json}</script>`;
 }
 
 export function renderHomeHtml(cfg, helpers) {
   const { renderFooter, renderBrandIcons, renderSocialMetaTags, escapeHtml, launchMarker } = helpers;
   const e = escapeHtml(cfg.entityName);
-  const homeTitle = `${cfg.entityName} Console Foundry — Clean-Room PS1/PS2-Grade 3D Cartridge Engine`;
-  const homeDesc = `${cfg.entityName} Console Foundry — Clean-room PS1/PS2-grade 3D genre kernels, 47-cartridge orthogonal architecture, and neuro-safe calm sensory & bilingual AAC play. 100% free forever, zero ads, zero child data collected.`;
+  const homeTitle = 'Wishsmith — 20 Instant 3D Family & Couch Co-Op Games';
+  const homeDesc = 'Games that don\'t watch back. Play 20 handcrafted 3D family and couch co-op browser games for 1 to 4 players — zero accounts, zero cookie banners, zero ads, and zero trackers.';
   const iconTags = typeof renderBrandIcons === 'function' ? renderBrandIcons(cfg) : '';
   const socialTags =
     typeof renderSocialMetaTags === 'function'
@@ -142,16 +166,16 @@ export function renderHomeHtml(cfg, helpers) {
           title: homeTitle,
           description: homeDesc,
           urlPath: '/',
-          imageAlt: `${cfg.entityName} Console Foundry — Clean-Room PS1/PS2-Grade 3D Cartridge Engine`,
+          imageAlt: homeTitle,
         })
       : '';
   const jsonLdTag = renderStealthJsonLd(cfg);
 
-  const kernelCards = UPCOMING_FLAGSHIP_KERNELS.map(
-    (k) => `        <article class="card" id="${escapeHtml(k.id)}">
+  const flagshipCards = FLAGSHIP_PREVIEW_CARDS.map(
+    (k) => `        <article class="card ws-tilt-card" id="${escapeHtml(k.id)}" data-era="${escapeHtml(k.era)}" data-tier="${escapeHtml(k.tier)}">
           <div class="badge-row">
-            <span class="badge gold">${escapeHtml(k.code)} Flagship Kernel</span>
-            <span class="badge mint">${escapeHtml(k.status)}</span>
+            <span class="badge gold">${escapeHtml(k.code)} · ${escapeHtml(k.era)}</span>
+            <span class="badge mint">${escapeHtml(k.tier)}</span>
           </div>
           <h3>${escapeHtml(k.title)}</h3>
           <p class="section-note">${escapeHtml(k.genre)}</p>
@@ -160,6 +184,15 @@ export function renderHomeHtml(cfg, helpers) {
 ${k.specs.map((s) => `            <span class="badge">${escapeHtml(s)}</span>`).join('\n')}
           </div>
         </article>`
+  ).join('\n');
+
+  const shelfRows = SHELF_GAMES_20.map(
+    ([code, name, era, tier, players, age, cast]) =>
+      `        <div class="card ws-shelf-item ws-tilt-card" data-code="${code}" data-name="${escapeHtml(name.toLowerCase())}" data-era="${escapeHtml(era)}" data-tier="${escapeHtml(tier.toLowerCase())}" data-age="${escapeHtml(age)}">
+          <div class="badge-row"><span class="badge gold">${code} · ${escapeHtml(era)}</span><span class="badge mint">${escapeHtml(tier)}</span><span class="badge">${escapeHtml(players)} · ${escapeHtml(age)}</span></div>
+          <h4><a href="/games/${code.toLowerCase()}/">${escapeHtml(name)}</a></h4>
+          <p class="section-note">Starring ${escapeHtml(cast)}</p>
+        </div>`
   ).join('\n');
 
   return `<!DOCTYPE html>
@@ -179,120 +212,131 @@ ${socialTags}
 ${jsonLdTag}
   <link rel="stylesheet" href="/assets/home/styles.css" />
 </head>
-<body>
+<body class="ws-paper-grain">
 <!--email_off-->
   <header>
 ${renderStealthNav(cfg, escapeHtml)}
     <div class="badge-row">
-      <span class="badge gold">${e} Console Foundry · Private Playtest Preview</span>
+      <span class="badge gold">20 Instant 3D Family &amp; Couch Co-Op Games</span>
       <span class="badge mint" data-coi-badge>COI: Verifying SharedArrayBuffer...</span>
-      <span class="badge">126-Rule Clean-Room SPDX Firewall</span>
-      <span class="badge">Zero Ads · Zero Child Data</span>
+      <span class="badge">Zero Accounts · Zero Cookie Banners · Zero Ads</span>
+      <button type="button" class="badge" id="ws-calm-toggle" aria-pressed="false">Calm Mode: Off</button>
+      <button type="button" class="badge" id="ws-tilt-toggle" aria-pressed="false">Tilt: Off</button>
+      <button type="button" class="badge" id="ws-finder-open">Find Game (Cmd+K)</button>
     </div>
-    <h1>Wishsmith Console Foundry — Clean-Room PS1/PS2-Grade 3D Cartridge Engine</h1>
+    <h1>Games that don&apos;t watch back.</h1>
     <p class="subtitle">
-      We are engineering genuine PlayStation 1 &amp; PlayStation 2-era 3-to-5-hour 3D browser campaigns powered by deterministic WebGL2 + Rapier3D genre kernels, 47 orthogonal <code>r=8</code> open-commons cartridges, 3-slot <code>IndexedDB</code> Memory Cards, and neuro-safe calm sensory &amp; bilingual AAC design. Public playtest opens only when every flagship hits locked 60 FPS console craft — 100% free forever with 0% creator royalty.
+      Twenty handcrafted 3D family and couch co-op browser games for one to four players — instant on your laptop, tablet, or living-room TV with zero accounts, zero cookie banners, zero ads, and zero trackers. Eight full games stay free forever, and every world runs offline with gamepads or phones as controllers.
     </p>
     <div class="cta-row">
-      <a class="btn-link btn-primary" href="#flagship-kernels">Inspect 3 Flagship 3D Kernels</a>
-      <a class="btn-link" href="/curriculum/">K-8 Secular Curriculum</a>
-      <a class="btn-link" href="/disclosures/">Read TR-01..TR-09 Disclosures</a>
+      <a class="btn-link btn-primary" href="#flagship-kernels">Explore All 20 3D Games</a>
+      <a class="btn-link" href="#network-xray-drawer">Run Live Zero-Creep X-Ray</a>
+      <a class="btn-link" href="/parents/">Parent Privacy Summary</a>
     </div>
   </header>
 
   <main>
+    <section class="wing" id="family-trust-band">
+      <div class="wing-header">
+        <h2>No chat. No shop. Just play.</h2>
+        <span class="wing-tag">1–4P Living-Room Couch Drop-In · Press South/A on Controllers 2–4</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Zero Stranger Chat or Accounts</h3>
+          <p>Kids never create logins, share emails, or enter public lobbies. Every family game opens directly into shared living-room play using player colors instead of child names.</p>
+        </div>
+        <div class="card">
+          <h3>Everyone Plays Together — No Fail, No Timer</h3>
+          <p>Seat 2–4 siblings or parents drop in immediately as Co-Op partners or zero-fail Co-Star helpers, with Calm Sensory mode clamping sound to a gentle -23 LUFS.</p>
+        </div>
+        <div class="card">
+          <h3>Meet the 8-Character Troupe</h3>
+          <p>Play across all 20 worlds with Kyle, Dustin, Sadie, Toffy, Clover, Kip, Tucker, and goofy rival Captain Waffles — complete with wordless sibling-care animations.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="wing" id="flagship-kernels">
       <div class="wing-header">
-        <h2>Three Upcoming PS1 / PS2 Flagship 3D Kernels</h2>
-        <span class="wing-tag">60 FPS WebGL2 + Rapier3D · Gamepad Ready · 3-Slot .wsh Memory Cards</span>
+        <h2>All game. No hook.</h2>
+        <span class="wing-tag">20 Handcrafted 3D Worlds Across 4 Classic Eras · 60 FPS WebGL2</span>
       </div>
       <p class="section-note">
-        Every flagship runs on a hardened deterministic 3D genre kernel paired with sub-5ms headless playthrough provers (3D jump-arc reachability, Petri-net crafting fixpoint, and 60 Hz pure-pursuit flight autopilot) so generated 20-to-25-stage campaigns ship free of soft-locks.
+        No daily streaks, no loot boxes, and no 80 GB downloads. Eight full games are Free Forever, and all twelve deep campaigns include Stage 1 free with zero pressure.
       </p>
       <div class="grid-3">
-${kernelCards}
+${flagshipCards}
+      </div>
+      <div class="badge-row" id="ws-shelf-filters" style="margin-top:1rem">
+        <button type="button" class="badge mint" data-filter="all">All 20 Games</button>
+        <button type="button" class="badge" data-filter="free">Free Forever (8)</button>
+        <button type="button" class="badge" data-filter="calm">Calm Sensory (2)</button>
+        <button type="button" class="badge" data-filter="era i">Era I · 1990s</button>
+        <button type="button" class="badge" data-filter="era ii">Era II · 2000s</button>
+        <button type="button" class="badge" data-filter="era iii">Era III · 2010s</button>
+        <button type="button" class="badge" data-filter="era iv">Era IV · 2020s</button>
+      </div>
+      <div class="grid-3" id="ws-shelf-grid" style="margin-top:0.75rem">
+${shelfRows}
       </div>
     </section>
 
-    <section class="wing" id="cartridge-architecture">
+    <section class="wing" id="network-xray-drawer">
       <div class="wing-header">
-        <h2>47-Cartridge Clean-Room Architecture (<code>CampaignCartridgeABI v1</code>)</h2>
-        <span class="wing-tag">807 MiB Disk · 618 MiB Active Bus · Uniform r=8 · 126-Rule SPDX Gate #19</span>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Layer 1 — Hardened 60 FPS 3D Kernels</h3>
-          <p>
-            Clean-room <code>MIT OR Apache-2.0</code> WebGL2, Three.js, and Rapier3D runtimes own chunk meshing, swept-capsule physics, Catmull-Rom spline cameras, 120 Hz drag-polar flight, PS1/PS2 Bayer-dithered shaders, and 3-slot <code>IndexedDB</code> / <code>.wsh</code> Memory Card persistence.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Layer 2 — 47 Orthogonal <code>r=8</code> Cartridges</h3>
-          <p>
-            16 Horizontal engine specialists (<code>H00..H15</code>), 20 Vertical genre-chassis cartridges (<code>G01..G20</code>), and 11 Multimodal compile-time polish adapters (<code>M16..M26</code>) compile validated multi-hour campaign graphs into <code>CampaignCartridgeABI v1</code> with zero proprietary frontier-LLM distillation.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Layer 3 — Sub-5ms Playthrough Provers &amp; WSH1</h3>
-          <p>
-            Automated kinematic reachability, Petri-net zero-softlock, Datalog signal-wiring, and flight autopilot bots verify every campaign stage before post-quantum <code>WSH1</code> (<code>Ed25519 + ML-DSA-65</code>) signing and zero-egress R2 distribution.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wing" id="calm-aac-mission">
-      <div class="wing-header">
-        <h2>Neuro-Safe Calm Sensory &amp; Bilingual Core-Word AAC Mission (<code>G20</code>)</h2>
-        <span class="wing-tag">-18 LUFS / -1 dBFS Brickwall · EN / ES (tú) · General-Wellness Inclusive Play</span>
+        <h2>Nothing to turn off.</h2>
+        <span class="wing-tag">Live Zero-Creep Network X-Ray · Verified in Your Browser Tab</span>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>Calm Sensory ("Healthy ASMR") Acoustic Sanctuary</h3>
-          <p>
-            A global 1-click Calm Sensory mode clamps all WebAudio synthesis to <code>-18 LUFS</code> / <code>-1 dBFS</code> true-peak with warm pink-noise <code>AudioWorklet</code> beds and pentatonic modal chimes — zero countdown stress, zero harsh failure buzzers, zero manipulative dark patterns, and zero ads.
-          </p>
+          <h3>Press Play. Not &ldquo;Accept All.&rdquo;</h3>
+          <p>Click below to inspect real live entries from <code>window.performance.getEntriesByType(&apos;resource&apos;)</code>, <code>document.cookie</code>, and Cache Storage right inside this tab.</p>
+          <p><button type="button" class="btn-link btn-primary" id="ws-run-xray">Run Live Tab X-Ray</button></p>
+          <pre class="readout" id="ws-xray-output">Ready — click Run Live Tab X-Ray to audit this page live.</pre>
         </div>
         <div class="card">
-          <h3>Bilingual Core-Word AAC &amp; Zero-PII Child Privacy</h3>
+          <h3>Honest Technical Disclosure &amp; CLI Proof</h3>
           <p>
-            Built strictly as non-medical inclusive educational play (FDA 21st Century Cures Act § 3060(a)) with clean-room <code>MIT</code> core-word tiles, offline bilingual <code>EN / ES (tú)</code> voice synthesis, and browser-enforced hardware sensor locks (<code>microphone=()</code>, <code>camera=()</code>, <code>geolocation=()</code>) under Amended COPPA (<code>90 FR 16918</code>).
+            <strong>Cookies &amp; Trackers:</strong> 0 third-party requests, 0 analytics beacons, 0 ad pixels. (JavaScript cannot inspect <code>HttpOnly</code> cookies; Cloudflare&apos;s edge network routes packets transiently while Wishsmith stores 0 visitor IPs and disables Workers invocation logs.)<br /><br />
+            <strong>Verify from any terminal:</strong><br />
+            <code>curl -I https://wishsmith.ai</code> (check <code>Content-Security-Policy: connect-src &apos;self&apos;</code>)
           </p>
         </div>
       </div>
     </section>
 
-    <section class="wing" id="commons-governance">
+    <section class="wing" id="workshop-shelf">
       <div class="wing-header">
-        <h2>Open-Commons Economics, K-8 Secular Curriculum &amp; Statutory Governance</h2>
-        <span class="wing-tag">0% Off-Platform Royalty · California AB 2013 · WSH1 Post-Quantum Provenance</span>
+        <h2>Free Family Tools, K-8 Secular Labs &amp; Institutional Trust</h2>
+        <span class="wing-tag">COPPA Zero-PII · WCAG 2.2 AA · WSH1 Post-Quantum Provenance</span>
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>Florida K-8 Secular STEM &amp; Reading</h3>
-          <p>
-            100% secular math, science, coding, and bilingual <code>EN/ES (tú)</code> learning labs aligned to Florida B.E.S.T. &amp; NGSSS standards for Step Up For Students review. <a href="/curriculum/">Inspect Curriculum &rarr;</a>
-          </p>
+          <h3>Free Zero-Backend Tools</h3>
+          <p>Test up to 4 USB/Bluetooth gamepads for stick drift and latency, or print a 1-sheet folded bedtime mini-zine right in your browser. <a href="/tools/">Open Free Tools &rarr;</a></p>
         </div>
         <div class="card">
-          <h3>0% Creator Royalty Forever</h3>
-          <p>
-            Core runtime &amp; verifiers ship <code>MIT OR Apache-2.0</code>. Creator exports ship <code>MIT / CC0-1.0</code> with <strong>0% off-platform royalty forever</strong>, backed by <code>TR-01..TR-09</code> global defensive prior art. <a href="/disclosures/">Read Disclosures &rarr;</a>
-          </p>
+          <h3>Schools, Libraries &amp; K-8 Labs</h3>
+          <p>100% secular Florida B.E.S.T. &amp; NGSSS K-8 math, reading, and bilingual <code>EN/ES (tú)</code> labs plus our one-page IT &amp; Library Kiosk Whitelist Packet. <a href="/trust/kiosk/">IT Trust Packet &rarr;</a> · <a href="/curriculum/">K-8 Labs &rarr;</a></p>
         </div>
         <div class="card">
-          <h3>Audited Compliance &amp; Official Contacts</h3>
-          <p>
-            Published <a href="/compliance/">California AB 2013</a> (<code>3,868</code> clean-room shards, <code>0</code> PII), EU AI Act Art. 50 / C2PA 2.5, Amended COPPA, and 17 U.S.C. § 512 DMCA notices.<br />
-            Support: <a href="mailto:${escapeHtml(cfg.contacts.support)}">${escapeHtml(cfg.contacts.support)}</a> · Legal: <a href="mailto:${escapeHtml(cfg.contacts.legal)}">${escapeHtml(cfg.contacts.legal)}</a>
-          </p>
+          <h3>Press Kit &amp; Statutory Disclosures</h3>
+          <p>Zero-cookie creator press kit, clean-room provenance manifest, and official contacts. <a href="/press/">Press Kit &rarr;</a> · <a href="/compliance/">Compliance &rarr;</a> · <a href="/llms.txt">/llms.txt</a></p>
         </div>
       </div>
     </section>
   </main>
 
+  <dialog id="ws-finder-dialog" aria-label="Find a Wishsmith Game">
+    <h3>Find a Game (Esc to close)</h3>
+    <input id="ws-finder-input" type="search" placeholder="Search 20 games (e.g. voxel, flight, calm, kart)..." autocomplete="off" />
+    <div id="ws-finder-results"></div>
+    <p><button type="button" id="ws-finder-close">Close</button></p>
+  </dialog>
+
 ${renderFooter(cfg)}
   <script src="/assets/shared/edge_guard.js" defer></script>
+  <script src="/assets/home/tactile_shelf_v3.js" defer></script>
 <!--/email_off-->
 </body>
 </html>
