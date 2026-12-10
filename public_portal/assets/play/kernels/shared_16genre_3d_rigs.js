@@ -560,7 +560,14 @@ export function createIsometricTacticalRig(ctx, cfg) {
     const m = new T.Mesh(new T.CylinderGeometry(0.58, 0.78, 1.5 + sel * 0.35, 6), rt.mat(towTex, { color: cols[sel], emissive: cols[sel], emissiveIntensity: 0.22 }));
     m.position.set(pad.position.x, 0.9, pad.position.z); bldGrp.add(m);
     built.set(key, { ty: sel, m, cd: 0, pos: m.position.clone() });
-    rt.score += 65; rt.debris.spawn(m.position, cols[sel], 12, 4.5); rt.sfx('place', 1, m.position, 'stone');
+    let torqueChain = 1;
+    if (sub === 'factory') {
+      for (const o of built.values()) {
+        if (o.pos !== m.position && Math.hypot(o.pos.x - m.position.x, o.pos.z - m.position.z) <= TL * 1.65) torqueChain++;
+      }
+      m.scale.setScalar(1 + Math.min(0.28, (torqueChain - 1) * 0.08));
+    }
+    rt.score += 65 * torqueChain; rt.debris.spawn(m.position, cols[sel], 12, 4.5); rt.sfx('place', 1, m.position, 'stone');
   }
 
   const spawnU = () => {
@@ -692,6 +699,7 @@ export function createActionHubRig(ctx, cfg) {
   const iInst = rt.inst(scene, sub === 'cozy_farm' ? new T.ConeGeometry(0.55, 1.3, 6) : new T.DodecahedronGeometry(0.55, 0), rt.mat(pTex, { color: pal.item || 0x34d399, emissive: pal.item || 0x10b981, emissiveIntensity: 0.25 }), N);
   const cone = sub === 'stealth_mystery' ? rt.mesh(scene, new T.ConeGeometry(2.8, 7.5, 16), rt.mat(null, { color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.4, transparent: true, opacity: 0.26 }), 0, 0.8, 0) : null;
   if (cone) cone.rotation.x = Math.PI / 2;
+  let shadowChain = 1, tumblersLocked = 0;
 
   const aw = createActionFrameWindow({ startupMs: 45, activeMs: 210, recoveryMs: 110, cancelAfterMs: 40 });
   const body = { x: 0, y: 0, z: 6, vx: 0, vy: 0, vz: 0, radius: 0.55, height: 1.4, grounded: true }, dm = new T.Object3D(), ents = [];
@@ -726,7 +734,13 @@ export function createActionHubRig(ctx, cfg) {
       if (inp.action) actNow();
       const st = aw.step(dt);
       ring.position.set(body.x, 0.15, body.z); ring.material.opacity = st === 'active' ? 0.65 : st === 'startup' ? 0.25 : 0; ring.scale.setScalar(st === 'active' ? 1.15 : 0.7);
-      if (cone) { const a = t * (rt.calm ? 0.45 : 0.9); cone.position.set(Math.cos(a) * 5.2, 0.8, Math.sin(a) * 5.2); cone.rotation.z = -a; }
+      if (cone) {
+        const a = t * (rt.calm ? 0.45 : 0.9);
+        cone.position.set(Math.cos(a) * 5.2, 0.8, Math.sin(a) * 5.2); cone.rotation.z = -a;
+        const inLantern = Math.hypot(body.x - cone.position.x, body.z - cone.position.z) < 2.6;
+        if (inLantern && !rt.calm) { shadowChain = 1; body.x *= 0.94; body.z *= 0.94; }
+        else shadowChain = Math.min(3.0, shadowChain + dt * 0.22);
+      }
 
       for (let i = 0; i < N; i++) {
         const e = ents[i]; if (!e.on) { hideInst(iInst, dm, i); continue; }
@@ -735,7 +749,10 @@ export function createActionHubRig(ctx, cfg) {
           if (sub === 'cozy_farm') {
             if ((e.g = Math.min(1.5, e.g + dt * 4.5)) >= 1.35) { e.on = false; got++; rt.score += 100; rt.debris.spawn(new T.Vector3(e.x, 0.8, e.z), 0x34d399, 12, 4.5); rt.sfx('coin', 1, { x: e.x, y: 0.8, z: e.z }, 'crystal'); }
           } else {
-            e.on = false; got++; rt.score += 110; rt.juice.triggerHitstop(45); rt.juice.addTrauma(0.22); rt.juice.triggerHitFlash(iInst, 60);
+            e.on = false; got++;
+            const stealthMult = sub === 'stealth_mystery' ? shadowChain : 1;
+            if (sub === 'stealth_mystery') tumblersLocked = (tumblersLocked + 1) % 4;
+            rt.score += Math.round(110 * stealthMult); rt.juice.triggerHitstop(45); rt.juice.addTrauma(0.22); rt.juice.triggerHitFlash(iInst, 60);
             rt.debris.spawn(new T.Vector3(e.x, 0.8, e.z), pal.accent || 0xfbbf24, 12, 5.2); rt.sfx('woodClack', 0.9, { x: e.x, y: 0.8, z: e.z }, 'metal');
           }
         }
@@ -907,7 +924,7 @@ export function createTactileDioramaRig(ctx, cfg) {
 
   const tkGrp = new T.Group(); scene.add(tkGrp);
   const tks = [], goals = [];
-  let sel = 0, orbA = 0.55, orbV = 0, moves = 0, solved = 0, hist = [], t = 0;
+  let sel = 0, orbA = 0.55, orbV = 0, moves = 0, solved = 0, portalChain = 0, hist = [], t = 0;
 
   function build(st) {
     while (tkGrp.children.length) disposeTree(tkGrp.children.pop());
@@ -958,8 +975,21 @@ export function createTactileDioramaRig(ctx, cfg) {
           if (d > 0.001 && d < 1.35) { const nx = dx / d, nz = dz / d, ps = (1.35 - d) * 0.5; k.x -= nx * ps; k.z -= nz * ps; o.x += nx * ps; o.z += nz * ps; o.vx += nx * 3.2; o.vz += nz * 3.2; }
         }
         if (k.pcd <= 0) {
-          if (Math.hypot(k.x - pA.position.x, k.z - pA.position.z) < 0.9) { k.x = pB.position.x; k.z = pB.position.z; k.pcd = 1.4; rt.sfx('crystalChime', 1, pB.position, 'crystal'); }
-          else if (Math.hypot(k.x - pB.position.x, k.z - pB.position.z) < 0.9) { k.x = pA.position.x; k.z = pA.position.z; k.pcd = 1.4; rt.sfx('crystalChime', 1, pA.position, 'crystal'); }
+          const hitA = Math.hypot(k.x - pA.position.x, k.z - pA.position.z) < 0.95;
+          const hitB = !hitA && Math.hypot(k.x - pB.position.x, k.z - pB.position.z) < 0.95;
+          if (hitA || hitB) {
+            const dst = hitA ? pB.position : pA.position;
+            const gTgt = goals[i] || goals[0];
+            const entrySpd = Math.hypot(k.vx, k.vz);
+            const exitSpd = clamp(entrySpd * 1.34 + 3.5, 7.5, 18.5);
+            const gdx = gTgt ? gTgt.x - dst.x : -dst.x, gdz = gTgt ? gTgt.z - dst.z : -dst.z;
+            const gd = Math.hypot(gdx, gdz) || 1;
+            k.x = dst.x; k.z = dst.z; k.vx = (gdx / gd) * exitSpd; k.vz = (gdz / gd) * exitSpd; k.vy = 3.2; k.pcd = 1.25;
+            portalChain = Math.min(8, portalChain + 1);
+            rt.score += Math.round(45 * portalChain);
+            rt.debris.spawn(dst, hitA ? 0xf59e0b : 0x22d3ee, 10, 4.8);
+            rt.sfx('crystalChime', 1, dst, 'crystal');
+          }
         }
         for (const g of goals) if (!g.ok && Math.hypot(k.x - g.x, k.z - g.z) < 1.15) { g.ok = true; solved++; k.x = lerp(k.x, g.x, dt * 6); k.z = lerp(k.z, g.z, dt * 6); break; }
         k.m.position.set(k.x, k.y + (i === sel ? Math.sin(t * 6) * 0.08 : 0), k.z); k.m.scale.setScalar(i === sel ? 1.12 : 1);
