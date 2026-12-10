@@ -1234,11 +1234,32 @@ export function loadPantryGlb(url) {
   return promise.then((scene) => (scene ? scene.clone(true) : null));
 }
 
+let _lastActiveSeatIdx = -1;
+function _seatActive(s) {
+  return Boolean(
+    s && s.connected && (
+      Math.abs(s.lx || 0) > 0.05 || Math.abs(s.ly || 0) > 0.05 ||
+      Math.abs(s.rx || 0) > 0.05 || Math.abs(s.ry || 0) > 0.05 ||
+      (s.lt || 0) > 0.1 || (s.rt || 0) > 0.1 ||
+      s.a || s.b || s.x || s.y || s.lb || s.rb || s.l3 || s.r3 ||
+      s.select || s.start || s.dpadUp || s.dpadDown || s.dpadLeft || s.dpadRight
+    )
+  );
+}
+
 export function pollGamepad() {
   if (typeof window !== 'undefined' && window.WishsmithInputBus && typeof window.WishsmithInputBus.getSeats === 'function') {
     try {
       const seats = window.WishsmithInputBus.getSeats() || [];
-      const s = seats.find((x) => x && x.connected) || seats[0];
+      const cur = _lastActiveSeatIdx >= 0 ? seats[_lastActiveSeatIdx] : null;
+      if (!cur || !cur.connected || !_seatActive(cur)) {
+        const ai = seats.findIndex((x) => _seatActive(x));
+        if (ai >= 0) _lastActiveSeatIdx = ai;
+      }
+      const s = (_lastActiveSeatIdx >= 0 && seats[_lastActiveSeatIdx]?.connected ? seats[_lastActiveSeatIdx] : null)
+        || seats.find((x) => x && x.connected && x.mapping === 'standard')
+        || seats.find((x) => x && x.connected)
+        || seats[0];
       if (s) {
         return {
           connected: Boolean(s.connected),

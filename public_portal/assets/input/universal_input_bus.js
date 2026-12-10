@@ -32,6 +32,13 @@
     return !b ? 0 : (typeof b === 'number' ? b : (b.pressed ? Math.max(1, b.value || 1) : (b.value || 0)));
   };
 
+  function isUsableGamepad(gp) {
+    if (!gp || gp.connected === false) return false;
+    const axLen = gp.axes ? gp.axes.length || 0 : 0;
+    const btLen = gp.buttons ? gp.buttons.length || 0 : 0;
+    return axLen > 0 || btLen > 0;
+  }
+
   function normalizeGamepadState(gp, seat, dzIn = DEFAULT_INNER_DZ, dzOut = DEFAULT_OUTER_DZ) {
     const axes = (gp && gp.axes) || [];
     const btns = (gp && gp.buttons) || [];
@@ -41,7 +48,12 @@
 
     let rx = axes[2] || 0, ry = axes[3] || 0;
     let lt = btnVal(btns, 6), rt = btnVal(btns, 7);
-    if (hid && axes.length >= 6) {
+    if (!std && axes.length === 5 && btns.length >= 10) {
+      rx = axes[4] || 0; ry = axes[3] || 0;
+      const z = axes[2] || 0;
+      lt = Math.max(lt, z > 0.08 ? z : 0);
+      rt = Math.max(rt, z < -0.08 ? -z : 0);
+    } else if (hid && axes.length >= 6) {
       if (id.includes('fire')) {
         rx = axes[2] || 0; ry = axes[5] || 0;
         lt = Math.max(lt, trigNorm(axes[3])); rt = Math.max(rt, trigNorm(axes[4]));
@@ -196,15 +208,18 @@
       return free;
     };
     const release = (idx) => { const s = seatMap.indexOf(idx); if (s !== -1) seatMap[s] = -1; };
-    const anyPad = () => Array.from(getPads()).some((p) => p && p.connected !== false);
+    const anyPad = () => Array.from(getPads()).some((p) => isUsableGamepad(p));
 
     function poll() {
       const pads = getPads();
-      for (let i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected !== false) assign(pads[i].index);
+      const usable = [];
+      for (let i = 0; i < pads.length; i++) if (isUsableGamepad(pads[i])) usable.push(pads[i]);
+      usable.sort((a, b) => (b.mapping === 'standard' ? 1 : 0) - (a.mapping === 'standard' ? 1 : 0));
+      for (let i = 0; i < usable.length; i++) assign(usable[i].index);
       const seats = [];
       for (let s = 0; s < MAX_SEATS; s++) {
         const gp = seatMap[s] >= 0 ? pads[seatMap[s]] : null;
-        if (!gp || gp.connected === false) { seatMap[s] = -1; seats.push(normalizeGamepadState(null, s, dzIn, dzOut)); }
+        if (!isUsableGamepad(gp)) { seatMap[s] = -1; seats.push(normalizeGamepadState(null, s, dzIn, dzOut)); }
         else seats.push(normalizeGamepadState(gp, s, dzIn, dzOut));
       }
       if (sticks && !seats[0].connected) {

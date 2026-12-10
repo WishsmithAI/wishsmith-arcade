@@ -313,11 +313,39 @@ function emptyGamepadState() {
   };
 }
 
+let preferredPrimarySeatIdx = -1;
+
+function hasPadActivity(s) {
+  if (!s || !s.connected) return false;
+  return Boolean(
+    Math.abs(s.lx || 0) > 0.05 || Math.abs(s.ly || 0) > 0.05 ||
+    Math.abs(s.rx || 0) > 0.05 || Math.abs(s.ry || 0) > 0.05 ||
+    (s.lt || 0) > 0.1 || (s.rt || 0) > 0.1 ||
+    s.a || s.b || s.x || s.y || s.lb || s.rb || s.l3 || s.r3 ||
+    s.select || s.start || s.dpadUp || s.dpadDown || s.dpadLeft || s.dpadRight
+  );
+}
+
+function selectPrimarySeat(seats) {
+  if (!Array.isArray(seats) || seats.length === 0) return null;
+  const cur = preferredPrimarySeatIdx >= 0 ? seats[preferredPrimarySeatIdx] : null;
+  if (!cur || !cur.connected || !hasPadActivity(cur)) {
+    const activeIdx = seats.findIndex((x) => hasPadActivity(x));
+    if (activeIdx >= 0) preferredPrimarySeatIdx = activeIdx;
+  }
+  if (preferredPrimarySeatIdx >= 0 && seats[preferredPrimarySeatIdx] && seats[preferredPrimarySeatIdx].connected) {
+    return seats[preferredPrimarySeatIdx];
+  }
+  const stdSeat = seats.find((x) => x && x.connected && x.mapping === 'standard');
+  if (stdSeat) return stdSeat;
+  return seats.find((x) => x && x.connected) || seats[0];
+}
+
 function readGamepadState() {
   if (typeof window !== 'undefined' && window.WishsmithInputBus && typeof window.WishsmithInputBus.getSeats === 'function') {
     try {
       const seats = window.WishsmithInputBus.getSeats() || [];
-      const s = seats.find((x) => x && x.connected) || seats[0];
+      const s = selectPrimarySeat(seats);
       if (s) {
         return {
           connected: Boolean(s.connected),

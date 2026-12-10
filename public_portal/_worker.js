@@ -337,6 +337,19 @@ export default {
       });
     }
 
+    // Fingerprinted virtual build-prefix asset routing (/_v/<hash>/assets/...) to bypass stale edge cache cleanly.
+    if (/^\/_v\/[0-9a-f]{6,16}\/assets\//.test(pathname)) {
+      const strippedPath = pathname.replace(/^\/_v\/[0-9a-f]{6,16}/, '');
+      const assetUrl = new URL(strippedPath, url.origin);
+      const assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: request.method, headers: request.headers }));
+      if (assetResp.status !== 404) {
+        const headers = new Headers(assetResp.headers);
+        for (const [k, v] of Object.entries(COI_SECURITY_HEADERS)) headers.set(k, v);
+        headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+        return new Response(assetResp.body, { status: assetResp.status, statusText: assetResp.statusText, headers });
+      }
+    }
+
     // Public static assets & pages with real HTTP 404 enforcement on unknown paths.
     const resp = await env.ASSETS.fetch(request);
     if (resp.status === 404) {

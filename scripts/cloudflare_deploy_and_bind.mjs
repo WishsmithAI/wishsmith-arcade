@@ -528,6 +528,17 @@ async function main() {
   report.pages.deployStatus = 'deployed';
   report.pages.deployUrl = urlMatch ? urlMatch[0] : `https://${PAGES_PROJECT}.pages.dev`;
 
+  // Best-effort Cloudflare zone cache purge so legacy unversioned /assets/* edge caches evict immediately.
+  try {
+    const purgeRes = await cfApi(tokens.dnsToken || tokens.accountToken, `/zones/${zoneId}/purge_cache`, {
+      method: 'POST',
+      body: { purge_everything: true }
+    });
+    report.pages.cachePurged = Boolean(purgeRes.ok);
+  } catch (_e) {
+    report.pages.cachePurged = false;
+  }
+
   // Bind apex wishsmith.ai and www.wishsmith.ai custom domains + proxied CNAMEs.
   const latestDnsBeforeBind = await fetchAllDnsRecords(tokens.dnsToken, zoneId);
   for (const d of [APEX_DOMAIN, WWW_DOMAIN]) {

@@ -990,16 +990,23 @@ async function main() {
     stampRelativeImports('arcade_worlds.js', ['showcase_3d_engine.js', 'worlds_pack_a.js', 'worlds_pack_b.js', 'console_memory_card.js', 'ps2_retro_pipeline.js']);
   }
 
-  // Deterministic content-hash cache-busting for immutable /assets/* CSS & JS URLs.
-  const assetVersionMap = new Map();
-  for (const rel of listFilesRelative(path.join(DIST_DIR, 'assets'))) {
+  // Deterministic content-hash virtual pathname prefix (/_v/<assetsBuildHash>/assets/...) so Cloudflare edge
+  // always serves fresh assets across deploys even when query-string caching ignores ?v= on zstd/br variants.
+  const assetFilesRel = listFilesRelative(path.join(DIST_DIR, 'assets')).sort();
+  const buildHasher = crypto.createHash('sha256');
+  for (const rel of assetFilesRel) {
     const abs = path.join(DIST_DIR, 'assets', rel);
-    const shortHash = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex').slice(0, 8);
-    assetVersionMap.set(`/assets/${rel}`, `/assets/${rel}?v=${shortHash}`);
+    buildHasher.update(rel + '\n');
+    buildHasher.update(fs.readFileSync(abs));
+  }
+  const assetsBuildHash = buildHasher.digest('hex').slice(0, 8);
+  const assetVersionMap = new Map();
+  for (const rel of assetFilesRel) {
+    assetVersionMap.set(`/assets/${rel}`, `/_v/${assetsBuildHash}/assets/${rel}`);
   }
   const stampAssetUrls = (html) =>
     String(html).replace(
-      /(<(?:script|link)\b[^>]*?\b(?:href|src)\s*=\s*["'])(\/assets\/[^"'?]+\.(?:css|m?js))(?:\?v=[0-9a-f]+)?(["'])/gi,
+      /(<(?:script|link)\b[^>]*?\b(?:href|src)\s*=\s*["'])(?:\/_v\/[0-9a-f]{6,16})?(\/assets\/[^"'?]+\.(?:css|m?js))(?:\?v=[0-9a-f]+)?(["'])/gi,
       (m, p1, assetPath, p3) => {
         const stamped = assetVersionMap.get(assetPath);
         return stamped ? `${p1}${stamped}${p3}` : m;
